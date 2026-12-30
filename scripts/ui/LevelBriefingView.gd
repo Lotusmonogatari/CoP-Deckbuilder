@@ -332,7 +332,26 @@ static func _totals_card(view: Dictionary, look: Dictionary) -> Control:
 		grid.add_child(_tile(name, int(totals.get(name, 0)), bonus.get(name, {}), look))
 	grid.add_child(_note_cell(look, not LevelBonus.is_empty(view.get("bonus", {}))))
 	column.add_child(grid)
+	var limit := _funds_limit_row(view.get("funds_note", {}))
+	if limit != null:
+		column.add_child(limit)
 	return card
+
+
+## "You are at your Funds limit ...": under the rewards when the level pays more Funds than the player can keep, in the look's warning
+## colors, or null (2026-12-30, Cameron).
+static func _funds_limit_row(note: Dictionary) -> Control:
+	if note.is_empty():
+		return null
+	var row := PanelContainer.new()
+	row.name = "FundsLimitNote"
+	var box := UiStyle.alert_box()
+	box.set_content_margin_all(LevelBriefingStyles.len_px(8.0))
+	row.add_theme_stylebox_override("panel", box)
+	var words := Text.say("briefing.funds_none_fit", {"yen_limit": int(note["limit"])}) if int(note["room"]) <= 0 \
+		else Text.say("briefing.funds_some_fit", {"yen_limit": int(note["limit"]), "yen_room": int(note["room"])})
+	row.add_child(_label(words, LevelBriefingStyles.SIZE_BODY, UiStyle.colour("alert_ink", Color.WHITE), false))
+	return row
 
 
 static func _tile(name: String, total: int, bonus: Dictionary, look: Dictionary) -> Control:

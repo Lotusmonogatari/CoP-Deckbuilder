@@ -70,3 +70,17 @@ func test_shipped_tokens_have_every_colour_the_plates_need() -> void:
 func test_unreadable_colour_gives_the_fallback() -> void:
 	var idx := UiStyles.index([{"style": "living_office", "group": "colour", "token": "seat_opponent", "value": "party colour"}])
 	assert_eq(UiStyles.colour(idx, "living_office", "seat_opponent", Color.RED), Color.RED)
+
+
+## The last warning (one gaffe from defeat, Funds over the limit) reads on its plate in every look, the six cities' included (2026-12-30).
+func test_the_last_warning_reads_in_every_look() -> void:
+	var looks: Array = UiStyles.ALL.duplicate()
+	for row: Dictionary in DataDB.ui_styles:
+		if CityLooks.is_city(str(row["style"])) and str(row["style"]) not in looks:
+			looks.append(str(row["style"]))
+	assert_gt(looks.size(), UiStyles.ALL.size(), "the cities are in the list")
+	for look: String in looks:
+		var fill := UiStyle.colour("alert_fill", Color.MAGENTA, look)
+		var ink := UiStyle.colour("alert_ink", Color.MAGENTA, look)
+		assert_ne(fill, Color.MAGENTA, look + " has a warning plate")
+		assert_gte(IntentPill.contrast(ink, fill), 7.0, look + ": the warning's words on its plate")

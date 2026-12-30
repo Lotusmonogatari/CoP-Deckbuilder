@@ -482,7 +482,8 @@ static func effects_text(effects: Array, target_name: String = "") -> String:
 				# The code's name for Political Capital: on screen it is always PC (Cameron, 2026-12-07: a task's reward read "XP +3").
 				parts.append(Text.say("assign.effect_generic", {"name": Text.say("assign.name_xp"), "amount": amount}))
 			_:
-				parts.append(Text.say("assign.effect_generic", {"name": name, "amount": amount}))
+				# Funds is money: "Funds +4,000円" (it read "+4000", 2026-12-30).
+				parts.append(Text.say("assign.effect_generic", {"name": name, "amount": Phrase.meta_amount(name, int(effect["amount"]), true)}))
 	return ", ".join(PackedStringArray(parts))
 
 
@@ -490,7 +491,7 @@ static func effects_text(effects: Array, target_name: String = "") -> String:
 static func projection_lines(projection: Dictionary, pool: Array) -> Array[String]:
 	var lines: Array[String] = []
 	for name: String in (projection["meta"] as Dictionary).keys():
-		lines.append(Text.say("assign.effect_generic", {"name": name, "amount": "%+d" % int(projection["meta"][name])}))
+		lines.append(Text.say("assign.effect_generic", {"name": name, "amount": Phrase.meta_amount(name, int(projection["meta"][name]), true)}))
 	if int(projection["xp"]) != 0:
 		lines.append(Text.say("assign.effect_generic", {"name": Text.say("assign.name_xp"), "amount": "%+d" % int(projection["xp"])}))
 	for meter: String in (projection["awareness"] as Dictionary).keys():

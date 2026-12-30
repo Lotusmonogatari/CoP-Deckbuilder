@@ -82,6 +82,23 @@ static func colour(name: String, fallback: Color = Color.MAGENTA, style: String 
 	return UiStyles.colour(idx(), style if not style.is_empty() else look_id(), name, fallback)
 
 
+## The plate of a last warning in the look in use: one gaffe from defeat, or Funds that will not fit under the limit. `beside` is the plate
+## of the label next to it, whose margins, corners and shadow it keeps so the two stay one size; without one it is a plain small plate.
+static func alert_box(beside: StyleBox = null) -> StyleBoxFlat:
+	var flat := beside as StyleBoxFlat
+	var box: StyleBoxFlat = flat.duplicate() if flat != null else StyleBoxFlat.new()
+	box.bg_color = colour("alert_fill", Color(0.64, 0.13, 0.1))
+	box.border_color = colour("alert_edge", Color.WHITE)
+	box.set_border_width_all(3)
+	if flat == null:
+		box.set_corner_radius_all(16 if current() == UiStyles.LIVING_OFFICE else 2)
+		box.content_margin_left = 10.0
+		box.content_margin_right = 10.0
+		box.content_margin_top = 3.0
+		box.content_margin_bottom = 3.0
+	return box
+
+
 static func number(group: String, name: String, fallback: float = 0.0, style: String = "") -> float:
 	if style.is_empty() and not scope.is_empty():
 		return UiStyles.number(idx(), scope, group, name, fallback)

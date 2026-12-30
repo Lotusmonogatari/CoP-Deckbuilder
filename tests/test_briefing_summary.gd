@@ -29,3 +29,15 @@ func test_a_level_with_one_shown_stage_lists_no_stage_section() -> void:
 	assert_false(BriefingSummary.lists_stages([]))
 	assert_false(BriefingSummary.lists_stages([{"name_en": "Town Hall"}]))
 	assert_true(BriefingSummary.lists_stages([{"name_en": "A"}, {"name_en": "B"}]))
+
+
+## The Funds limit is said before the player commits (2026-12-30, Cameron).
+func test_the_funds_note_says_what_fits() -> void:
+	var bonus := {"meta": {"Funds": {"min": 0, "max": 20000}}}
+	assert_eq(BriefingSummary.funds_note({"Funds": 80000}, bonus, {"funds_limit": 200000, "funds_room": 100000}), {}, "all of it fits")
+	assert_eq(BriefingSummary.funds_note({"Funds": 80001}, bonus, {"funds_limit": 200000, "funds_room": 100000}),
+		{"limit": 200000, "room": 100000}, "the top of the bonus counts")
+	assert_eq(BriefingSummary.funds_note({"Funds": 1}, {}, {"funds_limit": 100000, "funds_room": 0}), {"limit": 100000, "room": 0}, "at the limit")
+	assert_eq(BriefingSummary.funds_note({"Funds": 1}, {}, {"funds_limit": 100000, "funds_room": -5}), {"limit": 100000, "room": 0}, "above it")
+	assert_eq(BriefingSummary.funds_note({"Reputation": 3}, {}, {"funds_limit": 100000, "funds_room": 0}), {}, "a level that pays no Funds says nothing")
+	assert_eq(BriefingSummary.funds_note({"Funds": 5}, {}, {}), {}, "nothing is claimed without the player's numbers")

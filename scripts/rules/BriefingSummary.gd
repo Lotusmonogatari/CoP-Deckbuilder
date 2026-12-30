@@ -35,6 +35,20 @@ static func total_rewards(stages: Array) -> Dictionary:
 	return sum
 
 
+## What the Funds limit does to a level's Funds, said before the player commits (2026-12-30, Cameron): {} when everything the level could
+## pay (its rooms and the top of its bonus) fits, else {"limit", "room"}, where room is what still fits (0 at the limit). `context`
+## carries "funds_limit" and "funds_room"; without them nothing is said.
+static func funds_note(totals: Dictionary, bonus: Dictionary, context: Dictionary) -> Dictionary:
+	if not context.has("funds_room"):
+		return {}
+	var extra: Dictionary = (bonus.get("meta", {}) as Dictionary).get("Funds", {})
+	var most := int(totals.get("Funds", 0)) + int(extra.get("max", 0))
+	var room := maxi(0, int(context["funds_room"]))
+	if most <= room:
+		return {}
+	return {"limit": int(context.get("funds_limit", 0)), "room": room}
+
+
 ## The names of `rewards` in briefing order.
 static func ordered(rewards: Dictionary) -> Array[String]:
 	var names: Array[String] = []

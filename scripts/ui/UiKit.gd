@@ -103,6 +103,31 @@ static func action_button(ok_text: String, refusal: String, on_press: Callable,
 	return button
 
 
+## Keeps a button that says yes to something the player cannot take back from being pressed for the Balance "Commit: Hold Seconds"
+## (2026-12-30, Cameron: the same pause as Continue on an opening scene). `held` is what it says meanwhile, "One moment…" unless given;
+## then it says what it said before, or `after`. Only the button is captured. A button given other words, disabled for a reason of its
+## own, or held again in the meantime is left alone (its own `hold` number says so). Tests and bots skip it (COP_NO_CONTINUE_DELAY).
+static func hold_commit(button: Button, held: String = "", after: String = "") -> void:
+	var words := after if not after.is_empty() else button.text
+	var mine := int(button.get_meta("hold", 0)) + 1
+	button.set_meta("hold", mine)
+	var seconds := Levers.num("commit_hold_seconds")
+	if button.disabled or seconds <= 0.0 or OS.has_environment("COP_NO_CONTINUE_DELAY"):
+		button.text = words
+		return
+	button.disabled = true
+	button.text = held if not held.is_empty() else Text.say("outcome.hold_hint")
+	button.get_tree().create_timer(seconds).timeout.connect(func() -> void:
+		if is_instance_valid(button) and int(button.get_meta("hold", 0)) == mine:
+			button.disabled = false
+			button.text = words)
+
+
+## Forgets a hold in progress: whatever the caller sets the button to next stands.
+static func release_hold(button: Button) -> void:
+	button.set_meta("hold", int(button.get_meta("hold", 0)) + 1)
+
+
 ## An action button in the staff page's one shape (Cameron, 2026-12-23, option B): the action's name on the first line and, under it
 ## in smaller muted type, what it costs and gives. A button that cannot be pressed keeps its name and says why on the second line.
 ## The dressing (OfficeScreen._dress_profile_button) colours both lines with the button's own colours.

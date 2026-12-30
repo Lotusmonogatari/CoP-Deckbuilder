@@ -349,3 +349,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The stiffest stock debate lines of BI01 to BI50 rewritten for their own bill: 1,090 lines, `tools/stock_batch.py` (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Full gate after the voice review: committees and ministries named the canon way in 11 texts, two click tests corrected, and the canon-name test added to `tools/content_tests.sh` (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Shorter event results (703, now about 78 words), all 358 kept promises with their own openings, and 674 news lines without "says that" (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Four fixes from a gameplay review: Office buttons on a first launch, the Funds limit said on the briefing, a two-second wait on a yes that cannot be taken back, and a readable last-gaffe warning in every look (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)

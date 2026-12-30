@@ -216,6 +216,7 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 		_body.add_child(row)
 		UiKit.wrap_all(row)
 
+	UiKit.release_hold(_confirm)
 	_confirm.text = confirm_text
 	_confirm.disabled = not confirm_enabled
 	_confirm.visible = not confirm_text.is_empty()
@@ -296,6 +297,7 @@ func open_card(config: Dictionary, confirm_text: String = "", back_text: String 
 	_card.size_flags_vertical = Control.SIZE_SHRINK_END if bool(config.get("bottom", false)) else Control.SIZE_SHRINK_CENTER
 	_card_host.add_child(_card)
 	add_child(_card_host)
+	UiKit.release_hold(_confirm)
 	_confirm.text = confirm_text
 	_confirm.disabled = not confirm_enabled
 	_confirm.visible = not confirm_text.is_empty()
@@ -315,6 +317,7 @@ func ask(title: String, lines: Array[Control], yes_text: String, yes: Callable) 
 		confirmed.disconnect(connection["callable"])
 	confirmed.connect(yes, CONNECT_ONE_SHOT)
 	open_card({"title": title, "body": lines}, yes_text)
+	UiKit.hold_commit(_confirm)   # yes waits a moment, so a second tap in the same place cannot answer the question (2026-12-30, Cameron)
 
 
 ## True while a pop-up card is showing.

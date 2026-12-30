@@ -5409,3 +5409,30 @@ Cameron's choice: all three finishing passes of the voice review.
 - Only words changed: no costs, effects, or conditions.
 - The batches are in `design/review/voice_plain/19_trims.txt`, `design/review/voice_hosted/05.txt`, and `design/review/voice_lines/tk_14.txt`.
 - All of it is a draft.
+
+## Four fixes from the gameplay review (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+A fresh playthrough from a first launch found six things to fix first. Cameron chose these four; the spoken line covering the support bar and the result card is not built.
+
+| Fix | Before | Now |
+|---|---|---|
+| **Buttons on a first launch** | New Game, then "Play as" with nothing changed, opened an Office whose buttons sat two screens below the picture (4 of 4 tries) | The page is laid out again when it is taller than it needs to be (`OfficeScreen._fit_portrait`) |
+| **The Funds limit** | The briefing promised Funds that the limit then turned away, and only the Market said so. Kenshin Sako starts at his limit | A warning under the rewards says that none will fit, or how much will, before the player commits |
+| **A yes that cannot be taken back** | "Tap again to end the turn" stayed ready for as long as the player did other things, and one stray tap ended the turn | The button waits two seconds, then asks. Turning to a card, the Inventory, or the Details takes the question back. The same wait is on the yes of every question card (Fire, New game, Load a save, Abandon, End the work week) and on Abandon when a gauntlet is resumed |
+| **One gaffe from defeat** | Dark red words on a see-through dark plate | Light words on a solid plate, with colors of its own in each of the nine looks |
+
+- New workbook rows: Balance "Commit: Hold Seconds" (2), 27 UI Styles rows (`alert_fill`, `alert_ink`, `alert_edge`), and three Text rows (drafts).
+- The weekly payments card has no wait: it is routine, and it already lists what is paid.
+
+## Every yen amount has its commas (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+All of the text in the workbook was read by a script for yen and Funds amounts. The written text was already right. Amounts that the game fills in were missing their commas in four places:
+
+| Where | Read | Reads now |
+|---|---|---|
+| Staff Assignments, what a task gives or costs | Funds +4000 | Funds +4,000円 |
+| Staff Assignments, the totals before confirming | Funds +4000 | Funds +4,000円 |
+| Venues, a gift of Funds | Funds +2000円 | Funds +2,000円 |
+| Reputation, Upkeep: the Funds limit from petitions (two sentences) | 1000000円 | 1,000,000円 |
+
+- `Phrase` now adds commas to any number written directly before 円, whatever its slot is called, so a new sentence cannot miss them. `tests/test_yen_commas.gd` checks every Text row and the workbook's content.

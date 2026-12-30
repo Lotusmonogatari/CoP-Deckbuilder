@@ -8070,5 +8070,221 @@
     "token": "district",
     "value": "CITY_SINGAPORE_DISTRICT",
     "notes": "The District in this city's style, behind Step out while the look is worn at the District office (2026-12-27). Drawn by Claude."
+  },
+  {
+    "token_id": "US1011",
+    "style": "living_office",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#A3211A",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1012",
+    "style": "living_office",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#FFF8EC",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1013",
+    "style": "living_office",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#FFD58A",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1014",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#A81028",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1015",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#FFFFFF",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1016",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#E3B341",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1017",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#942812",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1018",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#F8F1E3",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1019",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#F8F1E3",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1020",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#AD0038",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1021",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#FFFFFF",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1022",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#FF9A9A",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1023",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#7A0E0E",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1024",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#FFF6E4",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1025",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#EFE5CF",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1026",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#8E2323",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1027",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#F6F7EA",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1028",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#F6F7EA",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1029",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#8A0F22",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1030",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#FCEFD6",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1031",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#FFC2B0",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1032",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#FFF3DC",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1033",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#7A1512",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1034",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#EDC25A",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1035",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "alert_fill",
+    "value": "#94290F",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1036",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "alert_ink",
+    "value": "#FFFDF6",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the words (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1037",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "alert_edge",
+    "value": "#FFFDF6",
+    "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
   }
 ]

@@ -109,6 +109,10 @@ func fill_text(template: String, values: Dictionary) -> String:
 func _fill(template: String, values: Dictionary, key: String) -> String:
 	var filled := template
 	for name: String in values.keys():
+		# A number written straight before the yen mark is money, whatever its slot is called (2026-12-30, Cameron: every yen amount has its
+		# commas). The list of names below misses one now and then: the Upkeep page read "1000000円".
+		if values[name] is int or (values[name] is float and values[name] == floorf(values[name])):
+			filled = filled.replace("{%s}円" % name, with_separators(int(values[name])) + "円")
 		# A name that ends in a period ("Washington, D.C.") closes its sentence by itself.
 		if _shown(name, values[name]).ends_with(".") and not _shown(name, values[name]).ends_with(".."):
 			filled = filled.replace("{%s}." % name, "{%s}" % name)

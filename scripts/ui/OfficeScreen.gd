@@ -427,6 +427,10 @@ func _fit_portrait() -> void:
 		var spacer := get_node_or_null("Safe/Scroll/Column/VSpacer") as Control
 		if spacer != null:
 			spacer.custom_minimum_size.y = dues_height + 16.0 + 90.0 + 8.0
+	# The page can be left taller than it needs: on the first launch its boxes were measured once while they were still narrow, and the
+	# scroll box kept that height, so every button sat two screens down (2026-12-30). Laying it out again puts them back.
+	if column.size.y > maxf(column.get_combined_minimum_size().y, scroll.size.y) + 1.0:
+		scroll.queue_sort()
 
 
 func _set_compact(on: bool) -> void:
@@ -2186,6 +2190,7 @@ func _show_resume_choice_if_in_level() -> void:
 	var foot: Array[Control] = [resume_button, abandon_button]
 	_resume_choice_panel.open_card({"tag": Text.say("popup.tag_resume"), "title": Text.say("office.resume_choice_title"),
 		"body": rows, "buttons": foot, "primary": 0})
+	UiKit.hold_commit(abandon_button)   # there is no second question here, so the button itself waits (2026-12-30, Cameron)
 
 
 ## An ordinary level just ended with a special level due (GameState.special_forced):
@@ -5930,6 +5935,8 @@ func _show_briefing() -> void:
 		"travel_rows": RunOffices.level_travel_rows(GameState, _chosen_level, _travel_modes),
 		"room_tips": _room_tips(expanded),
 		"countries": InternationalModel.briefing_countries(expanded),
+		"funds_limit": RunMeta.funds_limit(GameState),
+		"funds_room": RunMeta.funds_limit(GameState) - int(GameState.meta.get("Funds", 0)),
 		"bar_lines": InternationalModel.briefing_lines(expanded) + (CampaignNotices.terms_lines(RunHall.terms(GameState, str(_chosen_level["hall"]["host"]))) if _chosen_level.has("hall") else (CampaignNotices.debate_lines() if _chosen_level.has("debate") else [] as Array[String])),
 	}
 	_briefing_panel.open_brief(LevelBriefing.build(expanded, GameState.difficulty, DataDB.balance_base, context))

@@ -651,5 +651,6 @@
   "text_size_office_box": 28,
   "cue_largest_text_height_share": 0.3,
   "cue_long_line_characters": 140,
+  "commit_hold_seconds": 2,
   "xp_tiers": {}
 }

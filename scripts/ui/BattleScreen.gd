@@ -166,6 +166,7 @@ func _ready() -> void:
 	_end_turn_button.pressed.connect(_on_end_turn)
 	_build_finish_meeting_button()
 	_details_button.pressed.connect(_toggle_details)
+	_details_button.pressed.connect(_withdraw_end_turn)
 	%DetailsClose.pressed.connect(func() -> void: _details_panel.hide())
 	_build_stage_menu()
 	%ZoomClose.pressed.connect(func() -> void: _card_zoom.hide())
@@ -350,6 +351,7 @@ func _build_inventory() -> void:
 	button.custom_minimum_size = _details_button.custom_minimum_size
 	button.size_flags_vertical = _details_button.size_flags_vertical
 	button.pressed.connect(_inventory.show_inventory)
+	button.pressed.connect(_withdraw_end_turn)
 	var parent := _details_button.get_parent()
 	parent.add_child(button)
 	parent.move_child(button, _details_button.get_index())
@@ -559,6 +561,7 @@ func _refresh() -> void:
 	if _details_panel.visible:
 		_refresh_details(state)
 
+	UiKit.release_hold(_end_turn_button)
 	_end_turn_button.disabled = state.is_over()
 	_end_turn_asked = false
 	_word_end_turn()
@@ -745,21 +748,19 @@ func _refresh_gaffe(state: BattleState) -> void:
 	# SmallLabel either way — same size as Guard beside it — so turning
 	# critical only changes the colour and weight, never the size.
 	_gaffe_label.theme_type_variation = "GaffeWarning" if critical else "SmallLabel"
-	# In the red zone the counter also gets a slightly see-through dark plate, so
-	# the red text stays readable over any background and the warning stands out.
+	# One gaffe from defeat: light words on a solid plate in the look's own warning colors (the UI Styles tab's alert_ tokens, 2026-12-30,
+	# Cameron). It was dark red words on a see-through dark plate, which vanished over a dark room.
 	if critical:
-		var plate := StyleBoxFlat.new()
-		plate.bg_color = Color(0.08, 0.02, 0.02, 0.62)
-		plate.set_corner_radius_all(10)
-		plate.content_margin_left = 10
-		plate.content_margin_right = 10
-		plate.content_margin_top = 2
-		plate.content_margin_bottom = 2
-		_gaffe_label.add_theme_stylebox_override("normal", plate)
-	elif UiStyle.current() == UiStyles.WOODBLOCK:
-		_gaffe_label.add_theme_stylebox_override("normal", %GuardLabel.get_theme_stylebox("normal"))   # the same small card as Guard beside it
+		_gaffe_label.add_theme_stylebox_override("normal", UiStyle.alert_box(%GuardLabel.get_theme_stylebox("normal")))
+		_gaffe_label.add_theme_color_override("font_color", UiStyle.colour("alert_ink", Color.WHITE))
+		_gaffe_label.add_theme_constant_override("outline_size", 0)
 	else:
-		_gaffe_label.remove_theme_stylebox_override("normal")
+		_gaffe_label.remove_theme_color_override("font_color")
+		_gaffe_label.remove_theme_constant_override("outline_size")
+		if UiStyle.current() == UiStyles.WOODBLOCK:
+			_gaffe_label.add_theme_stylebox_override("normal", %GuardLabel.get_theme_stylebox("normal"))   # the same small card as Guard beside it
+		else:
+			_gaffe_label.remove_theme_stylebox_override("normal")
 
 	# Announced only when it MOVED. This used to fire on every refresh — every
 	# card, every turn, every stage opened — so a gaffe sound would have gone
@@ -933,6 +934,7 @@ func _show_party_line(label: Label, party: String) -> void:
 func _on_card_chosen(card_id: String) -> void:
 	if not _ready_to_play:
 		return
+	_withdraw_end_turn()
 	if not _pick_card_id.is_empty():
 		_toggle_pick(card_id)
 		return
@@ -1234,6 +1236,7 @@ func _on_card_flung(card_id: String) -> void:
 ## The organization icons answer the moment a card is pressed, as the card rises, not only once it moves
 ## (Cameron's playtest, 2026-11-19).
 func _on_card_pressed(card_id: String) -> void:
+	_withdraw_end_turn()
 	if not _ready_to_play or not _pick_card_id.is_empty():
 		return
 	_listening.preview(OrgPreview.changes(engine, DataDB.get_card(card_id)))
@@ -1570,13 +1573,24 @@ func _word_end_turn() -> void:
 		_end_turn_button.text = Text.say("battle.end_turn_left", {"count": engine.state.energy})
 
 
+## Turning to a card, the Inventory, or the Details takes the question back: the next press on End turn asks again (2026-12-30: the button
+## stayed ready, and one stray tap long afterwards ended the turn).
+func _withdraw_end_turn() -> void:
+	if not _end_turn_asked or engine == null or engine.state.is_over():
+		return
+	_end_turn_asked = false
+	UiKit.release_hold(_end_turn_button)
+	_end_turn_button.disabled = false
+	_word_end_turn()
+
+
 func _on_end_turn() -> void:
 	Haptics.confirm()
 	if not _ready_to_play:
 		return
 	if _warns_of_waste() and not _end_turn_asked:
 		_end_turn_asked = true
-		_word_end_turn()
+		UiKit.hold_commit(_end_turn_button, Text.say("battle.end_turn_hold", {"count": engine.state.energy}), Text.say("battle.end_turn_sure"))
 		return
 	_end_pick()
 	# In a press conference the reporter who pressed the tone is the one who

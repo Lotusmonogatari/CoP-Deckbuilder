@@ -105,6 +105,7 @@ static func build(level: Dictionary, tier: String, base_balance: Dictionary, con
 		"countries": context.get("countries", []),
 		"totals": BriefingSummary.total_rewards(shown),
 		"bonus": bonus,
+		"funds_note": BriefingSummary.funds_note(BriefingSummary.total_rewards(shown), bonus, context),
 		"rooms": rooms,
 		"refusal": str(context.get("refusal", "")),
 		"location": str(context.get("location", "")),
