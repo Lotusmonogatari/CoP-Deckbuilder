@@ -177,6 +177,8 @@ Found by eye and not checked with the owners of the marks. **Clear** means that 
 | `characters/accusers/AC23.png` | Accuser | Pale stripes on the blue shoes, like Adidas | Plain shoes |
 | `characters/area/CA17.png` | Hockey player | Part of a maker's name on the glove | A plain glove |
 | `characters/area/VEN56.png` | The drinks seller | A tray full of small labels that look like food brands | Plain labels, or none |
+| `characters/area/CA90.png` | The person with the yellow headband | Not a logo: the ribboned headband, brown bob, and pose are close to Haruhi Suzumiya, a known anime character | No headband, or another color and shape |
+| `characters/area/CA58.png`, `CA60.png`, `CA67.png` | People with a bottle of tea | A green label close to a well-known Japanese green tea | A plain label, or another color |
 | `characters/area/DI16.png` | Basketball player | A small white badge on the shirt | No badge |
 | `campaign/PC03_VAN_1.png`, `PC04_VAN_2.png`, `PC04_VAN_3.png` | Campaign vans | A small, unclear shape where a badge would be | No badge |
 
@@ -187,6 +189,9 @@ Found by eye and not checked with the owners of the marks. **Clear** means that 
 | `characters/area/VEN28.png` | A kangaroo on the backpack. Several companies use one, but this drawing matches none that I know |
 | `characters/area/CA82.png` | Koalas on both shirts, a little like the ones on a Japanese biscuit box |
 | `characters/area/CA11.png` | Two bands on the sleeves, not three |
+| `characters/area/CB43.png` | A straw bag with green, white, and red stripes, like the Italian flag |
+| `characters/area/DI54.png` | A racing jacket with a small, unreadable patch |
+| `characters/area/VEN20.png` | Tea bottles with an invented label |
 | `characters/area/CB61.png` (also `accusers/AC28.png`) | Unreadable script on the jacket |
 | `characters/area/CB59.png` (also `accusers/AC42.png`) | The jacket says "Caregiving" |
 | `characters/area/CA30.png`, `CA32.png`, `DI15.png`, `DI19.png` | School names in the lettering of baseball shirts |
