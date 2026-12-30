@@ -575,5 +575,11 @@
     "options": "a Decision Scene ID, or blank",
     "question": "Which vote does the party whip wait for before the first weekly Directive? DS09 is the vote on joining the CPTPP. Blank: Directives come from the first week.",
     "notes": "2026-12-28, Cameron. The wait after it is the Balance row \"Directive Wait Days\"."
+  },
+  "first_gauntlet": {
+    "value": "LV04",
+    "options": "a Level ID whose first arena has an opponent on the bar",
+    "question": "Which gauntlet does the beginner start open with? Its first arena holds the guided lesson.",
+    "notes": "Beginner section (2026-12-30, Cameron). Draft: LV04, the hearing at the Committee on the Environment, open to every protagonist at the Capitol."
   }
 }

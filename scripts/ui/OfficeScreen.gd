@@ -128,6 +128,8 @@ var _promises_button: Button
 var _promises_panel: Overlay
 ## Set when the briefing's Go In button was pressed (see _on_briefing_closed).
 var _briefing_went_in := false
+## A beginner's Office: which buttons have arrived, and the card that tells of a new one (2026-12-30).
+var _beginner: BeginnerOfficeView
 ## An event choice waiting on its level's briefing (2026-10-31): Go in takes
 ## the choice and starts the level; Back returns to the event, nothing taken.
 ## {event_id, letter, arrived}, or {} when the briefing came from the list.
@@ -250,6 +252,11 @@ func _ready() -> void:
 	_ticker = TickerPresenter.new(_ticker_strip, _ticker_label)
 
 	_build_notices_and_party_labels()
+	_beginner = BeginnerOfficeView.new()
+	_beginner.setup(self, {BeginnerOffice.RESULTS: _reputation_button, BeginnerOffice.STAFF: _management_button,
+		BeginnerOffice.MARKET: find_child("InventoryButton", true, false) as Button, BeginnerOffice.EVENTS: _events_button,
+		BeginnerOffice.PROMISES: _promises_button, BeginnerOffice.STEP_OUT: find_child("StepOutButton", true, false) as Button,
+		BeginnerOffice.PAPERWORK: find_child("PaperworkButton", true, false) as Button}, find_child("AdministrationButton", true, false) as Button)
 	_venues.seat_map_under(_levels_panel)   # in a city the map is the ground every other page opens over
 
 	# The Office's own bed. Silent until there is a file named against
@@ -376,6 +383,8 @@ func _open_on_arrival() -> void:
 		var first := _resume_new_game == "first"
 		_resume_new_game = ""
 		_show_new_game.call_deferred(first)
+	elif RunBeginner.story_due(GameState):   # the app was closed in the middle of the story
+		SceneChange.to(get_tree(), StageRouting.STORY_SCENE)
 	else:
 		SaveManager.autosave()
 		# A Rhetoric Training draw left on screen when the app closed comes
@@ -629,6 +638,8 @@ func _build() -> void:
 		if not _week_report_open and _venues != null:
 			_venues.show_campaign_banner_if_due()
 	_install_room_objects()
+	_beginner.refresh()   # Broadcast's bar is laid out just above
+	_beginner.tell_if_any.call_deferred()
 	if _city_map_due and CityLook.abroad() and not RunLevel.is_in_level(GameState):
 		_city_map_due = false
 		_venues.show_map()
@@ -801,6 +812,8 @@ func _refresh_calendar() -> void:
 		_promises_button.visible = not none_owed or OfficeLayouts.shows_all()
 		_promises_button.disabled = none_owed
 		_promises_button.text = Text.say("office.promises_none" if none_owed else "office.promises", {"count": owed})
+	if _beginner != null:
+		_beginner.refresh()
 	if _week_button == null:
 		return
 	var mid_level := RunLevel.is_in_level(GameState)
@@ -854,6 +867,7 @@ func _on_end_work_week_confirmed() -> void:
 func _watch_tick() -> void:
 	_check_week_over()
 	_check_new_day()
+	_beginner.tell_if_any()
 
 
 ## The day the Office last looked for something due. An action that spends hours (mailings, paperwork, a staff errand) can carry the
@@ -2751,6 +2765,9 @@ func _adopt_chosen_style() -> void:
 static var _new_game_pick := ""
 ## The test start picked on the New Game screen ("" = day one). Test builds only (RunTestStart).
 static var _test_start_pick := ""
+## The beginner start as tapped on the New Game screen ("on", "off", "" = not tapped), and what the screen showed last (2026-12-30).
+static var _beginner_pick := ""
+var _beginner_wanted := false
 
 
 ## The New Game screen as the mock-up has it (P14b, 2026-11-21, Cameron: "use the mock up version"): the four champions as a
@@ -2785,6 +2802,10 @@ func _show_new_game(first_run: bool) -> void:
 		_pending_pressure, _on_pressure_picked.bind(first_run), look))
 	column.add_child(_switch_row("ThemeStrip", Text.say("new_game.theme_heading"), styles,
 		_chosen_style(), _on_theme_picked.bind(first_run), look))
+	column.add_child(_switch_row("BeginnerStrip", Text.say("beginner.heading"), [["on", Text.say("beginner.on")], ["off", Text.say("beginner.off")]],
+		_beginner_choice(first_run), _on_beginner_picked.bind(first_run), look))
+	column.add_child(LessonCard.words(Text.say("beginner.switch_hint"), "SmallLabel"))
+	_beginner_wanted = _beginner_choice(first_run) == "on"
 	if RunTestStart.offered():   # test builds only: begin at a later date (data/test_starts.json, 2026-12-26)
 		var starts: Array = [["", Text.say("new_game.test_start_none")]]
 		for start: Dictionary in RunTestStart.rows():
@@ -2804,6 +2825,19 @@ func _show_new_game(first_run: bool) -> void:
 		_new_game_panel.closed.connect(_on_first_run_closed)
 	if not first_run and not _new_game_panel.closed.is_connected(_on_new_game_dismissed):
 		_new_game_panel.closed.connect(_on_new_game_dismissed)
+
+
+func _on_beginner_picked(choice: String, first_run: bool) -> void:
+	_beginner_pick = choice
+	_show_new_game.call_deferred(first_run)
+
+
+## The beginner start as the New Game screen shows it: what was tapped, else on for a first run and off for a player starting over.
+## The test runs start plain unless a test taps it.
+func _beginner_choice(first_run: bool) -> String:
+	if not _beginner_pick.is_empty():
+		return _beginner_pick
+	return "on" if first_run and not SaveManager._is_test_run() else "off"
 
 
 func _on_test_start_picked(start_id: String, first_run: bool) -> void:
@@ -2965,9 +2999,14 @@ func _on_protagonist_chosen(player_id: String) -> void:
 		return
 	if not test_start.is_empty():
 		RunTestStart.apply(GameState, test_start)
+	else:
+		_take_beginner_choice()
 	UiStyle.trying = chosen_style
 	_adopt_chosen_style()
 	SaveManager.autosave()
+	if RunBeginner.story_due(GameState):
+		SceneChange.to(get_tree(), StageRouting.STORY_SCENE)
+		return
 	if from_city:
 		get_tree().reload_current_scene.call_deferred()
 		return
@@ -2977,6 +3016,14 @@ func _on_protagonist_chosen(player_id: String) -> void:
 	_apply_office_look()
 	_report.text = Text.say("office.new_game_started",
 		{"name": DataDB.player.get("name_en", player_id)})
+
+
+## The new run takes the beginner start the New Game screen showed (a test start begins too late for it).
+func _take_beginner_choice() -> void:
+	if _beginner_wanted:
+		RunBeginner.begin(GameState)
+	_beginner_wanted = false
+	_beginner_pick = ""
 
 
 ## Backed out of New Game from Administration: the run carries on as it was, in the style it had.
@@ -3000,7 +3047,11 @@ func _on_first_run_closed() -> void:
 		GameState.start_new_run(str(DataDB.player.get("player_id", "")))
 		UiStyle.trying = chosen_style
 		_adopt_chosen_style()
+		_take_beginner_choice()
 		SaveManager.autosave()
+		if RunBeginner.story_due(GameState):
+			SceneChange.to(get_tree(), StageRouting.STORY_SCENE)
+			return
 		_build()
 		_apply_office_look()
 

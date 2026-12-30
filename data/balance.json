@@ -671,5 +671,12 @@
   "impact_lunge_pixels": 210,
   "impact_flash_strength": 0.55,
   "impact_wound_strength": 0.35,
+  "beginner_reputation_after_gauntlets": 1,
+  "beginner_office_management_after_gauntlets": 2,
+  "beginner_market_after_gauntlets": 3,
+  "beginner_market_funds_share": 0.8,
+  "beginner_whole_office_week": 2,
+  "beginner_lesson_example_support": 44,
+  "beginner_lesson_pause_seconds": 0.35,
   "xp_tiers": {}
 }

@@ -92,6 +92,8 @@ var _outcome: OutcomePresenter = null
 var _banner: CueBanner = null
 ## What a move looks like as it lands, and the three stamps (2026-12-30).
 var _impact: BattleImpact = null
+## A beginner's guided first arena and the small cards after it (2026-12-30); null in any other run.
+var _lesson: BattleLesson = null
 
 ## The opened card, built once and refilled. Created on first use rather
 ## than in the scene, so the frame stays a thing the script owns.
@@ -518,6 +520,32 @@ func start_battle() -> void:
 	# The opening question, the same way the opponent's own opening intent
 	# just was — the room's first word, before the player has done anything.
 	_announce_question()
+	_start_lesson()
+
+
+## A beginner's run: the lesson over the first arena, or the small card a room calls for (BattleLesson).
+func _start_lesson() -> void:
+	if not RunBeginner.is_on(GameState) or not RunLevel.is_in_level(GameState):
+		return
+	_lesson = BattleLesson.new()
+	add_child(_lesson)
+	_lesson.setup(self, engine, _hand, {"bar": _support_bar, "gaffe": _gaffe_label, "plan": (%IntentLabel as Control).get_parent(),
+		"quiet": _screen_is_quiet, "choose": _raise_card})
+	_lesson.begin()
+	_refresh()
+
+
+## True while the arena waits for the player and nothing lies over it.
+func _screen_is_quiet() -> bool:
+	return not (_impact.playing or _banner.is_showing() or _card_zoom.visible or _details_panel.visible or _inventory.visible
+		or _hand.any_lifted() or not _pick_card_id.is_empty() or (_menu_panel != null and _menu_panel.visible)
+		or (_how_to_play_panel != null and _how_to_play_panel.visible))
+
+
+## Raises a card as the first tap on it does, so one more tap opens it.
+func _raise_card(card_id: String) -> void:
+	if _previewed_card_id != card_id:
+		_on_card_chosen(card_id)
 
 
 # ---------------------------------------------------------------------------

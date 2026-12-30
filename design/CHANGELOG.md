@@ -5486,3 +5486,17 @@ Code: `BattleImpact`, `ImpactMarks`. Tests: `tests/test_battle_impact.gd`, `test
 The lesson went from six steps to five and teaches only what holds in nearly every arena: the bar, Gain, the two sides meeting, Opponent, and the
 opponent's turn. No seat counts; the story page about 51 votes is gone; Office buttons are hidden until they arrive. Rulings and steps:
 `design/proposals/impact_and_beginner_2026-12-30/PROPOSAL.md`. Nothing of it is in the game.
+
+## The beginner start (2026-12-30, Cameron)
+
+| Part | What the player sees |
+|---|---|
+| Switch | "Beginner start: On / Off" on the New Game screen. On for a first run, off for a player starting over |
+| Story | Three pages: Yezo in October 2018, the protagonist's own blurb, and how votes are won, with the first gauntlet's name and hours |
+| Lesson | Five steps in the first arena of LV04, a real one. The player plays a Gain card and an Opponent card in the course of it |
+| Small cards | The first gaffe, and the first press conference |
+| Office | Seven buttons hidden until they arrive; each is told of once and can be opened from its card |
+| How to Play | The story and the lesson come first, to read again |
+
+An older save, and a run with the switch off, are exactly as before. New rows, all drafts: 46 Text, 7 Balance, 1 Rules (`first_gauntlet`). New
+saved field: `beginner`. Tests: `tests/test_beginner.gd`, `tests/interaction/beginner_test.gd`. Mechanics: `design/GAME_SYSTEMS.md`.

@@ -49,6 +49,8 @@ var pending_stage_result: Dictionary = {}
 
 ## The bonus for finishing the gauntlet in play, rolled once for its last result card and paid when that card is closed (RunLevelPay).
 var level_pay_plan: Dictionary = {}
+## Where a beginner's run stands with the story, the lesson, and the Office buttons that arrive (RunBeginner); {} in any other run.
+var beginner: Dictionary = {}
 
 ## The level being played, or null when the player is in the Office.
 var level_runner: LevelRunner = null
@@ -724,6 +726,7 @@ func start_new_run(player_id: String, pressure: String = "standard") -> bool:
 	# Left behind by the last run until 2026-12-23 (tests/test_new_run_is_clean.gd sweeps every saved field).
 	pending_stage_result = {}
 	level_pay_plan = {}
+	beginner = {}
 	week_overtime = 0
 	exhausted = false
 	staff_day_blocks_total = 8
@@ -778,7 +781,7 @@ func grant_default_ui_style() -> void:
 
 
 const _SAVED_FIELDS := [
-	"protagonist_id", "difficulty", "gaffe_total", "blunder_count", "blunder_cards", "accusations_pending", "accusation_card", "accusations_open", "claim_history", "accusation_counter", "blunder_rolls", "stage_checkpoint", "pending_stage_result", "level_pay_plan", "last_level_outcome", "meta", "xp",
+	"protagonist_id", "difficulty", "gaffe_total", "blunder_count", "blunder_cards", "accusations_pending", "accusation_card", "accusations_open", "claim_history", "accusation_counter", "blunder_rolls", "stage_checkpoint", "pending_stage_result", "level_pay_plan", "beginner", "last_level_outcome", "meta", "xp",
 	"owned_cards", "deck", "owned_modifiers",
 	"owned_cosmetic_packages", "active_cosmetics",
 	"inventory", "item_uses", "shop_bought_this_level", "card_draw",

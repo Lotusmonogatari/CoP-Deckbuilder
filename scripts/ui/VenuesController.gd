@@ -108,6 +108,7 @@ func refresh_button() -> void:
 		return
 	var why := RunVenues.step_out_refusal(GameState)
 	_step_button.disabled = not why.is_empty()
+	_step_button.visible = RunBeginner.has_button(GameState, BeginnerOffice.STEP_OUT)
 	_step_button.text = Text.say("venue.step_out")
 	_step_button.tooltip_text = why
 	_refresh_paperwork()
@@ -137,7 +138,7 @@ func _refresh_paperwork() -> void:
 	if _paperwork_button == null:
 		return
 	var activity := RunVenues.office_activity(GameState)
-	_paperwork_button.visible = not activity.is_empty()
+	_paperwork_button.visible = not activity.is_empty() and RunBeginner.has_button(GameState, BeginnerOffice.PAPERWORK)
 	if activity.is_empty():
 		return
 	var why := RunVenues.activity_refusal(GameState, str(activity["activity_id"]))

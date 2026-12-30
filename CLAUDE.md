@@ -355,3 +355,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The last result card tells the bonus for finishing a gauntlet, meetings and votes tell their pay, and every Funds giver says what the limit turned away (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The impact pass: cards strike, the bar follows, three stamps, a tap skips, and the setting Battle moves (Full, Short, Off) (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Second mock-up of the beginner section: a five-step lesson with universal rules only, hidden Office buttons (proposal only) (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The beginner start: a switch on New Game, a three-page story, a five-step lesson in the first arena, and Office buttons that arrive one at a time (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)

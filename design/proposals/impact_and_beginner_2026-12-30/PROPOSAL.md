@@ -1,6 +1,6 @@
 # Impact pass and beginner section: mock-ups (2026-12-30)
 
-**Status (Cameron, 2026-12-30): part 1, the impact pass, is built. Part 2, the beginner section, is still a mock-up and has no go to build yet.** The films and screens are on a private page Cameron has the link to; the throwaway scripts behind them are kept here as text (`impact_prototype.gd.txt`, `beginner_prototype.gd.txt`, and `lesson_prototype_2.gd.txt`, the trimmed lesson). All new wording is a draft.
+**Status (Cameron, 2026-12-30): both parts are built.** The films and screens are on a private page Cameron has the link to; the throwaway scripts behind them are kept here as text (`impact_prototype.gd.txt`, `beginner_prototype.gd.txt`, and `lesson_prototype_2.gd.txt`, the trimmed lesson). All new wording is a draft.
 
 Already ruled: the spoken line may cover the support bar and the top of the result card (Cameron, 2026-12-30: "1 is not a problem"). The mock-ups leave the line where it is.
 
@@ -36,7 +36,7 @@ To build with it: a tap skips to the end of any move; a setting (Full, Short, Of
 
 Rules: New Game asks once (on or off); story and lesson can be skipped and read again from How to Play; a button the game needs early arrives with the thing that needs it; costs, rewards, and the calendar do not change.
 
-To settle at building time: the arena used for the lesson; old saves start with every button.
+Settled while building: the lesson's arena is the first one of LV04 (Rules row `first_gauntlet`); an older save has every button; several buttons that arrive together share one card; the weekend brings Step out early if the player stays for it.
 
 ## 3. Cameron's rulings (2026-12-30)
 

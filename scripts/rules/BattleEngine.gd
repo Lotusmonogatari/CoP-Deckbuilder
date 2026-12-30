@@ -1288,6 +1288,11 @@ func _conference_closing(ran_out_of_cards: bool = false, reached: bool = true) -
 	return " ".join(lines)
 
 
+## The row of a card in this fight, {} for one it does not know.
+func card_row(card_id: String) -> Dictionary:
+	return _cards.get(card_id, {})
+
+
 ## What this card costs right now, after any discount a card left behind.
 ##
 ## Public because the hand has to show it: a card whose face says 2 and

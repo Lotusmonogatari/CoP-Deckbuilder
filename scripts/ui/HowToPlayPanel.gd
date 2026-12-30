@@ -54,6 +54,7 @@ static func cards(look: Dictionary) -> Array[Control]:
 		out.append(UiKit.line(Text.say("how_to_play.empty")))
 		return out
 	var number := 0
+	groups = _beginner_groups() + groups
 	for group: Dictionary in groups:
 		var group_name := str(group["group"])
 		if not group_name.is_empty():
@@ -78,6 +79,18 @@ static func cards(look: Dictionary) -> Array[Control]:
 				first_label.text = "%d  %s" % [number, first_label.text]
 			out.append(card)
 	return out
+
+
+## The story and the lesson of the beginner start, to read again (2026-12-30): two groups before the workbook's own, from the same words.
+static func _beginner_groups() -> Array[Dictionary]:
+	var story: Array[Dictionary] = []
+	for page: Dictionary in StoryScreen.pages():
+		story.append({"entry_id": "Story%d" % (story.size() + 1), "heading_en": page["title"], "body_en": page["body"]})
+	var lesson: Array[Dictionary] = []
+	for step: String in [BattleLesson.BAR, BattleLesson.GAIN, BattleLesson.MEET, BattleLesson.HIT, BattleLesson.TURN]:
+		var words := BattleLesson.words_of(step)
+		lesson.append({"entry_id": "Lesson_" + step, "heading_en": words[0], "body_en": words[1]})
+	return [{"group": Text.say("beginner.guide_story"), "entries": story}, {"group": Text.say("beginner.guide_lesson"), "entries": lesson}]
 
 
 ## The guide's live tokens from the real game data (one place, so the panel,
