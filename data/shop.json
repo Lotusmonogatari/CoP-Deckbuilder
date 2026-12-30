@@ -3198,7 +3198,7 @@
   {
     "item_id": "SH57",
     "name": "Edo Kiriko Glass",
-    "description": "A cut-glass cup in deep blue. It makes plain water look like an occasion.",
+    "description": "A cut-glass cup in blue and amber. It makes plain water look like an occasion.",
     "cost_xp": 0,
     "cost_yen": 16000,
     "bonus_condition_1": null,
@@ -3597,7 +3597,7 @@
   {
     "item_id": "SH76",
     "name": "Pastiglie al Limone",
-    "description": "A yellow tin of sharp lemon sweets. Good for the voice before a debate.",
+    "description": "A yellow box of sharp lemon sweets. Good for the voice before a debate.",
     "cost_xp": 0,
     "cost_yen": 1100,
     "bonus_condition_1": null,
@@ -3769,7 +3769,7 @@
   {
     "item_id": "SH81",
     "name": "Kaya Jam Jar",
-    "description": "Coconut and egg jam, green and faintly mysterious. Excellent on toast and in negotiations.",
+    "description": "Coconut and egg jam, golden and faintly mysterious. Excellent on toast and in negotiations.",
     "cost_xp": 0,
     "cost_yen": 1300,
     "bonus_condition_1": null,

@@ -5344,7 +5344,7 @@ The texts are kept in `design/review/voice_hosted/`, and `tools/story_batch.py` 
 
 - **The four protagonists have a "defeated" picture** in both outfits (`PC0#_defeated.png`, `PC0#_RED_defeated.png`), shown when an arena is lost; before, the game used the "damaged" one. Each was cropped to the figure, and the bowed and kneeling ones keep empty space above them, so the head stays the size it has in the neutral picture.
 - **Icons** for the twelve gifts from the six cities (SH57 to SH83) and painted ones for the four street supplies, centered on a 512 x 512 square. The Shop tab's Icon column names the twelve.
-- **SH76 is "Pastiglie al Limone"** (was Lemon Pastilles).
+- **SH76 is "Pastiglie al Limone"** (was Lemon Pastilles). Three gift descriptions follow their pictures: the Edo Kiriko Glass is blue and amber, the sweets come in a yellow box, and the kaya jam is golden.
 - **Aiko Fujiwara** (Cameron's ruling): DI90 and OP143 had the English surname Fujikawa; the Japanese name 冨地原愛顧 stays, and the reading is "Fujiwara Aiko" like the other rows.
 - OP55's guarding and damaged pictures stay as uploaded (Cameron).
 - The list of art still wanted is `design/review/ART_NEEDED_2026-12-30.md`.
