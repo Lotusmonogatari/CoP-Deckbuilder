@@ -206,6 +206,29 @@ Draft examples (existing, with a proposed reply; for Cameron to rewrite):
 | VQ107 A | Everyone pays the levy; fairness matters. | Everyone pays, including growers who cannot move. | Fair, yes. But a grower cannot move a greenhouse, so the levy lands harder on us than on anyone with a choice. |
 | VQ511 A | Ask the city to publish an official route map. | An official map would give guides cover. | A map from the city means a guide can point to it when a guest asks to go somewhere closed. Right now we guess. |
 
+## One-line texts: news, hallway, places, and milestones (Cameron's 54 marks, 2026-12-29)
+
+He took the plain suggestion for 30 lines, kept 14 as they were, and wrote or changed the rest himself.
+
+| Text | What it does | Length |
+|---|---|---|
+| News strip | A fact and who says so, in the manner of the outlet. A person quoted may use a vivid comparison; Claude writes the quote plainly | 15 to 30 words |
+| Hallway line | One person, in the first person, with one plain complaint, worry, or experience that fits their job. Something is left open, or something real has changed | 18 to 32 words |
+| Place | What it is, what it is for or how it came to be, and what goes on there now | 15 to 40 words |
+| Milestone | What the player can do or see now, said plainly | 15 to 40 words |
+| Debate line | Something that is true of this bill only. A line that fits any bill says nothing | 15 to 30 words |
+
+| Rule from the marks | Not this | This |
+|---|---|---|
+| No riddle, wordplay, or irony at the end of a hallway line (5 of the 8 that he saw were changed for this) | "The report on the blackout is on a shelf near the window, in case the lights go." | "We wrote a good report on the blackout. The bill failed, and the report says that it will happen again." |
+| Say who is responsible | "What are the rules seeking to avoid?" | "Who are the sponsors seeking to evade?" |
+| Name the harm that can be seen | children lose out | children are "stuck indoors and on screens" |
+| Give the reason for a cost | The cost is small | It is worth it because of the time saved on the farm |
+| The exact scope | their traditions | "comparable traditional Ainu practices" |
+| Boats dock | tie up | dock |
+
+`python3 tools/line_batch.py` shows, checks, and applies these texts by batch; the batches are in `design/review/voice_lines/`.
+
 ## Accusers, claims, outlets and the ticker
 
 - **By outlet.** Each outlet and each accuser writes in its own manner; the Accusers tab's Manner column already holds the manner for accusers ("Dry and quick; asks the question twice"). A national paper is dry and factual, a local station is chattier. Write each claim, headline or ticker line in the voice of the outlet or accuser who says it.
@@ -409,6 +432,7 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-17 | Non-combat answers | Draft 1.2: new section 2B. Events warmer and more human, flavor, choice and result as one conversation, visitor replies respond rather than restate and give a reason, accusers and outlets by manner. |
 | 2026-12-25 | "Friends," wording | The suits table and the two party leaders (OP27, OP83) still said every Appeal line opens “Friends,”. They now follow the 2026-12-17 ruling: most lines, not all. |
 | 2026-12-27 | Cameron | The Oxford comma is a rule for all content. `tools/voice_audit.py --show OXFORD` lists floor, whip, and card lines that may lack it. |
+| 2026-12-30 | Cameron's 54 marks on short lines | Section 2B: one-line texts (news, hallway, places, milestones, debate). |
 | 2026-12-28 | Cameron's edits and popup answers | Draft 1.3: event results are scenes (about 60 words; 70 to 100 in Decision! scenes), humor in the setup only, three levels of wording, the eight review questions, word bans judged by context outside debate and card lines, staff lines name the exact answer. The short event models are retired. |
 
 # 10. To do at the next check (Cameron, 2026-12-26)

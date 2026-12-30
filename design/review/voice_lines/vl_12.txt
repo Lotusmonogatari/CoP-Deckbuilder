@@ -2,17 +2,17 @@ VL3486: This says that the peat at Sarobetsu took six thousand years to form. A 
 VL3487: The top of Mount Tarumae grew in a few days, in 1909. My great-grandparents watched it from their field.
 VL3488: I went to Lake Utonai at dawn for the geese. I heard them before I could see them, and there were thousands.
 VL3489: In Tomakomai they put surf clams in the curry. I had it for breakfast, and I went back the next day.
-VL3490: Haskap grows wild on the Yūfutsu Plain. My grandmother used to take us there to pick it, and she would not tell the neighbors where.
+VL3490: Haskap grows wild on the Yūfutsu Plain. My family used to go there to pick it, and we were told not to tell the neighbors where.
 VL3491: My neighbor works the cranes at Tomakomai, through the night. We leave the soup on the step, because we are never awake at the same time.
 VL3492: Half of my office has skis under the desk. You can see Mount Teine from our window, and in January people leave at noon.
 VL3493: The lighthouse at Ishikari used to stand at the mouth of the river. The river moved, and the lighthouse is a long walk from it now.
-VL3494: There is a shrine at Ishikari where they honor a sturgeon. My father took me when I was small, and he had caught one as a boy.
+VL3494: There is a shrine at Ishikari where they honor a sturgeon. My father took me when I was small, and told me about catching one as a child.
 VL3495: Everybody in Ishikari makes the salmon pot differently. I grew up with my mother's, and mine has never tasted the same.
-VL3496: The gas for our hot water comes in by ship. My father works at the terminal in Ishikari, and he is there on every holiday.
+VL3496: The gas for our hot water comes in by ship. My father works at the terminal in Ishikari, and has to be there on every holiday.
 VL3497: I went to Osorezan for my grandparents. I had planned to stay for an hour, and I was there until it got dark.
 VL3498: In Ōma they catch the tuna one at a time, with a line. My cousin was out for eight days without one, and then got two.
-VL3499: We walked along the Oirase in October, when the leaves are red. My mother is eighty, and she did the whole path.
-VL3500: My family makes shijimi soup with clams from Lake Ogawara. My brother moved to the city, and I send him a box every month.
+VL3499: We walked along the Oirase in October, when the leaves are red. My mother is eighty, and walked the whole path.
+VL3500: My family makes shijimi soup with clams from Lake Ogawara. My brother moved to the city, and I mail a box there every month.
 VL3501: The scallops in Mutsu Bay hang on ropes under the water. I went out with a crew at four to see it, and I was sick the whole way.
 VL3502: A crane stands on one leg to keep the other one warm. I have learned to do it for five minutes, and the stage is ice.
 VL3503: I dance on fresh snow. When I finish, I can see from my own steps where I went wrong.
@@ -32,7 +32,7 @@ VL3516: The farm loan is in yen, and the tractor parts are priced in dollars. Th
 VL3517: The librarians keep a folder on how things stood in October 2018. Somebody else always has it, and I have asked for it three times.
 VL3518: A building permit takes nine days in Sapporo and fifty-one in Wakkanai. My cousin has been living with relatives since the fall.
 VL3519: Every town pays to clear its own snow. Ours had spent all of its money by the middle of January.
-VL3520: Eleven towns heat their greenhouses all winter. My uncle has one, and he gets up twice a night to check the stove.
+VL3520: Eleven towns heat their greenhouses all winter. My uncle has one, and gets up twice a night to check the stove.
 VL3521: Yezo and Japan survey the same fish, and they come up with two different counts. My father has to stop fishing when either one says so.
 VL3522: The Coast Guard comes under the Ministry of War. I only learned that when they wrote to me about my brother's boat.
 VL3523: There is a timetable for the boat to Kunashiri. My aunt lives there, and I have never seen the boat leave on the day that it says.
@@ -42,9 +42,9 @@ VL3526: We buy the oil for our stove in August, because it costs more in winter.
 VL3527: There are eleven machinery inspectors for nine thousand workshops. Ours has not been seen since I started, and that was six years ago.
 VL3528: The visa bureau handles applications one at a time. I got in line at six this morning, and there were forty people ahead of me.
 VL3529: The clinic closes at five, and I finish work at six. I had to take my child out of bed and drive to the hospital.
-VL3530: Japanese, English, and Ainu all need more hours at school. My son had music last year, and he does not now.
+VL3530: Japanese, English, and Ainu all need more hours at school. There was a music class last year, and there is none now.
 VL3531: One opening at a public nursery in Sapporo draws dozens of applications. We applied before the baby was born, and that was two years ago.
-VL3532: The Ainu hour is on the radio twice a week. My grandmother turns off everything else in the house, and she does not like us to talk.
+VL3532: The Ainu hour is on the radio twice a week. In our house everything else is turned off for it, and nobody talks.
 VL3533: Plenty of trades have a waiting list for a license. My cousin has been on one for four years, and works as an assistant until then.
 VL3534: I am paid in yen, I bought the car in dollars, and my card payment goes through Japan. I was charged a fee for all three.
 VL3535: About ninety laws a year come out of this building. I work here, and I found out about the one on my rent from my neighbor.

@@ -133,8 +133,8 @@ VL3477: Their counter opens at eight, and there is no line by ten past. I have p
 VL3478: =
 VL3479: =
 VL3480: Teine is on the edge of Sapporo. My rent is half of what my sister pays downtown, and it takes me twenty minutes to get in.
-VL3481: It takes three trains and a bus to get to Mutsu. My aunt has not been to Sapporo since I was born, so I go to her.
+VL3481: It takes three trains and a bus to get to Mutsu. My aunt has not been to Sapporo since I was born, so I go there.
 VL3482: You can see Sakhalin from Cape Sōya on a clear day. I have been there four times, and I have seen it once.
 VL3483: There is a path in the Sōya Hills that is paved with scallop shells. The fishing families bring them up from the processing plant.
-VL3484: There are mountain flowers on Rebun that grow right beside the beach. My mother cannot climb anymore, and she got to see them.
+VL3484: There are mountain flowers on Rebun that grow right beside the beach. My mother cannot climb anymore, and we got to see them together.
 VL3485: They drilled for oil at Toyotomi and found a hot spring. People come from all over to treat their skin in it.

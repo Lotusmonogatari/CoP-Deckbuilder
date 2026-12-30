@@ -142,3 +142,23 @@ Eight staff lines were drawn at random from the 283 in Cameron's workbook of 202
 | EV861 A | "Health cover" is unclear: "is this a health tax, health insurance, health plan?" | Name the thing in full |
 | VQ460 A, 2026-12-29 | "no counties. use prefecture, sub-prefecture, city, town, or village. use district if it is relevant to say a political geography" | `CANON_RULINGS.md` section 37 |
 | VQ1332, 2026-12-29 | "fix the Mr. Kikuchi conflict to address someone else" | A visitor never quotes themselves by name; six more questions had it |
+
+## Fifty-four short lines (Cameron, 2026-12-29)
+
+`design/review/VOICE_SAMPLE_PLACES_NEWS_DEBATE_2026-12-29_CMG.xlsx`: 30 suggestions taken, 14 lines kept as they were, and about 13 with words of his own.
+
+| Code | His change or note | What it teaches |
+|---|---|---|
+| VN17 | "Originally built to coordinate the American occupation and development of Yezo", until closer eyes were warranted after the Soviet Union withdrew. His note: "Canon" | A place has a history and a purpose. `CANON_RULINGS.md` section 38 |
+| VN19 | Says what the place is for | The same |
+| VL201 | Active voice, with how long it lasted | Someone does something, for a time |
+| VL2420 | "And the next day, until they asked for details about skills and techniques" | A cause, and then what followed from it |
+| PL11269 | "Time saved and time on the farm" are worth a small cost | The reason stands beside the cost |
+| A debate line on a sponsor's motive | "Who are the sponsors seeking to evade?" | Name who is responsible |
+| A debate line on children | "stuck indoors and on screens" | Harm that can be seen |
+| A debate line on Ainu practice | "comparable traditional Ainu practices" | The exact scope |
+| TK974 | Kept a vivid comparison in a quoted person's mouth | A quoted person may be colorful; Claude still writes the plain version |
+| Hallway lines | 5 of 8 changed for a riddle, wordplay, or irony at the end | A plain complaint, worry, or experience |
+| Debate lines | Lines that fit any bill were replaced by one about the bill | The stock lines of BI01 to BI50 have the same fault |
+
+Four small repairs of grammar were made to his words: VN17 (two sentences joined), VM109 ("you can see"), VL2420 (a comma), PL11269 ("are worth").

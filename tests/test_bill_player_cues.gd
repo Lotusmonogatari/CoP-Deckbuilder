@@ -32,7 +32,8 @@ func test_every_bill_style_and_lean_has_fifteen_distinct_short_lines() -> void:
 				for text: String in lines:
 					assert_false(seen.has(text), "repeat in %s %s %s: %s" % [bill_id, suit, stance, text])
 					seen[text] = true
-					assert_lte(text.split(" ").size(), 20, text)
+					# About thirty words is the limit since voice guide 1.2 (three of the lines Cameron approved on 2026-12-29 have 22 to 27).
+					assert_lte(text.split(" ").size(), 30, text)
 					assert_false((" " + text.to_lower() + " ").contains(" still "), text)
 
 

@@ -345,3 +345,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Voice review: 79 claim stories and all 401 dinner and tour answers in the plain voice, `tools/story_batch.py`, and refreshed art lists (2026-12-29, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Twelve more opponents drawn (83 of 165), with DI89 Umiko Sagawatari and DI90 Aiko Fujiwara met in the District (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Defeated pictures for the four protagonists in both outfits, icons for the twelve city gifts and the street supplies, SH76 is Pastiglie al Limone, and Aiko Fujiwara (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- News strip, hallway lines, places, and milestones in the plain voice from Cameron's 54 marks (about 3,400 texts), `tools/line_batch.py`, and slips fixed in 143 debate lines (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)

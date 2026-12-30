@@ -560,3 +560,7 @@ Names he approved or wrote in the voice pilot. A person who walks in may come fr
 ## 37. No counties (Cameron, 2026-12-29)
 
 Yezo has no counties. Write prefecture, sub-prefecture, city, town, or village. "District" is for a political geography, such as the constituency a member stands for. The Library page on the Mayors' Network (LD136) keeps its "leagues of cities and counties", because it speaks of the United States.
+
+## 38. The Alliance Caucus building in Washington (Cameron, 2026-12-29)
+
+The building of the Yezo–USA Alliance Caucus in Washington, D.C. (VN17) was originally built to coordinate the American occupation and development of Yezo, until closer eyes were warranted after the Soviet Union withdrew.

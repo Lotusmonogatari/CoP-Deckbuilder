@@ -5348,3 +5348,21 @@ The texts are kept in `design/review/voice_hosted/`, and `tools/story_batch.py` 
 - **Aiko Fujiwara** (Cameron's ruling): DI90 and OP143 had the English surname Fujikawa; the Japanese name 冨地原愛顧 stays, and the reading is "Fujiwara Aiko" like the other rows.
 - OP55's guarding and damaged pictures stay as uploaded (Cameron).
 - The list of art still wanted is `design/review/ART_NEEDED_2026-12-30.md`.
+
+## News, hallway lines, places, and milestones in the plain voice (2026-12-30, Cameron)
+
+Cameron marked 54 short lines (`design/review/VOICE_SAMPLE_PLACES_NEWS_DEBATE_2026-12-29_CMG.xlsx`). His marks are in, and the full sets were gone through the same way.
+
+| What | How it stands |
+|---|---|
+| His 54 marks | in the workbook, with four small repairs of grammar (`design/VOICE_EVIDENCE.md`) |
+| News strip | 1,598 lines read, 1,587 rewritten |
+| Places and milestones | 72 texts |
+| Hallway lines on laws and topics, and on the towns and the Library | 1,731 read, 1,720 rewritten |
+| Player and opponent debate lines | only slips: 12 lines that began with "==>", and wrong capitals after "Friends,", "Neighbors,", and "Colleagues," (143 cells) |
+
+- What each line is about, its side, its law, and when it appears are as before. Only the words changed.
+- The hallway lines before VL1810 are people and small scenes, and were left alone.
+- **Canon:** the Alliance Caucus building in Washington (`CANON_RULINGS.md` section 38).
+- `tools/line_batch.py` shows, checks, and applies one-line texts; the batches are in `design/review/voice_lines/`.
+- All of it is a draft.
