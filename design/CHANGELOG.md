@@ -5511,4 +5511,7 @@ saved field: `beginner`. Tests: `tests/test_beginner.gd`, `tests/interaction/beg
 | The catalog | `design/LEGAL_AND_CREDITS.md`: what is owed, what is done, what is open before a store release, a draft privacy page, and sources |
 | Rulings | Public name: Lotus Monogatari. Suno: a paid plan on both dates. Merlion: Cameron draws a new icon |
 
-New rows: 40 Text. No new saved field. Tests: `tests/test_credits.gd`, `tests/interaction/credits_test.gd`.
+The page names the tools that use AI, in Cameron's words. Every kind of asset and the code were then checked for outside sources: four pictures with a
+Merlion, one with a red cross, and up to ten campaign vans with carmakers' badges are listed for changing; nothing was changed yet.
+
+New rows: 41 Text. No new saved field. Tests: `tests/test_credits.gd`, `tests/interaction/credits_test.gd`.

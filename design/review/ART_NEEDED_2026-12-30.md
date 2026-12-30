@@ -149,3 +149,11 @@ The Merlion is a protected symbol of the Singapore Tourism Board (`design/LEGAL_
 | `assets/icons/BR06.png` | Singapore's country icon | A new drawing, for example an orchid or a lion |
 | `assets/backgrounds/SINGAPORE_A.png` | The lake and the domed hall | The same painting without the two statues |
 | `assets/backgrounds/SINGAPORE_C.png` | The Singapore–Yezo Forum building | The same painting without the statue on the right |
+| `assets/characters/area/VEN15.png` | Yū Teo | A shirt without Merlions |
+
+**Other marks to remove** (`design/LEGAL_AND_CREDITS.md`, section 2)
+
+| File | What it needs |
+|---|---|
+| `assets/characters/visitors/VI132.png` | Another badge on the sleeve: the red cross is protected |
+| `assets/campaign/`: `PC01_VAN_1`, `PC01_VAN_2`, `PC02_VAN_1`, `PC02_VAN_2`, `PC02_VAN_3`, `PC03_VAN_1`, `PC03_VAN_2`, `PC03_VAN_3`, `PC04_VAN_2`, `PC04_VAN_3` | The carmaker's badge painted out |

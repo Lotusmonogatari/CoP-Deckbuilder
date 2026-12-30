@@ -27,7 +27,7 @@ func open() -> void:
 	var rows: Array[Control] = [
 		_card(look, "Game", Text.say("credits.game_title"), [Text.say("credits.made_by"), Text.say("credits.copyright"),
 			Text.say("credits.version", {"version": str(ProjectSettings.get_setting(VERSION_SETTING, ""))})], READING),
-		_card(look, "Tools", Text.say("credits.tools_title"), [Text.say("credits.tools_body")], READING),
+		_card(look, "Tools", Text.say("credits.tools_title"), [Text.say("credits.tools_body"), Text.say("credits.tools_ai")], READING),
 		_card(look, "Fiction", Text.say("credits.fiction_title"), [Text.say("credits.fiction_body")], READING),
 		_card(look, "Privacy", Text.say("credits.privacy_title"),
 			[Text.say("credits.privacy_play"), Text.say("credits.privacy_report"), Text.say("credits.privacy_delete")], READING),

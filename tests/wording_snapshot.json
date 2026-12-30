@@ -821,6 +821,7 @@
   "credits.read_gfl": "GUST Font License",
   "credits.read_ofl": "SIL Open Font License",
   "credits.title": "Credits and Legal",
+  "credits.tools_ai": "Some digital tools may be wholly or partially powered by artificial intelligence (broadly defined and at different parts in their use case) such as Photoroom, WordPress, ProWritingAid, Suno, Midjourney, Claude, Microsoft Excel and Word, and Paint 3D.",
   "credits.tools_body": "Human work, editing, and direction were complemented by various digital tools, used in the development process at different stages and for different scopes, including data processing, grammar and phrasing, asset development and refinement, iterative drafting, coding, playtest simulations, and bug hunting.",
   "credits.tools_title": "How the game was made",
   "credits.version": "Version {version}",

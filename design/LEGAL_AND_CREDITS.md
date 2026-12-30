@@ -7,7 +7,8 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 | | Count | What |
 |---|---|---|
 | Done in the game | 7 | Credit and copyright line, how the game was made, fiction notice, privacy text, font notices, Godot's license, Godot's components |
-| Yours to settle before a release | 6 | Merlion art, privacy page on the web, support contact, age ratings, store forms, proof of the Suno and Midjourney plans |
+| Pictures to change | 5, and up to 10 vans | The Merlion (4), a red cross (1), and carmakers' badges |
+| Yours to settle before a release | 5 | Privacy page on the web, support contact, age ratings, store forms, receipts of the Suno and Midjourney plans |
 | Worth a lawyer's hour | 3 | Game title as a trademark, copyright in AI-made art and music, the fiction notice |
 
 ## 1. What the game contains that others made
@@ -21,9 +22,11 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 | City Engraved (from Playfair Display), City Shophouse (from Righteous) | SIL Open Font License 1.1, with reserved names | The same, and a changed font may not carry the reserved name. Both were renamed | Done |
 | Antaka Brush Text (from TeX Gyre Adventor) | GUST Font License | Its license, and a new name is requested for a changed font | Done. The license text was missing from the project until now |
 | Background music (14 tracks), one story song, 3 card sounds | Suno. Their tags say 2026.12.01 and 2026.12.09 | Commercial use only for tracks made on a paid plan | Cameron: a paid plan on both dates (2026-12-30). **Keep the receipts** |
-| Pictures | 208 still carry Midjourney's tag; most others lost their tags when they were edited | Midjourney's terms. Reported by others, not confirmed: a company above 1,000,000 US dollars a year needs the Pro or Mega plan | **Open: keep the receipts of the plan** |
-| Card frames (6 files) | Carry a Claude tag | Nothing further found | Done |
-| Concert video `ne3_concert_1` | Its file does not say how it was made | Unknown | **Open: where does the clip and its sound come from?** |
+| Pictures | 208 still carry Midjourney's tag; most others lost their tags when they were edited | Midjourney's terms. Reported by others, not confirmed: a company above 1,000,000 US dollars a year needs the Pro or Mega plan | Cameron: a paid plan (2026-12-30). **Keep the receipts** |
+| Card frames and backs, city drawings, skylines, brand seal, shaders | Drawn for this game with Claude; no outside source found | Nothing found | Done |
+| The game's own code (`scripts/`, `tools/`) | Written for this game. No copied code, link to a source, or outside license found in it | Nothing | Done |
+| Song lyrics in the Library | From Cameron's Yezo Song Lyrics Compendium. "Sōran, Now" quotes chants of the traditional Sōran-bushi | Nothing for a traditional song | Done |
+| Concert video `ne3_concert_1` | Midjourney pictures and Suno sound (Cameron, 2026-12-30) | As above | Done, on the same paid plans |
 | GUT (tests) and the other tools in `design/`, `tools/` | MIT and others | Not part of the exported game | Nothing owed |
 
 A new font needs a line on the page: `tests/test_credits.gd` fails until it has one. New music, sounds, or pictures made by someone else need a row here and a credit.
@@ -32,9 +35,23 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 
 | Symbol | Where | Rule | State |
 |---|---|---|---|
-| The Merlion | `assets/icons/BR06.png` (Singapore's icon), `assets/backgrounds/SINGAPORE_A.png` (two statues), `assets/backgrounds/SINGAPORE_C.png` (one statue) | Protected by the Singapore Tourism Board Act. Commercial use that suggests a connection needs the board's written approval | **Open: Cameron draws a new icon (2026-12-30). The two paintings need a version without the statues** |
+| The Merlion | `assets/icons/BR06.png` (Singapore's icon), `assets/backgrounds/SINGAPORE_A.png` (two statues), `assets/backgrounds/SINGAPORE_C.png` (one statue), `assets/characters/area/VEN15.png` (Yū Teo's shirt, also shown when Yū Teo is an opponent or a visitor) | Protected by the Singapore Tourism Board Act. Commercial use that suggests a connection needs the board's written approval | **Change.** Cameron draws a new icon (2026-12-30) |
+| The red cross on white | `assets/characters/visitors/VI132.png` (badge on the sleeve) | Protected by the Geneva Conventions and national laws. Game makers have been told to remove it | **Change**, for example to a green cross or a plain star |
+| Badges like those of real carmakers | Clear on `PC01_VAN_1`, `PC01_VAN_2`, `PC02_VAN_1`, `PC02_VAN_2`, `PC02_VAN_3`, `PC03_VAN_2`, and `PC03_VAN_3`; small and unclear on `PC03_VAN_1`, `PC04_VAN_2`, and `PC04_VAN_3` (`assets/campaign/`) | Trademarks | **Change**: paint the badge out |
 
-Not checked one by one: every other painting of a real city, for a protected building or a logo.
+**Low doubt, a choice and not a duty**
+
+| Picture | Why |
+|---|---|
+| `assets/characters/campaign_staff/CS05.png` | A white shape on the shoe that is close to a sports brand's mark |
+| `assets/icons/LL08.png`, `assets/icons/SH38.png` | A phone and a laptop shaped like real models. No logo is on them |
+| Tokyo's drawings and `assets/icons/CP10.png` | A lattice tower like Tokyo Tower, whose owner is known to be careful about its name and image. Not checked at the source |
+
+**How this was checked (2026-12-30).** By eye, on contact sheets: every background (Beijing's other seasons apart), icon, card, and van, and one picture of every opponent, visitor, accuser, staff member, and protagonist. Area Characters: by their written descriptions, and by eye where there is none. Other poses of the opponents were not opened one by one, and a likeness to a real person or to a character of another work cannot be ruled out this way.
+
+**One question for Cameron.** 15 pictures were made with a Midjourney style reference and 5 with a character reference (for example `C23`, `C46`, `C51`). If those reference pictures were his own, all is well. If they were somebody else's art, those pictures belong on the list above.
+
+**The project itself.** The GitHub repository is public and has no license file: nobody gets permission to use the work, but everybody can see and copy the art, the music, and the story. A private repository would prevent that.
 
 ## 3. What the stores ask for
 
@@ -54,7 +71,7 @@ Not checked one by one: every other painting of a real city, for a protected bui
 | Made with AI | Sources disagree | Sources disagree | **Open.** See below |
 | Licenses for some countries (such as mainland China) | Check | Check | **Open**: decide where the game is sold |
 
-**On AI.** The page uses Cameron's sentence, which speaks of "various digital tools" and does not name AI. That is a fair credit, but it does not answer a form. If a store asks whether pictures, music, or text were made with AI, the answer has to be yes. Steam asks every developer this.
+**On AI.** The page says so in Cameron's words since 2026-12-30: it names Photoroom, WordPress, ProWritingAid, Suno, Midjourney, Claude, Microsoft Excel and Word, and Paint 3D. If a store form asks whether pictures, music, or text were made with AI, the answer is yes. Steam asks every developer this.
 
 **If the game changes,** the privacy text must change with it: online scores, crash reporting, ads, purchases, or a link that opens a browser. `tests/test_credits.gd` fails if a script starts to use the internet.
 
@@ -90,5 +107,6 @@ The last sentence of the second paragraph is a promise about what you do with a 
 | Suno | https://help.suno.com/en/articles/2416769 and https://help.suno.com/en/articles/9601601 |
 | Midjourney | https://docs.midjourney.com/hc/en-us/articles/27870375276557 |
 | Merlion | https://stb.gov.sg/about-stb/stb-brand-assets |
+| Red cross | https://opiniojuris.org/2026/08/20/from-medkits-to-punk-rock-pop-culture-and-the-non-negotiable-protection-of-the-red-cross-emblem/ and https://www.pcgamer.com/uk/how-the-prison-architect-developers-broke-the-geneva-conventions/ |
 | Apple | https://developer.apple.com/distribute/app-review, https://developer.apple.com/support/upcoming-requirements/requirement-20260131a, and https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-compliance-information |
 | Google Play | https://support.google.com/googleplay/android-developer/answer/10787469 and https://support.google.com/googleplay/android-developer/answer/10144311 |
