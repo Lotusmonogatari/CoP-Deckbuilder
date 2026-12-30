@@ -110,7 +110,7 @@ TK311: The Base Drawdown and Supplier Choice Act falls short. In Misawa, base wo
 TK312: Yezo will keep the bases as they are and look for a second supplier of arms and software. Residents near the runway in Misawa say that nothing changes for them.
 TK313: The Yezo–USA Common Standards Act passes. Exporters will test their goods once, and consumer groups ask who will watch for changes made in the USA.
 TK314: The Yezo–USA Common Standards Act falls short. Exporters say that they will keep paying for a second inspection of the same crate.
-TK315: Exporters may use American standards for goods that leave Yezo. Goods sold at home keep Yezo's own, and some makers say that they will have to run two lines.
+TK315: Exporters may use American standards for goods that leave Yezo. Goods sold at home keep Yezo's own, and some firms say that they will have to run two lines.
 TK328: The Refinery Supply Diversification Act passes. Muroran will recycle old copper, and the refineries ask where they will buy ore until the plant opens.
 TK329: The Refinery Supply Diversification Act falls short. Refineries keep buying their ore from Peru, and growers say that imported fruit still gets the fast track.
 TK330: Muroran will build its recycling plant, and refineries will keep a reserve of ore. Food from Peru keeps its fast track, to the anger of some growers.

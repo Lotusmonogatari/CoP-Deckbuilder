@@ -1,0 +1,89 @@
+TK1756: In a larger parliament, Yezo would have a smaller share of the seats. Supporters of unification say that it would gain a larger voice in the world. Members are divided.
+TK1757: After a divorce, a court in Yezo and a court in Japan each gave a different parent the house. The family has waited two years for one answer.
+TK1758: Two ferry companies have won the same case, each in its own country. The damaged ship is still at the pier, and the crew is not being paid.
+TK1759: Yezo's constitution gives the last word to Yezo's supreme court. Critics of a shared court say that no treaty should change that.
+TK1760: One answer from a court that you share, or two that disagree? Families with a case in each country chose the first. Lawyers were divided.
+TK1761: A graduate from Yezo lost a job in Osaka over the language exam. Schools say that more Japanese hours would help, and that they would have to come from another class.
+TK1762: A family that moved from Aomori to Morioka has a tax notice that it cannot read. It has asked {player} if Japan will add other languages to its forms.
+TK1763: More Japanese in the schools means less of something else. One principal says that the Ainu lessons would be the first to go, and does not want that.
+TK1764: Which lesson should make room for more Japanese? Parents named music, students named math, and Ainu teachers asked that it not be theirs.
+TK1765: A suspect in a cross-strait case may be held for a short time on one side and much longer on the other. Police want one rule, and lawyers want the shorter one.
+TK1766: A smuggling case has fallen apart because the first interview was not recorded. Harbor police say that one standard with Japan would have saved it.
+TK1767: Defense lawyers oppose a longer hold before charge. One says that a client confessed on the ninth day to something that never happened.
+TK1768: More hours to investigate, or more people to do it in the same hours? Members who want the second say that it only costs money.
+TK1769: Money for a campaign can cross the strait in a day, and the record of it takes months. A shared register would have one form and one deadline.
+TK1770: A reporter compared the donor registers of Yezo and Japan and found the same company under two names. It had passed the limit in both.
+TK1771: A retired teacher gave a small sum to a local campaign. The teacher does not mind if the neighbors know, and does not want the name on a list in Tokyo.
+TK1772: Would you still give to a campaign if two countries could read your name? Half of you say yes. Some of you say that it would depend on the amount.
+TK1773: A caller has a child in Japan and is on parole in Yezo, folks. The caller has a job offer near the child, and may not cross for two more years.
+TK1774: An employer short of welders has hired four people from prison and would hire more. The employer says that housing is what they cannot find.
+TK1775: One parole officer has eighty people to look after and nine beds. The officer says that Yezo should fix that before it takes on cases from Japan.
+TK1776: A person who is released needs a family, a job, and a place to live. The victim wants to be told before any of it is arranged.
+TK1777: A crate of squid was scanned at one pier and typed in by hand at the next, and the weight was entered wrong. It spoiled while the two offices argued.
+TK1778: A shopkeeper can follow a delivery from Japan as far as the strait. After that nobody can say where it is, and customers have stopped waiting.
+TK1779: Critics of one shared cargo system say that Japan would control the updates. An engineer at one port wants a system that every partner can use.
+TK1780: One tag that works with Japan now, or an open one that works with everyone later? Those of you who are still waiting for a parcel chose now.
+TK1781: When a distress call comes in from the strait, folks, the nearest ship goes. A skipper told us that the nearest ship did not have the right radio channel.
+TK1782: Scientists in Yezo and Japan counted the same fish and came to different numbers. Fishing crews on both shores want one count that they can trust.
+TK1783: One harbor co-op sets its own catch limits and has kept to them for thirty years. Its members do not want them decided at a joint office.
+TK1784: A shared pennant would cost very little. Rescue crews say that it would not help them as much as one new ship.
+TK1785: Shops in Sapporo price their goods in yen, and Yezo has no say in what the yen is worth. One shopkeeper has changed the prices three times this year.
+TK1786: Families paid in yen hear about decisions in Tokyo on the evening news. Supporters of a seat at the table say that Yezo should be asked first.
+TK1787: Yezo uses two currencies so that trouble with one does not sink it. Bankers warn that Japan's rules would tie it to the yen.
+TK1788: A seat at a table where you are outvoted, or no seat and your own rules? Those of you with a loan in yen want the seat.
+TK1789: A crate of pumpkins was inspected on this side of the strait and again on the other. By the time that it passed, half of them had spoiled.
+TK1790: A dairy farmer called with more butter than the town can buy, folks. There is a buyer in Japan, and the second inspection costs more than the butter.
+TK1791: An orchard in Aomori sells its apples from a table by the road. The owner told {player} that one truck of cheaper ones would close it.
+TK1792: Cheaper vegetables from Japan, or a grower in every valley? Many of you want both. Growers say that you will have to choose.
+TK1793: Members of one co-op have paid for its seed store for forty years. They want to know who would hold the key if it is shared with Japan.
+TK1794: One shore has a bad season and the other has a fair one. Crews have always sent each other ice, and supporters want to do the same with feed.
+TK1795: Members of one feed co-op paid for every sack in the barn. They say that they cannot lend it, because no ferry may come back in January.
+TK1796: One shared reserve costs less than two separate ones. Critics ask who would be served first if both shores had a bad harvest.
+TK1797: A valley farmer called, folks. The river floods the field in spring and is dry by August, and there is no reservoir to hold any of it.
+TK1798: Four lenders have visited one dry valley, and all of them have said no. Farmers there say that a public guarantee would bring them back.
+TK1799: If the reservoir earns money, the lender is paid. If it fails, the taxpayer pays. Critics say that this is what a guarantee means.
+TK1800: Would you wait ten years for a public dam, or take one sooner that a lender owns part of? Farmers with a dry well did not want to wait.
+TK1801: A member of a small party was given two minutes in a debate on hospitals. The members who represent the closed ones ran out of time.
+TK1802: Voters in one small town elected a member of a small party, and have not heard that member speak in the chamber this year. They want a fixed share of the time.
+TK1803: A fixed clock would give a small bill as much time as a question of war. Defenders of the Speaker say that somebody has to judge what a debate needs.
+TK1804: Who should decide how long a party may speak: a formula, or the Speaker? Those who voted for small parties want the formula.
+TK1805: A member from Wakkanai and a member from the center of Sapporo each reported their travel. One total was forty times the other, and both were within the rules.
+TK1806: One member has published a travel diary. It lists six funerals, eleven meetings, and forty hours on a train in one month, and voters want to see the others.
+TK1807: A page that prints where a member goes also shows when the family is home alone. Members with threats against them have asked for a delay.
+TK1808: Should members keep their free rail passes? Commuters say that they would, too, if they had one. Members from distant districts say that they could not serve without it.
+TK1809: A member bowed at a religious ceremony and was photographed. The member calls it good manners, and critics call it an endorsement.
+TK1810: A caller runs a small-town parade, folks, and invites every party. A politician used it for a speech last year, and families went home.
+TK1811: A code for members would have to say what a bow means. A priest who was shown a draft says that no office can decide that.
+TK1812: The pin on a member's lapel goes to weddings, funerals, and rallies. Supporters of the code want it taken off at the ones that are not public business.
+TK1813: The parts for one town's snowplow come from a single factory in Japan. The mechanic says that they have never been late, and worries what happens if relations get worse.
+TK1814: One ferry was late, and a whole street ran out of batteries. Shopkeepers there want a second supplier, even if it costs more.
+TK1815: A town on the border lives on drivers from Japan. A restaurant owner told {player} that disentanglement would close half of the street.
+TK1816: A second supplier costs money every year and is needed in one of them. Supporters say that nobody knows which year that will be.
+TK1817: A plug bought in Sendai fits a socket in Sapporo because the two countries agreed on it. Supporters want the same for licenses, medicine, and tools.
+TK1818: How many times should a nurse prove the same training? One has done it for two countries and has paid for both. Others have given up.
+TK1819: A fire code written in a warm city says nothing about snow against the door. A carpenter in Wakkanai wants Yezo to keep its own.
+TK1820: To copy a neighbor's rule takes a day, and to write one takes a year. Critics say that a country that stops writing them forgets how.
+TK1821: A resident near the runway at Misawa writes down each flight after midnight. There were nineteen last month, and the resident has sent the list to {player}.
+TK1822: A bar owner beside a base has had two windows broken by off-duty soldiers. The owner wants the case heard by a court in Yezo.
+TK1823: A taxpayer in Sapporo wants to know why Yezo should pay more for a foreign base. Families beside the runway say that they want the limit on night flights.
+TK1824: Pay more toward a base, and Yezo gets more say over it. Critics say that a country should not have to pay to use its own courts.
+TK1825: Machines in one Chitose plant run on software that is updated from America. Engineers say that a pact would keep the updates coming.
+TK1826: The American permission that Yezo's chip makers need is renewed every year. Managers say that they cannot plan a factory on a promise that lasts twelve months.
+TK1827: A company that sells rubber seals to China asks if it still may. The ministry has not answered yet.
+TK1828: Better tools with conditions, or ordinary tools with more customers? Engineers chose the tools. The sales staff say that a third of the orders come from China.
+TK1829: A caller in Kushiro has waited two years for a medicine that is on sale in America, folks. The pharmacist knows it, and may not order it.
+TK1830: Nurses at one hospital have read about a pump that is used in Ohio and not approved in Yezo. The one that they have is eleven years old.
+TK1831: One reviewer at the Department of Health stopped a device that had been approved abroad and was later recalled. The reviewer says that a short review would have missed it.
+TK1832: How long is too long to wait for a medicine to be approved? Patients say a year. Reviewers say as long as it takes to be sure.
+TK1833: One shopkeeper prices imports by what Washington announced overnight. The shopkeeper would like a month without a surprise.
+TK1834: Shops beside one American base hear first when Washington changes its mind. Owners there say that a drawdown would close them.
+TK1835: Lenders in Yezo keep a large part of their savings in dollars. One manager says that it has kept them safe, and that a quarrel is no reason to move it.
+TK1836: Most members agree that Yezo should be able to say no to the USA. They do not agree on what would protect it in the meantime.
+TK1837: A jam maker in Furano prints one label for Yezo and one for America. One standard would save a month's wages every year.
+TK1838: A valve made in Tomakomai to American measurements can be sold in both countries. The firm wants the same for everything that it makes.
+TK1839: One small workshop would have to replace every tool to follow American standards. The owner sells nothing to America, and is against it.
+TK1840: A rule written in America is changed in America. Critics say that Yezo would have to live with it, and would not have a vote.
+TK1841: Copper in Sapporo's streetcar wires came from a mountain in Peru. People in the village below it say that their water is not clean.
+TK1842: A blocked road in the Andes has slowed the furnace in Muroran again. Workers there lost two shifts, and the refinery wants a longer contract.
+TK1843: A refinery that pays extra for ore wants proof that the village agreed to the mine. Critics say that nobody in Yezo can check it.
+TK1844: Would you pay a little more for a lamp cord if a village got clean water? Most of you say yes, if you could be sure that it did.

@@ -1,0 +1,129 @@
+TK1256: There is a ceiling on what a town must pay for its new shore, and none on what the government must pay. Taxpayers' groups say that this should have been fixed first.
+TK1257: A town that was left out of the shoreline pilot has lost six more meters of beach. Its mayor is asking the ministry to add one more place.
+TK1258: A seaside park in Aomori is now under water at high tide. The shoreline bill failed, and the town has asked {player} who will pay to move the road behind it.
+TK1259: A coast road in Aomori is closed twice a day by the tide. How do you get to work when that happens? Many of you say that you leave an hour early.
+TK1260: A town with no beach left is asking for a seawall again. The town council first asked fourteen years ago, and residents say that the houses are next.
+TK1261: A refinery has posted the same job three times this year and has had no applicants. The Nikkei bill would let a worker from Latin America take it by winter.
+TK1262: Dockworkers oppose the Nikkei bill. They say that the jobs are empty because the wage is too low, and that owners would rather look abroad than raise it.
+TK1263: The first Nikkei workers have started at the Muroran refinery on the new permits. One of them, from Callao, had a great-grandparent who worked in the same town.
+TK1264: A fish importer has hired a buyer from Lima who knows the anchovy market. Rivals say that they cannot compete with that. Will prices come down for you?
+TK1265: Rents near one port have gone up since the refinery began to hire. The new workers and the old ones have gone to the landlord together to complain.
+TK1266: Two port towns are taking Nikkei workers first. One has set up language classes, and the other says that it is still waiting for the money.
+TK1267: A family from Callao called from their new kitchen, folks. The housing money in the act paid for part of it, and they had a question about clearing snow from the roof.
+TK1268: Wages in each sector that hires Nikkei workers are to be reported every year. Dockworkers say that they will be watching for any drop.
+TK1269: A refinery in Muroran has kept a post open for nineteen months. The Nikkei bill has failed, and the refinery says that it may close one furnace.
+TK1270: A Nikkei machinist in Peru has the skill, the family papers, and a job offer from a Yezo refinery. The permit will take two years, and the refinery says that it cannot wait.
+TK1271: One port town has kept its low rents and its empty shifts. A supervisor there works two shifts a day. Which would you choose, the cheap rent or the help?
+TK1272: A listener drove two hours for a doctor to look at a child's rash, folks. It was nothing serious, and the trip cost a day's pay. Video visits would have saved it.
+TK1273: Village clinics have read the regulation on video visits. They say that they want it, and that they cannot afford the tablet or a second nurse.
+TK1274: A child in a village near Nayoro has seen a doctor in Sapporo by video, and had medicine the same day. Would you trust it for your own child?
+TK1275: A village clinic bought its tablet for video visits and put off repairing the roof. Parents are glad of the visits, and are raising money for the roof.
+TK1276: A doctor in Sapporo saw children in four villages before lunch by video. The last bus from one of them used to leave before the clinic opened.
+TK1277: The ministry's standard for video visits has been published. Clinics say that it is clear, and that half of them do not have a connection that meets it.
+TK1278: One clinic waited for the ministry's standard before it bought a tablet. Another did not wait, and now has to buy it again.
+TK1279: The amended rule limits what a doctor may treat by video. A family in the north says that the list is too short, and that they still take the bus for most things.
+TK1280: Two buses each way for an earache, folks. A listener spent the whole day on it with a crying child, and wants to know why the video visits were voted down.
+TK1281: A village clinic had bought a tablet for video visits before the vote. The regulation failed, and the clinic cannot return it.
+TK1282: Doctors who spoke against video visits say that a child should be seen in person. A family in the north agrees, and is asking when a doctor will come.
+TK1283: A ryokan has closed half of its dining room because it cannot find staff, and the busy season has not started yet. Would you take the job?
+TK1284: An inn would have to post each job locally before it could sponsor a worker from abroad. Union officials say that some inns will post it where nobody will see it.
+TK1285: Niseko's hotels have filled their season rosters with workers from nineteen countries. Local staff say that they get along, and that their own hours have been cut.
+TK1286: A cook from Cebu runs the breakfast at an onsen inn now, folks. The guests are happy, and the visa ends in spring. The innkeeper wants the cook to stay.
+TK1287: A local worker in Furano used to choose shifts and earn overtime. This season the worker was given what was left on the roster, and has complained to the union.
+TK1288: Inns may sponsor workers from abroad for a season, once they have published what they pay. One inn did, and its own staff found out that they earn less.
+TK1289: The wage lists are out, and workers are leaving one inn in Noboribetsu for the one next door. Have you compared yours?
+TK1290: The list of towns that may sponsor seasonal staff is short. An inn that is across the river from one of them has asked the ministry to redraw it.
+TK1291: Inns must print how many local people applied for each job. One inn printed "two", and both of them say that they were never called back.
+TK1292: A ryokan has asked its guests to lay their own futons because it has no staff to do it. Some guests have asked for a discount, and the owner has agreed.
+TK1293: Hotels in the resort towns have raised their pay for the winter because no visa is coming. One owner says that it hurts, and that it worked.
+TK1294: A bathhouse up the valley will open four days a week, folks. It could not find staff, and the visa for seasonal workers was voted down.
+TK1295: The slopes closed on Sunday, folks, and so did a hotel cook's health insurance. The cook broke a wrist on Monday and has been sent the whole bill.
+TK1296: Owners of small inns have worked out what a health premium would cost them in May. They have almost no guests that month, and several say that they would have to borrow.
+TK1297: Seasonal inn staff will keep their health insurance all year. A clinic in Niseko says that patients no longer wait until the season starts to come in.
+TK1298: A small inn has paid its first health premium for staff who will not be back until December. The owner supports the rule, and has raised the price of a room.
+TK1299: Six inns have formed a pool to share the cost of health insurance. The smallest of them says that it could not have paid alone.
+TK1300: Health insurance for seasonal staff has begun in a few resort towns. Clinics there are full, and workers in the next valley want to know when their turn is.
+TK1301: Two waiters worked the same winter in two resort towns. One is insured until December, and the other is not. How would you explain it to them?
+TK1302: The health premium for each size of inn has been published. One owner says that it is lower than expected, and has withdrawn a complaint.
+TK1303: When a ski season ends, so does the health insurance of those who worked it. Clinics see a rush in the last week, and serious cases in the summer.
+TK1304: An innkeeper had asked members to vote down the health insurance rule. In May, the innkeeper drove a former kitchen worker to the clinic and paid the bill.
+TK1305: Small inns are spared a health premium in the months when they have no guests, and the national fund is spared it, too. Workers say that the cost is still there, and that they pay it.
+TK1306: A cleaner spent a night on a ward and saw the isolation sign on the way out. The hospital had not told the contractor, and the contractor had not asked.
+TK1307: A regulation would put hospital cleaners on the public payroll. It does not say what that would cost, and hospital treasurers want an answer before the vote.
+TK1308: Hospital cleaners are now on the hospital's own staff. One who had worked there for twenty years has been given a badge for the first time. How does your workplace treat its cleaners?
+TK1309: A hospital that has hired its own cleaners now trains them for the infection ward. Nurses say that they had asked for it since the last outbreak.
+TK1310: A cleaning company has lost its three hospitals and laid off half of its staff. Some of them have been hired by the hospitals, and the rest are looking.
+TK1311: Each hospital may now choose how it employs its cleaners. Nine have hired them directly, and eleven say that they are still counting the cost.
+TK1312: A cleaner has been shown how to put on a gown for the infection ward, folks. The cleaner has worked on that ward for twelve years.
+TK1313: A hospital must publish the cost before it hires its own cleaners. One has, and the figure is higher than it had expected. Should it go ahead?
+TK1314: A hospital has changed its cleaning contractor. The same nine people came on Monday, for lower pay.
+TK1315: A hospital has been spared the cost of a new payroll. One of its cleaners works two other jobs in the same day, and says that the pay is not enough for one of them.
+TK1316: An extra cleaning crew came in for one week of an outbreak and left when the contract ended. Nurses say that the outbreak had not ended.
+TK1317: A storm held the supply boat for four days, and a hospital almost ran out of insulin. All of it comes from one country, on one boat.
+TK1318: An Aomori shopkeeper buys from Japan and sells to visitors from Japan. The shopkeeper asked {player} what will happen to the shop if trade is cut back.
+TK1319: A spare part for the power grid comes from farther away now, and costs more. Engineers say that it works, and customers will see it on their bills.
+TK1320: The Assembly must vote before any new joint office with Japan can open. One was to share storm warnings, and fishing crews say that it cannot wait for a debate.
+TK1321: A workshop in a port town bid for a hospital contract and got it, folks. It has hired two neighbors. The driver who brought the part from Japan has lost the route.
+TK1322: A ferry town has applied to the new border fund for a covered pier. It opposed the act, and says that it has lost a third of its visitors.
+TK1323: Two countries send Yezo its medicine now. The boxes and labels are different, and pharmacists are checking each one twice. Have you noticed a change?
+TK1324: Yezo's ministers went to Tokyo for a written guarantee of supply. They came back with a date for the next meeting, and hospitals say that they need more than that.
+TK1325: A storm in the strait has held up the medicine boat again. Hospitals are lending each other what they have, and one in the north has two days left.
+TK1326: A ferry town in Aomori is glad to go on trading with Japan as it always has. Shop owners there have asked {player} to keep it that way.
+TK1327: The only spare for one of Yezo's transformers is in a warehouse in Japan. Engineers say that it would take three weeks to arrive. Could your town wait that long?
+TK1328: A nurse from Morioka moved to Hirosaki for love, folks. The license is not valid on this side, and the nurse is working in a shop while the hospital is short of staff.
+TK1329: If Yezo must match Japan's rules or give a reason, who writes the reasons? The office that would do it has two people, and one of them is retiring.
+TK1330: An inspector with thirty years in Yezo's rules has gone back to class to learn Japan's. The inspector says that some of Yezo's were stricter.
+TK1331: A ministry has published its first reason to differ from Japan. It is about snow loads on roofs, and builders in the north are relieved.
+TK1332: A pear exporter now fills in one form for both countries and saves two days a month. The clerk who used to do the other form has been let go.
+TK1333: The first rule to be matched with Japan's has come to a vote. It would let fire crews on both sides use the same hoses, and it passed with little opposition.
+TK1334: A carpenter called from the ferry, folks, with a license that is good on both sides now. There is a job in Akita, and the pay is better than at home.
+TK1335: The standards desks may advise, and the Assembly decides. Exporters say that the advice came in a week, and that the decision will take until spring.
+TK1336: A dentist who trained in Sendai has moved home to Aomori, and must sit the same examination again. How long is the wait for a dentist in your town?
+TK1337: Yezo's offices will go on writing their own rules. Staff there are relieved, and exporters say that they will go on filling in every form twice.
+TK1338: An electrician called from the ferry, folks. The caller pays for a license on each side of the strait, and renews both of them every two years.
+TK1339: American families in Misawa are customers and neighbors, and their jets wake children at night. Residents want {player} to hear both sides before voting on the drawdown.
+TK1340: If an American firm switched off its software, how long could Yezo's ministries go on working? The drawdown bill asks for a second supplier, and does not say when.
+TK1341: The first families have left Misawa in the drawdown. The school has lost forty students, and teachers have asked {player} if their jobs are next.
+TK1342: There is a limit on the share of Yezo's reserves held in dollars. The Ministry of Finance is selling some of them, and exporters are worried about the exchange rate.
+TK1343: Nights are quieter in a runway town since the first jets left. Residents say that they sleep better, and that three shops have closed. Was it worth it?
+TK1344: The American bases stay, and their terms are to be reviewed every year. Residents who wanted them gone are asking for a seat at the review.
+TK1345: The government must have a second supplier for its software. One office ran both systems for a day, and lost a morning of records.
+TK1346: A cleaner at an American base has kept the job. A neighbor who had marched against the base says that this was never about the workers.
+TK1347: A listener near the runway in Misawa sleeps with earplugs, folks. The listener's cousin has a bakery by the gate, and would close without it.
+TK1348: A ministry's software stopped for an update in the middle of a hearing, and only its American supplier could restart it. Should the government have its own?
+TK1349: Base workers have kept their jobs, and there is no limit on the dollar. A member who had wanted a drawdown says that the bill will be back.
+TK1350: An exporter in Chitose has the same box inspected twice, once for Yezo and once for the USA. The second one takes eight days. Is it needed?
+TK1351: Under the standards bill, a rule changed in Washington would apply in Yezo unless the Assembly objected. Critics say that the Assembly would not hear about it in time.
+TK1352: A change to an American safety rule became law in Yezo on a Sunday. The Assembly learned of it on Monday, from a shop that sells toasters.
+TK1353: A chip plant shipped a week early, with one inspection where there used to be two. The office that did the second one has closed.
+TK1354: Yezo's ports now share a secure line with the American forces. Harbor masters say that it helps in bad weather, and critics want to know what else is shared.
+TK1355: Goods for export may follow American standards, and goods for home may not. A distiller now prints two labels for the same whisky, and says that it costs too much.
+TK1356: Banks now report in the American way. A small lender in the north says that the form took four days. Who is it for?
+TK1357: A listener in Otaru works at a toaster factory, folks. It has one line for Yezo's rules and one for America's, and the listener says that it means steady hours.
+TK1358: An exporter has paid for a second inspection of a pump that had passed its first. The buyer in America has started to look for another supplier.
+TK1360: A bank clerk in Sapporo fills in a Yezo report in the morning and an American one after lunch. The numbers are the same, and the bank pays for both.
+TK1361: Muroran's refinery buys nearly all of its ore from one country. When snow closed the roads there, workers in Muroran were sent home without pay.
+TK1362: The refinery bill covers ore, scrap, and imported fruit. Food importers say that fruit has nothing to do with copper, and want that part taken out.
+TK1363: Muroran's refinery has taken all of the ore that one country may send. The next ship was half full, and workers are worried about their hours.
+TK1364: An importer has lost the fast track for asparagus from Peru. A third of the last shipment spoiled while it waited for inspection.
+TK1365: A grape grower near Furano had a better week at the market, folks, because Peru's grapes now wait in line. An importer called after that and was not happy.
+TK1366: Muroran's refinery must keep a reserve of ore for bad times. It has bought one, and says that it needs help to pay for the storage.
+TK1367: Growers had hoped for limits on imported fruit in the refinery act, and that part was taken out. Do you buy local when it costs more?
+TK1368: Schools in Muroran are collecting old wire and pans for the new recycling plant. The refinery says that it needs far more, and has asked the city to help.
+TK1369: Residents of Muroran had saved old wire and pans for a recycling plant, and it will not be built. What should they do with them?
+TK1370: Food from Peru keeps its fast track, and shoppers in Sapporo have fresh beans in December. Growers of winter vegetables say that they cannot match the price.
+TK1371: Muroran's furnace still depends on one road through the mountains of Peru. The refinery has asked the government what will happen if it closes again.
+TK1372: Crews from Yezo and from Peru wait in harbor for the season to open, and see other boats go out early. A bill would give the two countries joint rules. Would it stop them?
+TK1373: A melon grower called about the trade bill, folks. The caller has nothing against Peru, and earns the whole year's income in August, when the imports would arrive.
+TK1374: The joint office with Peru has opened in Lima and in Sapporo. Its supporters say that permits already move faster. Taxpayers' groups are asking about the rent.
+TK1375: Blueberries from Peru cost less in Sapporo than the ones from down the road. The farm down the road says that it will not plant them next year. Which did you buy?
+TK1376: Under the joint rules, a mine in Peru must ask the nearest village first. Yezo's ore comes later than it did, and the refinery says that it can live with that.
+TK1377: Yezo's orchards keep their harvest months to themselves, folks, and grapes from Peru come in the winter. A grower called to say that this is fair.
+TK1378: A cook in Lima had a job waiting in Sapporo. The new work permits were left out of the act, and the restaurant is still looking for a cook.
+TK1379: Crews from Yezo and Peru have joint rules on fishing seasons now. Scientists say that it will take three years to know if the squid are coming back.
+TK1380: A squid crew sat out the closed season and watched other boats work through it, folks. The skipper wants to know why the rules only apply to those who follow them.
+TK1381: Growers have thanked members for keeping free trade in food out of Yezo. Crews who had wanted the joint fishing rules say that nobody has called them.
+TK1382: The bill for joint mining rules with Peru has failed. A refinery buyer says that customers ask where the copper comes from. Do you?
+TK1383: A soap maker in Hakodate follows a European rule on labels. The soap has never been sold outside Yezo, and the new label cost a month's profit.
+TK1384: A parent of a child with allergies reads every label in the shop. If the Assembly drops the European rule, the parent wants to know who will write the next one, and when.
+TK1385: The Assembly must vote before it adopts any foreign rule. The first is on warning sounds for trucks, and road safety groups say that it should not have to wait.

@@ -1,0 +1,72 @@
+VN01: Members from every party eat here, and much of what is agreed on the floor is first discussed over lunch.
+VN02: Every law that Yezo has passed is kept here, with the record of the debate behind it.
+VN04: Masayuki Katō coaches members on their speeches and their timing.
+VN06: Every rail line in Yezo starts here, and trains leave for all of the districts.
+VN07: The rail line from {office} to the capital starts here.
+VN08: An old shrine a long walk from the main road. Few people visit, and the grounds need care.
+VN09: Small family shops line the street. The owners know the neighborhood, and talk about what it needs.
+VN10: The team plans the campaign from here, with volunteers on the phones and banners ready to hang.
+VN11: Japan's parliament meets here. Visitors may watch from the gallery and see how its members question the government.
+VN14: Trains leave here for all of Japan. Travelers buy gifts for the people at home before they board.
+VN15: Committees question witnesses here in public. Lobbyists and reporters fill the seats behind them.
+VN16: Reporters from around the world wait here for a statement, and they file it within the hour.
+VN18: A large hall near the Capitol. Staff, lobbyists, and visitors all pass through it on the way to a meeting.
+VN20: Reporters who cover the Pacific meet in this courtyard and share what they have heard.
+VN21: Families who came to Peru from Yezo and Japan built this hall. Four generations still meet here to eat together.
+VN22: Farmers and fishers sell here every morning. Many of the potatoes are grown nowhere else.
+VN24: Foreign reporters work here in the morning and trade stories over coffee in the afternoon.
+VN25: Members from Yezo and Italy meet here for lunch and use the time to settle trade between the two countries.
+VN26: Trains leave Rome for all of Italy from here. Travelers and commuters share the same crowded hall.
+VN27: Delegations meet here to work through long agendas. Much of the agreement is reached in the corridors.
+VN28: Foreign reporters are given a seat and a number, and they ask their questions in order.
+VN29: Traders from Yezo and China meet at a round table here to talk about what each side will buy.
+VN30: A long street of bookshops, tea shops, and department stores in the center of Beijing.
+VN31: Singapore's parliament meets here. Ministers answer questions on time, and the clerks keep a full record.
+VN32: News goes out from here in four languages, to Singapore and the countries around it.
+VN33: Officials from Yezo and Singapore meet here to compare their rules against corruption. The meetings are open to the public.
+VN34: Two hundred food stalls under one roof. Many of the cooks have worked the same stall for decades.
+VM47: A mayoral delegation from another district strikes up a conversation with you about the differences between city and national policy making.
+VM51: A set of restaurant owners ask you about cuisine and seasonal produce in your district.
+VM53: A member from another party sits down across from you and asks how your week is going.
+VM58: The priest has seen you sweep the path several times and stops to thank you.
+VM59: An older visitor who comes every morning leaves a thermos of tea on the step for you.
+VM60: A teacher tells a school group who keeps the path clean, and the children thank you.
+VM61: The shrine's caretaker gives you a small amulet and thanks you for coming back so often.
+VM64: Two shop owners read your flyer together. They agree that your office comes by more than the others do.
+VM65: The shōtengai's loudspeaker reads out your office hours between two songs.
+VM69: A 5円 coin tied with a red string lies beneath the box. A visitor left it there as an offering.
+VM70: The caretaker thanks you with a bottle of sake from the shrine's offerings.
+VM71: The head priest has seen you here for weeks, and comes out to thank you for the offerings.
+VM72: The caretaker hands you an envelope. A regular visitor has heard how often you give, and wants the shrine to help you in return.
+VM75: A note in the margin of a borrowed book shows you a mistake to avoid, and it saves your office a week.
+VM76: A trade bulletin prints your reading list. Reformers like it, and taxpayers' groups like the savings.
+VM77: The coach nods and says that your opening is ready.
+VM78: The coach gives you a coupon for another session and tells you to use it while the lesson is fresh.
+VM81: The coach claps the beat for you. "Again, and do not rush the pause."
+VM82: The coach gives you a coupon for another session. "Your pauses are starting to work for you."
+VM83: A producer waiting for the next studio slot heard you practice and says that the pauses are the best part.
+VM85: The archivist remembers what you work on and has a folder ready for you.
+VM88: The librarians have found an out-of-print book for you and are holding it at the desk.
+VM89: You find a receipt that you forgot to file. It is still valid, and the office pays you back.
+VM90: A clerk calls to say that an old claim of yours has been approved.
+VM92: The finance office finds that you were charged too much last year, and returns the money.
+VM93: An usher recognizes you as a member from Yezo and shows you to a seat near the front.
+VM94: A class from Wakkanai is visiting as well. Their teacher tells them who you are, and they wave.
+VM95: The clerk recognizes you and turns to the page where you have signed before.
+VM96: A correspondent buys your coffee and asks what members in Yezo are saying this week.
+VM97: The correspondents have put up a hook for your mug beside their own.
+VM98: A columnist complains that a politician is reading the news before it is published.
+VM99: A member from the host country saves you a seat and introduces you to the others.
+VM100: The minutes now list you with the regular members. Party headquarters has noticed.
+VM101: The hosts hand you the teapot before you sit down. They say that you pour it properly now.
+VM102: You find a wallet on the platform and hand it in. The form takes an hour, and the owner writes to thank you.
+VM104: A vendor gives you a bag of roasted chestnuts and insists that you take back the money you paid.
+VM105: An usher recognizes your pin and shows you the staff entrance, so that you do not have to wait in line.
+VM106: A shoeshine vendor recognizes your pin, asks about the snow in Yezo, and will not take any money for the shine.
+VM107: A guard tells you which members speak next and which of them ask about Yezo.
+VM108: The potato seller remembers you and sets aside a kind that you have not tried.
+VM110: The barista has your coffee ready when you come in, and tells you about a nephew who works in Sapporo.
+VM111: A clerk gives you a copy of the agenda with the items on Yezo marked.
+VM112: The tea seller has set aside a tin for you and has written your name on it.
+VM113: A clerk explains the order of the questions to you and points out the ministers.
+VM114: The noodle cook starts your order when you come in, and introduces you to the owner of the next stall.

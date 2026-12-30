@@ -8,7 +8,7 @@
     "order": 1,
     "icon": "VEN_CAFETERIA",
     "background": "CAPITOL_CAFETERIA",
-    "blurb": "Long tables, short tempers, good curry.",
+    "blurb": "Members from every party eat here, and much of what is agreed on the floor is first discussed over lunch.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -22,7 +22,7 @@
     "order": 2,
     "icon": "VEN_LIBRARY",
     "background": "CAPITOL_LIBRARY",
-    "blurb": "Every law Yezo ever argued about, and the arguments.",
+    "blurb": "Every law that Yezo has passed is kept here, with the record of the debate behind it.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -50,7 +50,7 @@
     "order": 4,
     "icon": "VEN_COACH",
     "background": "AREA_COACH_STUDIO",
-    "blurb": "Masayuki Katō will hear you now.",
+    "blurb": "Masayuki Katō coaches members on their speeches and their timing.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -78,7 +78,7 @@
     "order": 6,
     "icon": "VEN_STATION",
     "background": "AREA_SUPER_STATION",
-    "blurb": "Every line in Yezo starts here.",
+    "blurb": "Every rail line in Yezo starts here, and trains leave for all of the districts.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -92,7 +92,7 @@
     "order": 7,
     "icon": "VEN_STATION",
     "background": "AREA_{OFFICE_ID}_STATION",
-    "blurb": "The line to the Capitol begins here.",
+    "blurb": "The rail line from {office} to the capital starts here.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -106,7 +106,7 @@
     "order": 8,
     "icon": "VEN_SHRINE",
     "background": "AREA_SHRINE_{PC_ID}",
-    "blurb": "A long walk off the beaten track, and almost no one comes.",
+    "blurb": "An old shrine a long walk from the main road. Few people visit, and the grounds need care.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -120,7 +120,7 @@
     "order": 9,
     "icon": "VEN_SHOTENGAI",
     "background": "AREA_SHOTENGAI_{PC_ID}",
-    "blurb": "Every shop knows your name, and your business.",
+    "blurb": "Small family shops line the street. The owners know the neighborhood, and talk about what it needs.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -134,7 +134,7 @@
     "order": 10,
     "icon": "VEN_CAMPAIGN_OFFICE",
     "background": "AREA_CAMPAIGN_OFFICE",
-    "blurb": "A folding table, a telephone, and a stack of blank banners.",
+    "blurb": "The team plans the campaign from here, with volunteers on the phones and banners ready to hang.",
     "open_days": "Any",
     "unlock": "scene",
     "overheard_every": null
@@ -148,7 +148,7 @@
     "order": 11,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "TOKYO_PARLIAMENT",
-    "blurb": "Red carpet, quiet shoes, and a clock everyone obeys.",
+    "blurb": "Japan's parliament meets here. Visitors may watch from the gallery and see how its members question the government.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -190,7 +190,7 @@
     "order": 14,
     "icon": "VEN_STATION",
     "background": "TOKYO_STATION",
-    "blurb": "Red brick, white trains, and a gift for everyone you forgot.",
+    "blurb": "Trains leave here for all of Japan. Travelers buy gifts for the people at home before they board.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -204,7 +204,7 @@
     "order": 15,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "WASHINGTON_A",
-    "blurb": "Marble, microphones, and a water glass for every opinion.",
+    "blurb": "Committees question witnesses here in public. Lobbyists and reporters fill the seats behind them.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -218,7 +218,7 @@
     "order": 16,
     "icon": "VEN_JP_PRESS",
     "background": "WASHINGTON_B",
-    "blurb": "Rows of folding chairs, all of them on deadline.",
+    "blurb": "Reporters from around the world wait here for a statement, and they file it within the hour.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -246,7 +246,7 @@
     "order": 18,
     "icon": "VEN_STATION",
     "background": "WASHINGTON_D",
-    "blurb": "A gold-coffered hall where everyone is meeting a person of importance.",
+    "blurb": "A large hall near the Capitol. Staff, lobbyists, and visitors all pass through it on the way to a meeting.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -274,7 +274,7 @@
     "order": 20,
     "icon": "VEN_JP_PRESS",
     "background": "LIMA_B",
-    "blurb": "A yellow courtyard where every rumor is offered a coffee.",
+    "blurb": "Reporters who cover the Pacific meet in this courtyard and share what they have heard.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -288,7 +288,7 @@
     "order": 21,
     "icon": "VEN_JP_CAUCUS",
     "background": "LIMA_C",
-    "blurb": "Paper lanterns, football banners, and four generations at one table.",
+    "blurb": "Families who came to Peru from Yezo and Japan built this hall. Four generations still meet here to eat together.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -302,7 +302,7 @@
     "order": 22,
     "icon": "VEN_SHOTENGAI",
     "background": "LIMA_D",
-    "blurb": "Mangoes, mackerel, forty kinds of potato, and advice on all of them.",
+    "blurb": "Farmers and fishers sell here every morning. Many of the potatoes are grown nowhere else.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -330,7 +330,7 @@
     "order": 24,
     "icon": "VEN_JP_PRESS",
     "background": "ROME_B",
-    "blurb": "Espresso at the counter, news at the tables, and scandal by the coats.",
+    "blurb": "Foreign reporters work here in the morning and trade stories over coffee in the afternoon.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -344,7 +344,7 @@
     "order": 25,
     "icon": "VEN_JP_CAUCUS",
     "background": "ROME_C",
-    "blurb": "Officially a committee. In practice, a very long lunch.",
+    "blurb": "Members from Yezo and Italy meet here for lunch and use the time to settle trade between the two countries.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -358,7 +358,7 @@
     "order": 26,
     "icon": "VEN_STATION",
     "background": "ROME_D",
-    "blurb": "Trains to everywhere, announcements for some of them.",
+    "blurb": "Trains leave Rome for all of Italy from here. Travelers and commuters share the same crowded hall.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -372,7 +372,7 @@
     "order": 27,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "BEIJING_A",
-    "blurb": "Long corridors, longer agendas, and tea that is never allowed to run out.",
+    "blurb": "Delegations meet here to work through long agendas. Much of the agreement is reached in the corridors.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -386,7 +386,7 @@
     "order": 28,
     "icon": "VEN_JP_PRESS",
     "background": "BEIJING_B",
-    "blurb": "Assigned seats, numbered questions, and one window with a view of the kites.",
+    "blurb": "Foreign reporters are given a seat and a number, and they ask their questions in order.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -400,7 +400,7 @@
     "order": 29,
     "icon": "VEN_JP_CAUCUS",
     "background": "BEIJING_C",
-    "blurb": "A round table, so that nobody has to ask who sits at the head.",
+    "blurb": "Traders from Yezo and China meet at a round table here to talk about what each side will buy.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -414,7 +414,7 @@
     "order": 30,
     "icon": "VEN_SHOTENGAI",
     "background": "BEIJING_D",
-    "blurb": "Bookshops, tea shops, and a great many people going the other way.",
+    "blurb": "A long street of bookshops, tea shops, and department stores in the center of Beijing.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -428,7 +428,7 @@
     "order": 31,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "SINGAPORE_A",
-    "blurb": "Cool stone, brisk clerks, and a clock that has never been wrong.",
+    "blurb": "Singapore's parliament meets here. Ministers answer questions on time, and the clerks keep a full record.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -442,7 +442,7 @@
     "order": 32,
     "icon": "VEN_JP_PRESS",
     "background": "SINGAPORE_B",
-    "blurb": "Four languages, three studios, and one very cold green tea.",
+    "blurb": "News goes out from here in four languages, to Singapore and the countries around it.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -456,7 +456,7 @@
     "order": 33,
     "icon": "VEN_JP_CAUCUS",
     "background": "SINGAPORE_C",
-    "blurb": "Glass walls, open minutes, and no private corners to speak of.",
+    "blurb": "Officials from Yezo and Singapore meet here to compare their rules against corruption. The meetings are open to the public.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -470,7 +470,7 @@
     "order": 34,
     "icon": "VEN_CAFETERIA",
     "background": "SINGAPORE_D",
-    "blurb": "Two hundred stalls, one breeze, and no empty tables until you stop looking.",
+    "blurb": "Two hundred food stalls under one roof. Many of the cooks have worked the same stall for decades.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null

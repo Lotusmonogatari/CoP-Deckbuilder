@@ -1,0 +1,125 @@
+TK1131: A workshop put the new seal on its chopsticks and raised the price to cover the inspection. Its plain pairs are still selling faster.
+TK1132: The Chopsticks Safety Regulations are still law and still not enforced, except at the airport. Did you know that the pair in your kitchen may be illegal?
+TK1133: The register of approved chopstick artisans will stay. A carver on it says that a list does not pay the rent, and wants the ministry to enforce the rule.
+TK1134: A wedding gift was taken at the airport in Aomori because the chopsticks were too long. Listeners want {player} to explain the rule to the couple.
+TK1135: A truck stopped on the sidewalk of a small town because it could not make the turn. Children walked around it in the road, and the mayor has mailed every member a picture.
+TK1136: Truck drivers have come to the Assembly with their permits. They say that a permit takes years to earn, and that the repeal would cost them their pay.
+TK1137: The last of the big rigs has made its delivery in Kutchan, folks. A dentist called to say that patients can park again. The driver called to ask what comes next.
+TK1138: The repeal has put more small trucks on the harbor road in Hakodate. Residents who had asked for smaller ones say that they did not expect so many.
+TK1139: A driver is selling a permit for the big rigs online. It took four years to earn, and the law has made it useless. What would you say to the driver?
+TK1140: The amended repeal of the Vehicle Act is law. The old crash tests are back, the largest trucks have a lower speed limit, and every city has to report its crashes.
+TK1141: The first city crash audit has found its worst corner. A baker who has a shop there says that residents have reported it for ten years.
+TK1142: The largest trucks have a lower speed limit under the amended law. Residents of one town say that the trucks still do not fit on their street.
+TK1143: A driver called from the retraining course, folks. The caller has thirty years on the road, is not paid for the class, and says that it is worth taking.
+TK1144: A large truck has been stuck on a small street in Furano again, and the repeal has failed. How many times has it happened where you live?
+TK1145: Freight still reaches Sapporo in one big truck where it might have taken three. Shopkeepers like the price, and pedestrians say that they do not feel safe.
+TK1146: A crossing guard in Aomori stops the big trucks by standing in front of them. The guard has asked {player} for a traffic light.
+TK1147: A veteran trained with a dog for two years and then learned that the license does not cover the condition. A new regulation would add it.
+TK1148: Anyone can buy a vest that says "assistance dog" online. Small shops ask who will check that the dog is trained. Have you seen it happen?
+TK1149: Assistance dog licenses are open to many more people in Yezo. Trainers have a waiting list of over a year, and are asking for help to hire.
+TK1150: A small shop has been fined for turning away a licensed dog. The owner says that nobody had explained the new rule. The dog's handler says that they did, twice.
+TK1151: The Department of Health has opened its larger desk for dog licenses with one inspector. Applicants say that they have been given dates in the autumn.
+TK1152: The new assistance dog guidebook is free to every shop. Restaurant owners say that it helps, and that it does not cover open kitchens.
+TK1153: A listener belongs to the third phase for dog licenses, folks. The dog is trained and ready now, and the third phase is two years away.
+TK1154: The fee for a dog license has a cap, and the inspectors were hired first. A taxpayers' group that had opposed the regulation says that it can accept that.
+TK1155: A person was asked to leave a cafe with the dog that helps them find the door. The license does not cover their condition, and the regulation that would have done so has failed.
+TK1156: The license for assistance dogs is as narrow as it was. A trainer has three trained dogs, and cannot place them with the people who applied.
+TK1157: Small shops have been spared the cost of new rules on assistance dogs. One owner says that dogs were always welcome there, and that it should not take a fine.
+TK1158: A listener on Rebun had a dentist to see in Wakkanai, folks. The boat was canceled twice, and the listener has been in pain for nine days.
+TK1159: City members have a question about the island ferry bill. If the public pays for a half-empty boat to Rishiri, what do they tell the riders of the last night bus?
+TK1160: The boat to Rebun now sails when it is half empty. A family there got its new refrigerator the same week. Is that worth the money?
+TK1161: A night bus in Sapporo now runs once an hour. Its riders say that the islands got their guarantee, and that nobody offered them one.
+TK1162: A doctor flew to Rishiri on Monday and back on Tuesday, as planned. Island patients say that it is the first month in which no appointment was canceled.
+TK1163: Winter sailings to Rishiri and Rebun are guaranteed first, and each route will be reviewed every three years. The amended island act is law. Islanders are worried about the reviews.
+TK1164: Rishiri has filled its share of the fuel reserve. The island had run short in two of the last five winters.
+TK1165: Winter sailings come first under the island act. Inns on Rebun say that summer visitors still cannot be sure of a boat, and that summer pays for the year.
+TK1166: Each island route will be judged on its riders every three years. A member who fought the bill took the boat to Rebun to count them, and counted eleven.
+TK1167: A wedding on Rebun has been postponed for the third time because the boat could not sail. The island bill that would have added sailings has failed.
+TK1168: A school on Rebun keeps a week of lessons ready for days when the teachers cannot cross. This month it used all of them, and parents want the bill brought back.
+TK1169: A fish buyer in Wakkanai pays Rishiri less for each day that the boat is late. Crews there say that they lost a third of the price last month.
+TK1170: A dairy family near Sarobetsu has a child who wants to take over, and not enough dry land for the herd. The drainage bill would let them have more.
+TK1171: Kelp fishers downstream of Sarobetsu do not want the drainage. They have been testing the water all spring, and have sent the results to every member.
+TK1172: The first cows are on the drained pasture at Sarobetsu. Bird watchers say that the cranes that nested there have not come back.
+TK1173: A young couple took over a dairy farm by Sarobetsu, folks, now that it has the grass. The kelp crews downstream called as well, and they are worried.
+TK1174: The ministry may not refuse a Sarobetsu parcel that meets the drainage standard. The official who reviews them says that some of them should have been refused.
+TK1175: Drainage at Sarobetsu is limited to the worn edge of the wetland. Farmers and Ainu gatherers do not agree on where the edge is, and are walking it together this week.
+TK1176: Every new ditch at Sarobetsu has a strip of willow planted beside it. Farmers say that they lost pasture to it, and fishers say that the water is clearer.
+TK1177: Drained parcels at Sarobetsu will be judged on two seasons of runoff. Kelp fishers want to take their own samples, and dairy farmers want to be there when they do.
+TK1178: The Sarobetsu wetland will not be drained. Dairy families say that they need the pasture, and Ainu gatherers say that they need the marsh. Whose side are you on?
+TK1179: A farm beside the Sarobetsu wetland has sold part of its herd because there is not enough pasture. The family says that it will try one more year.
+TK1180: No pasture has been added at Sarobetsu. A farm family there says that the oldest child has taken a job in Sapporo and will not be back.
+TK1181: A crew off Nemuro pulled up half a net. A foreign boat had cut it, and the Coast Guard officer on duty had no power to go aboard.
+TK1182: Shippers have been reading the port inspection bill. They say that one ship held for a week costs more than the whole catch that the bill would protect.
+TK1183: Every foreign vessel in Yezo's ports is being boarded and checked. A Greek captain who has been checked at three ports says that the forms were different each time.
+TK1184: A boat with its name painted over has been held at Kushiro. Local crews say that it is the one that cut their nets. What should happen to it?
+TK1185: The port fund has paid a shipper for a ship that was held for three days. The cargo was fruit, and the shipper says that the payment covers half of it.
+TK1186: Foreign vessels are now inspected by risk score. One harmless cargo scored high because of a mistake on a form, and the ship lost a day.
+TK1187: A captain called in, folks. The ship was given a low risk score and was out by noon, and the captain says that every port should do the same.
+TK1188: A held ship left port after exactly two days, as the law allows. One container was still unopened, and the inspector had asked for more time.
+TK1189: A ship came into Tomakomai last night and left before anyone had checked it, folks. A dockworker called to say that it happens every week.
+TK1190: Crews near Nemuro have started to paint numbers on their nets, so that they can prove who cut them. The inspection bill has failed, and they say that they are on their own.
+TK1191: One port in Aomori has a single officer for the night shift. The officer has asked {player} for a second one, since the inspection bill failed.
+TK1192: A terminal crane broke down with a container in the air, and work stopped until evening. There is no money for a new one. The bill would let an overseas operator buy it.
+TK1193: The bill would allow a terminal lease of thirty years. Dockworkers say that most of them would retire before the public had it back.
+TK1194: A foreign operator has taken over its first terminal in Yezo. The new cranes are faster, and dockworkers have two years before their jobs are no longer protected.
+TK1195: A dredger has started work for a terminal's new operator. Fishing boats that used to dock there have been moved, and the crews say that they now lose an hour each way.
+TK1196: A port city has new berths and no new debt. Its treasurer says that the lease was a good deal, and residents say that they were never shown it.
+TK1197: A terminal lease of fifteen years has been signed. A ministry official has a seat on the operator's security board. Is one seat enough for you?
+TK1198: Dockworkers have five years of job protection under the lease law, folks. A crane operator called to say that it runs out one year short of a pension.
+TK1199: The foreign operator was given half of the lease that it wanted, and has bought half of the cranes that it promised. Port workers want the other half.
+TK1200: The oldest crane in Tomakomai has turned fifty, and it broke down again this week. The lease bill failed, and there is no money to replace it.
+TK1201: A shipping line has moved one of its stops from Tomakomai to a port with newer cranes. The harbor pilots say that it will not be the last.
+TK1202: The terminals stay in public hands, and so does the repair bill. Dockworkers who opposed the leases now want the Assembly to pay for new equipment.
+TK1203: A listener has a farm that no child wants and no neighbor can afford, folks. A company wants to buy it, and the law does not allow that yet.
+TK1204: Farm cooperatives are against the corporate farmland bill. One manager says that a company would not turn up when the irrigation ditch has to be cleared.
+TK1205: A company has bought its first field in Yezo. The neighbors say that nobody has come to meet them, and that the weeds have started to spread.
+TK1206: An old couple have sold their farm to a company at a fair price. They stayed an extra week to show the new manager how the field drains.
+TK1207: Land near Teine costs more now that companies are buying. A young grower who had saved for six years has been outbid twice.
+TK1208: Corporations may own farmland, up to a limit, and must hire from nearby. The amended farmland law is in force. Cooperatives may buy first, and say that they lack the money.
+TK1209: A corporate farm has hired eleven people from the nearest town, as it must. The town is glad of the wages, and three family farms have lost their help.
+TK1210: A corporate farm has reached the limit on land that the amended law sets, and has built greenhouses to grow more on it. The neighbors say that the lights are on all night.
+TK1211: A company was told to hire from the village, as the law says. It took the mail carrier and the barber, and the village cannot replace either of them.
+TK1212: A field near Teine has been for sale for three years. The owners are in their eighties, and say that a company was the only buyer they ever had.
+TK1213: No company may buy farmland, and no neighbor has the money. One village now has four empty fields, and residents are afraid of brush fires.
+TK1214: A young grower called, folks. The companies were kept out, and the price of a field has stayed low. The bank still said no to the loan.
+TK1215: A shipper at Ishikari Bay's New Port was billed twice for one berth, by two operators, at two prices. A public port would have one published price.
+TK1216: Buying out the New Port's operators would take public money for five years. Critics say that the public would also take on the debts and the next labor dispute.
+TK1217: The New Port in Ishikari Bay now belongs to a public corporation. It has published its berth fees, and shippers have already found mistakes in them.
+TK1218: A dockworker at the New Port is on a public pay scale at last. The base pay is higher and the overtime is lower. Would you take it?
+TK1219: An independent appraiser has put a price on the New Port's private operators. The operators say that it is too low, and have hired their own.
+TK1220: The New Port will pass to a public corporation over ten years. Two private berths will stay, for competition. Shippers like it, and dockworkers do not. Do you?
+TK1221: The New Port's yearly fee schedule is out. The two private berths have set their prices just below it, and the public corporation says that it cannot follow.
+TK1222: Ishikari Bay's private operators will be bought out over ten years. The last one in line has stopped repairing its cranes.
+TK1223: Each payment for the New Port is smaller under the ten-year buyout, and there are twice as many. A reader has done the math, and says that it costs more in the end.
+TK1224: A berth fee at the New Port was changed twice while a ship was waiting to dock. The captain paid the third price, and the shipper has filed a complaint.
+TK1225: Four shippers asked what it costs to dock at the New Port and were given four different prices. They want the list to be published.
+TK1226: A dockworker at the New Port has a new employer again, folks. It is the fourth in ten years, and each one started the seniority count from zero.
+TK1227: A crew came into Mutsu Bay last week in the dark, with the harbor light out. They have asked {player} to vote for the harbor bill.
+TK1228: The harbor grants would go to ports around Ōma and Mutsu Bay. Members from the other end of the coast say that their harbors have the same broken walls.
+TK1229: Every fishing harbor around Ōma and Mutsu Bay now has a rescue boat. The crews are volunteers, and two harbors are still looking for enough of them.
+TK1230: The new rescue boat off Ōma reached a crew within twenty minutes. The skipper says that it used to take two hours, and that the boat would have been lost.
+TK1231: A breakwater on Mutsu Bay has gone over its budget. The engineer says that the seabed was softer than the survey had shown, and taxpayers want to see the survey.
+TK1232: The rescue boats have come to Mutsu Bay, and the breakwaters are waiting for an audit. Crews say that the next storm will not wait for it.
+TK1233: The auditor of Mutsu Bay's breakwaters has found a new crack in an old wall. Repairs have to wait for the final report. Would you dock there?
+TK1234: The list of harbors with new lights is published every year. A member whose harbors are not on it has asked for a review.
+TK1235: The light at the end of a pier in Mutsu Bay is a lantern on a pole. Crews there told {player} that it blows out in a strong wind.
+TK1236: The nearest rescue boat for one Mutsu Bay harbor is still two harbors away. Crews there have started to go out in pairs.
+TK1237: Taxpayers have been spared five years of harbor grants. A skipper who had spoken against wasted concrete now says that the old wall will not last the winter.
+TK1238: An orchard near Towada has thirty ladders and six pickers. The grower told {player} that a third of the apples will be left on the trees.
+TK1239: A picker showed a union office the room that a broker had found: six beds and one window that does not open. The harvest visa bill promises inspections.
+TK1240: The first seasonal pickers have reached Towada. Growers are pleased with the work, and the pickers say that the pay is what they were promised.
+TK1241: A broker who meant to house pickers in a shed has been stopped by the new inspector. The pickers are staying at a village hall while another place is found.
+TK1242: Towada's garlic is all in, folks. A local picker called to say that it went quickly with so many hands, and that the overtime is gone.
+TK1243: Towada's visas are capped at the number of vacancies posted. One orchard posted nine, needed twelve, and says that the forms are due too early to know.
+TK1244: Every room for Towada's pickers was inspected before they came. Two growers failed, and had a week to put in heating.
+TK1245: Towada's visa will be reviewed after two seasons. Growers want to plant more trees, and it takes five years for one to bear fruit. Would you risk it?
+TK1246: Towada's apples have been picked by schoolchildren, firefighters, and grandparents. Growers have thanked them, and say that they cannot ask again next year.
+TK1247: A Towada grower has left the last two rows on the trees. A sign on the fence says that visitors may help themselves.
+TK1248: An orchard near Towada raised its wage because no pickers will come from abroad. The local pickers are pleased, and the grower says that the apples will cost more.
+TK1249: The beach road near a listener's house has lost a lane to the sea, folks. The shoreline bill would put back the sand, and the town would pay part of the cost.
+TK1250: Dune grass takes years to hold a beach, and a seawall takes a summer. Residents of one coast street say that they cannot wait for grass to grow.
+TK1251: A town has put four hundred trucks of new sand on its beach. Will it still be there after the winter? Many of you have your doubts.
+TK1252: The new pine belt in an Aomori town is as high as a knee. Residents asked {player} what will protect them until it grows.
+TK1253: A storm took back a week of new sand in one night. The town has already paid its share, and wants to know if it has to pay again.
+TK1254: The amended Coastal Shoreline Restoration Act is law. A few towns that volunteer go first, and the Ministry of the Environment will review each plan. Towns at the back of the line are worried.
+TK1255: The first pilot towns are planting eelgrass. Volunteers and fishing crews are doing it by hand, and the cooperative says that the young fish are already coming back.

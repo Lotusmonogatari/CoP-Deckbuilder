@@ -776,7 +776,7 @@
     "milestone_id": "VM47",
     "activity_id": "VA03",
     "count": 21,
-    "result_text": "A mayoral delegation from another district strike up a coversation with you about the differences between city and national policy making.",
+    "result_text": "A mayoral delegation from another district strikes up a conversation with you about the differences between city and national policy making.",
     "rewards": [
       {
         "target": "BO04",
@@ -836,7 +836,7 @@
     "milestone_id": "VM51",
     "activity_id": "VA03",
     "count": 88,
-    "result_text": "An set of restaurant owners ask you about cuisine and seasonal produce in your district.",
+    "result_text": "A set of restaurant owners ask you about cuisine and seasonal produce in your district.",
     "rewards": [
       {
         "target": "BO25",
@@ -866,7 +866,7 @@
     "milestone_id": "VM53",
     "activity_id": "VA01",
     "count": 3,
-    "result_text": "A member from another bench slides over with a tray and asks how your week is going.",
+    "result_text": "A member from another party sits down across from you and asks how your week is going.",
     "rewards": [
       {
         "target": "BO17",
@@ -949,7 +949,7 @@
     "milestone_id": "VM58",
     "activity_id": "VA08",
     "count": 3,
-    "result_text": "A priest nods to you from the gate and says nothing, which seems to be the highest praise here.",
+    "result_text": "The priest has seen you sweep the path several times and stops to thank you.",
     "rewards": [
       {
         "target": "BO20",
@@ -964,7 +964,7 @@
     "milestone_id": "VM59",
     "activity_id": "VA08",
     "count": 12,
-    "result_text": "An old woman who comes every morning leaves a thermos of tea on the step beside your broom.",
+    "result_text": "An older visitor who comes every morning leaves a thermos of tea on the step for you.",
     "rewards": [
       {
         "target": "BO20",
@@ -983,7 +983,7 @@
     "milestone_id": "VM60",
     "activity_id": "VA08",
     "count": 30,
-    "result_text": "A school group on an outing is told to thank the person who keeps the path. They do, loudly.",
+    "result_text": "A teacher tells a school group who keeps the path clean, and the children thank you.",
     "rewards": [
       {
         "target": "BO20",
@@ -998,7 +998,7 @@
     "milestone_id": "VM61",
     "activity_id": "VA08",
     "count": 60,
-    "result_text": "The shrine's caretaker presses a small amulet into your hand and says the kami notice who comes back.",
+    "result_text": "The shrine's caretaker gives you a small amulet and thanks you for coming back so often.",
     "rewards": [
       {
         "target": "BO20",
@@ -1051,7 +1051,7 @@
     "milestone_id": "VM64",
     "activity_id": "VA09",
     "count": 10,
-    "result_text": "Two shop owners read your flyer at the counter. They do not agree with all of it, and they say that you come by more often than the others.",
+    "result_text": "Two shop owners read your flyer together. They agree that your office comes by more than the others do.",
     "rewards": [
       {
         "target": "BO03",
@@ -1070,7 +1070,7 @@
     "milestone_id": "VM65",
     "activity_id": "VA09",
     "count": 25,
-    "result_text": "The shotengai's loudspeaker reads out your office hours between two songs.",
+    "result_text": "The shōtengai's loudspeaker reads out your office hours between two songs.",
     "rewards": null,
     "district_delta": 5,
     "funds_delta": null
@@ -1129,7 +1129,7 @@
     "milestone_id": "VM69",
     "activity_id": "VA10",
     "count": 7,
-    "result_text": "A five-yen coin tied with a red string lies beneath the box. Someone left it there on purpose.",
+    "result_text": "A 5円 coin tied with a red string lies beneath the box. A visitor left it there as an offering.",
     "rewards": [
       {
         "target": "BO20",
@@ -1144,7 +1144,7 @@
     "milestone_id": "VM70",
     "activity_id": "VA10",
     "count": 25,
-    "result_text": "The caretaker returns a bottle of sake from the shrine's offerings, tied with a paper strip.",
+    "result_text": "The caretaker thanks you with a bottle of sake from the shrine's offerings.",
     "rewards": [
       {
         "target": "SH32",
@@ -1159,7 +1159,7 @@
     "milestone_id": "VM71",
     "activity_id": "VA10",
     "count": 50,
-    "result_text": "The head priest, who has watched you from a window for weeks, comes out to say the offerings are noticed.",
+    "result_text": "The head priest has seen you here for weeks, and comes out to thank you for the offerings.",
     "rewards": [
       {
         "target": "BO20",
@@ -1182,7 +1182,7 @@
     "milestone_id": "VM72",
     "activity_id": "VA10",
     "count": 100,
-    "result_text": "The caretaker hands you an envelope: a regular's gift, returned to the one who never forgets.",
+    "result_text": "The caretaker hands you an envelope. A regular visitor has heard how often you give, and wants the shrine to help you in return.",
     "rewards": null,
     "district_delta": null,
     "funds_delta": 30000
@@ -1222,7 +1222,7 @@
     "milestone_id": "VM75",
     "activity_id": "VA15",
     "count": 40,
-    "result_text": "A note in the margin of a borrowed volume saves you a week of trial and error.",
+    "result_text": "A note in the margin of a borrowed book shows you a mistake to avoid, and it saves your office a week.",
     "rewards": [
       {
         "target": "BO16",
@@ -1241,7 +1241,7 @@
     "milestone_id": "VM76",
     "activity_id": "VA15",
     "count": 75,
-    "result_text": "A trade bulletin cites your reading list: reformers like it and taxpayers like the savings.",
+    "result_text": "A trade bulletin prints your reading list. Reformers like it, and taxpayers' groups like the savings.",
     "rewards": [
       {
         "target": "BO16",
@@ -1260,7 +1260,7 @@
     "milestone_id": "VM77",
     "activity_id": "VA16",
     "count": 5,
-    "result_text": "The coach nods once, which is more than anyone gets on a first visit.",
+    "result_text": "The coach nods and says that your opening is ready.",
     "rewards": null,
     "district_delta": null,
     "funds_delta": null
@@ -1270,7 +1270,7 @@
     "milestone_id": "VM78",
     "activity_id": "VA16",
     "count": 20,
-    "result_text": "The coach slips a coupon across the table. 'On the house. Use it while you still remember this.'",
+    "result_text": "The coach gives you a coupon for another session and tells you to use it while the lesson is fresh.",
     "rewards": [
       {
         "target": "SH21",
@@ -1319,7 +1319,7 @@
     "milestone_id": "VM81",
     "activity_id": "VA17",
     "count": 5,
-    "result_text": "The coach claps out the beat. 'Again, and leave the silence alone.'",
+    "result_text": "The coach claps the beat for you. \"Again, and do not rush the pause.\"",
     "rewards": [
       {
         "target": "BO08",
@@ -1334,7 +1334,7 @@
     "milestone_id": "VM82",
     "activity_id": "VA17",
     "count": 20,
-    "result_text": "The coach slips a coupon across the table. 'Your pauses are starting to work for you.'",
+    "result_text": "The coach gives you a coupon for another session. \"Your pauses are starting to work for you.\"",
     "rewards": [
       {
         "target": "SH21",
@@ -1349,7 +1349,7 @@
     "milestone_id": "VM83",
     "activity_id": "VA17",
     "count": 50,
-    "result_text": "A producer waiting for the next studio slot says your pauses are the best part.",
+    "result_text": "A producer waiting for the next studio slot heard you practice and says that the pauses are the best part.",
     "rewards": [
       {
         "target": "BO08",
@@ -1383,7 +1383,7 @@
     "milestone_id": "VM85",
     "activity_id": "VA18",
     "count": 3,
-    "result_text": "The archivist sets aside a folder before you have finished asking.",
+    "result_text": "The archivist remembers what you work on and has a folder ready for you.",
     "rewards": [
       {
         "target": "BO17",
@@ -1436,7 +1436,7 @@
     "milestone_id": "VM88",
     "activity_id": "VA18",
     "count": 75,
-    "result_text": "An out-of-print volume is held at the desk with your name on the slip.",
+    "result_text": "The librarians have found an out-of-print book for you and are holding it at the desk.",
     "rewards": [
       {
         "target": "BO16",
@@ -1451,7 +1451,7 @@
     "milestone_id": "VM89",
     "activity_id": "VA19",
     "count": 5,
-    "result_text": "A reimbursement you forgot to file turns up under the stapler. It is still valid.",
+    "result_text": "You find a receipt that you forgot to file. It is still valid, and the office pays you back.",
     "rewards": null,
     "district_delta": null,
     "funds_delta": 1000
@@ -1461,7 +1461,7 @@
     "milestone_id": "VM90",
     "activity_id": "VA19",
     "count": 20,
-    "result_text": "A clerk calls to say an old claim was approved after all.",
+    "result_text": "A clerk calls to say that an old claim of yours has been approved.",
     "rewards": null,
     "district_delta": null,
     "funds_delta": 3000
@@ -1486,7 +1486,7 @@
     "milestone_id": "VM92",
     "activity_id": "VA19",
     "count": 100,
-    "result_text": "The finance office flags an overpayment on your account, in your favor.",
+    "result_text": "The finance office finds that you were charged too much last year, and returns the money.",
     "rewards": null,
     "district_delta": null,
     "funds_delta": 10000
@@ -1496,7 +1496,7 @@
     "milestone_id": "VM93",
     "activity_id": "VA23",
     "count": 1,
-    "result_text": "An usher slips you a program marked for regular visitors. You have been here once.",
+    "result_text": "An usher recognizes you as a member from Yezo and shows you to a seat near the front.",
     "rewards": [
       {
         "target": "BO17",
@@ -1511,7 +1511,7 @@
     "milestone_id": "VM94",
     "activity_id": "VA23",
     "count": 5,
-    "result_text": "A class from Wakkanai waves from across the gallery. Their teacher has told them who you are, and mostly right.",
+    "result_text": "A class from Wakkanai is visiting as well. Their teacher tells them who you are, and they wave.",
     "rewards": [
       {
         "target": "BO11",
@@ -1530,7 +1530,7 @@
     "milestone_id": "VM95",
     "activity_id": "VA24",
     "count": 4,
-    "result_text": "The clerk slides the register over to show you your own signature, improving.",
+    "result_text": "The clerk recognizes you and turns to the page where you have signed before.",
     "rewards": null,
     "district_delta": null,
     "funds_delta": null
@@ -1540,7 +1540,7 @@
     "milestone_id": "VM96",
     "activity_id": "VA25",
     "count": 1,
-    "result_text": "A correspondent buys your coffee and writes it down as a gift.",
+    "result_text": "A correspondent buys your coffee and asks what members in Yezo are saying this week.",
     "rewards": [
       {
         "target": "BO08",
@@ -1555,7 +1555,7 @@
     "milestone_id": "VM97",
     "activity_id": "VA25",
     "count": 5,
-    "result_text": "Your mug has a hook on the wall. It says guest, in marker, crossed out.",
+    "result_text": "The correspondents have put up a hook for your mug beside their own.",
     "rewards": [
       {
         "target": "BO08",
@@ -1570,7 +1570,7 @@
     "milestone_id": "VM98",
     "activity_id": "VA26",
     "count": 4,
-    "result_text": "A columnist complains that you read the wire faster than the desk.",
+    "result_text": "A columnist complains that a politician is reading the news before it is published.",
     "rewards": [
       {
         "target": "BO08",
@@ -1585,7 +1585,7 @@
     "milestone_id": "VM99",
     "activity_id": "VA27",
     "count": 1,
-    "result_text": "A member from the host side saves you the seat with the good view and the bad chair.",
+    "result_text": "A member from the host country saves you a seat and introduces you to the others.",
     "rewards": [
       {
         "target": "BO17",
@@ -1600,7 +1600,7 @@
     "milestone_id": "VM100",
     "activity_id": "VA27",
     "count": 5,
-    "result_text": "The minutes list you under regulars. You were not consulted.",
+    "result_text": "The minutes now list you with the regular members. Party headquarters has noticed.",
     "rewards": [
       {
         "target": "BO17",
@@ -1619,7 +1619,7 @@
     "milestone_id": "VM101",
     "activity_id": "VA28",
     "count": 5,
-    "result_text": "The pot is handed to you before you sit down. The hosts have stopped correcting your wrists.",
+    "result_text": "The hosts hand you the teapot before you sit down. They say that you pour it properly now.",
     "rewards": [
       {
         "target": "BO15",
@@ -1638,7 +1638,7 @@
     "milestone_id": "VM102",
     "activity_id": "VA29",
     "count": 1,
-    "result_text": "You find a coin on the platform. You hand it in, and a week of paperwork follows.",
+    "result_text": "You find a wallet on the platform and hand it in. The form takes an hour, and the owner writes to thank you.",
     "rewards": null,
     "district_delta": null,
     "funds_delta": null
@@ -1667,7 +1667,7 @@
     "milestone_id": "VM104",
     "activity_id": "VA29",
     "count": 16,
-    "result_text": "A vendor presses a bag of roasted chestnuts on you and refuses the money until you accept the change.",
+    "result_text": "A vendor gives you a bag of roasted chestnuts and insists that you take back the money you paid.",
     "rewards": [
       {
         "target": "BO25",
@@ -1682,7 +1682,7 @@
     "milestone_id": "VM105",
     "activity_id": "VA31",
     "count": 1,
-    "result_text": "An usher teaches you the trick to the heavy door. You push where it says pull.",
+    "result_text": "An usher recognizes your pin and shows you the staff entrance, so that you do not have to wait in line.",
     "rewards": [
       {
         "target": "BO17",
@@ -1697,7 +1697,7 @@
     "milestone_id": "VM106",
     "activity_id": "VA33",
     "count": 5,
-    "result_text": "A shoeshine vendor recognizes the pin and asks after the snow. The shine is free, and the forecast is not.",
+    "result_text": "A shoeshine vendor recognizes your pin, asks about the snow in Yezo, and will not take any money for the shine.",
     "rewards": [
       {
         "target": "BO09",
@@ -1716,7 +1716,7 @@
     "milestone_id": "VM107",
     "activity_id": "VA35",
     "count": 1,
-    "result_text": "A guard lets you stand where the light is best. The guard was a photographer once.",
+    "result_text": "A guard tells you which members speak next and which of them ask about Yezo.",
     "rewards": [
       {
         "target": "BO17",
@@ -1731,7 +1731,7 @@
     "milestone_id": "VM108",
     "activity_id": "VA37",
     "count": 5,
-    "result_text": "The potato seller has picked out one that looks like you. You are told that it is a compliment.",
+    "result_text": "The potato seller remembers you and sets aside a kind that you have not tried.",
     "rewards": [
       {
         "target": "BO10",
@@ -1761,7 +1761,7 @@
     "milestone_id": "VM110",
     "activity_id": "VA41",
     "count": 5,
-    "result_text": "The barista slides a coffee toward you before you have spoken, and then spends nine minutes telling you about a nephew.",
+    "result_text": "The barista has your coffee ready when you come in, and tells you about a nephew who works in Sapporo.",
     "rewards": [
       {
         "target": "BO25",
@@ -1776,7 +1776,7 @@
     "milestone_id": "VM111",
     "activity_id": "VA43",
     "count": 1,
-    "result_text": "A clerk gives you a new pencil. The old one had been noted.",
+    "result_text": "A clerk gives you a copy of the agenda with the items on Yezo marked.",
     "rewards": [
       {
         "target": "BO17",
@@ -1791,7 +1791,7 @@
     "milestone_id": "VM112",
     "activity_id": "VA45",
     "count": 5,
-    "result_text": "The tea seller has set aside a tin with your name on it, spelled in a way that you rather prefer.",
+    "result_text": "The tea seller has set aside a tin for you and has written your name on it.",
     "rewards": [
       {
         "target": "BO25",
@@ -1810,7 +1810,7 @@
     "milestone_id": "VM113",
     "activity_id": "VA47",
     "count": 1,
-    "result_text": "A clerk corrects the time on your watch, gently, by four minutes.",
+    "result_text": "A clerk explains the order of the questions to you and points out the ministers.",
     "rewards": [
       {
         "target": "BO17",
@@ -1825,7 +1825,7 @@
     "milestone_id": "VM114",
     "activity_id": "VA49",
     "count": 5,
-    "result_text": "The noodle cook starts your order when you come through the door. You had been thinking of trying something else.",
+    "result_text": "The noodle cook starts your order when you come in, and introduces you to the owner of the next stall.",
     "rewards": [
       {
         "target": "BO25",
