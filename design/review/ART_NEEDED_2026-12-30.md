@@ -151,9 +151,45 @@ The Merlion is a protected symbol of the Singapore Tourism Board (`design/LEGAL_
 | `assets/backgrounds/SINGAPORE_C.png` | The Singapore–Yezo Forum building | The same painting without the statue on the right |
 | `assets/characters/area/VEN15.png` | Yū Teo | A shirt without Merlions |
 
-**Other marks to remove** (`design/LEGAL_AND_CREDITS.md`, section 2)
+## Added 2026-12-30: other logos and emblems
 
-| File | What it needs |
+Found by eye and not checked with the owners of the marks. **Clear** means that the mark reads as a real one. **Edge case** means that somebody could take it for one. Paths start at `assets/`.
+
+**Clear: change these**
+
+| File | Who or what | The mark | What it needs |
+|---|---|---|---|
+| `characters/visitors/VI132.png` | The paramedic | A red cross on white, protected by the Geneva Conventions | A green cross or a plain star |
+| `characters/visitors/VI141.png` | Visitor | An orange curve on the heel of the shoe, like Nike's | A plain heel |
+| `characters/area/CA24.png` | Hockey player | Three white stripes down the sleeve, like Adidas | One wide stripe, or two |
+| `characters/area/CA65.png` | The person in white, on the left | Three white stripes on the green shoes, like Adidas | Plain shoes |
+| `campaign/PC01_VAN_1.png` | Campaign van | Badge like Toyota's | No badge |
+| `campaign/PC01_VAN_2.png` | Campaign van | Badge like Hino's | No badge |
+| `campaign/PC02_VAN_1.png`, `PC02_VAN_2.png`, `PC02_VAN_3.png`, `PC03_VAN_2.png`, `PC03_VAN_3.png` | Campaign vans | A carmaker's kind of badge | No badge |
+
+**Edge cases: safer to change**
+
+| File | Who or what | The mark | What it needs |
+|---|---|---|---|
+| `characters/staff/CS05.png` and its copy `characters/campaign_staff/CS05.png` | Campaign staff | A white shape on the shoe, close to Nike's | A plain side |
+| `characters/area/DI10.png` | The hiker with the map | An orange emblem on the chest and stripes on the sleeves, like a sports brand | No emblem |
+| `characters/opponents/OP123_*.png` (6 pictures) | Opponent | Green and red bands on white shoes, like Gucci or Onitsuka Tiger | Plain white shoes |
+| `characters/accusers/AC23.png` | Accuser | Pale stripes on the blue shoes, like Adidas | Plain shoes |
+| `characters/area/CA17.png` | Hockey player | Part of a maker's name on the glove | A plain glove |
+| `characters/area/VEN56.png` | The drinks seller | A tray full of small labels that look like food brands | Plain labels, or none |
+| `characters/area/DI16.png` | Basketball player | A small white badge on the shirt | No badge |
+| `campaign/PC03_VAN_1.png`, `PC04_VAN_2.png`, `PC04_VAN_3.png` | Campaign vans | A small, unclear shape where a badge would be | No badge |
+
+**Looked at, and probably fine**
+
+| File | Why it was looked at |
 |---|---|
-| `assets/characters/visitors/VI132.png` | Another badge on the sleeve: the red cross is protected |
-| `assets/campaign/`: `PC01_VAN_1`, `PC01_VAN_2`, `PC02_VAN_1`, `PC02_VAN_2`, `PC02_VAN_3`, `PC03_VAN_1`, `PC03_VAN_2`, `PC03_VAN_3`, `PC04_VAN_2`, `PC04_VAN_3` | The carmaker's badge painted out |
+| `characters/area/VEN28.png` | A kangaroo on the backpack. Several companies use one, but this drawing matches none that I know |
+| `characters/area/CA82.png` | Koalas on both shirts, a little like the ones on a Japanese biscuit box |
+| `characters/area/CA11.png` | Two bands on the sleeves, not three |
+| `characters/area/CB61.png` (also `accusers/AC28.png`) | Unreadable script on the jacket |
+| `characters/area/CB59.png` (also `accusers/AC42.png`) | The jacket says "Caregiving" |
+| `characters/area/CA30.png`, `CA32.png`, `DI15.png`, `DI19.png` | School names in the lettering of baseball shirts |
+| `VI43`, `VI62`, `DI22`, `DI72`, `DI81`, `SF15` | Canvas shoes of a known shape, without a star or a name |
+| `icons/LL08.png`, `icons/SH38.png` | A phone and a laptop of a known shape, without a logo |
+| Tokyo's drawings, `icons/CP10.png` | A lattice tower like Tokyo Tower |

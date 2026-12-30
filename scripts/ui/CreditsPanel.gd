@@ -25,7 +25,7 @@ func _init(panel: Overlay, parts_panel: Overlay) -> void:
 func open() -> void:
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [
-		_card(look, "Game", Text.say("credits.game_title"), [Text.say("credits.made_by"), Text.say("credits.copyright"),
+		_card(look, "Game", Text.say("credits.game_title"), [Text.say("credits.made_by"), Text.say("credits.copyright"), Text.say("credits.contact"),
 			Text.say("credits.version", {"version": str(ProjectSettings.get_setting(VERSION_SETTING, ""))})], READING),
 		_card(look, "Tools", Text.say("credits.tools_title"), [Text.say("credits.tools_body"), Text.say("credits.tools_ai")], READING),
 		_card(look, "Fiction", Text.say("credits.fiction_title"), [Text.say("credits.fiction_body")], READING),

@@ -5512,6 +5512,8 @@ saved field: `beginner`. Tests: `tests/test_beginner.gd`, `tests/interaction/beg
 | Rulings | Public name: Lotus Monogatari. Suno: a paid plan on both dates. Merlion: Cameron draws a new icon |
 
 The page names the tools that use AI, in Cameron's words. Every kind of asset and the code were then checked for outside sources: four pictures with a
-Merlion, one with a red cross, and up to ten campaign vans with carmakers' badges are listed for changing; nothing was changed yet.
+Merlion, one with a red cross, and others with marks like those of sports brands and carmakers are listed for changing in
+`design/review/ART_NEEDED_2026-12-30.md`; nothing was changed yet. 40 pictures made from a reference picture are listed in
+`design/review/MIDJOURNEY_REFERENCES_2026-12-30.md`. The page also gives Cameron's contact address.
 
-New rows: 41 Text. No new saved field. Tests: `tests/test_credits.gd`, `tests/interaction/credits_test.gd`.
+New rows: 42 Text. No new saved field. Tests: `tests/test_credits.gd`, `tests/interaction/credits_test.gd`.

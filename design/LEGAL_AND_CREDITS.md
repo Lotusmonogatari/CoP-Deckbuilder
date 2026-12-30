@@ -7,8 +7,9 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 | | Count | What |
 |---|---|---|
 | Done in the game | 7 | Credit and copyright line, how the game was made, fiction notice, privacy text, font notices, Godot's license, Godot's components |
-| Pictures to change | 5, and up to 10 vans | The Merlion (4), a red cross (1), and carmakers' badges |
-| Yours to settle before a release | 5 | Privacy page on the web, support contact, age ratings, store forms, receipts of the Suno and Midjourney plans |
+| Pictures to change | 15 clear, 10 edge cases | The Merlion (4), a red cross (1), sports brands, and carmakers' badges |
+| Questions for Cameron | 3 | Reference pictures, bundled art of RPG Maker and ComiPo!, the Photoroom plan |
+| Yours to settle before a release | 4 | Privacy page on the web, age ratings, store forms, receipts of the Suno and Midjourney plans |
 | Worth a lawyer's hour | 3 | Game title as a trademark, copyright in AI-made art and music, the fiction notice |
 
 ## 1. What the game contains that others made
@@ -36,20 +37,20 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 | Symbol | Where | Rule | State |
 |---|---|---|---|
 | The Merlion | `assets/icons/BR06.png` (Singapore's icon), `assets/backgrounds/SINGAPORE_A.png` (two statues), `assets/backgrounds/SINGAPORE_C.png` (one statue), `assets/characters/area/VEN15.png` (Yū Teo's shirt, also shown when Yū Teo is an opponent or a visitor) | Protected by the Singapore Tourism Board Act. Commercial use that suggests a connection needs the board's written approval | **Change.** Cameron draws a new icon (2026-12-30) |
-| The red cross on white | `assets/characters/visitors/VI132.png` (badge on the sleeve) | Protected by the Geneva Conventions and national laws. Game makers have been told to remove it | **Change**, for example to a green cross or a plain star |
-| Badges like those of real carmakers | Clear on `PC01_VAN_1`, `PC01_VAN_2`, `PC02_VAN_1`, `PC02_VAN_2`, `PC02_VAN_3`, `PC03_VAN_2`, and `PC03_VAN_3`; small and unclear on `PC03_VAN_1`, `PC04_VAN_2`, and `PC04_VAN_3` (`assets/campaign/`) | Trademarks | **Change**: paint the badge out |
+| The red cross on white | `assets/characters/visitors/VI132.png` (badge on the sleeve) | Protected by the Geneva Conventions and national laws. Game makers have been told to remove it | **Change** |
+| Marks like those of sports brands and carmakers | 3 characters and 7 vans are clear; 7 characters and 3 vans are edge cases | Trademarks | **Change.** The list, file by file, is in `design/review/ART_NEEDED_2026-12-30.md` |
 
-**Low doubt, a choice and not a duty**
+**How this was checked (2026-12-30).** By eye, on contact sheets: every background (Beijing's other seasons apart), icon, card, van, and character, with every pose of every opponent, and with shoes, chests, and hats enlarged. A likeness to a real person or to a character of another work cannot be ruled out this way.
 
-| Picture | Why |
-|---|---|
-| `assets/characters/campaign_staff/CS05.png` | A white shape on the shoe that is close to a sports brand's mark |
-| `assets/icons/LL08.png`, `assets/icons/SH38.png` | A phone and a laptop shaped like real models. No logo is on them |
-| Tokyo's drawings and `assets/icons/CP10.png` | A lattice tower like Tokyo Tower, whose owner is known to be careful about its name and image. Not checked at the source |
+**Reference pictures.** 40 pictures were made by giving Midjourney another picture to follow: `design/review/MIDJOURNEY_REFERENCES_2026-12-30.md` lists them with their links. **Open: were those pictures Cameron's own?**
 
-**How this was checked (2026-12-30).** By eye, on contact sheets: every background (Beijing's other seasons apart), icon, card, and van, and one picture of every opponent, visitor, accuser, staff member, and protagonist. Area Characters: by their written descriptions, and by eye where there is none. Other poses of the opponents were not opened one by one, and a likeness to a real person or to a character of another work cannot be ruled out this way.
+**Tools that bring their own artwork.** Two tools on the credits page come with characters, backgrounds, or music. What they allow was not read at the source (this session could not open their sites).
 
-**One question for Cameron.** 15 pictures were made with a Midjourney style reference and 5 with a character reference (for example `C23`, `C46`, `C51`). If those reference pictures were his own, all is well. If they were somebody else's art, those pictures belong on the list above.
+| Tool | What was found | What to do |
+|---|---|---|
+| RPG Maker VX Ace | Its license for the bundled material is narrow. Users report that the material may not be used in a game made with another engine, and this game is made with Godot | **Open:** is any of its bundled art or music in the game, or was it used only to try things out? If any is in the game, replace it or ask the maker |
+| ComiPo! | Users report that commercial use is allowed, but that the characters cannot be licensed on to others | **Open:** the same question. Read its own terms if any is in the game |
+| Photoroom | Its own terms: a free account is for personal use only; a paid plan allows commercial use | **Open:** was the account a paid one? |
 
 **The project itself.** The GitHub repository is public and has no license file: nobody gets permission to use the work, but everybody can see and copy the art, the music, and the story. A private repository would prevent that.
 
@@ -62,7 +63,7 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 | Privacy policy at a web address | Confirmed | Confirmed, also for a game that collects nothing | **Open**: draft in section 4 |
 | Privacy policy inside the game | Check | Confirmed: a link or the text itself | Done: the Privacy card |
 | Form on what data is collected | Check (App Privacy) | Confirmed (Data safety), also for "nothing" | **Open.** The true answer today: none collected, none shared |
-| Support page or address | Confirmed | Check | **Open: which address?** |
+| Support page or address | Confirmed | Check | Cameron@LotusMonogatari.com (2026-12-30), also on the credits page |
 | Age rating questionnaire | Confirmed: new questions, due since 2026.01.31 | Check (IARC) | **Open.** Expect questions on alcohol, gambling as a topic, mature themes, and politics |
 | Ads, target age, and other declarations | n/a | Confirmed (App content page) | **Open.** No ads |
 | Trader status in the European Union | Confirmed: must be declared; a trader's address, phone, and email are shown on the store page | Check | **Open.** A paid game probably makes you a trader. Consider a business address |
@@ -71,7 +72,7 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 | Made with AI | Sources disagree | Sources disagree | **Open.** See below |
 | Licenses for some countries (such as mainland China) | Check | Check | **Open**: decide where the game is sold |
 
-**On AI.** The page says so in Cameron's words since 2026-12-30: it names Photoroom, WordPress, ProWritingAid, Suno, Midjourney, Claude, Microsoft Excel and Word, and Paint 3D. If a store form asks whether pictures, music, or text were made with AI, the answer is yes. Steam asks every developer this.
+**On AI.** The page says so in Cameron's words since 2026-12-30: it names Photoroom, WordPress, ProWritingAid, Suno, ComiPo!, Midjourney, RPG Maker VX Ace, Claude, Microsoft Excel and Word, and Paint 3D. If a store form asks whether pictures, music, or text were made with AI, the answer is yes. Steam asks every developer this.
 
 **If the game changes,** the privacy text must change with it: online scores, crash reporting, ads, purchases, or a link that opens a browser. `tests/test_credits.gd` fails if a script starts to use the internet.
 
@@ -85,7 +86,7 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 >
 > Deleting the game deletes its saves and settings. Reports in your Downloads folder stay there until you delete them.
 >
-> Questions: [support address].
+> Questions: Cameron@LotusMonogatari.com
 
 The last sentence of the second paragraph is a promise about what you do with a report. Keep it only if it is true.
 
@@ -108,5 +109,8 @@ The last sentence of the second paragraph is a promise about what you do with a 
 | Midjourney | https://docs.midjourney.com/hc/en-us/articles/27870375276557 |
 | Merlion | https://stb.gov.sg/about-stb/stb-brand-assets |
 | Red cross | https://opiniojuris.org/2026/08/20/from-medkits-to-punk-rock-pop-culture-and-the-non-negotiable-protection-of-the-red-cross-emblem/ and https://www.pcgamer.com/uk/how-the-prison-architect-developers-broke-the-geneva-conventions/ |
+| Photoroom | https://www.photoroom.com/terms-and-conditions and https://help.photoroom.com/en/articles/12523455-free-accounts-and-commercial-use |
+| RPG Maker VX Ace | https://www.rpgmakerweb.com/run-time-package (seen only in a search result) |
+| ComiPo! | https://steamcommunity.com/app/262490/discussions/0/558752451480147081 (users, seen only in a search result) |
 | Apple | https://developer.apple.com/distribute/app-review, https://developer.apple.com/support/upcoming-requirements/requirement-20260131a, and https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-compliance-information |
 | Google Play | https://support.google.com/googleplay/android-developer/answer/10787469 and https://support.google.com/googleplay/android-developer/answer/10144311 |
