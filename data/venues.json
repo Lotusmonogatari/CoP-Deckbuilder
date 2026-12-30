@@ -162,7 +162,7 @@
     "order": 12,
     "icon": "VEN_JP_PRESS",
     "background": "TOKYO_CORRESPONDENTS",
-    "blurb": "Two press corps, one coffee machine, no secrets.",
+    "blurb": "Reporters from Japan and Yezo work in the same building, and they compare what each government has told them.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -176,7 +176,7 @@
     "order": 13,
     "icon": "VEN_JP_CAUCUS",
     "background": "TOKYO_CAUCUS",
-    "blurb": "A long table where both countries sit on the same side.",
+    "blurb": "Members from both countries sit at one long table and try to settle what their governments could not.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -232,7 +232,7 @@
     "order": 17,
     "icon": "VEN_JP_CAUCUS",
     "background": "WASHINGTON_C",
-    "blurb": "A townhouse with two flags, one kettle, and very good pie.",
+    "blurb": "Originally built to coordinate the American occupation and development of Yezo, until closer eyes were warranted after the Soviet Union withdrew.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -260,7 +260,7 @@
     "order": 19,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "LIMA_A",
-    "blurb": "Tall doors, taller speeches, and a gallery that answers back.",
+    "blurb": "Without a live media feed, those in the gallery watch on with scrutinizing eyes. Hearing the decisions inside here is a trade and business advantage.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null
@@ -316,7 +316,7 @@
     "order": 23,
     "icon": "VEN_JP_PARLIAMENT",
     "background": "ROME_A",
-    "blurb": "Curved benches, wooden walls, and opinions that carry.",
+    "blurb": "Curved benches and wooden walls. The members argue loudly, and visitors may watch from the gallery.",
     "open_days": "Any",
     "unlock": null,
     "overheard_every": null

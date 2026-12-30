@@ -183,7 +183,7 @@
     "milestone_id": "VM14",
     "activity_id": "VA12",
     "count": 27,
-    "result_text": "A group of elderly women shopping together stop to listen.",
+    "result_text": "A group of older residents stop with their shopping and listen. One of them asks when the bus will run again on Sundays.",
     "rewards": [
       {
         "target": "BO32",
@@ -930,7 +930,7 @@
     "milestone_id": "VM57",
     "activity_id": "VA01",
     "count": 100,
-    "result_text": "A senior party figure stops at your table and says something kind where the others can hear it.",
+    "result_text": "A senior party figure stops at your table, thanks you for your work, and says so loudly enough for the others.",
     "rewards": [
       {
         "target": "BO01",
@@ -1051,7 +1051,7 @@
     "milestone_id": "VM64",
     "activity_id": "VA09",
     "count": 10,
-    "result_text": "Two shop owners compare notes on your flyer over the counter and agree you at least show up.",
+    "result_text": "Two shop owners read your flyer at the counter. They do not agree with all of it, and they say that you come by more often than the others.",
     "rewards": [
       {
         "target": "BO03",
@@ -1364,7 +1364,7 @@
     "milestone_id": "VM84",
     "activity_id": "VA17",
     "count": 100,
-    "result_text": "A member you have never spoken to quotes your timing back to you in the corridor.",
+    "result_text": "A member you have never spoken to quotes your impeccable and poetic timing while speaking back to you in the corridor.",
     "rewards": [
       {
         "target": "BO08",
@@ -1746,7 +1746,7 @@
     "milestone_id": "VM109",
     "activity_id": "VA39",
     "count": 1,
-    "result_text": "An usher tells you which seat has the best view of the shouting.",
+    "result_text": "An usher shows you a seat from which you can see the modern Colosseum, and asks what the debates are like in Yezo.",
     "rewards": [
       {
         "target": "BO17",

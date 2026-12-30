@@ -1,0 +1,137 @@
+# The first 270 lines were read on 2026-12-30: they are plain already. Two say "health cover".
+TK227: The Assembly has approved health insurance for seasonal inn and hotel staff, and clinics in the resort towns expect more patients.
+TK228: The Assembly has rejected off-season health insurance for inn and hotel staff. Their insurance will still end with each season's contract.
+TK270: =
+TK271: Three trucks of blankets from Iwate reached a snowed-in town in Aomori before the plows did. The mayor thanked the drivers and asked why the plows were late.
+TK272: Every place in the student exchange with Japan was taken in one morning. Organizers are asking for more host families.
+TK273: Patrol crews from Yezo and Japan brought a drifting squid boat safely home. The owner is thanking both, and asks who will tow the next one.
+TK274: Forecasters in Sapporo and Tokyo have agreed to share one storm map. Fishing crews ask which office will issue the warning.
+TK275: A New Year greeting from Tokyo mentioned Yezo by name for the first time in years. Many families here watched it together.
+TK276: The Government of Japan says that it will study accepting nursing licenses from Yezo. Nurses who applied years ago ask how long the study will take.
+TK277: Youth baseball teams from Hachinohe and Morioka tied, shook hands, and agreed to play again next summer. Parents are raising the bus fare.
+TK278: Kushiro and a port in Miyagi have signed a sister-harbor pledge. Fishing crews on both sides hope to land their catch at either one.
+TK279: The cherry blossoms have crossed the strait on schedule. Matsumae expects more visitors from Japan than last year.
+TK280: A duet recorded in Sapporo and Osaka is at the top of both charts. Fans are asking for a concert on each side of the strait.
+TK281: Shops along the strait have started to take the same payment card on both shores. Small shops say that the fee is too high.
+TK282: Pickers from Akita helped a short-handed orchard in Tsugaru to finish the harvest. The grower would like to hire them again next year.
+TK283: The Government of Japan regrets a remark about Yezo that was made at a dinner. Members here are asking for an apology from the person who said it.
+TK284: The leaders of Yezo and Japan took an unscheduled walk in Ōdōri Park. Reporters were kept away, and neither office will say what was discussed.
+TK285: Doctors in Sendai will read scans for island clinics in Yezo that have no specialist. Patients say that they used to wait for weeks.
+TK286: The National Assembly Library and its counterpart in Tokyo will lend each other rare books. Scholars no longer have to travel to read them.
+TK287: Cities on both shores held an earthquake drill at the same minute. Schools in Aomori report that several loudspeakers did not work.
+TK288: Orders from Japan for Hokkaidō uni have doubled before the holidays. The crews are glad of the work, and shoppers here are paying more.
+TK289: Power crews from Japan worked through the night to restore electricity to a district in Iburi. Residents brought them breakfast.
+TK290: A guest at a dinner in Tokyo called Yezo "a charming region". The Ministry of Foreign Affairs has reminded the hosts that it is a country.
+TK291: Three squid boats from Aomori are being held in a port in Iwate over a line on a chart. Their families want to know when the crews can come home.
+TK292: A new school atlas printed in Japan shows the strait without a border. Teachers here have asked the publisher for a corrected page.
+TK293: The Government of Japan has ordered extra inspections of apples from Tsugaru. Growers say that the fruit is losing value while it waits.
+TK294: Ministers from Yezo and Japan left a meeting in Tokyo by separate doors. Neither side would say if they will meet again.
+TK295: A comedy program in Japan has made fun of the way people in Yezo speak. Viewers here have sent the network hundreds of complaints.
+TK296: The line for travel papers at Japan's office in Sapporo goes around the block. People who have waited since dawn ask why only one window is open.
+TK297: A shrine in Aomori and one in Akita both claim the same historic gate. Each has sent its documents to the other, and neither will give way.
+TK298: Fishers off Ōma report patrol ships from Japan close to Yezo's fishing grounds. The Ministry of War says that no line was crossed.
+TK299: Supermarkets in Tokyo were selling butter from southern Japan under a Yezo label. Dairies in Bekkai want the packages taken off the shelves.
+TK300: A speech in Tokyo criticized how Yezo is handling the northern islands. The Ministry of Foreign Affairs says that the islands are not Japan's to discuss.
+TK301: The strait ferry has cut two sailings while both governments decide who pays for the fuel. Commuters say that they were told the night before.
+TK302: An umpire from Japan called a Hakodate player out at home plate, and the replay shows otherwise. The team has asked for a review.
+TK303: A student from Yezo has been sent home from a school in Japan over a missing form. The family says that the school lost it.
+TK304: Banks in Japan paused small transfers to Yezo for a day. Students who live on money from home say that their rent was late.
+TK305: Japan's ice-carving team has withdrawn from the Sapporo Snow Festival and has given no reason. Organizers are looking for another team.
+TK306: An archive in Tokyo has published occupation-era maps with officials' notes in the margins. Historians in Yezo are asking for the rest of the files.
+TK307: A shipment of rail parts from Japan is late, and the Hakodate line is running fewer trains. Commuters want to know until when.
+TK308: The wrong anthem was played for Yezo at a friendly match in Sendai. The players sang the right one, and the organizers have apologized.
+TK309: A company paid for a dinner for members from Yezo and Japan, and nobody told the guests. Two members have offered to return the cost.
+TK316: A crew from the base at Misawa plowed the road to the elementary school before dawn. Parents are asking if it could be done every time it snows.
+TK317: Twenty students from Yezo have been given places at American universities. Their families are now looking for help with the airfare.
+TK318: A fabricator in Chitose has received its first American lithography machine. Engineers say that it will take months to set up.
+TK319: Coast guards from Yezo and the USA have held a rescue drill off Kushiro. Crews say that the radios worked, and that the forms did not match.
+TK320: A shipment of American medicine has reached a children's ward in Obihiro ahead of schedule. Doctors there had only a few days' supply left.
+TK321: A navy band from Misawa played at the Sapporo summer festival and was asked for three encores. A small group protested outside the gate.
+TK322: Night flights over Misawa have gone past midnight for a week. The mayor has asked the commander to stop them before the school exams.
+TK323: The Government of the USA has placed new duties on steel from Muroran. Steelworkers are asking the government of Yezo to respond.
+TK324: A base truck has damaged a noodle shop on the coast road. The owner is asking which country will pay for the wall.
+TK325: Tools for a semiconductor fabricator are stuck in a warehouse in Oregon while two agencies review the export license. The plant in Chitose is waiting.
+TK326: A member of the American legislature called Yezo "a very useful island". Members here say that Yezo is an ally, and expect to be spoken of as one.
+TK327: The dollar has moved sharply twice in one week. Shops in Sapporo are changing their price tags by hand, and importers are waiting to order.
+TK334: A copper ship from Callao has docked in Muroran on the day that it promised. The refinery says that this is the first one all year.
+TK335: Growers in Tokachi and the Andes are trading seed potatoes. Both want to find a variety that survives an early frost.
+TK336: A mining valley in Peru has voted to accept a contract with a refinery in Yezo. The villages will get a clinic, and some families voted no.
+TK337: A youth team from Lima played one from Hachinohe in heavy fog. The two sides disagree about the last goal, and want a rematch.
+TK338: Ocean scientists from Yezo and Peru have agreed on how to count anchovies. They have not agreed on how many can be caught.
+TK339: A Nikkei association in Lima has marked its hundredth year, and a choir from Hakodate flew in to sing. Many in the hall were in tears.
+TK340: A protest has closed the mountain road below a copper mine in Peru. The refinery in Yezo says that it has ore for a few weeks.
+TK341: A notebook that lists payments to agents has gone missing from a mining office in Lima. Copies are reaching reporters in three cities.
+TK342: Inspectors in Yezo held a shipment of Peruvian avocados until the fruit spoiled. The importer is asking the government to pay for it.
+TK343: Peru has closed its anchovy season early. Fish farms in Aomori buy their feed from there, and say that they have enough for two months.
+TK344: A waste pond has burst above a valley in Peru that supplies ore to Yezo. Families downstream have no clean water, and the mine has not said why.
+TK345: Work permits for forty Nikkei refinery workers are held up by one missing stamp. Their employers have paid for rooms that stand empty.
+TK352: Hokkaidō uni is on a menu in Rome under its own name. Fishing cooperatives ask how many other kitchens in Italy would buy it.
+TK353: A choir from Assisi sang at a temple in Aomori during the first snow. The monks have asked them to come back next year.
+TK354: Mayors from Yezo visited an Italian villa that was seized from a crime family and is now a kindergarten. They ask if the same could be done here.
+TK355: Ten engineers from Catania have started a year of work at a plant in Chitose. The city is looking for apartments for their families.
+TK356: A foundry near Rome has recast a cracked church bell for Hakodate. Neighbors who grew up with the old one say that it sounds different.
+TK357: Masks and lacquer from Yezo are on show in a gallery in Rome, and the gallery is open late to handle the crowds. Craftspeople are taking orders.
+TK358: Italy has sent a formal letter about the name of a cheese made in Tokachi. The dairy says that it would cost too much to change every label.
+TK359: A strike at an Italian port has held up a shipment of Yezo's machine parts for six days. The dockworkers say that they will strike again next week.
+TK360: A European ruling bars a travel firm in Sapporo from keeping its Italian customers' addresses. The firm says that it cannot send them their tickets.
+TK361: A designer in Milan has made fun of Yezo's winter coats. Sales of the coats have gone up at home.
+TK362: A partner in Catania has withdrawn from talks on a chip line. The company says that the subsidy was too small and the schedule too short.
+TK363: Bottles marked as Yezo sake are on sale in Naples, and they are not sake. The Artisans Guild wants them taken off the shelves.
+TK370: Buyers in China have doubled their order of Yezo scallops for the spring holiday. Boats in Abashiri are leaving early and coming back full.
+TK371: A zoo in Sapporo has been offered a red panda on loan from China. Children are writing to the city to say yes, and the city is asking about the cost.
+TK372: China has identified the owner of an unmarked boat found off Kushiro and will pay for the torn nets. Fishers ask about the other boats.
+TK373: Exchange students from Harbin have won a neighborhood snow sculpture contest in Sapporo. The neighbors have asked them to teach a class.
+TK374: A shipment of processed rare earths has reached Muroran a week early. The motor factories say that they can run at full speed again.
+TK375: Patrols from Yezo and China used a borrowed telephone line to steer two ships apart in fog. Both crews are asking for the line to stay open.
+TK376: Fishers off Nemuro counted thirty boats without names in a single night. They were gone by sunrise, and the Coast Guard is looking for them.
+TK377: A shipment of crab from Wakkanai has waited nine days for inspection in Dalian. The exporter says that most of it can no longer be sold.
+TK378: A buyer in China has canceled its largest order from a plant in Chitose. Workers there ask if their shifts will be cut.
+TK379: A trade atlas printed in Beijing leaves out two of Yezo's ports. The port managers want to know if it was a mistake.
+TK380: The price of processed metals has risen by a third in one morning. A motor factory in Hakodate has stopped work for the day.
+TK381: A visiting delegation from China left the Capitol early and turned down the tea that was ready. The Ministry of Foreign Affairs says that nothing is wrong.
+TK388: A winter flight has opened between Sapporo and Singapore. Ski towns hope for more guests, and are printing signs in more languages.
+TK389: Gardeners in Furano and Singapore are trading cuttings. Growers here have asked that every plant be checked for insects first.
+TK390: A scanner made in Eniwa is in use at a hospital in Singapore. The company hopes that hospitals at home will buy one, too.
+TK391: Auditors from Singapore reviewed a public contract in Asahikawa and found one small error. The city has corrected it.
+TK392: Hokkaidō scallops are popular at hawker stalls in Singapore this month. Fishing cooperatives say that they cannot send enough.
+TK393: A rescue fund set up by the finance ministries of Yezo and Singapore has kept a small lender in Kitami open. Its customers lined up to thank the staff.
+TK394: Forty containers are waiting in Tomakomai for an insurer's signature in Singapore, where it is a public holiday. The drivers are not paid to wait.
+TK395: Records of Yezo travelers were found on an open server in Singapore. The server is now closed, and the travelers ask who saw their names.
+TK396: Inspectors in Singapore have sent back a crate of snow crab for being two degrees too warm. The exporter has to pay for the freight both ways.
+TK397: Singapore has withdrawn a banking license from a lender in Sapporo. The lender says that it was given one paragraph and no reason.
+TK398: A visiting official from Singapore said that Yezo's ministries are slow to answer. Business owners here say that they agree.
+TK399: A technology firm in Singapore has canceled a data center planned for Tomakomai. The city had already paid for the road.
+TK266: The Strategic Disentanglement Act is law. Workshops in Muroran are hiring, and ferry crews in Hakodate ask if Japan will cut sailings in return.
+TK267: The Strategic Disentanglement Act falls short. Hospitals say that they still have one supplier for some machines, and the Assembly wants ministers to raise it in Tokyo.
+TK268: The Strategic Conformity Act is law. A nurse from Hirosaki can now work in Morioka, and hospitals in Aomori worry that others will follow.
+TK269: The Strategic Conformity Act falls short. Exporters will keep testing their goods twice, and opponents say that Yezo still writes its own rules.
+TK310: The Base Drawdown and Supplier Choice Act passes. Neighbors in Misawa expect quieter nights, and shops outside the gate ask who their customers will be.
+TK311: The Base Drawdown and Supplier Choice Act falls short. In Misawa, base workers are relieved, and residents say that they will bring it back.
+TK312: Yezo will keep the bases as they are and look for a second supplier of arms and software. Residents near the runway in Misawa say that nothing changes for them.
+TK313: The Yezo–USA Common Standards Act passes. Exporters will test their goods once, and consumer groups ask who will watch for changes made in the USA.
+TK314: The Yezo–USA Common Standards Act falls short. Exporters say that they will keep paying for a second inspection of the same crate.
+TK315: Exporters may use American standards for goods that leave Yezo. Goods sold at home keep Yezo's own, and some makers say that they will have to run two lines.
+TK328: The Refinery Supply Diversification Act passes. Muroran will recycle old copper, and the refineries ask where they will buy ore until the plant opens.
+TK329: The Refinery Supply Diversification Act falls short. Refineries keep buying their ore from Peru, and growers say that imported fruit still gets the fast track.
+TK330: Muroran will build its recycling plant, and refineries will keep a reserve of ore. Food from Peru keeps its fast track, to the anger of some growers.
+TK331: The Yezo–Peru Pacific Partnership Act passes. Refineries and Nikkei families welcome it, and growers ask what they can charge when the imports arrive.
+TK332: The Yezo–Peru Pacific Partnership Act falls short. Nikkei families say that relatives will keep waiting for work permits.
+TK333: Yezo and Peru will write rules for mines and fishing together. Growers kept their harvest months protected, and importers say that shoppers will pay for it.
+TK346: The European Rules Independence Act passes. A jam maker in Yoichi can use a simpler label, and shoppers with allergies ask what will be left off it.
+TK347: The European Rules Independence Act falls short. Small food makers say that they will go on paying for labels that only Europe asks for.
+TK348: New foreign rules will need a vote of the Assembly. The European rules in use now stay until each one is reviewed, and exporters ask how long that will take.
+TK349: The Yezo–Italy European Standards Act passes. Shoppers and exporters welcome it, and small workshops ask when the fund will start to pay.
+TK350: The Yezo–Italy European Standards Act falls short. Workshops are relieved, and exporters say that they lose buyers in Europe.
+TK351: Yezo adopts Europe's rules on food and work, and small workshops are exempt from the rest. Larger firms ask why they are not.
+TK364: The China Exposure Reduction Act passes. Muroran is hiring engineers, and hardware shops are ordering early in case prices go up.
+TK365: The China Exposure Reduction Act falls short. Ports keep the cranes that they have, and defense planners say that the risk remains.
+TK366: Yezo will buy its rare earths and port cranes from more than one country. A committee may change the targets once a year, and factories ask for notice.
+TK367: The Yezo–China Integrated Trade Act passes. Shops in Otaru may take yuan, and a few owners say that they would like to be asked first.
+TK368: The Yezo–China Integrated Trade Act falls short. Importers will keep filling in two customs forms for each container.
+TK369: Yezo and China will share a customs form. Registered exporters may be paid in yuan, and the ports keep their own controls.
+TK382: The Domestic Digital Services Act passes. Rikubetsu wants one of the new data centers, and banks ask who pays to move their records.
+TK383: The Domestic Digital Services Act falls short. The government's records stay on servers abroad, and cold towns lose the jobs they had hoped for.
+TK384: Government data will be moved to Yezo. Banks may keep their records abroad, and customers ask how they can find out where theirs are.
+TK385: The Yezo–Singapore Common Rules Act passes. Honest bidders welcome the new bureau, and small lenders ask if they can afford its rules.
+TK386: The Yezo–Singapore Common Rules Act falls short. Unions are relieved, and technology firms say that they will look elsewhere.
+TK387: Yezo adopts new rules for public contracts and an independent bureau to enforce them. Rules for banking and data were taken out, and lenders are glad.

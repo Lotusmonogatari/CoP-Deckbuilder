@@ -1,0 +1,145 @@
+TK571: A town in Hokkaidō has eleven council seats, all filled by men. Three women say that they asked to run, and that the party branch did not call back.
+TK572: Can a party find more women to run without a law telling it to look? Several of you say that you are ready, and that you are waiting for a call.
+TK573: A candidate who feared being passed over has kept a place on the list. The neighbor who writes the speeches says that the law would have let them both run.
+TK574: A crate of apples crossed the strait and then sat for two days because one stamp was missing. The grower lost the sale and is still paying for the ferry.
+TK575: The strait bill would set up a standing commission with Japan on ships, fish, and customs. Ferry crews want one that can decide things, and critics expect only meetings.
+TK576: The Tsugaru Strait commission has its first complaint from each shore, and both are about the same torn net. The Aomori skipper wants {player} to speak for the crew.
+TK577: A standing commission now looks after the strait. So far it has settled where ferries dock and has put off the fishing dispute. Is that a good start?
+TK578: The strait commission has settled a quarrel between a trawler from Yezo and one from Japan. Each has to pay for half of the damage, and both owners say that it is unfair.
+TK579: Yezo and Japan will meet once a year about the strait. The first meeting has forty items and one morning, and fishers worry that theirs is near the end.
+TK580: The strait meeting comes once a year, and there is no office in between. A customs dispute that began the week after will have to wait eleven months.
+TK581: A ferry worker called, folks. The yearly meeting solved the customs problem in ten minutes. The worker says that travelers had been missing trains for ten months.
+TK582: A boat from Yezo and one from Japan nearly collided over the same shoal of squid. Without a commission, the crews have been told to settle it between themselves.
+TK583: Shipping in the strait still runs on agreements between captains. One of them says that it works until there is an accident.
+TK584: "Our waters are still ours to run," say those who fought the strait commission. Ferry operators reply that they still have no office to call.
+TK585: A judge was named to the Supreme Court on a Friday. By Saturday reporters had found that three ministers were at school with the nominee.
+TK586: If a commission picks the judges, who picks the commission? We put the question to three professors, and they gave three different answers.
+TK587: The new commission has interviewed its first candidates for the Supreme Court. The meetings were closed. Should you be able to watch?
+TK588: The appointments commission has turned down a judge whom two ministers had already congratulated in public. The ministers want to be told why.
+TK589: The people on the judges' commission have never stood for election. Is that the point of it, or the trouble with it? Our readers are evenly split.
+TK590: The first public hearing for a Supreme Court nominee ran six hours. Many viewers say that they learned how a judge thinks, and some lawyers call it a show.
+TK591: The Cabinet still fills each seat on the Supreme Court, and now the nominee has to answer questions in public. Two judges have declined to be considered.
+TK592: We carried the judge's hearing live, folks. Callers wanted harder questions about old rulings, and fewer about where the nominee went to school.
+TK593: The Cabinet has named a judge in the usual way, with one line and no hearing. Lawyers' groups say that voters deserve to know the reason.
+TK594: The Cabinet still picks the judges, so voters can still hold it responsible. When did you last vote because of a judge? Most of you say never.
+TK595: Two lawyers on opposite sides of a case both say that the judge is a friend of the minister. One of them has asked for a different judge.
+TK596: A shrine beam has rested on a car jack since the last typhoon. The town wants to hold its festival there, and the fire department says that it is not safe.
+TK597: Should taxes pay for a temple roof if the taxpayer never prays? Hikers and shop owners who replied say yes, for the visitors. Others say that the temple should pay.
+TK598: A listener called from a village shrine, folks. The new roof is on, the grant paid for it, and the neighbors are planning their first wedding there in years.
+TK599: Restoration grants have gone to three famous temples and to one small one that applied on its own. Other small temples say that they were never told about the form.
+TK600: A festival town has its old gate back, and the hotels are full. The mayor of a town with no old gate says that its taxes helped to pay for it.
+TK601: The amended Temple and Shrine Heritage Act is law. Grants will pay for safety repairs only. Carpenters say that the old carvings will be lost.
+TK602: Safety inspectors have started to visit old temple halls. One priest was told to close the main hall until the floor is replaced, just before a memorial service.
+TK603: Would you visit a temple with a steel post beside the altar? The grant pays for the post and not for the paint. Most of you would still go.
+TK604: The tax relief was taken out of the heritage law, folks. A small shrine has safe new steps, and the keeper says that the tax bill came the same week.
+TK605: A temple outside Mutsu has closed its main hall because the roof may fall. Families have been holding memorial services in the parking lot.
+TK606: A festival has moved from the shrine to a school field because the gate is not safe. Older residents say that it is not the same, and want the grants back.
+TK607: Opponents of the heritage grants said that believers should repair their own roofs. A village shrine has started to collect, and has enough for a tarp.
+TK608: There is a hole in the road by the post office, folks, and nobody has the budget for it. Our caller has marked it with a flowerpot so that people drive around.
+TK609: Under the grants bill, each member would have money for the home district. Rivals say that it would arrive just before an election and buy votes.
+TK610: A district has used its new grant to repair a station clock that had been stopped for years. Residents say thank you, and that they would have fixed the stairs first.
+TK611: A new park bench has the local member's name on it in large letters. It was paid for with your taxes. Is that all right with you?
+TK612: Two districts got the same grant. One has repaired a bridge. The other has a statue of a salmon, and residents there want to know who approved it.
+TK613: The independent panel has chosen its first projects, and members of the Assembly learned of them from the news. Several say that they should have been consulted.
+TK614: The grants panel has paid for a ramp in a district whose member opposed the bill. The member came to the opening, and wheelchair users there reminded everyone of the vote.
+TK615: A town near Misawa waited a season for the grants panel and was turned down. The mayor asked {player} if a member could have decided it faster.
+TK616: The footbridge in Shichinohe is still closed on one side, and there is no grant to repair it. Parents have asked {player} to walk it with them on a school morning.
+TK617: Critics of the grants bill say that it would have been used to buy votes. A village with a broken playground says that it only needs a new chain for the swing.
+TK618: A small town has repaired its harbor steps with donations. Residents say that they are proud of it, and that they should not have had to do it.
+TK619: The best computer student in one Aomori town has taken a job in Osaka. The family asked {player} what it would take for a company to open here.
+TK620: Data centers like the cold, and the digital bill would pay them to come. People near one proposed site worry that their own power would be cut first.
+TK621: A data center has opened in a town where the snow stays until April. It employs twelve people, and the town had been told to expect more.
+TK622: The data center is hiring, folks. A caller's old classmate has moved back from Tokyo for a job there, and is looking for an apartment.
+TK623: One data center uses more power than the whole town beside it. Residents' bills have gone up, and they want the company to pay the difference.
+TK624: A tech firm of three people has won a grant for small tech firms. It says that the report it has to write will take one of them a month.
+TK625: With no tax break on offer, a large data center has decided against Yezo. The town had counted on it, and the farmer who owns the field is relieved.
+TK626: Small tech firms have their grants, and the new jobs are coming one at a time. A firm in Obihiro has hired its first employee, a graduate who had planned to leave.
+TK627: A student in Asahikawa built a program that finds jobs for graduates in Yezo. Most of the results are in Tokyo, and the student is moving there.
+TK628: No tax breaks for large tech firms, and no large tech firms. Was that a fair trade? Many of the replies come from Tokyo, from people who grew up in Kitami.
+TK629: There will be no national digital agency. The work stays with four offices whose systems cannot read each other's files, and staff say that they still use paper.
+TK630: A gang has been calling retirees and pretending to be the bank. Police say that they knew about it for weeks, and could not act until someone lost money.
+TK631: If planning a crime becomes a crime, when does talk turn into a plan? Protest groups want an answer before the vote.
+TK632: Police have used the conspiracy law for the first time, against a gang that stole copper wire. Lawyers for the gang say that nothing had been stolen yet that day.
+TK633: Police stopped a phone fraud ring before it had made a single call. The retirees on its list have been told, and many want to know who sold their numbers.
+TK634: Police called a hotel to ask who had booked a meeting room. It was a union that was planning a march, and the union wants an apology.
+TK635: The amended Organized Crime Conspiracy Act is law. Every wiretap needs a judge's order, and so does every renewal. Police want more judges on duty at night.
+TK636: Judges are reviewing wiretap orders one by one under the amended Act. Clerks say that the work has doubled, and that no staff were added.
+TK637: A judge in Aomori sent back a wiretap request because the date was wrong. Police complained to {player}, and a lawyer said that this is what the judge is for.
+TK638: Wiretaps now need a judge's order each time. Officers say that a gang got away while they waited, and the judge says that the request named the wrong people.
+TK639: Thieves have taken the cable from a listener's construction site for the third time, folks. Police say that they need more evidence, and the crew cannot work.
+TK640: Phone fraud rings are calling retirees again, and police advise them to hang up. A retiree who lost a pension payment says that the advice came late.
+TK641: Your calls stay private, and so do the calls of the gangs. Is it worth it? Most of you say yes. People who have been robbed say no.
+TK642: A couple moved from Sapporo to a smaller town for work. The town office told them that their partnership is not valid there, and they are thinking about moving back.
+TK643: The registry bill has filled the public gallery twice. Couples spoke of hospitals that would not let them in, and opponents spoke of what they were taught as children.
+TK644: Couples in towns across Yezo have collected certificates under the Partnership Registration Act. Two retired teachers in Rumoi were first in line, after forty years together.
+TK645: An Aomori town registered its first couple this week. A few residents protested outside, and the couple has thanked {player} and the clerk.
+TK646: One family, two views of the new registry, and dinner on Sunday. How do you handle it? Many of you say that you talk about it, and some say that you stay home.
+TK647: Two towns on one river have chosen differently on partnership registration. A couple on the wrong side says that the hospital they use is on the other.
+TK648: Two town clerks have made a list of which towns register partners and which do not. Couples are using it to decide where to rent.
+TK649: One council voted no on the registry, folks, and the next town voted yes. A caller who has lived in the first town for twenty years is packing.
+TK650: A couple in Wakkanai has kept the registration form that they cannot file. They say that they will bring it to the next election meeting.
+TK651: A Sapporo couple has called off a move to a cheaper house outside the city. Their partnership would not have been recognized there.
+TK652: Opponents of the registry say that the family has been protected. Parents in same-sex couples ask who is protecting theirs. What do you think?
+TK653: After the quake, who told you what to do? Most of you say a neighbor. Very few of you say the government.
+TK654: The emergency bill would let the Prime Minister rule by decree for thirty days. Viewers want to know who decides what happens on day thirty-one.
+TK655: A heavy snow closed four roads, and the Prime Minister's office met to consider the new powers. It decided not to use them, and critics are alarmed that it was discussed.
+TK656: In a drill under the new powers, the government moved relief crews in two hours. The crews want to keep that speed, and law professors want a limit on it.
+TK657: Reporters asked if the thirty days of emergency could be declared twice in a row. The Prime Minister's office would not say no.
+TK658: The Assembly has practiced gathering for an emergency vote. It took five hours, and relief crews say that people trapped after a quake cannot wait that long.
+TK659: The Assembly now has to vote before the emergency powers can be used. Members from the islands say that they need a way to vote when the boats are not running.
+TK660: Members from the far end of Aomori have asked how they would reach an emergency vote if the rails are down. {player} was asked to raise it with the Speaker.
+TK661: Who gives the orders in a disaster? We asked eleven mayors, and most of them named a different office. They want it settled before the next quake.
+TK662: Fire crews from four towns have agreed to use one radio channel. Three ministries have to approve it, and none of them has answered.
+TK663: The emergency powers bill is dead, folks. Our caller lives in Iburi, still sleeps with shoes beside the bed, and does not know if that is good news.
+TK664: A US ship and a Yezo ship met in thick fog, and it took them twenty minutes to find a shared radio channel. Officers say that the security agreement would fix that.
+TK665: The security agreement promises no new permanent bases. Residents near a base that is already there want to know what counts as permanent.
+TK666: Officers from Yezo and the USA have finished their first yearly consultation. The joint statement was two pages long, and reporters were not allowed to ask questions.
+TK667: A joint exercise filled every restaurant in one port for a week. Protesters came, too, and residents complained about the helicopters.
+TK668: If an ally goes to war, does a yearly meeting make it our war? Veterans who replied say that it could. The ministry says that it does not.
+TK669: Yezo will watch the joint exercises and will not take part in them. The amended Security Consultation Agreement is law. Is watching enough to learn from?
+TK670: Yezo's observers have returned from an exercise at sea. They say that they learned a great deal, and that they could not have done it themselves.
+TK671: Defense planners wanted to take part in the joint exercises, and may only observe. They say that crews who never train together will not be ready.
+TK672: A fishing village near the exercise area is glad that Yezo will only watch. It has told {player} that the noise still scares the fish.
+TK673: The security agreement fell, and the two defense offices still have no set way to reach each other in a crisis. Officers on both sides want one.
+TK674: Opponents of the security agreement say that Yezo will stay out of other countries' wars. A harbor master says that the same warships pass each week.
+TK675: There is no security agreement, folks, and two navies nearly ran into each other in the fog. A caller in a small boat was between them.
+TK676: A pump workshop in Muroran has a buyer in Germany, and the tariff takes all of its profit. The buyer will wait for the vote, and not much longer.
+TK677: Cheaper cheese from Europe, or the dairy down the road? Shoppers say that they want both. Dairy farmers say that they cannot have both.
+TK678: The first cheap European cheese has reached Sapporo, and it sold out in a day. A dairy in Tokachi says that its orders fell the same week.
+TK679: A Yezo pump maker is selling in Europe at the new lower tariff and has hired four people. Two roads away, a dairy has sold its cows.
+TK680: Cheap cheese for every table, folks. One caller buys the French kind, and says that the owner of the local dairy no longer says hello.
+TK681: Tariffs with Europe will come down in small steps under the amended Economic Partnership Agreement. Importers say that the steps are too small to matter this year.
+TK682: The first small cut in European tariffs took 4円 off a bottle of wine. Shoppers say that they did not notice, and dairies say that they are watching the next one.
+TK683: European butter will get cheaper over many years. A young dairy owner says that this is time to plan. A neighbor who is eighty plans to sell.
+TK684: Exporters had wanted the tariffs with Europe gone at once. One says that a rival abroad will have taken the customers before the last step.
+TK685: A lathe from Milan has been stuck in customs since before the vote. The workshop that ordered it cannot pay the duty, and cannot do the work without it.
+TK686: Local butter has kept its place on the supermarket shelf, and its price has gone up again. Dairy farmers are grateful, and shoppers are less so.
+TK687: A machine shop in Hachinohe has lost its European buyer to a rival that pays no duty. The owner asked {player} what the Assembly plans to do for workshops.
+TK688: A hill above one harbor has been sold three times. The town did not know until a tax notice came back, and it wants to be told the next time.
+TK689: Is every buyer from abroad a risk? An Australian who hopes to open a ski lodge says that the screening bill would scare away honest people.
+TK690: A review has stopped the sale of a hill above a naval harbor. The buyer says that it was for a house, and the owner has lost the money.
+TK691: The land review has approved most buyers so far. One bakery waited four months for its answer and nearly closed.
+TK692: The review found that one buyer of a mountain spring was really three companies, folks. The sale is off, and the village has kept its water.
+TK693: The amended Strategic Land and Port Screening Act is law. No sale is blocked, and every foreign buyer is listed. Residents asked {player} if they may read the list.
+TK694: The register of foreign landowners is open to the public. Most of the entries are vacation homes, and coastal towns want to know more about the others.
+TK695: The new register shows who owns the land beside a port, and it cannot stop a sale. One harbor town has read the name of its new neighbor and is worried.
+TK696: A foreign buyer has bought land near a reservoir, and the sale is in the register. The village says that it would rather have been asked than informed.
+TK697: A lot by the harbor has been sold again, folks. The people in town have not met the owner, and our caller would like to know what will be built there.
+TK698: Who owns the land by your harbor? Many of you tried to find out, and the land office told most of you that it does not keep track.
+TK699: A retired couple has sold a lot near a port to an overseas buyer at a fair price. They are happy. The port manager says that no one checked who the buyer is.
+TK700: A lacquer workshop in Hirosaki has a customer in Taipei who was refused a visa twice. The workshop told {player} that it is losing orders like this every month.
+TK701: Residents of one ski town say that they cannot get a seat on their own bus. The visa bill would bring more visitors, and the bus company has no more buses.
+TK702: Visitors from Korea, Taiwan, and Southeast Asia are filling the inns. Owners are hiring, and their staff say that they have not had a day off in weeks.
+TK703: One resort town has more visitors than beds and has opened the school gymnasium for the night. Parents want to know how often this will happen.
+TK704: Members who warned of crowds have gone home to their districts and found the roads full. Innkeepers there have thanked them for losing the vote.
+TK705: Groups may come in without a visa, folks, and a traveler alone may not. That is the amended tourism law. Our caller's cousin was turned back at the airport.
+TK706: Tour groups are arriving without visas, forty people at a time. Airport staff say that some of the groups had met for the first time in the line.
+TK707: No visa needed, as long as you come in a group. Is that fair? Two friends in Seoul have written to say that they canceled their trip.
+TK708: Group tours go to the big hotels and the main street. The owner of a small inn two streets back says that the law has not brought a single guest.
+TK709: A hotel in Noboribetsu has had fewer guests from abroad since the visa bill failed. The owner has cut two jobs. Have you noticed a change?
+TK710: You can still get a table by the window, folks, says a caller from a ski town. The next caller owned the restaurant, and said that this is the problem.
+TK711: A souvenir shop near the airport has marked down everything it had printed in Korean. The owner had ordered it before the visa bill failed.
+TK712: A crab boat off Shikotan was warned away by a Russian patrol, folks, in waters that are ours. The skipper came home without a catch, and wants to know who will pay.
+TK713: The joint zones bill says that Yezo keeps the southern islands and shares the water around them. Islanders say that sharing is how a claim is lost.
+TK714: The first joint tour off the southern Chishima islands has returned. The Russian guide told the visitors that the islands are Russia's, and islanders are furious.
+TK715: Yezo's boats have had a calm season in the joint zone, and the skippers are content. Families on Kunashiri say that Russian boats now come closer to shore.
