@@ -24,7 +24,7 @@ static func _slider_row(key: String, label: String) -> Dictionary:
 
 
 ## The groups and the pressure box. `actions` carries:
-##   redraw, open_cosmetics, open_how_to_play, open_characters, open_statistics, load_main, load_second, backup_undo, new_game
+##   redraw, open_cosmetics, open_how_to_play, open_characters, open_statistics, open_credits, load_main, load_second, backup_undo, new_game
 ##   (Callables), and pressure (a dictionary: title, now, blurb, button).
 static func build(actions: Dictionary) -> Dictionary:
 	var redraw: Callable = actions["redraw"]
@@ -83,6 +83,7 @@ static func build(actions: Dictionary) -> Dictionary:
 		_row("HowToPlayButton", Text.say("office.how_to_play"), Text.say("admin.chip_open"), actions["open_how_to_play"]),
 		_row("CharactersButton", Text.say("office.characters"), Text.say("admin.chip_open"), actions["open_characters"]),
 		_row("StatisticsButton", Text.say("admin.label_statistics"), Text.say("admin.chip_open"), actions["open_statistics"]),
+		_row("CreditsButton", Text.say("credits.title"), Text.say("admin.chip_open"), actions["open_credits"]),
 	]
 	# Reporting a problem is a gesture, not a button: its row says how, from the Reporter's own lines.
 	var hints := Reporter.hint_lines()

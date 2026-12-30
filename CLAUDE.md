@@ -61,6 +61,7 @@ You are the sole programmer on a solo-developer mobile game. The designer (Camer
 | `design/CONTENT_GUIDE.md`, `design/EDITING_TEXT.md` | Writing content and reworded text |
 | `design/NEW_CHAT_STARTUP.md` | State of the project and working rules for a new session |
 | `design/CHANGELOG.md` | Summary of Sept–Oct 2026, then every dated change |
+| `design/LEGAL_AND_CREDITS.md` | **Credits, licenses, and store requirements**: update it when a font, sound, picture, or tool from someone else comes in |
 | `design/CLEANUP_CANDIDATES.md` | Things that look removable (never delete without Cameron's say-so) |
 | `design/STAFF_ASSIGNMENTS_RUBRIC.md` | The test rubric for the staff mechanic |
 
@@ -356,3 +357,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The impact pass: cards strike, the bar follows, three stamps, a tap skips, and the setting Battle moves (Full, Short, Off) (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Second mock-up of the beginner section: a five-step lesson with universal rules only, hidden Office buttons (proposal only) (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The beginner start: a switch on New Game, a three-page story, a five-step lesson in the first arena, and Office buttons that arrive one at a time (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Credits and Legal under Administration, and the catalog of licenses and store requirements in `design/LEGAL_AND_CREDITS.md` (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)

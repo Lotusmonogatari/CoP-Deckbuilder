@@ -5500,3 +5500,15 @@ opponent's turn. No seat counts; the story page about 51 votes is gone; Office b
 
 An older save, and a run with the switch off, are exactly as before. New rows, all drafts: 46 Text, 7 Balance, 1 Rules (`first_gauntlet`). New
 saved field: `beginner`. Tests: `tests/test_beginner.gd`, `tests/interaction/beginner_test.gd`. Mechanics: `design/GAME_SYSTEMS.md`.
+
+## Credits and Legal (2026-12-30, Cameron)
+
+| Part | What |
+|---|---|
+| Button | Administration → Help → Credits and Legal |
+| The page | Credit to Lotus Monogatari, how the game was made (Cameron's wording, one doubled verb removed), a fiction notice, privacy, fonts, Godot Engine |
+| Open-source software | The components of the engine and their licenses, read from the engine itself |
+| The catalog | `design/LEGAL_AND_CREDITS.md`: what is owed, what is done, what is open before a store release, a draft privacy page, and sources |
+| Rulings | Public name: Lotus Monogatari. Suno: a paid plan on both dates. Merlion: Cameron draws a new icon |
+
+New rows: 40 Text. No new saved field. Tests: `tests/test_credits.gd`, `tests/interaction/credits_test.gd`.

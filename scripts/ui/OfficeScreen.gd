@@ -88,6 +88,8 @@ var _characters_panel: Overlay
 var _character_detail_panel: Overlay
 var _characters: CharacterCodexPanel
 var _statistics_panel: Overlay
+var _credits_panel: Overlay
+var _credits: CreditsPanel
 var _statistics: StatsPanel
 
 ## The How to Play guide (HowToPlayPanel.gd), opened from the row of buttons.
@@ -3582,6 +3584,14 @@ func _build_cosmetics() -> void:
 	_statistics_panel.name = "StatisticsPanel"
 	add_child(_statistics_panel)
 	_statistics = StatsPanel.new(_statistics_panel)
+	# Credits and Legal (2026-12-30): the page, and the list of the engine's components that opens from it (Administration).
+	_credits_panel = Overlay.new()
+	_credits_panel.name = "CreditsPanel"
+	add_child(_credits_panel)
+	var parts_panel := Overlay.new()
+	parts_panel.name = "CreditsPartsPanel"
+	add_child(parts_panel)
+	_credits = CreditsPanel.new(_credits_panel, parts_panel)
 
 
 ## Two intermediary menus (2026-10-06, Cameron) so the Office's button row
@@ -3687,6 +3697,7 @@ func _show_administration_menu() -> void:
 		"open_characters": _open_over.bind(_characters.open, _characters_panel),
 		"open_music_tracks": _open_over.bind(_music_tracks.open, _music_panel),
 		"open_statistics": _open_over.bind(_statistics.open, _statistics_panel),
+		"open_credits": _open_over.bind(_credits.open, _credits_panel),
 		"load_main": _confirm_backup_action.bind("main"),
 		"load_second": _confirm_backup_action.bind("second"),
 		"backup_undo": _confirm_backup_action.bind("undo"),

@@ -139,3 +139,13 @@ Beijing changes with the season. The plain names show winter; `_SPRING`, `_SUMME
 | CITY_<CITY>_HOME.png | Sapporo behind Step out, in each city's look (Beijing has four, one a season) | 1080 x 2337 |
 | CITY_<CITY>_DISTRICT.png | The same for the District office | 1080 x 2337 |
 | CP10.png to CP15.png, in `assets/icons/` | Icons for the six looks | 512 x 512 |
+
+## Added 2026-12-30: pictures with the Merlion
+
+The Merlion is a protected symbol of the Singapore Tourism Board (`design/LEGAL_AND_CREDITS.md`, section 2). Cameron draws a new icon. Until the new files arrive, the old ones stay in the game.
+
+| File | What it is | What it needs |
+|---|---|---|
+| `assets/icons/BR06.png` | Singapore's country icon | A new drawing, for example an orchid or a lion |
+| `assets/backgrounds/SINGAPORE_A.png` | The lake and the domed hall | The same painting without the two statues |
+| `assets/backgrounds/SINGAPORE_C.png` | The Singapore–Yezo Forum building | The same painting without the statue on the right |
