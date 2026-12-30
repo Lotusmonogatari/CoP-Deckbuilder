@@ -1,0 +1,90 @@
+extends Node
+# Throwaway: pictures for the beginner-section mock-up.
+var root: Window
+var out := OS.get_environment("OUT")
+var look: Dictionary
+func w(s: float) -> void: await get_tree().create_timer(s).timeout
+func _ready() -> void: call_deferred("_go")
+func shot(n: String) -> void:
+	await w(0.35); await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(out + "/" + n + ".png")
+func card(words: Array, buttons: Array, at: Rect2, tag := "") -> Control:
+	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", LevelBriefingStyles.card_box(look)); p.theme = OfficeFrameStyles.card_theme(look)
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 18); p.add_child(v)
+	if tag != "":
+		var t := PopupCardStyles.tag(look, tag, PopupCardStyles.GOOD); t.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN; v.add_child(t)
+	for i in words.size():
+		var l := UiKit.line(words[i], "HeaderLabel" if i == 0 else ""); l.custom_minimum_size.x = 0; l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; v.add_child(l)
+	if not buttons.is_empty():
+		var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 18); v.add_child(h)
+		for i in buttons.size():
+			var bt := Button.new(); bt.text = buttons[i]; bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL; bt.custom_minimum_size.y = 110
+			ConversationStyles.dress_button(bt, look, i == buttons.size() - 1 and not str(buttons[i]).begins_with("Skip")); h.add_child(bt)
+	p.position = at.position; p.size = Vector2(at.size.x, 0); return p
+func place_low(p: Control, bottom: float) -> void:
+	await get_tree().process_frame; await get_tree().process_frame
+	p.reset_size(); p.size.x = 1000; p.position = Vector2(40, bottom - p.get_combined_minimum_size().y)
+func page(n: String, bg: String, words: Array, i: int, person := "") -> void:
+	var c := Control.new(); c.size = Vector2(1080, 2340); root.add_child(c)
+	var black := ColorRect.new(); black.color = Color("#0d0b0c"); black.size = c.size; c.add_child(black)
+	var t := TextureRect.new(); t.texture = load("res://assets/backgrounds/%s.png" % bg); t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; t.size = c.size; c.add_child(t)
+	if person != "":
+		var f := TextureRect.new(); f.texture = load(person); f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		f.position = Vector2(140, 330); f.size = Vector2(800, 1500); c.add_child(f)
+	var p := card(words, ["Skip the story", "Continue"], Rect2(40, 0, 1000, 0), "%d of 3" % i); c.add_child(p)
+	await place_low(p, 2260)
+	await shot(n); c.queue_free()
+func light(r: Rect2, words: Array, i: int, below: bool, action := "") -> CanvasLayer:
+	var l := CanvasLayer.new(); l.layer = 95; root.add_child(l)
+	var m := 14.0; r = r.grow(m)
+	for q: Rect2 in [Rect2(0, 0, 1080, r.position.y), Rect2(0, r.end.y, 1080, 2340 - r.end.y), Rect2(0, r.position.y, r.position.x, r.size.y), Rect2(r.end.x, r.position.y, 1080 - r.end.x, r.size.y)]:
+		var d := ColorRect.new(); d.color = Color(0.03, 0.02, 0.04, 0.74); d.position = q.position; d.size = q.size; l.add_child(d)
+	var edge := Panel.new(); var b := StyleBoxFlat.new(); b.draw_center = false; b.border_color = Color("#F2D06B"); b.set_border_width_all(8); b.set_corner_radius_all(10)
+	edge.add_theme_stylebox_override("panel", b); edge.position = r.position; edge.size = r.size; l.add_child(edge)
+	var p := card(words, ["Skip the lesson"] + ([action] if action != "" else []), Rect2(40, 0, 1000, 0), "Lesson %d of 5" % i); l.add_child(p)
+	await get_tree().process_frame; await get_tree().process_frame
+	p.reset_size(); p.size.x = 1000
+	var h := p.get_combined_minimum_size().y
+	p.position = Vector2(40, r.end.y + 40 if below else r.position.y - 40 - h)
+	return l
+func rect(b: Node, n: String) -> Rect2: return (b.get_node(n) as Control).get_global_rect()
+
+func example(p: Control, me: int, them: int, who: String) -> void:
+	var bar: SupportBar = root.find_child("SupportBar", true, false).duplicate(); bar.custom_minimum_size = Vector2(900, 350); bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var v: Node = p.get_child(0); v.add_child(bar); v.move_child(bar, v.get_child_count() - 2)
+	var m := BarModel.create(BarModel.Model.SHARED_POOL, 100, 49, me, them); bar.show_bar(m, true, who, true, true); bar.player_colour = (root.find_child("SupportBar", true, false) as SupportBar).player_colour
+func _go() -> void:
+	root = get_tree().root; get_tree().current_scene = null; get_parent().remove_child(self); root.add_child(self)
+	seed(7)
+	GameState.start_new_run("PC01"); GameState.awaiting_new_game = false; Layout.energy_warning_enabled = false; Layout.impact_setting = "off"
+	look = OfficeFrameStyles.look()
+	var me: Dictionary = DataDB.player
+	await page("s1", "TITLE", ["Yezo, October 2018", "The general election of September 2018 seated 101 members in the National Assembly. You are one of them, and this is your first week."], 1)
+	await page("s2", "DISTRICT_OFFICE_PC01", ["%s, %s" % [me["name_en"], me["party"]], str(me["blurb"])], 2, "res://assets/characters/protagonists/PC01_neutral.png")
+	await page("s4", "ST20", ["You win votes by arguing", "You will argue in the party caucus, in committee, in front of the press, and on the floor. Your district, your party, and the organizations of Yezo follow what you say."], 3)
+	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+	var b: Node = load("res://scenes/battle/BattleScreen.tscn").instantiate(); root.add_child(b)
+	await w(0.8); b._banner.skip(); b._banner.skip(); await w(0.3)
+	var gain := ""; var hit := ""
+	for c: Dictionary in DataDB.cards:
+		var p: Dictionary = b.engine.preview(c)
+		if int(p["cost"]) > 2 or p.get("needs_discard", false) or int(p["gaffe"]) != 0: continue
+		var words := str(c.get("effect_text", ""))
+		if int(p["opp_minus"]) == 0 and int(p["self_plus"]) >= 3 and words.length() < 12: gain = str(c["card_id"]); print("GAIN ", c["card_id"], " ", c["name_en"], " ", words)
+		if int(p["self_plus"]) == 0 and int(p["opp_minus"]) >= 3 and words.length() < 18: hit = str(c["card_id"]); print("HIT ", c["card_id"], " ", c["name_en"], " ", words)
+	if gain == "": gain = OS.get_environment("GAIN")
+	b.engine.state.hand.assign([gain, "C44", hit, "C49", "C03"]); b._refresh(); await w(0.5)
+	var them: String = OpponentPresenter.display_name(b.engine)
+	var l := await light(rect(b, "%SupportBar"), ["The bar", "Your support fills it from the left, and your opponent's from the right. The people in between are undecided. Reach the mark before the turns run out."], 1, true, "Continue"); await shot("g1"); l.free()
+	var v: Control = b._hand.view_for(gain); b._hand.select_only(gain); await w(0.4)
+	l = await light(v.get_global_rect(), ["Gain", "Gain wins undecided people over to your side. Play this card. The number in its corner is the energy it costs."], 2, false); await shot("g2"); l.free()
+	b._play_card_now(gain, []); b._banner.skip(); await w(1.0)
+	l = await light(rect(b, "%SupportBar"), ["When the two sides meet", "Your side grew, and fewer people are undecided. When nobody is undecided, Gain runs into your opponent's side. It can still win people from there, but each one can take more.", ], 3, true, "Continue")
+	example(l.get_child(l.get_child_count() - 1), 44, 56, them); await w(0.2); await shot("g3"); l.free()
+	v = b._hand.view_for(hit); b._hand.select_only(hit); await w(0.4)
+	l = await light(v.get_global_rect(), ["Opponent", "A card marked Opponent lowers your opponent's side of the bar. The people it moves become undecided, and your next Gain can win them over. Play this card."], 4, false); await shot("g4"); l.free()
+	b._play_card_now(hit, []); b._banner.skip(); await w(1.0)
+	l = await light((b.get_node("%IntentLabel") as Control).get_parent().get_global_rect(), ["Your opponent's turn", "This line says what your opponent will do when you end your turn. An attack lowers your side of the bar. End your turn when you are ready."], 5, true, "Continue"); await shot("g5"); l.free()
+	get_tree().quit()

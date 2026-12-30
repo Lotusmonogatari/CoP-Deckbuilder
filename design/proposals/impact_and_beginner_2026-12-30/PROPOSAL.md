@@ -1,6 +1,6 @@
 # Impact pass and beginner section: mock-ups (2026-12-30)
 
-**Status: mock-ups only. Nothing here is in the game, and neither part has a go yet.** Cameron asked to see both before any building. The films and screens are on a private page Cameron has the link to; the two throwaway scripts that made them are kept here as text (`impact_prototype.gd.txt`, `beginner_prototype.gd.txt`). All new wording is a draft.
+**Status (Cameron, 2026-12-30): part 1, the impact pass, is built. Part 2, the beginner section, is still a mock-up and has no go to build yet.** The films and screens are on a private page Cameron has the link to; the throwaway scripts behind them are kept here as text (`impact_prototype.gd.txt`, `beginner_prototype.gd.txt`, and `lesson_prototype_2.gd.txt`, the trimmed lesson). All new wording is a draft.
 
 Already ruled: the spoken line may cover the support bar and the top of the result card (Cameron, 2026-12-30: "1 is not a problem"). The mock-ups leave the line where it is.
 
@@ -20,8 +20,8 @@ To build with it: a tap skips to the end of any move; a setting (Full, Short, Of
 
 | Part | What it is |
 |---|---|
-| Story | Four pages before the first Office: Yezo in October 2018, the protagonist (Cameron's own blurb), the 51 votes, and how votes are won. Facts from LD01 and LD107 |
-| Guided fight | Six short steps in the first arena, which is a real one: support, the opponent's plan, playing a card, what moved, gaffes, ending the turn |
+| Story | Three pages before the first Office: Yezo in October 2018, the protagonist (Cameron's own blurb), and how votes are won. Facts from LD01 and LD107. The page about 51 votes is gone |
+| Guided fight | Five short steps in the first arena, which is a real one: the bar, Gain, the two sides meeting, Opponent, and the opponent's turn |
 | Office | Buttons arrive one at a time, each with a card that says what it is for |
 
 | When | Arrives |
@@ -36,11 +36,26 @@ To build with it: a tap skips to the end of any move; a setting (Full, Short, Of
 
 Rules: New Game asks once (on or off); story and lesson can be skipped and read again from How to Play; a button the game needs early arrives with the thing that needs it; costs, rewards, and the calendar do not change.
 
-To settle at building time: story page 3 names the player's own party, so Keizaijiyuutou and Country Initiative (in opposition) need their own sentence; the arena used for the lesson; old saves start with every button.
+To settle at building time: the arena used for the lesson; old saves start with every button.
 
-## 3. Questions for Cameron
+## 3. Cameron's rulings (2026-12-30)
 
-1. Speed: about 1.3 seconds for each card, or shorter.
-2. The stamps: keep all three, or only the win and the loss.
-3. Buttons that have not arrived: hidden (as in the mock-up), or gray with the reason.
-4. Which to build first.
+| Question | Ruling |
+|---|---|
+| Speed | The mock-up's **Half speed**: about 2.7 seconds for a card or an attack, 5 to 7 for a stamp. One Balance row, `Impact: Speed` |
+| Stamps | Keep all three |
+| Buttons that have not arrived | **Hidden** until they unlock |
+| Which first | The impact pass. The beginner section gets a new mock-up before any building |
+| The lesson | Core, universal facts only. No seat counts, since not every arena is about seats. Gain wins the undecided until it collides with the opponent's part of the bar, and an attack lowers the opponent's bar |
+
+The five steps, as mocked up (draft wording), checked against `BarModel`:
+
+| Step | It teaches | The player |
+|---|---|---|
+| The bar | Your support from the left, theirs from the right, the undecided between, and the mark to reach | Continue |
+| Gain | It wins over the undecided; the number in a card's corner is its energy | Plays a Gain card |
+| When the two sides meet | With nobody undecided, Gain runs into the opponent's side; each person there can take more (1 to 3 points) | Continue, with an example bar |
+| Opponent | It lowers the opponent's side, and those people become undecided | Plays an Opponent card |
+| Your opponent's turn | The plate names their next move; an attack lowers your side; end your turn | Continue |
+
+Left out of the lesson, each taught by one small card the first time it matters: gaffes, and the press conference, whose bar has no opponent (an Opponent card does nothing there, nor in a caucus where only your own total is scored).

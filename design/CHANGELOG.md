@@ -5466,3 +5466,23 @@ Proposal only; nothing in the game changed. `design/proposals/impact_and_beginne
 The bonus is a roll. It is now made once, before the last card is drawn, saved with the run (`level_pay_plan`), and paid exactly as told, so
 closing the game on that card does not roll it again. `RunLevelPay` holds the pay, `StageWorth` the words. No event in the workbook gives
 Funds today; the event path is ready for one that does. New Text row: `outcome.gauntlet_bonus` (draft). Tests: `tests/test_level_pay.gd`.
+
+## The impact pass (2026-12-30, Cameron)
+
+| Moment | Before | Now, at the speed Cameron picked (the mock-up's Half speed) |
+|---|---|---|
+| A card is played | The bar jumped and the line covered it | The card rises and strikes, the amount shows, the bar follows, then the line (about 2.7 s) |
+| The opponent attacks | Only the line | Their plate beats, they step forward, one red flash, the amount, the bar (about 2.6 s) |
+| An opponent is argued down | The next one replaced them in one frame | "Argued down" is stamped, they leave, the next walks in (about 5.2 s) |
+| The arena is won or lost | The result card at once | The pose, a stamp, then the card (about 5.4 and 6.9 s) |
+
+One tap skips to the end of a move. New setting: **Battle moves** (Full, Short, Off), in Administration and the arena's menu. Every time and size is a
+Balance row (`Impact: ...`, 19 rows), the colors are UI Styles rows for all nine looks (81 rows), and there are five new Text rows; all drafts. The fight itself is
+unchanged. A slip found by the tests: `CueBanner` tried to restart a motion that had already ended when a line was held back and released.
+Code: `BattleImpact`, `ImpactMarks`. Tests: `tests/test_battle_impact.gd`, `tests/interaction/impact_test.gd`.
+
+## The beginner section, second mock-up (proposal only, 2026-12-30, Cameron)
+
+The lesson went from six steps to five and teaches only what holds in nearly every arena: the bar, Gain, the two sides meeting, Opponent, and the
+opponent's turn. No seat counts; the story page about 51 votes is gone; Office buttons are hidden until they arrive. Rulings and steps:
+`design/proposals/impact_and_beginner_2026-12-30/PROPOSAL.md`. Nothing of it is in the game.
