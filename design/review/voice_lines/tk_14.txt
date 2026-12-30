@@ -1,0 +1,674 @@
+TK276: The Government of Japan plans to study accepting nursing licenses from Yezo. Nurses who applied years ago ask how long the study will take.
+TK281: Shops along the strait have started to take the same payment card on both shores. Small shops complain about the fee.
+TK285: Doctors in Sendai will read scans for island clinics in Yezo that have no specialist. Patients used to wait for weeks.
+TK293: The Government of Japan has ordered extra inspections of apples from Tsugaru. The fruit loses value for the growers while it waits.
+TK298: Fishers off Ōma report patrol ships from Japan close to Yezo's fishing grounds. The Ministry of War denies that anyone crossed a line.
+TK300: A speech in Tokyo criticized how Yezo is handling the northern islands. "The islands are not Japan's to discuss," the Ministry of Foreign Affairs replied.
+TK301: The strait ferry has cut two sailings while both governments decide who pays for the fuel. Commuters learned of it the night before.
+TK303: A student from Yezo has been sent home from a school in Japan over a missing form. The family blames the school for losing it.
+TK304: Banks in Japan paused small transfers to Yezo for a day. Students who live on money from home paid their rent late.
+TK318: A fabricator in Chitose has received its first American lithography machine. Engineers need months to set it up.
+TK319: Coast guards from Yezo and the USA have held a rescue drill off Kushiro. The radios worked, crews report, and the forms did not match.
+TK326: A member of the American legislature called Yezo "a very useful island". Members here answered that Yezo is an ally and expects to be spoken of as one.
+TK334: A copper ship from Callao has docked in Muroran on the day that it promised. It is the first one all year, according to the refinery.
+TK340: A protest has closed the mountain road below a copper mine in Peru. The refinery in Yezo has ore for a few weeks.
+TK343: Peru has closed its anchovy season early. Fish farms in Aomori buy their feed from there, and have enough for two months.
+TK356: A foundry near Rome has recast a cracked church bell for Hakodate. Neighbors who grew up with the old one notice that it sounds different.
+TK358: Italy has sent a formal letter about the name of a cheese made in Tokachi. The dairy cannot afford to change every label.
+TK359: A strike at an Italian port has held up a shipment of Yezo's machine parts for six days. The dockworkers plan to strike again next week.
+TK360: A European ruling bars a travel firm in Sapporo from keeping its Italian customers' addresses. Without them, the firm cannot send the tickets.
+TK362: A partner in Catania has withdrawn from talks on a chip line. The company blames a small subsidy and a short schedule.
+TK374: A shipment of processed rare earths has reached Muroran a week early. The motor factories can run at full speed again.
+TK377: A shipment of crab from Wakkanai has waited nine days for inspection in Dalian. The exporter expects to sell very little of it.
+TK381: A visiting delegation from China left the Capitol early and turned down the tea that was ready. The Ministry of Foreign Affairs denies that anything is wrong.
+TK392: Hokkaidō scallops are popular at hawker stalls in Singapore this month. Fishing cooperatives cannot send enough.
+TK397: Singapore has withdrawn a banking license from a lender in Sapporo. The lender received one paragraph and no reason.
+TK398: A visiting official from Singapore said that Yezo's ministries are slow to answer. Business owners here agree.
+TK267: The Strategic Disentanglement Act falls short. Hospitals still have one supplier for some machines, and the Assembly wants ministers to raise it in Tokyo.
+TK269: The Strategic Conformity Act falls short. Exporters will keep testing their goods twice, and opponents are glad that Yezo still writes its own rules.
+TK311: The Base Drawdown and Supplier Choice Act falls short. In Misawa, base workers are relieved, and residents promise to bring it back.
+TK312: Yezo will keep the bases as they are and look for a second supplier of arms and software. Nothing changes for residents near the runway in Misawa.
+TK314: The Yezo–USA Common Standards Act falls short. Exporters will keep paying for a second inspection of the same crate.
+TK315: Exporters may use American standards for goods that leave Yezo. Goods sold at home keep Yezo's own, and some firms expect to run two lines.
+TK329: The Refinery Supply Diversification Act falls short. Refineries keep buying their ore from Peru, and growers complain that imported fruit still gets the fast track.
+TK332: The Yezo–Peru Pacific Partnership Act falls short. The relatives of Nikkei families will keep waiting for work permits.
+TK333: Yezo and Peru will write rules for mines and fishing together. Growers kept their harvest months protected, and importers warn that shoppers will pay for it.
+TK347: The European Rules Independence Act falls short. Small food makers will go on paying for labels that only Europe asks for.
+TK350: The Yezo–Italy European Standards Act falls short. Workshops are relieved, and exporters fear for their buyers in Europe.
+TK365: The China Exposure Reduction Act falls short. Ports keep the cranes that they have, and defense planners warn that the risk remains.
+TK367: The Yezo–China Integrated Trade Act passes. Shops in Otaru may take yuan, and a few owners would like to be asked first.
+TK386: The Yezo–Singapore Common Rules Act falls short. Unions are relieved, and technology firms plan to look elsewhere.
+TK462: A town hall has printed its first tax notice in Ainu and Japanese. Elders came to collect a copy, and the clerk wants a better translator for the next one.
+TK466: Language schools are hiring under the Ainu Heritage and Language Act. Families who had prepared land claims have nothing to file.
+TK469: A weaver called to say good morning in Ainu, folks. The heritage bill failed, and the grandchildren still have no class to go to.
+TK470: Since the heritage bill failed, the Ainu-language radio hour has begun to repeat each word for learners. "We cannot do the work of a school," the host told listeners.
+TK472: Milk is selling for less than the cost of the feed. One dairy farmer will sell the herd by the spring if nothing changes.
+TK473: If the government guarantees a price for rice and milk, who pays when farms produce too much of both? Shoppers who wrote in expect the bill.
+TK474: Rice has a guaranteed price now, and shoppers in Sapporo are paying it. What does a bag cost where you live?
+TK476: The government payment came in the same mail as the feed bill, folks. Our caller paid one with the other, and the farm made it through another month.
+TK483: Rice prices have slipped again. A grower has sold a tractor to pay the co-op, and the neighbors are thinking about doing the same.
+TK487: A new plant in the Hakodate zone has hired sixty people from the town. The pay is good, they report, and the shifts are longer than the plant had told them.
+TK488: Shops just outside the Sapporo zone want the same quick permits. One owner watched a competitor across the road open in a week.
+TK491: The pilot zone has opened, and labor inspectors were there on the first day. Investors had expected fewer rules, and unions had asked for exactly this.
+TK493: The investment zones are not coming. Shop owners in Hakodate had already turned down other work, and unions there are relieved.
+TK494: A firm that had hoped to open in Tomakomai is back in line for an ordinary permit. It will wait until the summer, and then look elsewhere.
+TK495: Unions are celebrating the defeat of the investment zones. Members from the port towns ask where the jobs will come from now.
+TK496: When snow blocks the line, crates of squid spend the night in Hakodate and lose their value. Shippers want the faster railroad this decade.
+TK497: How many minutes should billions in tax money buy? Critics of the Shinkansen bill say too few, and tourist towns along the line answer that they have waited long enough.
+TK501: Longer freight trains are running between Aomori and Hakodate. Onion growers are pleased, and passengers are still waiting for the faster train that they were promised.
+TK504: Planners have put away the drawings of the faster line to Sapporo. Members from the tourist towns plan to bring the bill back next session.
+TK505: The country has saved billions, according to critics. A scallop shipper in Aomori pays more for the night trucks every month.
+TK508: Members are asking what the coastal defense bill would cost. In private, several worry more about how Russia would answer.
+TK509: A new radar station on the Chishima coast is working. Islanders sleep better, and they would like a clinic next.
+TK511: Russian ships have come close to look at the new Chishima radar. To the ministry this proves the need. To critics, the radar is the reason they came.
+TK518: The last Russian exercise offshore was a short one, and opponents of the defense bill feel that they were right. Another is announced for the spring.
+TK520: The visa bill would let foreign workers stay for five years. Roofers fear for their own pay, which has only started to rise.
+TK523: On a building site in Obihiro the safety talk is now given in four languages. It takes an hour each morning, and fewer people are being hurt, the foreman reports.
+TK524: The amended Specified Skilled Worker Visa Act is law. There are fewer visas, and they end with the season. Growers will have to train new people every year.
+TK525: Seasonal visas run out just as the squid season does. One cannery loses its workers in the month that it needs them most.
+TK526: Builders had hoped for workers who could stay. The amended visa law only covers a season, and a house takes longer than that.
+TK529: A squid boat stayed in port for want of two crew members. Its owner had opposed the visa bill, and now regrets it.
+TK537: A rural hospital has tested its new generator for a whole night without a problem. The staff have wanted one since the quake.
+TK539: A wind project has been told to wait behind the hospital generators. Its engineers understand the reason, and they will have to let people go.
+TK542: Customers have been spared the cost of the grid bill. A dairy farmer who opposed it has bought a generator, and the two amounts came out about even.
+TK543: A care home with twenty empty beds has a waiting list. The beds are ready, and the manager does not have enough money to hire the staff.
+TK544: Would you pay 2円 more on every 100円 for better pensions? Pensioners say yes. Students already shop on the discount shelf.
+TK546: A care worker in Sapporo has had a raise out of the new tax money. Groceries cost more as well, and the raise just covers it.
+TK547: The first payments of the tax on the largest incomes are in. Several who owe it have hired lawyers, and the Ministry of Finance is ready for them.
+TK548: The smaller tax increase has paid for some new care workers, and not for all that were promised. At one home the night shift is still one person.
+TK550: A care home has advertised the same post for the third time. Applicants leave when they hear the pay, according to the manager.
+TK551: A care home in Aomori has closed a floor because it could not find staff. Families have written to {player}, and shop owners nearby still call the tax wrong.
+TK553: The devolution bill would let each prefecture raise and spend its own money. Hokkaidō has far more to raise, and Chishima wants a guarantee.
+TK554: The Chishima prefectural assembly has passed the first budget of its own. The meeting ran past midnight, and islanders ask why the ferry did not come first.
+TK557: The prefectures have one budget line to run on trial. All three chose snow removal, and Chishima's share does not cover one plow.
+TK558: The trial of one budget line has three prefectures under close watch. The capital sends more inspectors than money, officials there complain.
+TK560: A village clerk has been told again to send a form to the capital and wait. The bridge in question has been closed since the summer.
+TK562: The poorer prefectures keep their share of the national budget, to the relief of their officials. It still arrives months late.
+TK564: Party organizers claim to choose the best candidate. Local members ask why so many of them went to the same high school.
+TK565: Party offices are looking for candidates under the Candidate Gender Parity Act. Several women have run campaigns for years, and this is the first time that anyone asked them to stand.
+TK567: A council member of twenty years was moved down the party list to make room for a new candidate. "Experience should count for something," the member told reporters.
+TK570: Parties must now report how their candidate targets turned out. Women's groups plan to read every report aloud outside the party offices.
+TK571: A town in Hokkaidō has eleven council seats, all filled by men. Three women asked to run, and the party branch did not call back.
+TK572: Can a party find more women to run without a law telling it to look? Several of you are ready, and waiting for a call.
+TK573: A candidate who feared being passed over has kept a place on the list. Under the law, the neighbor who writes the speeches could have run as well.
+TK578: The strait commission has settled a quarrel between a trawler from Yezo and one from Japan. Each has to pay for half of the damage, and both owners call that unfair.
+TK581: A ferry worker called, folks. The yearly meeting solved the customs problem in ten minutes. Travelers had been missing trains for ten months.
+TK583: Shipping in the strait still runs on agreements between captains. "It works until there is an accident," one of them told this paper.
+TK590: The first public hearing for a Supreme Court nominee ran six hours. Many viewers learned how a judge thinks, and some lawyers call it a show.
+TK593: The Cabinet has named a judge in the usual way, with one line and no hearing. Lawyers' groups demand to know the reason.
+TK595: Two lawyers on opposite sides of a case both call the judge a friend of the minister. One of them has asked for a different judge.
+TK596: A shrine beam has rested on a car jack since the last typhoon. The town wants to hold its festival there, and the fire department has refused.
+TK597: Should taxes pay for a temple roof if the taxpayer never prays? Hikers and shop owners who replied say yes, for the visitors. Others want the temple to pay.
+TK599: Restoration grants have gone to three famous temples and to one small one that applied on its own. Nobody told the other small temples about the form.
+TK600: A festival town has its old gate back, and the hotels are full. The mayor of a town with no old gate points out that its taxes helped to pay for it.
+TK601: The amended Temple and Shrine Heritage Act is law. Grants will pay for safety repairs only. Carpenters fear that the old carvings will be lost.
+TK604: The tax relief was taken out of the heritage law, folks. A small shrine has safe new steps, and the tax bill came the same week.
+TK606: A festival has moved from the shrine to a school field because the gate is not safe. Older residents miss the shrine, and want the grants back.
+TK609: Under the grants bill, each member would have money for the home district. Rivals fear that it would arrive just before an election and buy votes.
+TK613: The independent panel has chosen its first projects, and members of the Assembly learned of them from the news. Several had expected to be consulted.
+TK617: The grants would have bought votes, according to critics of the bill. A village with a broken playground only needs a new chain for the swing.
+TK618: A small town has repaired its harbor steps with donations. Residents are proud of it, and they ask why it was left to them.
+TK624: A tech firm of three people has won a grant for small tech firms. The report on it will take one of them a month to write.
+TK629: There will be no national digital agency. The work stays with four offices whose systems cannot read each other's files, and the staff still use paper.
+TK630: A gang has been calling retirees and pretending to be the bank. Police knew about it for weeks, and could not act until someone lost money.
+TK632: Police have used the conspiracy law for the first time, against a gang that stole copper wire. The gang had stolen nothing yet that day, its lawyers argue.
+TK636: Judges are reviewing wiretap orders one by one under the amended Act. The clerks have twice the work and no new staff.
+TK638: Wiretaps now need a judge's order each time. A gang got away while officers waited, and the judge answers that their request named the wrong people.
+TK639: Thieves have taken the cable from a listener's construction site for the third time, folks. Police need more evidence, and the crew cannot work.
+TK640: Phone fraud rings are calling retirees again, and police advise them to hang up. For one retiree, who lost a pension payment, the advice came late.
+TK646: One family, two views of the new registry, and dinner on Sunday. How do you handle it? Many of you talk about it, and some of you stay home.
+TK647: Two towns on one river have chosen differently on partnership registration. One couple lives on the wrong side, and the hospital they use is on the other.
+TK650: A couple in Wakkanai has kept the registration form that they cannot file. They plan to bring it to the next election meeting.
+TK652: To opponents of the registry, the family has been protected. Parents in same-sex couples ask who is protecting theirs. What do you think?
+TK658: The Assembly has practiced gathering for an emergency vote. It took five hours, and relief crews warn that people trapped after a quake cannot wait that long.
+TK659: The Assembly now has to vote before the emergency powers can be used. Members from the islands want a way to vote when the boats are not running.
+TK664: A US ship and a Yezo ship met in thick fog, and it took them twenty minutes to find a shared radio channel. The security agreement would fix that, officers argue.
+TK668: If an ally goes to war, does a yearly meeting make it our war? It could, according to veterans who replied. The ministry answers that it does not.
+TK670: Yezo's observers have returned from an exercise at sea. They learned a great deal, and admit that they could not have done it themselves.
+TK671: Defense planners wanted to take part in the joint exercises, and may only observe. Crews who never train together will not be ready, they warn.
+TK674: Yezo will stay out of other countries' wars, opponents of the security agreement promise. A harbor master still sees the same warships pass each week.
+TK677: Cheaper cheese from Europe, or the dairy down the road? Shoppers want both. Dairy farmers warn that they cannot have both.
+TK678: The first cheap European cheese has reached Sapporo, and it sold out in a day. Orders at a dairy in Tokachi fell the same week.
+TK680: Cheap cheese for every table, folks. One caller buys the French kind, and the owner of the local dairy no longer says hello.
+TK681: Tariffs with Europe will come down in small steps under the amended Economic Partnership Agreement. Importers call the steps too small to matter this year.
+TK682: The first small cut in European tariffs took 4円 off a bottle of wine. Shoppers did not notice, and dairies are watching the next one.
+TK683: European butter will get cheaper over many years. A young dairy owner is using the time to plan. A neighbor who is eighty plans to sell.
+TK684: Exporters had wanted the tariffs with Europe gone at once. One expects a rival abroad to take the customers before the last step.
+TK689: Is every buyer from abroad a risk? An Australian who hopes to open a ski lodge fears that the screening bill would scare away honest people.
+TK690: A review has stopped the sale of a hill above a naval harbor. The buyer had planned a house, and the owner has lost the money.
+TK696: A foreign buyer has bought land near a reservoir, and the sale is in the register. The village would rather have been asked than informed.
+TK699: A retired couple has sold a lot near a port to an overseas buyer at a fair price. They are happy. No one checked who the buyer is, according to the port manager.
+TK701: Residents of one ski town cannot get a seat on their own bus. The visa bill would bring more visitors, and the bus company has no more buses.
+TK702: Visitors from Korea, Taiwan, and Southeast Asia are filling the inns. Owners are hiring, and their staff have not had a day off in weeks.
+TK706: Tour groups are arriving without visas, forty people at a time. Some of the groups had met for the first time in the line, airport staff report.
+TK707: No visa needed, as long as you come in a group. Is that fair? Two friends in Seoul have written to us. They canceled their trip.
+TK708: Group tours go to the big hotels and the main street. The owner of a small inn two streets back is still waiting for the first guest.
+TK713: Under the joint zones bill, Yezo keeps the southern islands and shares the water around them. "Sharing is how a claim is lost," an islander told a hearing.
+TK715: Yezo's boats have had a calm season in the joint zone, and the skippers are content. Families on Kunashiri see Russian boats closer to shore.
+TK720: Fishing boats may work in the joint zone, and visitors may not come. One island guesthouse has had empty rooms all season.
+TK722: Some islanders celebrated when the joint zones bill fell. Skippers from the same villages still meet the Russian patrols every morning.
+TK723: How do two captains with no language in common agree on who goes first at night? Skippers use lights, and there have been two near misses.
+TK724: What did it cost to heat one room last winter? A family of five has posted its power bill, and they all slept in that room.
+TK725: Some people near Tomari can see the plant from the kitchen. They have felt safe since it was shut in 2011, and the bill before Parliament would restart it.
+TK727: The factories stayed open all winter. The towns around Tomari have new evacuation buses, and there is still only one road out.
+TK730: The outside reviewers have arrived at Tomari. They have asked for ten years of repair records, and the plant admits that some of them are missing.
+TK731: The outside review of Tomari has entered another winter. Reviewers will not give a date, and factories cannot plan their orders without one.
+TK732: Tomari is still shut, and its staff still go to work. They would like an answer either way, and so would the shops that depend on them.
+TK733: Factories have been asked to run their furnaces at night, when there is power to spare. Workers at a foundry in Muroran hardly see their children.
+TK735: Another cold evening has brought another request to turn down the heat. Households near Tomari will gladly do it. Hospitals cannot.
+TK741: The amended Integrated Resort Act is law. There will be hotels, a convention center, and no casino. The builders expect fewer jobs, too.
+TK742: The resort will have no casino, folks. One caller says thank you. The next one has a taxi, and conventions do not need a ride at two in the morning.
+TK744: With the casino out of the plan, one large investor has gone as well. The hotel will be four floors shorter, and neighbors can keep their view.
+TK747: There is no casino, and people are still gambling. Where do they go? Online, many of you tell us, where nobody helps them.
+TK751: Members of the Assembly may no longer recommend anyone for a government post. Several fear that good people will be missed, and applicants are glad of a fair chance.
+TK752: The new clerk at a mountain town office had the top score, and comes from the city. The clerk is polite, residents report, and does not know who needs help in winter.
+TK758: A village has kept a school cook who would not have passed an exam. Parents there opposed the merit bill for that reason.
+TK760: One wage for three prefectures sounds fair in Sapporo, where a bowl of noodles costs double. The owner of a diner in a small town would have to let the cook go.
+TK765: Members are being asked why an hour of cleaning is worth less on one side of a bridge. They answer that it is only for a few years. The cleaners want a date.
+TK766: A bakery in a lower-wage town can keep both bakers, thanks to the extra years. One of them told {player} that the rent is as high as before.
+TK769: Cleaners do the same work for different pay on each side of the strait. At a company that hires in both places, the crews have found out, and are angry.
+TK771: A commission that draws districts would be chosen, not elected. One member objects that voters could never remove it. Another answers that the present map keeps members safe from voters.
+TK772: The election commission has drawn its first new district. Two members of the Assembly now live in the same one, and both plan to run. Who gets your vote?
+TK773: The new commission has fined a member's office over an undeclared campaign dinner for two hundred guests. The office calls it a clerical error.
+TK774: The commission has moved an Aomori village into the next district without asking the residents. They have written to {player} twice, and they want to go back.
+TK777: Hearings on the new district map have ended in one town and begun in the next. Voters like being asked, and candidates need the map before the election.
+TK779: A district line in Yezo still makes a sharp turn to avoid one street. No member has ever explained why to the people who live on it.
+TK781: Elected members still draw the map, and voters can remove them for it. A viewer tried to organize that last time, and the street has since been moved to another district.
+TK782: Students no longer give up a seat on the bus, supporters of a compulsory ethics class complain. Students answer that adults on the bus do not greet them, either.
+TK785: The new ethics class took its hour from art. Forty students have asked to have it back.
+TK786: A member who fought the ethics law has read the new textbook. The member would like ministers to study the chapter on keeping promises.
+TK787: The new ethics elective has filled eleven seats in one school and none in the next. The second school cannot pay a teacher for an empty room.
+TK788: Is a class on virtue useful if only a few students sign up? The students who come already agree with it, teachers tell us.
+TK792: The ethics bill is gone, and a teacher who spoke against it has been asked who will teach manners now. "Parents and schools always have," the teacher answered.
+TK793: A caller has paid town tax here for thirty years, folks, and has never had a vote. The suffrage bill would change that. The next caller wants to keep the vote for citizens.
+TK794: A vote belongs to citizens, according to opponents of the local suffrage bill. Long-term residents pay for the same schools and want a say in them.
+TK797: A council member lost a seat by six votes after residents from abroad joined the roll. The member accepts the count, and wants the law changed back.
+TK799: Advisers from abroad now sit on town councils without a vote. People listen to them politely, several report, and nothing they propose has passed.
+TK801: A resident of thirty years has paid the town tax again and still may not vote. The resident would like the receipt to say why, at least.
+TK805: The wilderness bill would protect old forest for tour guides and Ainu land users. Viewers in a logging town worry about the mill, which pays for their school.
+TK806: Ranger stations are opening across Hokkaidō's new wilderness. There are ten rangers for an area that needs forty.
+TK807: The logging crew from one valley now clears trails in it, folks. They are glad to have the work, and it pays much less.
+TK810: Foresters and rangers are marking trees along the edge of the core reserves. On one hill, loggers complain, the paint is in the wrong place. Who should check it?
+TK814: A popular trail now ends at a logging site. The wilderness bill has failed, and the hiking club will take the route off its map.
+TK817: Supporters of the rural hospital bill count the kilometers to a doctor. Critics count the doctors, and there are not enough to go around.
+TK818: A small hospital has opened in a valley that had none. The first patient was a plumber who was still working on the building, and the doctors saved a hand.
+TK819: Viewers near a new rural hospital have sent in their thanks. Too many people come in with small complaints, and the staff ask them to call first.
+TK820: A city ward has lost two surgeons to the new rural hospitals, and the wait there is longer. City patients feel that they paid for it.
+TK822: Is a clinic on wheels enough for your town? The first ones are on the road. Most of you call it better than nothing, and remind us that you were promised a hospital.
+TK824: An ambulance crew in northern Hokkaidō drives two hours each way to the nearest hospital. Some patients do not last the trip.
+TK832: Residents now have three cards and one sign-in. Viewers have asked what to do if they forget it, and the ministry's answer is that they will have to come in person.
+TK834: Tax, health, and benefit records stay apart under the amended card law. Critics who feared one large database can live with it.
+TK836: The card bill failed, and a couple who moved last month have reached the second counter. The office closes before they finish work.
+TK837: A clerk in an Aomori town hall has drawn a map that shows which form goes to which desk. Residents ask why they need a map to pay a tax.
+TK840: The public broadcaster has investigated a ministry, and no official called to stop it. Reporters call this the first time in years.
+TK841: Who watches the newsroom now that ministers may not? One viewer has complained to the broadcaster's board four times, and every reply was the same.
+TK843: The public broadcaster keeps its budget, and a minister gets to choose one seat on its board. The amended Independence Act is law. To the staff, one seat is one too many.
+TK844: The minister's appointee has joined the broadcaster's board, and has already questioned a report on spending. The other members object that this is not the board's job.
+TK849: The public broadcaster no longer asks ministers hard questions, viewers in Aomori complain. They have asked {player} to bring back the broadcasting bill.
+TK851: Publishing every donation would show who has a politician's ear. It would also show customers how a shop owner gives, and several owners would stop.
+TK853: With donations from a single source capped, one member has gone back to selling supper tickets. The last supper sold out, and the member enjoyed talking to voters.
+TK855: The amended Transparency Act is law. All fundraising will be published, with no cap on what one donor may give. Viewers can now see the problem and not stop it.
+TK860: A hotel ballroom was booked for a member's fundraiser under a false name. The transparency bill has failed, and the hotel admits that the member's office asked it to keep quiet.
+TK862: A firm that makes freezer doors has been offered lower taxes in another country. Its workers are for the corporate tax cut if it keeps their jobs here.
+TK868: A dumpling stand now has a lower tax rate than the department store above it. The store calls this unfair, and the stand answers that it is about time.
+TK870: A large firm is moving some of its staff out of Sapporo now that the tax cut has failed. The union had one day's notice.
+TK872: The tax rate stays where it was, and so does the money for clinics. A firm that makes freezer doors is again looking at offers abroad.
+TK875: The first carbon dividend has reached households. A family in Rumoi has put it toward a better window, and the fuel bill was still higher.
+TK879: Heating fuel in the cold regions escapes the carbon levy, and gasoline does not. Villagers have a warm house, and cannot afford to drive to work.
+TK881: The carbon levy fell, and a ski hill has bought another snow machine. Without it, the owner expects no season at all.
+TK887: A pier that had twelve small boats now has four large ones. The ice house is busy, and the shops see fewer families in town.
+TK888: Every boat has a reporting box now, folks. For one skipper who fought the quota law, the box brought help in the fog. The skipper still does not like it.
+TK889: Each fishing quota belongs to a boat and cannot be sold. Owners who want to retire have nothing to live on, and small crews credit the rule with saving their harbor.
+TK892: Three harbors have ended the season early because there were not enough fish. Crews in a fourth expect to be next.
+TK896: Guaranteed orders would keep shipyards open. Critics warn that a few yards would never have to compete again, and that taxpayers would not see the difference in price.
+TK899: Who else wanted the work? With the shipyard orders promised to others, one yard has posted a photograph of its empty dock and expects to close.
+TK900: Any yard in Yezo may bid for naval work under the amended Shipbuilding Act. A yard that has only built ferries will try, and wants help with the forms.
+TK903: Short contracts now go to whichever yard bids best. A foreman has trained six apprentices, and there may be no work for them next year.
+TK904: There are only six people left at one shipyard, folks. The bill failed, and they come in to keep the machines from rusting, the oldest of them told us.
+TK905: Taxpayers have been spared the cost of the shipbuilding bill. The oldest patrol boat breaks down every month, and its crew is still sent out.
+TK906: What does a welder do without a ship? One in Hakodate now repairs playgrounds, for half the pay. Many of you wrote in with the same story.
+TK907: An argument over one comma in the constitution held up the Assembly for an afternoon. A standing commission would have settled it years ago, its sponsors argue.
+TK909: The standing commission on the constitution has met for the first time. Its meetings are open to the public, and a group of voters plans to attend every one.
+TK911: Every member of the new constitutional commission promises not to rush anything. Critics point to a draft that was already on the table at the first meeting.
+TK913: The commission has begun its only report. The staff are working late, and three members do not agree on the first chapter.
+TK915: One report and then it closes, folks. A caller who had feared that commission would like every committee to work this way.
+TK920: Share border data with Japan, and the line moves faster. Nobody, critics of the customs bill object, has told travelers what will be shared, or for how long.
+TK921: Trucks between Yezo and Japan are now checked once, by an officer from each side. Drivers are pleased, and the officers' rules still do not match.
+TK924: One port has begun a trial of joint customs with Japan. The other ports are losing business to it, and want to join now.
+TK929: Yezo keeps its own border check, and the line at the ferry is as long as it was. Drivers are paid by the trip and not by the hour.
+TK931: Supporters of the Chishima venture speak of jobs. Islanders who fish worry about waste from a mine in the water where they work.
+TK935: The joint venture on the Chishima islands may fish, and may not mine. That is the amended agreement. The partner doubts that the project can still pay for itself.
+TK936: A joint fishing venture has opened on the Chishima islands. The first catch was good, and island crews had expected more of the jobs.
+TK941: The sea around the islands stays with the crews who fish it, and the young are still leaving. The crews cannot find anyone to hire.
+TK943: Viewers who shop like the China trade bill, and viewers who make things do not. A furniture maker expects to close within two years.
+TK945: One buyer in China now takes most of a scallop town's catch. The town is richer, and one phone call could end it, the mayor admits.
+TK947: Tariffs on Chinese goods will come down in phases, and those on steel and farm produce will stay. That is the amended law. Garlic growers are relieved.
+TK949: Steel and potatoes keep their tariffs under the China trade law, folks. Toys do not. Our caller makes wooden ones, and no one asked the toy makers.
+TK950: Steel keeps its tariff, and a mill has kept its night shift. For builders, a new warehouse will now cost more.
+TK951: The China trade bill fell, and a scallop exporter has eleven tons in a freezer. The crews will not be paid until it is sold.
+TK953: The China trade bill failed, and a furniture workshop has kept all six of its people. They still have work because of the tariff, according to the owner.
+TK958: One of the new farm grants went to a field that has lost money for years. The young couple there means to change that, and the neighbors have doubts.
+TK961: Can you learn to farm from a neighbor? Young growers have mentors now and no grants. The advice helped, several of you report, and the bank still said no.
+TK963: Critics expected young people to take the farm grants and leave. The grants were voted down, and the young people have left without them.
+TK967: A university has spent its first free budget on a microscope and on repairs to a laboratory. Researchers had asked for both for six years.
+TK968: Free to set its own budget, a university has closed a department of four and built a laboratory for thirty. The four learned of it in an e-mail.
+TK971: Universities are looking for money to match their grants. One is renting its halls for weddings, and its researchers are spending their time on fundraising.
+TK972: What counts as a result? With research grants now matched and tied to results, scientists are posting experiments that failed, and explaining what they learned.
+TK974: A professor who studies snow is leaving Yezo for a university abroad. "The money for research here dried up faster than the mountains in summer," the professor told us.
+TK977: What happened when you gave your name at the interview? The equality bill has people comparing answers. For many of you, the interview ended there.
+TK979: A firm has been fined twice under the Workplace Equality Act and has changed how it hires. The workers who complained are still waiting for an apology.
+TK980: A hotel in Sapporo has replaced its manager since the equality law passed. Promotions are now posted where all of the staff can read them.
+TK981: Lawyers are busy under the equality law. A small bakery paid one to learn that it had done nothing wrong, and it cost a week of sales.
+TK982: Mediators have begun to visit employers under the amended Act. One owner was glad of the help. Would you trust a mediator with a complaint against your boss?
+TK984: Mediation comes before any penalty now, folks. For a boss who had feared this law, it cost nothing. For the worker across the table, nothing changed.
+TK987: Small firms have been spared the equality bill and its lawyers. One applicant who was turned down still has nowhere to complain.
+TK991: A clinic closed early on Friday because both of its receptionists were on parental leave. The doctor supports the law, and wants help for small clinics to fill the gap.
+TK992: Has your boss ever taken parental leave? Many of you answered that yours just did, for the first time, and the office managed.
+TK993: Paid leave for both parents comes first, and more childcare comes later. The amended Act is law. Until then, grandparents expect to fill the gap.
+TK994: Paid leave has begun for both parents. A new parent in Kushiro has been home for a month, and cannot find a nursery place for the time after.
+TK996: More childcare has been left for a second step, and the ministry has given no date for it. Nursery directors need a year to hire and train staff.
+TK998: The childcare bill failed, and a parent in an office of twelve has given notice. A coworker will now do both jobs, for the same pay.
+TK1001: Would you cross the square if a camera knew your name? Most of you would have to. Many of you would not like it.
+TK1004: There are fewer thefts at one Sapporo station, according to the owner of its kiosk. The musicians who used to play there have left as well, because they felt watched.
+TK1006: There are cameras in the square, folks, and they do not record names. A caller who was robbed there last year is glad of them, and would like a streetlight, too.
+TK1007: Police asked for cameras that recognize a face, and got cameras that do not. Officers still have to watch hours of video, and critics want it to stay that way.
+TK1009: A lost child was found at Hakodate station by the owner of a kiosk. It took an hour, supporters of the cameras point out. Would you have wanted one there?
+TK1011: There will be no new cameras at the station, and another bicycle has been stolen from the same rack. The police did not come to look, according to the owner.
+TK1014: Three small towns have become one. They cannot agree on the name, and residents of the smallest complain that theirs was left out.
+TK1016: Where are you from now? Since the mergers, people have been posting the old name of their town beside the new one. Most of you will keep using the old one.
+TK1024: Open ballots would let every party member help to choose the leader. Critics expect the loudest members to vote and the rest to stay home.
+TK1025: A party member of forty years has voted for a leader for the first time. "It should not have taken a law," the member told this column.
+TK1027: Party elders no longer choose the leader, and candidates still visit them for support. Nothing will change until the visits stop, younger members predict.
+TK1028: Party delegates are choosing leaders under the amended Act. Candidates now call one delegate every evening, and ordinary members never got a call.
+TK1029: Delegates choose the party leader now, folks. A caller who pays dues voted for one of them, and the delegate has stopped answering the phone.
+TK1031: Party leaders are still chosen by a few people in a closed meeting. Members who wanted a ballot threaten to stop paying dues.
+TK1032: Would you stay in a party that chooses its leader without asking you? The bill is dead, and many members are thinking about it.
+TK1035: Should a country join a trade pact with a way out? Growers say yes. Exporters reply that no partner would trust us.
+TK1036: The motion on the CPTPP has been amended. If Australia ratifies first, the Prime Minister may decline to. Exporters have put their plans on hold.
+TK1038: The trade motion now has its escape clause. Other governments have started to ask if Yezo means to ratify, and the Prime Minister's office has answered yes.
+TK1042: Growers wanted a way out if Australia ratifies first, and they did not get it. Several dairies will not buy new cows until they know more.
+TK1043: The trade motion goes forward with no conditions. Viewers who export are relieved, and viewers who keep cows feel that the Assembly has stopped listening to them.
+TK1050: Yezo will not join the CPTPP. The motion fell in the National Assembly. Rice growers celebrated outside, and exporters have lost years of work.
+TK1052: Rice growers are relieved now that the trade pact is off, folks. One caller runs a factory beside a paddy, and ten jobs there went with it.
+TK1053: Yezo has stayed out of the CPTPP. Two governments that had planned visits have postponed them, and the Ministry of Foreign Affairs had expected it.
+TK1055: A zero tax on uni would help the harbors and cost the towns. The money pays for school lunches in one town, and its deputy mayor wants to know what will replace it.
+TK1056: There is no consumption tax on uni from Hokkaidō ports, folks. A restaurant owner called with a full house, and a mayor called about a town that is short of money.
+TK1058: Boats from other waters are landing cheap uni in Hokkaidō ports, where it now sells free of tax. It is driving local divers out of business.
+TK1059: One harbor town has lost its share of the tax on uni and gained two restaurants. They do not make up for it yet, according to the mayor.
+TK1060: Uni from Hokkaidō ports is free of the consumption tax for three years, and only with a certificate of origin. For many harvesters the certificate costs too much.
+TK1063: Uni is free of tax for three years. One harvester has bought a boat with a loan that runs for four, and wants the Assembly to make it permanent.
+TK1064: Uni will be taxed like everything else on the plate. The Hokkaidō Uni Promotion Act has failed. Harvesters in Otaru are angry, and the towns need the money.
+TK1065: The uni tax bill has failed. Scallop crews never understood why only uni was in it, and want the next bill to cover all seafood.
+TK1066: Uni keeps its tax, and the harbor towns keep the income. One of them has repaired the light on its pier. Fewer harvesters are left there to use it.
+TK1070: Every ministry must digitize its files. The Government Records Digitization Act is law. The Ministry of Finance has asked for more staff to do it on time.
+TK1072: Every official note will now be kept and can be searched. Some officials have stopped writing things down, reporters find, and meet in person instead.
+TK1075: A clerk of forty years has passed the first course in digital records. It was hard, and half of the class is still trying.
+TK1077: An outside auditor has looked at the first digitized shelf and found pages missing. The ministry answers that they were missing on paper, too.
+TK1078: Government records will stay on paper. The digitization bill has failed. Reporters will go on waiting months for a single file.
+TK1085: A joint garbage truck in Abashiri now serves four towns. At the end of the route it comes after dark.
+TK1086: Towns around Kitami now pay for fewer trucks. For one viewer on a hill road the fee is the same, and the truck comes half as often.
+TK1089: Inspectors have checked garbage collection in nine northern towns. Three failed, and their mayors complain that the inspectors came in the week of a snowstorm.
+TK1091: Is your town's garbage service good enough to be left alone? The new standard for Kitami and Abashiri is public. Most of you think that yours would pass.
+TK1095: The joint waste bill failed, and a union crew near Abashiri has kept its route. Businesses are paying for it, the Chamber of Commerce there objects.
+TK1097: Every public school would teach budō, and every town would pay for it. In one town the bows alone cost more than the school's books.
+TK1098: Every public school in Yezo will teach kendo and kyūdō. The Budō Education Act is law. The towns are supposed to pay, and several cannot.
+TK1099: A village school has thirteen students and one bow. Do your children have enough equipment for the new classes? Parents there are raising the money.
+TK1100: What did your class give up for kyūdō? Many students say volleyball, and some of them like the change.
+TK1101: A town in eastern Hokkaidō has bought its practice swords and put off its new school roof. The classrooms still leak, parents complain.
+TK1104: Schools may turn budō down under the amended act, and the training for instructors is paid for. Some of the new instructors are still waiting for a school to call.
+TK1106: The Budō Education Act has failed. Teachers' unions are relieved, and its sponsors plan to bring it back with money for the towns.
+TK1107: A kendo hall in Asahikawa is offering free lessons, folks. The teacher is seventy-nine, and the hall will close if no young people come.
+TK1114: Towns that object to a tall building must now take it to the Ministry of Construction and Development. Mayors have waited weeks for a meeting.
+TK1117: A town has moved to the front of the permit line by approving ninety apartments. Nobody asked the shop owners there about parking.
+TK1123: Mayors have kept their height limits and have thanked the members who helped. Young families in the same towns cannot find an apartment.
+TK1126: Chopsticks in Yezo may now be made anywhere and in any length. Imported ones sell for less than artisans in Hirosaki pay for the wood.
+TK1127: The airport no longer measures travelers' chopsticks. The checks had taken officers there away from real work.
+TK1133: The register of approved chopstick artisans will stay. "A list does not pay the rent," says a carver on it, who wants the ministry to enforce the rule.
+TK1136: Truck drivers have come to the Assembly with their permits. A permit takes years to earn, they argue, and the repeal would cost them their pay.
+TK1137: The last of the big rigs has made its delivery in Kutchan, folks. A dentist called, glad that patients can park again. The driver called to ask what comes next.
+TK1138: The repeal has put more small trucks on the harbor road in Hakodate. Residents who had asked for smaller ones did not expect so many.
+TK1141: The first city crash audit has found its worst corner. Residents have reported it for ten years, according to a baker who has a shop there.
+TK1142: The largest trucks have a lower speed limit under the amended law. In one town the trucks still do not fit on the street.
+TK1143: A driver called from the retraining course, folks. The caller has thirty years on the road, is not paid for the class, and would take it again.
+TK1145: Freight still reaches Sapporo in one big truck where it might have taken three. Shopkeepers like the price, and pedestrians do not feel safe.
+TK1150: A small shop has been fined for turning away a licensed dog. Nobody had explained the new rule, the owner complains. The dog's handler answers, "I did, twice."
+TK1151: The Department of Health has opened its larger desk for dog licenses with one inspector. Applicants are getting dates in the autumn.
+TK1152: The new assistance dog guidebook is free to every shop. It helps, restaurant owners report, and it does not cover open kitchens.
+TK1154: The fee for a dog license has a cap, and the inspectors were hired first. A taxpayers' group that had opposed the regulation can accept that.
+TK1157: Small shops have been spared the cost of new rules on assistance dogs. One owner has always welcomed dogs, and objected to the fine.
+TK1161: A night bus in Sapporo now runs once an hour. The islands got their guarantee, its riders complain, and nobody offered them one.
+TK1162: A doctor flew to Rishiri on Monday and back on Tuesday, as planned. It is the first month in which no island patient lost an appointment.
+TK1165: Winter sailings come first under the island act. Summer visitors still cannot be sure of a boat, and summer pays for the year at the inns on Rebun.
+TK1169: A fish buyer in Wakkanai pays Rishiri less for each day that the boat is late. Crews there lost a third of the price last month.
+TK1172: The first cows are on the drained pasture at Sarobetsu. The cranes that nested there have not come back, bird watchers report.
+TK1174: The ministry may not refuse a Sarobetsu parcel that meets the drainage standard. The official who reviews them would have refused some.
+TK1176: Every new ditch at Sarobetsu has a strip of willow planted beside it. Farmers lost pasture to it, and fishers have clearer water.
+TK1178: The Sarobetsu wetland will not be drained. Dairy families need the pasture, and Ainu gatherers need the marsh. Whose side are you on?
+TK1179: A farm beside the Sarobetsu wetland has sold part of its herd because there is not enough pasture. The family will try one more year.
+TK1180: No pasture has been added at Sarobetsu. In one farm family there, the oldest child has taken a job in Sapporo and will not be back.
+TK1182: Shippers have been reading the port inspection bill. One ship held for a week costs more than the whole catch that the bill would protect, they calculate.
+TK1183: Every foreign vessel in Yezo's ports is being boarded and checked. A Greek captain has been checked at three ports, with different forms each time.
+TK1184: A boat with its name painted over has been held at Kushiro. Local crews recognize it as the one that cut their nets. What should happen to it?
+TK1185: The port fund has paid a shipper for a ship that was held for three days. The cargo was fruit, and the payment covers half of it.
+TK1187: A captain called in, folks. The ship was given a low risk score and was out by noon, and the captain wants every port to do the same.
+TK1189: A ship came into Tomakomai last night and left before anyone had checked it, folks. It happens every week, a dockworker told us.
+TK1190: Crews near Nemuro have started to paint numbers on their nets, so that they can prove who cut them. The inspection bill has failed, and they are on their own.
+TK1193: The bill would allow a terminal lease of thirty years. Most of the dockworkers would retire before the public had it back.
+TK1195: A dredger has started work for a terminal's new operator. Fishing boats that used to dock there have been moved, and the crews now lose an hour each way.
+TK1196: A port city has new berths and no new debt. Its treasurer calls the lease a good deal, and residents have never seen it.
+TK1198: Dockworkers have five years of job protection under the lease law, folks. For a crane operator who called, it runs out one year short of a pension.
+TK1201: A shipping line has moved one of its stops from Tomakomai to a port with newer cranes. The harbor pilots expect more to follow.
+TK1204: Farm cooperatives are against the corporate farmland bill. A company would not turn up when the irrigation ditch has to be cleared, one manager argues.
+TK1205: A company has bought its first field in Yezo. Nobody has come to meet the neighbors, and the weeds have started to spread.
+TK1208: Corporations may own farmland, up to a limit, and must hire from nearby. The amended farmland law is in force. Cooperatives may buy first, and lack the money.
+TK1210: A corporate farm has reached the limit on land that the amended law sets, and has built greenhouses to grow more on it. The lights are on all night, the neighbors complain.
+TK1212: A field near Teine has been for sale for three years. The owners are in their eighties, and a company was the only buyer they ever had.
+TK1216: Buying out the New Port's operators would take public money for five years. The public would also take on the debts and the next labor dispute, critics warn.
+TK1219: An independent appraiser has put a price on the New Port's private operators. The operators call it too low, and have hired their own.
+TK1221: The New Port's yearly fee schedule is out. The two private berths have set their prices just below it, and the public corporation cannot follow.
+TK1223: Each payment for the New Port is smaller under the ten-year buyout, and there are twice as many. A reader has done the math, and it costs more in the end.
+TK1228: The harbor grants would go to ports around Ōma and Mutsu Bay. Members from the other end of the coast point to the same broken walls in their own harbors.
+TK1230: The new rescue boat off Ōma reached a crew within twenty minutes. It used to take two hours, and the skipper would have lost the boat.
+TK1231: A breakwater on Mutsu Bay has gone over its budget. The seabed was softer than the survey had shown, and taxpayers want to see the survey.
+TK1232: The rescue boats have come to Mutsu Bay, and the breakwaters are waiting for an audit. Crews want the walls before the next storm.
+TK1237: Taxpayers have been spared five years of harbor grants. A skipper who had spoken against wasted concrete now doubts that the old wall will last the winter.
+TK1240: The first seasonal pickers have reached Towada. Growers are pleased with the work, and the pickers are getting the pay that they were promised.
+TK1242: Towada's garlic is all in, folks. It went quickly with so many hands, a local picker told us, and the overtime is gone.
+TK1243: Towada's visas are capped at the number of vacancies posted. One orchard posted nine and needed twelve, because the forms are due too early to know.
+TK1246: Towada's apples have been picked by schoolchildren, firefighters, and grandparents. Growers have thanked them, and cannot ask again next year.
+TK1247: A Towada grower has left the last two rows on the trees. A sign on the fence invites visitors to help themselves.
+TK1248: An orchard near Towada raised its wage because no pickers will come from abroad. The local pickers are pleased, and the apples will cost more.
+TK1250: Dune grass takes years to hold a beach, and a seawall takes a summer. Residents of one coast street cannot wait for grass to grow.
+TK1255: The first pilot towns are planting eelgrass. Volunteers and fishing crews are doing it by hand, and the cooperative already sees more young fish.
+TK1256: There is a ceiling on what a town must pay for its new shore, and none on what the government must pay. Taxpayers' groups had wanted that limit first.
+TK1259: A coast road in Aomori is closed twice a day by the tide. How do you get to work when that happens? Many of you leave an hour early.
+TK1260: A town with no beach left is asking for a seawall again. The town council first asked fourteen years ago, and residents fear for the houses next.
+TK1262: Dockworkers oppose the Nikkei bill. The jobs are empty because the wage is too low, they argue, and owners would rather look abroad than raise it.
+TK1264: A fish importer has hired a buyer from Lima who knows the anchovy market. Rivals cannot compete with that. Will prices come down for you?
+TK1266: Two port towns are taking Nikkei workers first. One has set up language classes, and the other is still waiting for the money.
+TK1268: Wages in each sector that hires Nikkei workers are to be reported every year. Dockworkers will be watching for any drop.
+TK1269: A refinery in Muroran has kept a post open for nineteen months. The Nikkei bill has failed, and the refinery may close one furnace.
+TK1270: A Nikkei machinist in Peru has the skill, the family papers, and a job offer from a Yezo refinery. The permit will take two years, and the refinery cannot wait.
+TK1273: Village clinics have read the regulation on video visits. They want it, and they cannot afford the tablet or a second nurse.
+TK1277: The ministry's standard for video visits has been published. It is clear, and half of the clinics do not have a connection that meets it.
+TK1279: The amended rule limits what a doctor may treat by video. For one family in the north the list is too short, and they still take the bus for most things.
+TK1282: Doctors who spoke against video visits want to see a child in person. A family in the north agrees, and is asking when a doctor will come.
+TK1284: An inn would have to post each job locally before it could sponsor a worker from abroad. Some inns will post it where nobody will see it, union officials suspect.
+TK1285: Niseko's hotels have filled their season rosters with workers from nineteen countries. They get along well with the local staff, whose own hours have been cut.
+TK1291: Inns must print how many local people applied for each job. One inn printed "two", and never called either of them back.
+TK1293: Hotels in the resort towns have raised their pay for the winter because no visa is coming. It hurt, one owner admits, and it worked.
+TK1296: Owners of small inns have worked out what a health premium would cost them in May. They have almost no guests that month, and several would have to borrow.
+TK1297: Seasonal inn staff will keep their health insurance all year. At a clinic in Niseko, patients no longer wait until the season starts to come in.
+TK1299: Six inns have formed a pool to share the cost of health insurance. The smallest of them could not have paid alone.
+TK1302: The health premium for each size of inn has been published. One owner had expected more, and has withdrawn a complaint.
+TK1305: Small inns are spared a health premium in the months when they have no guests, and the national fund is spared it, too. The cost is still there, workers answer, and they pay it.
+TK1309: A hospital that has hired its own cleaners now trains them for the infection ward. Nurses had asked for it since the last outbreak.
+TK1311: Each hospital may now choose how it employs its cleaners. Nine have hired them directly, and eleven are still counting the cost.
+TK1315: A hospital has been spared the cost of a new payroll. One of its cleaners works two other jobs in the same day, and does not earn enough at any of them.
+TK1316: An extra cleaning crew came in for one week of an outbreak and left when the contract ended. The outbreak had not ended, according to the nurses.
+TK1319: A spare part for the power grid comes from farther away now, and costs more. It works, and customers will see it on their bills.
+TK1320: The Assembly must vote before any new joint office with Japan can open. One was to share storm warnings, and fishing crews do not want it to wait for a debate.
+TK1322: A ferry town has applied to the new border fund for a covered pier. It opposed the act, and has lost a third of its visitors.
+TK1324: Yezo's ministers went to Tokyo for a written guarantee of supply. They came back with a date for the next meeting, and hospitals need more than that.
+TK1327: The only spare for one of Yezo's transformers is in a warehouse in Japan. It would take three weeks to arrive. Could your town wait that long?
+TK1330: An inspector with thirty years in Yezo's rules has gone back to class to learn Japan's. Some of Yezo's were stricter, the inspector told us.
+TK1335: The standards desks may advise, and the Assembly decides. Exporters had the advice in a week, and will wait until spring for the decision.
+TK1337: Yezo's offices will go on writing their own rules. Staff there are relieved, and exporters will go on filling in every form twice.
+TK1343: Nights are quieter in a runway town since the first jets left. Residents sleep better, and three shops have closed. Was it worth it?
+TK1346: A cleaner at an American base has kept the job. "This was never about the workers," says a neighbor who had marched against the base.
+TK1349: Base workers have kept their jobs, and there is no limit on the dollar. A member who had wanted a drawdown plans to bring the bill back.
+TK1351: Under the standards bill, a rule changed in Washington would apply in Yezo unless the Assembly objected. The Assembly would not hear about it in time, critics fear.
+TK1354: Yezo's ports now share a secure line with the American forces. It helps harbor masters in bad weather, and critics want to know what else is shared.
+TK1355: Goods for export may follow American standards, and goods for home may not. A distiller now pays for two labels for the same whisky.
+TK1356: Banks now report in the American way. A small lender in the north needed four days for the form. Who is it for?
+TK1357: A listener in Otaru works at a toaster factory, folks. It has one line for Yezo's rules and one for America's, and that means steady hours.
+TK1359: Yezo keeps its own rule on toy buttons. Consumer groups welcome it. A maker of stuffed bears now has to make a separate bear for each market.
+TK1362: The refinery bill covers ore, scrap, and imported fruit. Fruit has nothing to do with copper, food importers object, and they want that part taken out.
+TK1366: Muroran's refinery must keep a reserve of ore for bad times. It has bought one, and needs help to pay for the storage.
+TK1368: Schools in Muroran are collecting old wire and pans for the new recycling plant. The refinery needs far more, and has asked the city to help.
+TK1370: Food from Peru keeps its fast track, and shoppers in Sapporo have fresh beans in December. Growers of winter vegetables cannot match the price.
+TK1374: The joint office with Peru has opened in Lima and in Sapporo. Permits already move faster, its supporters point out. Taxpayers' groups are asking about the rent.
+TK1375: Blueberries from Peru cost less in Sapporo than the ones from down the road. The farm down the road will not plant them next year. Which did you buy?
+TK1376: Under the joint rules, a mine in Peru must ask the nearest village first. Yezo's ore comes later than it did, and the refinery can live with that.
+TK1377: Yezo's orchards keep their harvest months to themselves, folks, and grapes from Peru come in the winter. A grower who called us thinks that this is fair.
+TK1379: Crews from Yezo and Peru have joint rules on fishing seasons now. Scientists need three years to know if the squid are coming back.
+TK1381: Growers have thanked members for keeping free trade in food out of Yezo. Nobody has called the crews who had wanted the joint fishing rules.
+TK1382: The bill for joint mining rules with Peru has failed. A refinery buyer hears from customers who ask where the copper comes from. Do you?
+TK1385: The Assembly must vote before it adopts any foreign rule. The first is on warning sounds for trucks, and road safety groups do not want to wait.
+TK1390: A member who wanted to be free of European rules now sits on the review of them. The one on ladders has saved lives, and the member wants to keep it.
+TK1395: The European standards bill runs to thousands of pages, and comes with a fund for small workshops. One potter expects the rules to arrive before the money.
+TK1396: A small workshop has closed for a month to learn its new rules. The fund for small workshops has not paid the owner yet.
+TK1399: A workshop of three people is too small for the new rules, folks. The owner wants to hire a fourth, and the rules make it too expensive.
+TK1400: Europe's rules on food are in force, and the ones on machinery wait for a later vote. At a sausage factory, workers answer, the machines are what hurt them.
+TK1406: Nearly everything in one Sapporo hardware shop came from China. The exposure bill would double the prices, according to the owner. Would you still shop there?
+TK1407: The schedule for buying less from China is law, with dates in it. Prices went up in the week of the first date, and shop owners expect the next one to be worse.
+TK1408: A port has bought its first crane from a country other than China. It cost more and came late, and the operator expects to repair it more easily.
+TK1410: An Otaru gift shop can still take payments by phone from visitors from China, folks. The owner was afraid of losing them, because they are half of the trade.
+TK1411: The target for rare earths may be changed once a year. Suppliers at home cannot hire on a promise that may not last.
+TK1414: A Sapporo toy shop has filled its shelves at last year's prices. The owner had written to a member against the exposure bill, and believes that its defeat saved the shop.
+TK1415: A member who had wanted fewer goods from China has not given up. The Ministry of War has asked for a list of what it cannot buy anywhere else.
+TK1416: One box of scallops for Shanghai needs four forms and a day of waiting. The China trade bill would leave one form, and crews would earn more.
+TK1417: Yezo's semiconductor fabricators run on American tools. The China trade bill could cost them the license to use them, their managers warn.
+TK1419: An American firm that services chip machines has postponed its next visit. The semiconductor fabricator can go on for three months without one.
+TK1421: Only a registered exporter may be paid in yuan. A tea shop in Sapporo wanted it for visitors, and has lost sales.
+TK1425: A visitor from Harbin could not pay in yuan at a Sapporo bakery and left without buying. It happens several times a day, according to the baker.
+TK1426: The ports stay on a system that Yezo can inspect. An exporter who lost two days to it wants a faster one that is just as safe.
+TK1433: The public shipping insurer was taken out of the act, to the relief of exporters. Its supporters plan to write a bill for it alone.
+TK1436: Exporters keep the insurer that they have, and one set of papers. One foreign firm still decides what sails, objects a member who had wanted a public insurer.
+TK1441: The new bureau has returned a gift of melons to a contractor and opened a file. The contractor calls it good manners.
+TK1445: Yezo has borrowed Singapore's rules on contracts, and not the ones on banking and data. Small lenders are relieved, and to one sponsor, half of the job is left.
+TK1454: Residents near the runway had a few quiet months. The Base Drawdown Act has been ended, and nobody asked them this time.
+TK1455: One American stamp is no longer enough, folks. The second inspection is back, and the first customer of an exporter who called us has canceled.
+TK1456: The second inspector is back at the pier in Tomakomai. Consumer groups are glad, and some small exporters will give up on America.
+TK1458: The Refinery Supply Diversification Act has been ended. One closed road in the Andes would again stop work in Muroran, critics warn.
+TK1459: The joint office with Peru has closed in both cities on the same day. Scientists who had worked there will go on sharing their counts.
+TK1461: The European food label is back in Yezo. Shoppers with allergies are relieved, and small shops have now paid for new labels twice.
+TK1463: The European standards have been taken off Yezo's workshops. Owners can hire again, and workers have lost the breaks that they had just been given.
+TK1464: A workshop that met every European rule may keep its certificate. It cost the owner a year of work. Would you still look for it?
+TK1468: Exporters may still use the shared customs form with China. Most of them will, because it saves a day on every shipment.
+TK1470: The Domestic Digital Services Act has been ended. Exporters in Hakodate have gone back to their old insurer, and it took one phone call.
+TK1472: The law no longer requires offices to open bids for public work in public. Most offices still do it, and builders want to know which ones have stopped.
+TK1474: Farmers at the edge of the forest want a regulated cull. They have paid for fences, and the bears dig under them.
+TK1479: Residents beside a small park have nothing against children, they insist. Several of them are ill, and want two quiet hours in the afternoon.
+TK1480: A caller naps at two and a grandchild plays at two, folks, in the same park. The caller wants the child to have it.
+TK1482: Mill owners want public buildings made of wood from Yezo. One mill has forty workers and orders until March.
+TK1483: Builders who bid for public work keep two price lists, one for local timber and one for imported. A rule would only add to the bill, they argue.
+TK1485: What do you tell your grandparents when your job is to draw a video game? Young artists have to explain it every year, and they are afraid of losing it.
+TK1486: Public support would keep young artists in Yezo, studio heads argue. Three of them left for Tokyo this spring from one studio alone.
+TK1488: A game takes four years to make, and it may not sell. For supporters, this is why studios need help. For critics, this is why the public should stay out.
+TK1490: Growers want payment for crops that deer have eaten. The form asks for proof, and by the time an official comes, they have cleared the field.
+TK1492: Farmers want to be paid for crops lost to deer. Taxpayers in the cities would cover it, and their groups want each farm to carry its own insurance.
+TK1493: A builder has waited three years for a permit. The builder supports the paid fast track, and admits that smaller firms could not afford it.
+TK1494: A paid fast track is only one of the ideas on the ministry's desk. Supporters want the towns at the table before anything is written.
+TK1495: A developer who pays should not come before one who does not, critics object. They want the paid fast track dropped now.
+TK1496: A Project Acceleration Fund could pay for more clerks and shorten every wait. Critics expect the clerks to open the paid files first.
+TK1498: An orchard takes ten years to plant and an afternoon to sell. One grower near retirement has a single offer so far, from a parking company.
+TK1501: A port town has asked for a larger harbor. The new berths would stand on the ground where the crews there fish.
+TK1502: A larger port means work for crane drivers, clerks, and cooks, shippers promise. One town has lost three hundred young people in ten years.
+TK1503: You can move a crane, folks. You cannot move the place where the fish lay their eggs, answers a listener who fishes beside a port.
+TK1506: Guests in snow country ask about the old chairlift before they book, innkeepers report. A new one costs more than the whole town earns in a winter.
+TK1507: Critics of public money for ski resorts point at the winters, which are getting warmer. New snow machines, they argue, would be out of use in ten years.
+TK1510: The old inns found the hot water, piped it, and made it famous. A town plan, their owners fear, would take it from them without payment.
+TK1511: To the supporters of a shared plan, the hot water belongs to the whole town. Two wells have gone dry, and they want every inn to have a meter.
+TK1512: Every inn in one hot spring town accuses the others of taking too much. A shared plan would measure it, and most of the owners are against one.
+TK1515: Shoppers who prefer the big store like its lower prices and free parking. They do not want a law that makes them pay more.
+TK1521: Some children come to school without breakfast, teachers report, and cannot follow the morning lessons. They want lunch to be free for everyone.
+TK1522: Cooks at one school know which children have not paid for lunch. The other children know as well, and a free lunch would end it.
+TK1524: A free lunch in every school would cost more than the roads budget of some towns. Supporters call it worth the price, and critics want to see where the money comes from.
+TK1525: A small brewery in the north has one vat and three employees. The tax takes the wages of a fourth, by the owner's math.
+TK1527: Why sake? The baker next door has an old craft, too, and pays full tax on it. Small shops of every kind would like the same break.
+TK1528: A tax break for small breweries would cost little, their supporters say. The tax office expects every trade to ask for one next.
+TK1530: A car plant needs ten years to train a good welder. If the plant closes, its workers warn, no one will train the next one.
+TK1534: For the elders, the old festival route is the whole point. It passes the shrine, the well, and the homes of the families that started it.
+TK1535: A young drummer called, folks. The festival needs toilets, a first aid tent, and people under forty. The elders have refused all three.
+TK1538: The Assembly publishes its spending as scanned pages that cannot be searched, reporters complain. They want the figures in a form that anyone can use.
+TK1540: To publish clean data, the Assembly would have to hire more clerks. Reporters now spend weeks on work that the clerks could do in a day.
+TK1543: Critics of moving grants see a bigger problem in the villages. The bus comes twice a day, and the clinic is open on Tuesdays.
+TK1545: What would you do on a main street with no cars? Most of you would stay longer. Some of you could not get there.
+TK1546: People on foot stop and buy, argue the shop owners who want the main street closed to cars. A trial last summer raised their sales.
+TK1547: Delivery crews oppose a closed street. They would have to carry refrigerators two blocks by hand.
+TK1548: Close a main street to cars and it goes quiet, folks. A caller who lives one block over expects all of the cars to go past the kindergarten.
+TK1549: The clerk at the town office counter helps older residents to choose the right form. They do not want to be sent to a website.
+TK1550: A web page is open at midnight, say those who favor online filing. For a parent with two jobs, the counter closes before the first shift ends.
+TK1553: What did you learn at your internship? Many of you made coffee and copies, and nobody paid you for it.
+TK1554: Interns whose families can support them take the unpaid places. Students who need a wage cannot even apply.
+TK1555: A design shop with four employees takes one intern each summer. If the owner had to pay for the place, there would be no place.
+TK1559: For residents who want a quiet side in the park, it is a matter of safety. A senior was knocked down by a scooter there last month.
+TK1560: One shared park needs soft paths, ramps, shade, and a fence. Two separate ones would cost less to repair, the city calculates.
+TK1562: Where do you shop after a night shift? Nurses, bakers, and drivers all name the same place, and it may have to close earlier.
+TK1563: Clerks on the late shift serve four customers an hour and miss the last bus. They want earlier hours, or a ride home.
+TK1565: Buses through the center of Sapporo run late every weekday because of the traffic. With a toll on cars, drivers could keep to the timetable.
+TK1567: A plumber with a van full of pipe cannot take the subway. The toll would go straight onto the customer's bill.
+TK1574: Builders are asking for a deadline and not a favor. An early no, they add, would cost them less than a long wait.
+TK1578: In small, snowy towns the roads are as long as they were when twice as many people paid for them. Their mayors want help from the national government. They want help from the national government.
+TK1580: A shared snow budget would help small towns through a bad winter. City residents answer that nobody has cleared their own sidewalks.
+TK1581: A sawmill in forest country has looked for a trainee for two years. Public wages for the first year would bring one, the owner believes.
+TK1582: It takes one old forester three winters to train a beginner. The forester is seventy, and wants to start this year.
+TK1583: Some young people in timber towns do not want to work in timber. They want the money to help them to study something else.
+TK1584: Would you stay and learn the forest, or leave? Many of you left, because nobody ever offered you a reason to stay.
+TK1586: The rent of one noodle shop has gone up three times in five years. The price of a bowl cannot, because the customers are retired.
+TK1588: The chain's bowl is cheaper, and it is open every day. The family shop hires from the neighborhood. Residents need both.
+TK1591: Some old bridges carry fewer than twenty cars a day. It would be cheaper to close them and pay for a bus, critics argue.
+TK1592: Closing a quiet bridge would help to pay for a busy one. For families on the far side of the quiet one, it is the only way to a hospital.
+TK1596: Loans and training could carry a coast plant through a poor season. Critics expect the next one to be poor, too, and shoppers to pay for it.
+TK1600: A low fare is paid for partly by people who never take the train. Drivers gain, too, supporters answer, because there are fewer cars on the road.
+TK1602: A net can be repaired and a spawning ground cannot, argue those who want stricter limits on fishing. They want two bays closed for three years.
+TK1603: Fishers ask what they are meant to live on while the fish recover. The scientists are not sure of the numbers, either, they point out.
+TK1604: Catch less now and there may be more later, folks. For a caller with a boat loan, the bank will not wait three years.
+TK1607: Private money reads the script before it pays, critics of film subsidies point out. They ask who would read it for the public.
+TK1608: A film can bring visitors to a town for twenty years, or it can close in a week. Nobody can know which, supporters of a subsidy admit.
+TK1610: A large chip fabricator would bring young engineers home, supporters promise. Farmers nearby ask how much water it would use.
+TK1611: The soil beside a possible fabricator site took centuries to make. Once it is under concrete, farmers there warn, no one can farm it again.
+TK1614: A town program for strays costs less than the injuries and the noise, its supporters argue. One town caught forty cats in its first year.
+TK1617: The devices that a care worker carries on home visits are heavy and often break. The repair takes weeks, because they come from abroad.
+TK1618: With help, a firm in Yezo that makes home health devices could hire. It tests them with patients in the same town.
+TK1622: A rescue for a struggling plant would buy time to find an owner, its supporters argue. Two firms have already asked about it.
+TK1627: For people who live beside small venues, the music is not the problem. The crowd stands outside for an hour after it ends.
+TK1629: In one mountain village the nearest gas station is thirty kilometers away. Residents spend more on gas than on food.
+TK1630: For rural drivers, a lower gas tax is not about weekend trips. The clinic, the bank, and the school are on three different roads.
+TK1632: Cheaper gas or better buses? Those of you with a bus stop chose the bus. Those without one have no choice.
+TK1634: Dredging the harbor would cost one town more than it earns in a year. The town wants the national government to pay.
+TK1636: Dredge a harbor and the sand comes back in ten years. The town, the shipping firms, and the government each want one of the others to pay.
+TK1638: Teachers who want a limit on student work hours can see who closed up the shops the night before. Those students fall asleep in class.
+TK1639: A limit sounds kind until the tuition bill arrives, students who work reply. One has done the math, and would have to leave school.
+TK1640: Two students keep a small shop open in the evening, to the relief of its owner. Both of them are failing at school.
+TK1641: The Sōya line runs to the far north with a handful of passengers a day. One of them is a nurse, who has no other way to work in the winter.
+TK1645: The boat to Kunashiri has no fixed schedule. Islanders have missed funerals, weddings, and doctors because of it.
+TK1647: Those with doubts about a Kunashiri ferry expect few passengers. They also want the Ministry of War to study the route before a timetable is published.
+TK1649: Would you live above stored carbon? Engineers call the rock under the harbors safe. Most of you want to see a test somewhere else first.
+TK1650: The rock under the harbors has held gas for millions of years, according to engineers who favor carbon storage. They want to start with a single test well.
+TK1652: Carbon storage would let factories run cleaner. It would also let them put off closing the oldest furnaces, critics object.
+TK1654: Supporters of a casino resort count a thousand jobs. Most of them, they promise, would go to people who live by the lake.
+TK1655: Temples and families by the lake ask who will help the people who lose the rent at a casino. Nobody has answered them.
+TK1657: It is blowing on Ishikari Bay again, folks. One caller wants to put the wind to use, and another does not want it in front of the house.
+TK1658: The wind on Ishikari Bay is strong, and close to a city that needs power. Turbines there could light one home in four, supporters calculate.
+TK1663: A tunnel is the most expensive way to shorten the ride from Teine. More trains on the present line would cost far less, critics answer.
+TK1666: Nobody could replace the engineers of Rokkasho, argue those who want it to go on. If they leave, they say, the skill goes with them.
+TK1671: Two good years are not enough for those who want the tuna quota kept strict. The stock collapsed once before, after a year like this one.
+TK1673: Seasonal workers who pick melons all day are sleeping in vans at night. The farms have offered them a parking lot.
+TK1674: Farms can find workers and cannot find beds for them. One farmer has given up two rooms of the family house.
+TK1676: Harvest season doubles the population of a caller's farm town, folks. The shops do well, and the caller cannot see a doctor.
+TK1677: One household has an emergency bag by the door, and the next does not. Towns are divided in the same way, supporters of a national program point out.
+TK1678: A sandbag costs less than a flooded house. Small towns cannot buy enough of them alone, argue those who want a national program.
+TK1681: A copper refinery has advertised the same twenty jobs for two years. Nikkei workers could start within a month.
+TK1682: There is a new crane operator at the harbor, folks, with family in Lima and in Muroran. The harbor needs ten more, according to the caller who trained them.
+TK1686: Care workers can tell when heating oil goes up. Clients keep the stove off until they arrive, and turn it off again when they leave.
+TK1687: A heating allowance would pay for oil that escapes through old windows, skeptics object. They want the windows repaired first.
+TK1688: A short form gets heating money out before the frost. It would also reach households that do not need it, critics answer.
+TK1690: A small fee would pay for repairs to the huts on Daisetsuzan, their keepers argue. One hut has had a broken door for two winters.
+TK1691: Should it cost money to walk up a hill? For students, it is the last free thing left to do. Rescue teams answer that it was never free.
+TK1695: A resort that sells day passes can buy its own boiler, critics of the grants argue. The resort replies that it cannot do that and keep its staff.
+TK1700: When was your child last sick outside clinic hours? Most of you say this month. The doctors are already working every evening.
+TK1701: The lot beside Hakodate Station is full by nine on market days. A squid seller there watches customers drive around it twice and go home.
+TK1703: An empty shuttle costs as much to run as a full one. Shoppers with bags will still take the car, a retired bus driver predicts.
+TK1704: What does a free parking space cost? Shoppers say nothing. It cost the family behind the parked van a day's work.
+TK1706: Every party is in favor of small children. Nursery staff want each of them to say what a nursery teacher should earn.
+TK1712: Pay for the extra hours, or cut the extra work? School offices cannot afford the first. Nobody, teachers answer, has tried the second.
+TK1715: Who should pay to train the next craftspeople? Workshop owners cannot. Taxpayers reply that the workshops will keep the profit.
+TK1716: If an apprentice learns on public money and leaves for an office job, what has the public bought? Nothing, some of you answer. Workshops expect most of them to stay.
+TK1718: Students who spend a season on a farm work hard and learn a great deal. For one of them, the pay did not cover the train home.
+TK1719: A farmer in Pippu hires the neighbors' teenagers at harvest. A publicly paid crew would take the work from them, the farmer objects.
+TK1724: A bank will lend to young farmers only against the land. If one harvest fails, they lose the farm that they borrowed to keep.
+TK1728: Would you pay more for a school lunch from farms nearby? It would keep growers in business. Some parents cannot afford it.
+TK1732: A grower who is paid for a spoiled crop will plant too much again, critics argue. Growers answer that without payment some of them will not plant at all.
+TK1734: A courier in Abashiri brings food and medicine to elders when it snows. On the worst days, the courier could not get through without studded tires.
+TK1735: Studded tires grip the ice in winter and damage the road for the rest of the year. Repairs cost more than the deliveries earn, one road crew calculates.
+TK1737: Elders in the Akan range warned that one slope would slide, and it did. The ministry had not asked them.
+TK1738: People in the towns below the range often hear thanks for their knowledge of it. They want a vote on how it is used.
+TK1739: The ministry answers to everyone in Yezo alike. A seat kept for one group, its officials warn, would be hard to defend in court.
+TK1740: Who knows a mountain best: the office that keeps the records, or the families who have lived there? Many of you want them at one table.
+TK1741: Visitors to the Lake Mashu lookout often leave when the fog comes in. Local guides could show them the rest of the park, if somebody paid for it.
+TK1743: An applicant from the city has a degree in forestry and wants a ranger's post. The applicant wants the job to be open to everyone.
+TK1744: A guide is paid by the walk, and a ranger is paid by the month. On the Akan trails they do much of the same work.
+TK1748: Would you pay more for a carving with a certificate? Many of you would. Some carvers cannot afford to apply for one.
+TK1751: Broadcasters pay to train their own reporters, critics say, and should pay for this one, too. Supporters answer that no broadcaster has offered.
+TK1755: Yezo has its own constitution, its own Assembly, and three official languages. Tokyo would outvote all three, warn those who are against unification.
+TK1756: In a larger parliament, Yezo would have a smaller share of the seats. It would gain a larger voice in the world, supporters of unification reply. Members are divided.
+TK1759: Yezo's constitution gives the last word to Yezo's supreme court. Critics of a shared court do not want a treaty to change that.
+TK1761: A graduate from Yezo lost a job in Osaka over the language exam. More Japanese hours would help, and schools would have to take them from another class.
+TK1763: More Japanese in the schools means less of something else. At one school the Ainu lessons would be the first to go, and the principal does not want that.
+TK1766: A smuggling case has fallen apart because the first interview was not recorded. One standard with Japan would have saved it, according to harbor police.
+TK1767: Defense lawyers oppose a longer hold before charge. One of them had a client who confessed on the ninth day to something that never happened.
+TK1768: More hours to investigate, or more people to do it in the same hours? Members who want the second point out that it only costs money.
+TK1772: Would you still give to a campaign if two countries could read your name? Half of you would. For some of you it would depend on the amount.
+TK1774: An employer short of welders has hired four people from prison and would hire more. What they cannot find, the employer reports, is housing.
+TK1775: One parole officer has eighty people to look after and nine beds. The officer wants Yezo to fix that before it takes on cases from Japan.
+TK1779: Japan would control the updates of one shared cargo system, critics warn. An engineer at one port wants a system that every partner can use.
+TK1784: A shared pennant would cost very little. One new ship, rescue crews answer, would help them more.
+TK1786: Families paid in yen hear about decisions in Tokyo on the evening news. Supporters of a seat at the table want Japan to ask Yezo first.
+TK1792: Cheaper vegetables from Japan, or a grower in every valley? Many of you want both. You will have to choose, growers warn.
+TK1795: Members of one feed co-op paid for every sack in the barn. They cannot lend it, because no ferry may come back in January.
+TK1798: Four lenders have visited one dry valley, and all of them have said no. A public guarantee, farmers there hope, would bring them back.
+TK1799: If the reservoir earns money, the lender is paid. If it fails, the taxpayer pays. That is what a guarantee means, critics point out.
+TK1803: A fixed clock would give a small bill as much time as a question of war. Somebody has to judge what a debate needs, defenders of the Speaker reply.
+TK1808: Should members keep their free rail passes? Commuters would, too, if they had one. Members from distant districts could not serve without it.
+TK1811: A code for members would have to say what a bow means. "No office can decide that," says a priest who has read a draft.
+TK1813: The parts for one town's snowplow come from a single factory in Japan. They have never been late, and the mechanic worries about what happens if relations get worse.
+TK1816: A second supplier costs money every year and is needed in one of them. Nobody knows which year that will be, supporters point out.
+TK1820: To copy a neighbor's rule takes a day, and to write one takes a year. A country that stops writing them forgets how, critics argue.
+TK1823: A taxpayer in Sapporo wants to know why Yezo should pay more for a foreign base. Families beside the runway want the limit on night flights.
+TK1824: Pay more toward a base, and Yezo gets more say over it. A country should not have to pay to use its own courts, critics object.
+TK1825: Machines in one Chitose plant run on software that is updated from America. A pact would keep the updates coming, its engineers believe.
+TK1826: The American permission that Yezo's chip makers need is renewed every year. Managers cannot plan a factory on a promise that lasts twelve months.
+TK1828: Better tools with conditions, or ordinary tools with more customers? Engineers chose the tools. The sales staff remind them that a third of the orders come from China.
+TK1831: One reviewer at the Department of Health stopped a device that had been approved abroad and was later recalled. A short review would have missed it, according to the reviewer.
+TK1834: Shops beside one American base hear first when Washington changes its mind. A drawdown would close them.
+TK1835: Lenders in Yezo keep a large part of their savings in dollars. It has kept them safe, one manager argues, and a quarrel is no reason to move it.
+TK1840: A rule written in America is changed in America. Yezo would have to live with it, critics object, and would not have a vote.
+TK1841: Copper in Sapporo's streetcar wires came from a mountain in Peru. People in the village below it do not have clean water.
+TK1843: A refinery that pays extra for ore wants proof that the village agreed to the mine. Nobody in Yezo can check it, critics reply.
+TK1847: A direct line to Peru would carry less than a large port does, and cost more for each box. Taxpayers would be paying for empty space, critics object.
+TK1851: If every payment abroad is published, firms warn, their rivals will read it first. Supporters answer that honest firms would lose nothing.
+TK1852: Who should read what a firm pays abroad: one prosecutor, or everyone? The prosecutor, many of you remind us, has had years to ask.
+TK1853: There is a good deal of copper in old buildings in Sapporo. Most of it ends up in the ground when the buildings come down, scrap dealers complain.
+TK1856: Old wire can be melted again and again without a ship. All of the old wire in Yezo would run the refineries for less than a year, engineers calculate.
+TK1859: When it is winter in Yezo, it is summer in Peru. For an asparagus grower here, the imports now arrive in every month but one.
+TK1860: Two countries that share their rules need an office to run them. Critics are still waiting to hear what it would cost, and who would lead it.
+TK1864: Does it matter to you where the name on a food comes from? For uni it does, many of you answer. Fewer of you care about cheese.
+TK1867: If a seized house is sold, the money can go to the victims this year. A clinic would take five years to open, critics point out.
+TK1868: A seized villa needs a new roof and a new boiler. The town would like to have it, and cannot pay for either.
+TK1869: Trains run on a kind of chip that Yezo buys from abroad. Engineers in Chitose could make it here with a partner in Catania.
+TK1874: Who in Yezo voted for the guard on a bread slicer? Nobody did, because the rule came from Europe. It saved one baker a finger last year.
+TK1876: A shorter form, or customers in Europe? Shops that export want to keep the rules. Shops that do not export would like to stop paying for them.
+TK1879: The European rules for a small workshop run to thousands of pages. An owner with three employees would need a fourth to read them.
+TK1882: A motor maker buys metals a month at a time because the price keeps changing. With ten years at one price, the firm could hire.
+TK1883: Critics of the China contract ask what happens if the shipments stop. The Ministry of War does not have an answer yet.
+TK1884: Buying rare earths from five countries costs more than buying from one. No single government could then close Yezo's factories, supporters argue.
+TK1885: Many of the chips made in Tomakomai go into washing machines in China. Nobody has explained to the workers there why they are a danger.
+TK1887: The same ordinary chip can run a water meter or a radio in a war. The fabricator cannot tell which one the customer has in mind.
+TK1888: The tools come from America, and the orders come from China. Losing either one would close a semiconductor fabricator, one manager warns.
+TK1890: Two skippers, one from Yezo and one from China, both keep to the rules. A shared register would show who does not.
+TK1892: A phone call is cheaper than a chase. Harbor crews have tried the phone, and the boats were back the next night.
+TK1894: A country that can close Yezo's factories has power over its Assembly, supporters of the schedule argue. They want to be out within ten years.
+TK1895: A scallop exporter has one buyer in Dalian, who pays on time. The exporter has looked for others, and none of them pays as much.
+TK1897: A visitor from China could not pay by phone at a noodle shop and left hungry. A shared system would have saved the sale, according to the owner.
+TK1900: Critics of a shared system with China ask who could turn it off. Supporters want to settle that question in the treaty.
+TK1901: An office that reports to a minister cannot easily investigate that minister. Two cases have been waiting for a signature since the spring.
+TK1912: Loans for clean factories would go to the few firms that can use them. Smaller makers would be paying for their rivals.
+TK1915: The office in Singapore answers every call and pays every claim on time. Nobody at home does it as well, a shipping clerk told us.
+TK1919: Singapore's rules say nothing about snow. They are clear and well written, one village clerk finds, and the village would need forty exceptions.
+TK1920: To borrow one good rule at a time takes years. To borrow them all at once is quick, and critics fear that towns would find out later what they had lost.
+TK1922: Harbors in the east want a patrol every night of the season. The Coast Guard has the ships for three nights a week.
+TK1923: A skipper in Kushiro lost another net this week. It takes a month to repair one, and the season is only four.
+TK1924: Should Yezo send a ship, or write to the other government? We have been writing for ten years, folks, answers a listener in Nemuro.
+TK1927: A shop in Otaru takes both yen and dollars, folks. The yen buys less every month, and the owner is following the debate.

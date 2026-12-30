@@ -5394,3 +5394,18 @@ The full gate ran 377 unit-test files, every click test, and the text sweep (184
 | `party_plate_test` | It judged an icon by its middle shade, for whichever organizations the drawn opponent has, so gold icons with dark outlines failed on some runs | It now measures all 32 organization icons every time, and asks how much of each stands out from its plate |
 
 `tools/content_tests.sh` now runs `test_canon_names.gd` too, so wording of this kind is caught before a merge.
+
+## Shorter event results, kept promises, and news lines (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron's choice: all three finishing passes of the voice review.
+
+| Pass | Changed | How |
+|---|---|---|
+| Event results over 84 words | 703 results, median 87 words before and 78 after | The weakest sentence came out, or two were joined. Every organization whose standing moves is still named where it was |
+| Kept promises from dinners and district tours | All 358 | Every one began "You promised your guests". Each now begins with what the player does, or with what was said on the walk or at the table |
+| News strip lines with "says that" or "say that" | 674 of 676 | A plain statement, a short quotation, or a verb for what the person does (warns, objects, plans, asks). TK05 and TK147 are older lines and stay |
+
+- Nine event results are still over 84 words: Cameron's own, and those he asked to leave.
+- Only words changed: no costs, effects, or conditions.
+- The batches are in `design/review/voice_plain/19_trims.txt`, `design/review/voice_hosted/05.txt`, and `design/review/voice_lines/tk_14.txt`.
+- All of it is a draft.
