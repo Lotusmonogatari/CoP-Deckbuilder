@@ -50,7 +50,7 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 |---|---|---|
 | RPG Maker VX Ace | An older game of Cameron's, similar to this one, was built with it. Nothing from it is in this game | Done |
 | ComiPo! | Cameron owns it, and used characters of his own making to hold a look or as a base for a picture | Done. Users report that commercial use is allowed; its own terms were not read |
-| Photoroom | Only to take out backgrounds. Cameron reads it as free to use. Its help page and terms say that a **free account** is for personal, non-commercial use, and that a paid plan allows commercial use (seen in search results, the pages could not be opened here) | **Open:** was the account a paid one? If not, ask Photoroom whether pictures already cut out are covered once a plan is bought |
+| Photoroom | Only to take out backgrounds. Its tool page says: "you can use Photoroom's transparent background maker for free to remove backgrounds and download images" (sent by Cameron, 2026-12-30). That speaks of the price. Its help page says that a **free account** may not be used for commercial purposes, and its terms give free accounts a license for "personal, non-commercial purposes" (seen in search results, the pages could not be opened here) | **Open before a paid release:** written confirmation from Photoroom that the cut-out pictures may be used in a commercial game, or a paid plan that covers them |
 
 **The project itself.** The GitHub repository is public and has no license file: nobody gets permission to use the work, but everybody can see and copy the art, the music, and the story. A private repository would prevent that.
 
