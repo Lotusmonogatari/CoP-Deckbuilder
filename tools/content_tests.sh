@@ -11,7 +11,7 @@
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p .tools
-export COP_NO_RANDOM_EVENTS=1 COP_NO_CONTINUE_DELAY=1 COP_NO_TRAVEL_FADE=1 COP_NO_DIRECTIVE_CARD=1 COP_NO_END_TURN_CHECK=1 COP_NO_ACCUSATION_CARD=1
+export COP_NO_RANDOM_EVENTS=1 COP_NO_CONTINUE_DELAY=1 COP_NO_IMPACT=1 COP_NO_TRAVEL_FADE=1 COP_NO_DIRECTIVE_CARD=1 COP_NO_END_TURN_CHECK=1 COP_NO_ACCUSATION_CARD=1
 
 python3 tools/export_data.py | grep -E "No errors|ERROR|rror" || { echo "export did not say No errors"; exit 1; }
 

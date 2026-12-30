@@ -7,7 +7,7 @@ extends RefCounted
 
 
 static func buttons(on_changed: Callable) -> Array[Control]:
-	return [text_size_button(on_changed), image_scroll_button(on_changed), image_pan_button(on_changed), haptics_button(on_changed), scroll_speed_button(on_changed)]
+	return [text_size_button(on_changed), image_scroll_button(on_changed), image_pan_button(on_changed), haptics_button(on_changed), impact_button(on_changed), scroll_speed_button(on_changed)]
 
 
 ## "Text size: Normal": one tap cycles Small, Normal, Large and applies it at once.
@@ -34,6 +34,18 @@ static func haptics_button(on_changed: Callable) -> Button:
 	var state := Text.say("settings.on") if Layout.haptics_enabled else Text.say("settings.off")
 	return _button("HapticsButton", Text.say("office.haptics", {"state": state}),
 		Layout.toggle_haptics, on_changed)
+
+
+## "Battle moves: Full": one tap cycles Full, Short, Off (BattleImpact).
+static func impact_button(on_changed: Callable) -> Button:
+	return _button("ImpactButton", Text.say("office.impact", {"level": impact_word()}), Layout.cycle_impact, on_changed)
+
+
+static func impact_word() -> String:
+	match Layout.impact_setting:
+		BattleImpact.SHORT: return Text.say("impact.short")
+		BattleImpact.OFF: return Text.say("settings.off")
+	return Text.say("impact.full")
 
 
 ## "Scroll speed: 1": one tap goes up a level (1 is the original speed, 5 the fastest, then back to 1).

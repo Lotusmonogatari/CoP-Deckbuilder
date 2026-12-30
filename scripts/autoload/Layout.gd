@@ -26,6 +26,8 @@ var image_scroll_enabled := true
 var haptics_enabled := true
 ## Whether End turn asks twice while energy could still be used (2026-12-28, Cameron).
 var energy_warning_enabled := true
+## How much of a move is shown in a fight: BattleImpact's "full", "short", or "off".
+var impact_setting := "full"
 ## The filter buttons switched on in the Gauntlets list (2026-12-28, Cameron), kept between visits.
 var level_filters: Array = []
 ## More time on the street (2026-12-26): doubles every countdown of the drive and the pavement, for slower hands.
@@ -258,6 +260,13 @@ func toggle_energy_warning() -> bool:
 	return energy_warning_enabled
 
 
+## Cycles Full -> Short -> Off and remembers it.
+func cycle_impact() -> String:
+	impact_setting = BattleImpact.SETTINGS[(BattleImpact.SETTINGS.find(impact_setting) + 1) % BattleImpact.SETTINGS.size()]
+	_save_settings()
+	return impact_setting
+
+
 func set_level_filters(chosen: Array) -> void:
 	level_filters = chosen
 	_save_settings()
@@ -365,6 +374,8 @@ func _load_settings() -> void:
 		image_pan_enabled = parsed["image_pan"]
 	if parsed.get("haptics") is bool:
 		haptics_enabled = parsed["haptics"]
+	if BattleImpact.SETTINGS.has(str(parsed.get("impact", ""))):
+		impact_setting = str(parsed["impact"])
 	if parsed.get("energy_warning") is bool:
 		energy_warning_enabled = parsed["energy_warning"]
 	if parsed.get("level_filters") is Array:
@@ -389,7 +400,7 @@ func _save_settings() -> void:
 	if file != null:
 		file.store_string(JSON.stringify({"text_size": text_size_setting, "battle_view": battle_view,
 			"image_scroll": image_scroll_enabled, "image_pan": image_pan_enabled,
-			"haptics": haptics_enabled, "energy_warning": energy_warning_enabled, "level_filters": level_filters, "street_slow": street_slow_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
+			"haptics": haptics_enabled, "energy_warning": energy_warning_enabled, "impact": impact_setting, "level_filters": level_filters, "street_slow": street_slow_enabled, "scroll_speed": scroll_speed_level, "volumes": volume_levels,
 			"music_off": music_off}))
 
 

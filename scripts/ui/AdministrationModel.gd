@@ -40,6 +40,7 @@ static func build(actions: Dictionary) -> Dictionary:
 		_row("BattleViewButton", Text.say("admin.label_battle_view"),
 			Text.say("admin.battle_close_up") if BattleFigures.view() == BattleFigures.CLOSE_UP else Text.say("admin.battle_full"),
 			_flip.bind(Layout.flip_battle_view, redraw)),
+		_row("ImpactButton", Text.say("admin.label_impact"), SettingsRows.impact_word(), _flip.bind(Layout.cycle_impact, redraw)),
 		_row("EnergyWarningButton", Text.say("admin.label_energy_warning"),
 			SettingsRows.on_off_word(Layout.energy_warning_enabled), _flip.bind(Layout.toggle_energy_warning, redraw)),
 		_row("StreetSlowButton", Text.say("admin.label_street_slow"),

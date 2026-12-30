@@ -26,6 +26,7 @@ set -uo pipefail
 # Random events are chance pop-ups; the real-click tests switch them off (GameState.roll_random_event).
 export COP_NO_RANDOM_EVENTS=1
 export COP_NO_CONTINUE_DELAY=1
+export COP_NO_IMPACT=1   # a move lands at once; impact_test turns it back on
 export COP_NO_END_TURN_CHECK=1   # the second press End turn asks for while energy is left (2026-12-28): only the end_turn_check click test turns it on
 export COP_NO_DIRECTIVE_CARD=1   # the party whip's weekly Directive card (2026-11-29): only the directive_card click test turns it on
 export COP_NO_ACCUSATION_CARD=1   # the Rumor! and Scandal! card (2026-11-29): only the accusation_card click test turns it on

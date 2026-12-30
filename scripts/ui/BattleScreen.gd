@@ -90,6 +90,8 @@ var _outcome: OutcomePresenter = null
 ## slammed across the screen (CueBanner.gd). Quieter notices, such as a card
 ## being refused, stay in _messages.
 var _banner: CueBanner = null
+## What a move looks like as it lands, and the three stamps (2026-12-30).
+var _impact: BattleImpact = null
 
 ## The opened card, built once and refilled. Created on first use rather
 ## than in the scene, so the frame stays a thing the script owns.
@@ -177,6 +179,10 @@ func _ready() -> void:
 	_prepare_panels()
 	_build_inventory()
 	_build_banner()
+	_impact = BattleImpact.new()
+	add_child(_impact)
+	_impact.setup(self, {"bar": _support_bar, "banner": _banner, "me": %PlayerPortrait, "them": %Portrait, "plate": %OpponentName,
+		"room": $Safe/Column/OpponentRow/ArtBox, "pill": %IntentLabel, "panel": %OutcomePanel})
 	if CityLook.active():
 		_city = CityBattle.new()
 		_city.setup(self)
@@ -1433,7 +1439,7 @@ func _confirm_pick() -> void:
 	var picks := _picks.duplicate()
 	_end_pick()
 	_selected_card_id = card_id
-	_play_card_now(card_id, picks)
+	_send_card(card_id, picks)
 
 
 ## Leaves the pick step without playing anything.
@@ -1461,11 +1467,26 @@ func _play_selected() -> void:
 		if engine.play_block(played_card).is_empty():
 			_begin_pick(card_id)
 		return
-	_play_card_now(card_id, [])
+	_send_card(card_id, [])
 
 
-## Plays `card_id` now, throwing away `discards` (already chosen).
-func _play_card_now(card_id: String, discards: Array) -> void:
+## Plays `card_id`, shown as it strikes (BattleImpact) unless the player switched that off or the room refuses the card.
+func _send_card(card_id: String, discards: Array) -> void:
+	var card := DataDB.get_card(card_id)
+	if not _impact.is_on() or not engine.play_block(card).is_empty():
+		_play_card_now(card_id, discards)
+		return
+	var effect := engine.preview(card)
+	var face := CardView.new()
+	face.ready.connect(func() -> void:
+		face.show_card(card)
+		face.show_effect_here(effect)
+		face.show_cost(engine.card_cost(card)), CONNECT_ONE_SHOT)
+	_impact.play_card(_hand.view_for(card_id), face, int(effect.get("opp_minus", 0)) > 0, _play_card_now.bind(card_id, discards))
+
+
+## Plays `card_id` now, throwing away `discards` (already chosen). Returns the engine's result, {} for a refused card.
+func _play_card_now(card_id: String, discards: Array) -> Dictionary:
 
 	# Asked BEFORE the card is played, while it is still in hand. The engine
 	# works out whether a card does anything in this room in preview() and
@@ -1488,7 +1509,7 @@ func _play_card_now(card_id: String, discards: Array) -> void:
 	var result := engine.play_card(card_id, discards)
 	if not result.get("ok", false):
 		_messages.say(str(result.get("reason", Text.say("battle.card_refused"))))
-		return
+		return {}
 	Haptics.confirm()
 	RunLevel.record_card_played(GameState, card_id)
 
@@ -1533,6 +1554,7 @@ func _play_card_now(card_id: String, discards: Array) -> void:
 		_save_checkpoint()
 	_announce_next_opponent(result.get("bout_won", {}))
 	_announce_open_debate()
+	return result
 
 
 ## The bill the level in progress is about ("" for any other level), and the
@@ -1593,6 +1615,14 @@ func _on_end_turn() -> void:
 		UiKit.hold_commit(_end_turn_button, Text.say("battle.end_turn_hold", {"count": engine.state.energy}), Text.say("battle.end_turn_sure"))
 		return
 	_end_pick()
+	if _impact.is_on():
+		_impact.opponent_moves(str(engine.current_intent().get("verb", "none")), _finish_turn)
+	else:
+		_finish_turn()
+
+
+## The turn ends: the opponent moves and says their line. Returns the engine's result, {} when the turn could not end.
+func _finish_turn() -> Dictionary:
 	# In a press conference the reporter who pressed the tone is the one who
 	# asked this turn's question; after end_turn() the next question (and
 	# its asker) is already drawn, so the name is read first.
@@ -1600,7 +1630,7 @@ func _on_end_turn() -> void:
 	var press_speaker := OpponentPresenter.question_speaker_name(engine) if is_press else ""
 	var result := engine.end_turn()
 	if not result.get("ok", false):
-		return
+		return {}
 
 	EventBus.turn_ended.emit(engine.state.turn)
 
@@ -1639,6 +1669,7 @@ func _on_end_turn() -> void:
 			_save_checkpoint()
 		_announce_next_opponent(bout)
 		_announce_question()
+	return result
 
 
 ## A line written for a crowd, as it is said in a small room (PrivateWording; 2026-12-26, Cameron).

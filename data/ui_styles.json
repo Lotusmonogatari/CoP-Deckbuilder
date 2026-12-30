@@ -8286,5 +8286,653 @@
     "token": "alert_edge",
     "value": "#FFFDF6",
     "notes": "The last warning (one gaffe from defeat; Funds that will not fit under the limit): the edge of the plate (2026-12-30, Cameron). Claude's draft."
+  },
+  {
+    "token_id": "US1038",
+    "style": "living_office",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1039",
+    "style": "living_office",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1040",
+    "style": "living_office",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#120C0A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1041",
+    "style": "living_office",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1042",
+    "style": "living_office",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1043",
+    "style": "living_office",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#F8F1E3",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1044",
+    "style": "living_office",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#942812",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1045",
+    "style": "living_office",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#1F2D5C",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1046",
+    "style": "living_office",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#2A2326",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1047",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1048",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1049",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#0B1220",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1050",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1051",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1052",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1053",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#A81028",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1054",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#0F2A5E",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1055",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#141E33",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1056",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1057",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1058",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#120C0A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1059",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1060",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1061",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#F8F1E3",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1062",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#942812",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1063",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#1F2D5C",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1064",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#2A2326",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1065",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7DE8B4",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1066",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF9A9A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1067",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#04040A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1068",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1069",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1070",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1071",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#AD0038",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1072",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#0B3E78",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1073",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#12132A",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1074",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1075",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1076",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#120C0A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1077",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1078",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1079",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#FFF6E4",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1080",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#7A0E0E",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1081",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#33521A",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1082",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#2E2114",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1083",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1084",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1085",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#120C0A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1086",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1087",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1088",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#F6F7EA",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1089",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#8E2323",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1090",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#1F4A34",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1091",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#14301F",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1092",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1093",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1094",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#120C0A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1095",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1096",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1097",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#FCEFD6",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1098",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#8A0F22",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1099",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#4A0E28",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1100",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#2B0A18",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1101",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1102",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1103",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#120C0A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1104",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1105",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1106",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#FFF3DC",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1107",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#7A1512",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1108",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#123E6B",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1109",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#2A0B09",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1110",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "impact_gain",
+    "value": "#7FD08A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side gains. Claude's draft."
+  },
+  {
+    "token_id": "US1111",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "impact_loss",
+    "value": "#FF8A7A",
+    "notes": "Impact pass (2026-12-30, Cameron). the big amount when a side loses. Claude's draft."
+  },
+  {
+    "token_id": "US1112",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "impact_edge",
+    "value": "#120C0A",
+    "notes": "Impact pass (2026-12-30, Cameron). the edge round the big amount. Claude's draft."
+  },
+  {
+    "token_id": "US1113",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "impact_flash",
+    "value": "#FFFFFF",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when a card lands. Claude's draft."
+  },
+  {
+    "token_id": "US1114",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "impact_wound",
+    "value": "#A60D0D",
+    "notes": "Impact pass (2026-12-30, Cameron). the wash when the player is hit. Claude's draft."
+  },
+  {
+    "token_id": "US1115",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "stamp_ink",
+    "value": "#FFFDF6",
+    "notes": "Impact pass (2026-12-30, Cameron). the stamps' words and edge. Claude's draft."
+  },
+  {
+    "token_id": "US1116",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "stamp_down",
+    "value": "#94290F",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Argued down\". Claude's draft."
+  },
+  {
+    "token_id": "US1117",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "stamp_win",
+    "value": "#0E4747",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of a win. Claude's draft."
+  },
+  {
+    "token_id": "US1118",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "stamp_loss",
+    "value": "#24302E",
+    "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
   }
 ]

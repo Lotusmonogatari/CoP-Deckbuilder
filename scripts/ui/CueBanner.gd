@@ -157,6 +157,10 @@ var _suppressed := false
 var _was_showing := false
 
 
+## The motions that were still going when it was suppressed: only these go on again (one that had just ended cannot be played).
+var _paused: Array[Tween] = []
+
+
 ## Steps the banner aside while `on`, and puts it back exactly as it was when released
 ## (design review P2, 2026-11-17). While suppressed the band and its flash are hidden,
 ## the hold timer is paused, and the slide, flash and jolt tweens are paused, so the line
@@ -172,9 +176,11 @@ func set_suppressed(on: bool) -> void:
 		_was_showing = _band != null and _band.visible
 		if _step_timer != null:
 			_step_timer.paused = true
+		_paused.clear()
 		for t: Tween in [_slide_tween, _out_tween, _flash_tween, _shake_tween]:
-			if t != null and t.is_valid():
+			if t != null and t.is_valid() and t.is_running():
 				t.pause()
+				_paused.append(t)
 		if _band != null:
 			_band.hide()
 		if _flash != null:
@@ -182,9 +188,10 @@ func set_suppressed(on: bool) -> void:
 		return
 	if _flash != null:
 		_flash.show()
-	for t: Tween in [_slide_tween, _out_tween, _flash_tween, _shake_tween]:
-		if t != null and t.is_valid():
+	for t: Tween in _paused:
+		if t.is_valid():
 			t.play()
+	_paused.clear()
 	if _step_timer != null:
 		_step_timer.paused = false
 	if _busy and _was_showing and _band != null:
