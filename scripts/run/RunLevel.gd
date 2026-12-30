@@ -313,20 +313,7 @@ static func _apply_stage_rewards(gs: Node, stage: Dictionary, outcome: String, s
 		gs._cause = Text.say("record.cause_stage_win", named) if side == "win" else Text.say("record.cause_stage_loss", named)
 		if LevelBriefing.kind_of(stage) != LevelBriefing.KIND_DEBATE:
 			gs._cause = Text.say("record.cause_meeting", named)
-		var paid_stage := stage
-		# Campaign Pressure: a win pays more or less Funds and XP.
-		if side == "win" and gs.difficulty != Difficulty.STANDARD:
-			paid_stage = stage.duplicate(true)
-			for column in ["win_delta_yen", "win_delta_xp"]:
-				paid_stage[column] = Difficulty.payout(MetaRules.stage_delta(stage, column), DataDB.balance_base, gs.difficulty)
-		# Funding Freeze (M32) — party support at or below the Balance tab's
-		# own threshold. Zeroed at the source rather than undone afterward,
-		# so this is the one and only place Funds income can be frozen. Only
-		# INCOME freezes: a Funds penalty for losing still lands.
-		if RunMeta.funds_frozen(gs) \
-				and MetaRules.stage_delta(stage, side + "_delta_yen") > 0:
-			paid_stage = paid_stage.duplicate(true)
-			paid_stage[side + "_delta_yen"] = 0
+		var paid_stage := paid_stage_of(gs, stage, side)
 		var moved := (MetaRules.apply_win_deltas(gs.meta, paid_stage, RunMeta.sanban_rows_with_bonuses(gs)) if side == "win"
 			else MetaRules.apply_loss_deltas(gs.meta, paid_stage, RunMeta.sanban_rows_with_bonuses(gs)))
 		gs.meta = moved["meta"]
@@ -338,6 +325,26 @@ static func _apply_stage_rewards(gs: Node, stage: Dictionary, outcome: String, s
 	gs.meta = scored["meta"]
 	RunMeta._record_meta_change(gs, scored["applied"], scored.get("requested", {}))
 	gs._cause = ""
+
+
+## The stage as this run pays it: its own row, with the difficulty and the Funding Freeze taken into account. The result card
+## reads the same row (2026-12-30), so it cannot name a different amount from the one that lands.
+static func paid_stage_of(gs: Node, stage: Dictionary, side: String) -> Dictionary:
+	var paid_stage := stage
+	# Campaign Pressure: a win pays more or less Funds and XP.
+	if side == "win" and gs.difficulty != Difficulty.STANDARD:
+		paid_stage = stage.duplicate(true)
+		for column in ["win_delta_yen", "win_delta_xp"]:
+			paid_stage[column] = Difficulty.payout(MetaRules.stage_delta(stage, column), DataDB.balance_base, gs.difficulty)
+	# Funding Freeze (M32) — party support at or below the Balance tab's
+	# own threshold. Zeroed at the source rather than undone afterward,
+	# so this is the one and only place Funds income can be frozen. Only
+	# INCOME freezes: a Funds penalty for losing still lands.
+	if RunMeta.funds_frozen(gs) \
+			and MetaRules.stage_delta(stage, side + "_delta_yen") > 0:
+		paid_stage = paid_stage.duplicate(true)
+		paid_stage[side + "_delta_yen"] = 0
+	return paid_stage
 
 
 ## What the organisations backing you pay out for winning a LEVEL — not a

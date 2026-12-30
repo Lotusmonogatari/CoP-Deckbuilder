@@ -21,6 +21,8 @@ var _button: Button
 ## Where the organisation icons go (optional; without it the names are
 ## written into the body instead).
 var _boosters_box: VBoxContainer
+## The Funds this stage paid that the Funds limit turned away, worked out with the rest of what it was worth.
+var _funds_over := 0
 
 
 func _init(panel: PanelContainer, title: Label, headline: Label,
@@ -198,6 +200,7 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 		if not cost.is_empty():
 			lines.append("")
 			lines.append(CauseLines.join(cost) + ".")
+		_add_funds_over(lines)
 		_add_amendment_note(lines, stage, false)
 		return "\n".join(lines)
 
@@ -234,6 +237,7 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 		# stage is in this state until Cameron sets its numbers.
 		lines.append("")
 		lines.append(Text.say("outcome.no_rewards"))
+	_add_funds_over(lines)
 
 	return "\n".join(lines)
 
@@ -262,15 +266,19 @@ func _what_it_was_worth(stage: Dictionary, score: int, side: String = "win") -> 
 	# smaller "+N Funds" than what actually lands once the player has paid
 	# to raise the cap (SH13) — bug found 2026-09-30, Cameron.
 	var sanban_rows := RunMeta.sanban_rows_with_bonuses(GameState)
-	var flat := (MetaRules.apply_win_deltas(GameState.meta, stage, sanban_rows) if side == "win"
-		else MetaRules.apply_loss_deltas(GameState.meta, stage, sanban_rows))
+	# The row as this run pays it, so the difficulty and the Funding Freeze show here too (2026-12-30).
+	var paid := RunLevel.paid_stage_of(GameState, stage, side)
+	var flat := (MetaRules.apply_win_deltas(GameState.meta, paid, sanban_rows) if side == "win"
+		else MetaRules.apply_loss_deltas(GameState.meta, paid, sanban_rows))
 
-	for half: Dictionary in [
-		flat["applied"],
-		MetaRules.apply_score_effects(GameState.meta, stage, score, sanban_rows)["applied"],
-	]:
-		for name: String in half.keys():
-			moved[name] = int(moved.get(name, 0)) + int(half[name])
+	_funds_over = 0
+	for half: Dictionary in [flat, MetaRules.apply_score_effects(flat["meta"], stage, score, sanban_rows)]:
+		var applied: Dictionary = half["applied"]
+		for name: String in applied.keys():
+			moved[name] = int(moved.get(name, 0)) + int(applied[name])
+		var asked := int((half["requested"] as Dictionary).get("Funds", 0))
+		if asked > 0:
+			_funds_over += asked - int(applied.get("Funds", 0))
 
 	var changes: Array[String] = []
 	for name: String in moved.keys():
@@ -278,10 +286,18 @@ func _what_it_was_worth(stage: Dictionary, score: int, side: String = "win") -> 
 			changes.append(Text.say("reward.delta",
 				{"name": name, "amount": Phrase.meta_amount(name, int(moved[name]), true)}))
 
-	var xp := MetaRules.stage_delta(stage, side + "_delta_xp")
+	var xp := MetaRules.stage_delta(paid, side + "_delta_xp")
 	if xp > 0:
 		changes.append(Text.say("outcome.xp", {"count": xp}))
 	return changes
+
+
+## Under the rewards: how much of the Funds the limit turned away, and where it goes. Nothing when all of it fit.
+func _add_funds_over(lines: Array[String]) -> void:
+	if _funds_over <= 0:
+		return
+	lines.append("")
+	lines.append(Text.say("outcome.funds_over", {"yen_over": _funds_over, "yen_limit": RunMeta.funds_limit(GameState)}))
 
 
 ## How this level signs off, in its own words or in none.

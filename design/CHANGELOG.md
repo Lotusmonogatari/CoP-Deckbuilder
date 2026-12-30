@@ -5436,3 +5436,17 @@ All of the text in the workbook was read by a script for yen and Funds amounts. 
 | Reputation, Upkeep: the Funds limit from petitions (two sentences) | 1000000円 | 1,000,000円 |
 
 - `Phrase` now adds commas to any number written directly before 円, whatever its slot is called, so a new sentence cannot miss them. `tests/test_yen_commas.gd` checks every Text row and the workbook's content.
+
+## The result card says what the Funds limit turned away (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+The briefing now warns that Funds will not fit; the card after the arena says what did not.
+
+| Situation | The card adds |
+|---|---|
+| At the limit | "30,000円 in Funds was over your limit of 100,000円 and went to Parliament's pension program." |
+| Close to the limit | The part that landed is listed with the other rewards, and the sentence names only the rest |
+| All of it fits, or Funds are frozen | Nothing |
+
+- The sentence is a draft, built from Cameron's own Market note (`outcome.funds_over`).
+- Two mistakes found on the way and fixed: on the Relaxed and Harder settings the card named the standard pay, and while party support had frozen Funds it still promised them. The card and the payout now read the same row (`RunLevel.paid_stage_of`).
+- Not covered: the Funds bonus for a whole gauntlet is drawn after the last card closes, so the card cannot name it.

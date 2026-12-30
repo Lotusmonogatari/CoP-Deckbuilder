@@ -238,3 +238,53 @@ func test_a_won_topic_room_shows_the_country_it_moved() -> void:
 			GameState.bill_stance = {}
 			return
 	fail_test("no room moves a country")
+
+
+## The result card and the Funds limit (2026-12-30): what the limit turned away is said, and the amounts are the ones that land.
+func _won_body(yen: int, room: int) -> String:
+	var kept: Dictionary = GameState.meta.duplicate()
+	GameState.meta["Funds"] = RunMeta.funds_limit(GameState) - room
+	var stage := TestFixtures.stage({"win_delta_yen": yen})
+	var engine := BattleEngine.new()
+	engine.setup(TestFixtures.battle_config({"stage": stage}))
+	engine.state.outcome = "win"
+	var body := _presenter.call("_body_for", engine, stage) as String
+	GameState.meta = kept
+	return body
+
+
+func _over(yen: int) -> String:
+	return Text.say("outcome.funds_over", {"yen_over": yen, "yen_limit": RunMeta.funds_limit(GameState)})
+
+
+func test_funds_the_limit_turns_away_are_said() -> void:
+	assert_string_contains(_won_body(30000, 0), _over(30000), "at the limit, none of it fits")
+	var part := _won_body(30000, 10000)
+	assert_string_contains(part, _over(20000), "close to the limit, only the part that did not fit is named")
+	assert_string_contains(part, Phrase.meta_amount("Funds", 10000, true), "and the part that landed is still a reward")
+
+
+func test_funds_that_fit_say_nothing_of_the_limit() -> void:
+	assert_false(_won_body(30000, 30000).contains(Text.say("outcome.funds_over", {"yen_over": 0, "yen_limit": RunMeta.funds_limit(GameState)}).get_slice("円", 1)))
+
+
+func test_the_card_names_the_pay_of_this_runs_difficulty() -> void:
+	var before := GameState.difficulty
+	for level: String in Difficulty.TIERS:
+		GameState.difficulty = level
+		var pay := Difficulty.payout(20000, DataDB.balance_base, level)
+		assert_string_contains(_won_body(20000, 90000), Phrase.meta_amount("Funds", pay, true), level)
+	GameState.difficulty = before
+
+
+func test_frozen_funds_are_not_promised_or_called_over_the_limit() -> void:
+	var meta: Dictionary = GameState.meta.duplicate()
+	var standing: Dictionary = GameState.booster_standing.duplicate()
+	GameState.meta["Party support"] = 0
+	# What the party thinks also follows the organizations it cares about, for or against.
+	for row: Dictionary in PartyOpinion.rows_for(DataDB.party_stakeholders, RunParties.own_party_id(GameState), RunParties.own_party_id(GameState)):
+		GameState.booster_standing[str(row["booster_id"])] = 0 if float(row["weight"]) > 0.0 else 100
+	assert_true(RunMeta.funds_frozen(GameState), "party support is low enough to freeze Funds")
+	assert_false(_won_body(30000, 0).contains(Phrase.with_separators(30000)), "a frozen reward is neither paid nor turned away")
+	GameState.meta = meta
+	GameState.booster_standing = standing

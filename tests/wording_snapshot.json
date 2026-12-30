@@ -2124,6 +2124,7 @@
   "outcome.crushed": "Argued out of the arena: {names}.",
   "outcome.defeated": "Defeated",
   "outcome.displeased": "Annoyed: {names}.",
+  "outcome.funds_over": "{yen_over}円 in Funds was over your limit of {yen_limit}円 and went to Parliament's pension program.",
   "outcome.hold_hint": "One moment…",
   "outcome.next_meeting": "On to the next meeting",
   "outcome.next_stage": "On to the next arena",
