@@ -1,0 +1,5452 @@
+{
+"BI01.O1": [
+"Player Cues",
+"PL2340",
+1
+],
+"BI01.O2": [
+"Player Cues",
+"PL2340",
+2
+],
+"BI01.O3": [
+"Player Cues",
+"PL2339",
+4
+],
+"BI01.Oa": [
+"Player Cues",
+"PL2327",
+1
+],
+"BI01.Od": [
+"Player Cues",
+"PL2331",
+1
+],
+"BI01.Oe": [
+"Player Cues",
+"PL2324",
+3
+],
+"BI01.Ov": [
+"Player Cues",
+"PL2336",
+2
+],
+"BI01.S1": [
+"Player Cues",
+"PL2338",
+1
+],
+"BI01.S2": [
+"Player Cues",
+"PL2338",
+2
+],
+"BI01.S3": [
+"Player Cues",
+"PL2337",
+4
+],
+"BI01.Sa": [
+"Player Cues",
+"PL2325",
+1
+],
+"BI01.Sd": [
+"Player Cues",
+"PL2329",
+1
+],
+"BI01.Se": [
+"Player Cues",
+"PL2322",
+3
+],
+"BI01.Sv": [
+"Player Cues",
+"PL2334",
+2
+],
+"BI01.dr": [
+"Opponent Cues",
+"OC449",
+4
+],
+"BI01.fu": [
+"Opponent Cues",
+"OC451",
+2
+],
+"BI01.he": [
+"Opponent Cues",
+"OC451",
+1
+],
+"BI01.ki": [
+"Opponent Cues",
+"OC441",
+1
+],
+"BI01.no": [
+"Opponent Cues",
+"OC444",
+5
+],
+"BI01.nt": [
+"Opponent Cues",
+"OC450",
+5
+],
+"BI01.pr": [
+"Opponent Cues",
+"OC453",
+2
+],
+"BI01.qu": [
+"Opponent Cues",
+"OC452",
+3
+],
+"BI01.si": [
+"Opponent Cues",
+"OC444",
+4
+],
+"BI01.tr": [
+"Opponent Cues",
+"OC450",
+4
+],
+"BI02.O1": [
+"Player Cues",
+"PL2364",
+1
+],
+"BI02.O2": [
+"Player Cues",
+"PL2364",
+2
+],
+"BI02.O3": [
+"Player Cues",
+"PL2363",
+4
+],
+"BI02.Oa": [
+"Player Cues",
+"PL2351",
+1
+],
+"BI02.Od": [
+"Player Cues",
+"PL2355",
+1
+],
+"BI02.Oe": [
+"Player Cues",
+"PL2348",
+3
+],
+"BI02.Ov": [
+"Player Cues",
+"PL2360",
+2
+],
+"BI02.S1": [
+"Player Cues",
+"PL2362",
+1
+],
+"BI02.S2": [
+"Player Cues",
+"PL2362",
+2
+],
+"BI02.S3": [
+"Player Cues",
+"PL2361",
+4
+],
+"BI02.Sa": [
+"Player Cues",
+"PL2349",
+1
+],
+"BI02.Sd": [
+"Player Cues",
+"PL2353",
+1
+],
+"BI02.Se": [
+"Player Cues",
+"PL2346",
+3
+],
+"BI02.Sv": [
+"Player Cues",
+"PL2358",
+2
+],
+"BI02.dr": [
+"Opponent Cues",
+"OC467",
+3
+],
+"BI02.fu": [
+"Opponent Cues",
+"OC469",
+1
+],
+"BI02.no": [
+"Opponent Cues",
+"OC462",
+4
+],
+"BI02.nt": [
+"Opponent Cues",
+"OC468",
+4
+],
+"BI02.pr": [
+"Opponent Cues",
+"OC471",
+1
+],
+"BI02.qu": [
+"Opponent Cues",
+"OC470",
+2
+],
+"BI02.si": [
+"Opponent Cues",
+"OC462",
+3
+],
+"BI02.tr": [
+"Opponent Cues",
+"OC468",
+3
+],
+"BI03.O1": [
+"Player Cues",
+"PL2388",
+1
+],
+"BI03.O2": [
+"Player Cues",
+"PL2388",
+2
+],
+"BI03.O3": [
+"Player Cues",
+"PL2387",
+4
+],
+"BI03.Oa": [
+"Player Cues",
+"PL2375",
+1
+],
+"BI03.Od": [
+"Player Cues",
+"PL2379",
+1
+],
+"BI03.Oe": [
+"Player Cues",
+"PL2372",
+3
+],
+"BI03.Ov": [
+"Player Cues",
+"PL2384",
+2
+],
+"BI03.S1": [
+"Player Cues",
+"PL2386",
+1
+],
+"BI03.S2": [
+"Player Cues",
+"PL2386",
+2
+],
+"BI03.S3": [
+"Player Cues",
+"PL2385",
+4
+],
+"BI03.Sa": [
+"Player Cues",
+"PL2373",
+1
+],
+"BI03.Sd": [
+"Player Cues",
+"PL2377",
+1
+],
+"BI03.Se": [
+"Player Cues",
+"PL2370",
+3
+],
+"BI03.Sv": [
+"Player Cues",
+"PL2382",
+2
+],
+"BI03.dr": [
+"Opponent Cues",
+"OC485",
+2
+],
+"BI03.no": [
+"Opponent Cues",
+"OC480",
+3
+],
+"BI03.nt": [
+"Opponent Cues",
+"OC486",
+3
+],
+"BI03.pl": [
+"Opponent Cues",
+"OC474",
+5
+],
+"BI03.qu": [
+"Opponent Cues",
+"OC488",
+1
+],
+"BI03.si": [
+"Opponent Cues",
+"OC480",
+2
+],
+"BI03.tr": [
+"Opponent Cues",
+"OC486",
+2
+],
+"BI04.O1": [
+"Player Cues",
+"PL2412",
+1
+],
+"BI04.O2": [
+"Player Cues",
+"PL2412",
+2
+],
+"BI04.O3": [
+"Player Cues",
+"PL2411",
+4
+],
+"BI04.Oa": [
+"Player Cues",
+"PL2399",
+1
+],
+"BI04.Od": [
+"Player Cues",
+"PL2403",
+1
+],
+"BI04.Oe": [
+"Player Cues",
+"PL2396",
+3
+],
+"BI04.Ov": [
+"Player Cues",
+"PL2408",
+2
+],
+"BI04.S1": [
+"Player Cues",
+"PL2410",
+1
+],
+"BI04.S2": [
+"Player Cues",
+"PL2410",
+2
+],
+"BI04.S3": [
+"Player Cues",
+"PL2409",
+4
+],
+"BI04.Sa": [
+"Player Cues",
+"PL2397",
+1
+],
+"BI04.Sd": [
+"Player Cues",
+"PL2401",
+1
+],
+"BI04.Se": [
+"Player Cues",
+"PL2394",
+3
+],
+"BI04.Sv": [
+"Player Cues",
+"PL2406",
+2
+],
+"BI04.dr": [
+"Opponent Cues",
+"OC503",
+1
+],
+"BI04.he": [
+"Opponent Cues",
+"OC505",
+5
+],
+"BI04.ki": [
+"Opponent Cues",
+"OC495",
+5
+],
+"BI04.no": [
+"Opponent Cues",
+"OC498",
+2
+],
+"BI04.nt": [
+"Opponent Cues",
+"OC504",
+2
+],
+"BI04.pl": [
+"Opponent Cues",
+"OC492",
+4
+],
+"BI04.si": [
+"Opponent Cues",
+"OC498",
+1
+],
+"BI04.tr": [
+"Opponent Cues",
+"OC504",
+1
+],
+"BI05.O1": [
+"Player Cues",
+"PL2436",
+1
+],
+"BI05.O2": [
+"Player Cues",
+"PL2436",
+2
+],
+"BI05.O3": [
+"Player Cues",
+"PL2435",
+4
+],
+"BI05.Oa": [
+"Player Cues",
+"PL2423",
+1
+],
+"BI05.Od": [
+"Player Cues",
+"PL2427",
+1
+],
+"BI05.Oe": [
+"Player Cues",
+"PL2420",
+3
+],
+"BI05.Ov": [
+"Player Cues",
+"PL2432",
+2
+],
+"BI05.S1": [
+"Player Cues",
+"PL2434",
+1
+],
+"BI05.S2": [
+"Player Cues",
+"PL2434",
+2
+],
+"BI05.S3": [
+"Player Cues",
+"PL2433",
+4
+],
+"BI05.Sa": [
+"Player Cues",
+"PL2421",
+1
+],
+"BI05.Sd": [
+"Player Cues",
+"PL2425",
+1
+],
+"BI05.Se": [
+"Player Cues",
+"PL2418",
+3
+],
+"BI05.Sv": [
+"Player Cues",
+"PL2430",
+2
+],
+"BI05.fu": [
+"Opponent Cues",
+"OC523",
+5
+],
+"BI05.he": [
+"Opponent Cues",
+"OC523",
+4
+],
+"BI05.ki": [
+"Opponent Cues",
+"OC513",
+4
+],
+"BI05.no": [
+"Opponent Cues",
+"OC516",
+1
+],
+"BI05.nt": [
+"Opponent Cues",
+"OC522",
+1
+],
+"BI05.pl": [
+"Opponent Cues",
+"OC510",
+3
+],
+"BI05.pr": [
+"Opponent Cues",
+"OC525",
+5
+],
+"BI06.O1": [
+"Player Cues",
+"PL2460",
+1
+],
+"BI06.O2": [
+"Player Cues",
+"PL2460",
+2
+],
+"BI06.O3": [
+"Player Cues",
+"PL2459",
+4
+],
+"BI06.Oa": [
+"Player Cues",
+"PL2447",
+1
+],
+"BI06.Od": [
+"Player Cues",
+"PL2451",
+1
+],
+"BI06.Oe": [
+"Player Cues",
+"PL2444",
+3
+],
+"BI06.Ov": [
+"Player Cues",
+"PL2456",
+2
+],
+"BI06.S1": [
+"Player Cues",
+"PL2458",
+1
+],
+"BI06.S2": [
+"Player Cues",
+"PL2458",
+2
+],
+"BI06.S3": [
+"Player Cues",
+"PL2457",
+4
+],
+"BI06.Sa": [
+"Player Cues",
+"PL2445",
+1
+],
+"BI06.Sd": [
+"Player Cues",
+"PL2449",
+1
+],
+"BI06.Se": [
+"Player Cues",
+"PL2442",
+3
+],
+"BI06.Sv": [
+"Player Cues",
+"PL2454",
+2
+],
+"BI06.fu": [
+"Opponent Cues",
+"OC541",
+4
+],
+"BI06.he": [
+"Opponent Cues",
+"OC541",
+3
+],
+"BI06.ki": [
+"Opponent Cues",
+"OC531",
+3
+],
+"BI06.pl": [
+"Opponent Cues",
+"OC528",
+2
+],
+"BI06.pr": [
+"Opponent Cues",
+"OC543",
+4
+],
+"BI06.qu": [
+"Opponent Cues",
+"OC542",
+5
+],
+"BI07.O1": [
+"Player Cues",
+"PL2484",
+1
+],
+"BI07.O2": [
+"Player Cues",
+"PL2484",
+2
+],
+"BI07.O3": [
+"Player Cues",
+"PL2483",
+4
+],
+"BI07.Oa": [
+"Player Cues",
+"PL2471",
+1
+],
+"BI07.Od": [
+"Player Cues",
+"PL2475",
+1
+],
+"BI07.Oe": [
+"Player Cues",
+"PL2468",
+3
+],
+"BI07.Ov": [
+"Player Cues",
+"PL2480",
+2
+],
+"BI07.S1": [
+"Player Cues",
+"PL2482",
+1
+],
+"BI07.S2": [
+"Player Cues",
+"PL2482",
+2
+],
+"BI07.S3": [
+"Player Cues",
+"PL2481",
+4
+],
+"BI07.Sa": [
+"Player Cues",
+"PL2469",
+1
+],
+"BI07.Sd": [
+"Player Cues",
+"PL2473",
+1
+],
+"BI07.Se": [
+"Player Cues",
+"PL2466",
+3
+],
+"BI07.Sv": [
+"Player Cues",
+"PL2478",
+2
+],
+"BI07.dr": [
+"Opponent Cues",
+"OC557",
+5
+],
+"BI07.fu": [
+"Opponent Cues",
+"OC559",
+3
+],
+"BI07.he": [
+"Opponent Cues",
+"OC559",
+2
+],
+"BI07.ki": [
+"Opponent Cues",
+"OC549",
+2
+],
+"BI07.pl": [
+"Opponent Cues",
+"OC546",
+1
+],
+"BI07.pr": [
+"Opponent Cues",
+"OC561",
+3
+],
+"BI07.qu": [
+"Opponent Cues",
+"OC560",
+4
+],
+"BI07.si": [
+"Opponent Cues",
+"OC552",
+5
+],
+"BI07.tr": [
+"Opponent Cues",
+"OC558",
+5
+],
+"BI08.O2": [
+"Player Cues",
+"PL2508",
+2
+],
+"BI08.O3": [
+"Player Cues",
+"PL2507",
+4
+],
+"BI08.Oa": [
+"Player Cues",
+"PL2495",
+1
+],
+"BI08.Od": [
+"Player Cues",
+"PL2499",
+1
+],
+"BI08.Oe": [
+"Player Cues",
+"PL2492",
+3
+],
+"BI08.Ov": [
+"Player Cues",
+"PL2504",
+2
+],
+"BI08.S1": [
+"Player Cues",
+"PL2506",
+1
+],
+"BI08.S2": [
+"Player Cues",
+"PL2506",
+2
+],
+"BI08.S3": [
+"Player Cues",
+"PL2505",
+4
+],
+"BI08.Sa": [
+"Player Cues",
+"PL2493",
+1
+],
+"BI08.Sd": [
+"Player Cues",
+"PL2497",
+1
+],
+"BI08.Se": [
+"Player Cues",
+"PL2490",
+3
+],
+"BI08.Sv": [
+"Player Cues",
+"PL2502",
+2
+],
+"BI08.dr": [
+"Opponent Cues",
+"OC575",
+4
+],
+"BI08.fu": [
+"Opponent Cues",
+"OC577",
+2
+],
+"BI08.he": [
+"Opponent Cues",
+"OC577",
+1
+],
+"BI08.ki": [
+"Opponent Cues",
+"OC567",
+1
+],
+"BI08.no": [
+"Opponent Cues",
+"OC570",
+5
+],
+"BI08.nt": [
+"Opponent Cues",
+"OC576",
+5
+],
+"BI08.pr": [
+"Opponent Cues",
+"OC579",
+2
+],
+"BI08.qu": [
+"Opponent Cues",
+"OC578",
+3
+],
+"BI08.si": [
+"Opponent Cues",
+"OC570",
+4
+],
+"BI08.tr": [
+"Opponent Cues",
+"OC576",
+4
+],
+"BI09.O1": [
+"Player Cues",
+"PL2532",
+1
+],
+"BI09.O2": [
+"Player Cues",
+"PL2532",
+2
+],
+"BI09.O3": [
+"Player Cues",
+"PL2531",
+4
+],
+"BI09.Oa": [
+"Player Cues",
+"PL2519",
+1
+],
+"BI09.Od": [
+"Player Cues",
+"PL2523",
+1
+],
+"BI09.Oe": [
+"Player Cues",
+"PL2516",
+3
+],
+"BI09.Ov": [
+"Player Cues",
+"PL2528",
+2
+],
+"BI09.S1": [
+"Player Cues",
+"PL2530",
+1
+],
+"BI09.S2": [
+"Player Cues",
+"PL2530",
+2
+],
+"BI09.S3": [
+"Player Cues",
+"PL2529",
+4
+],
+"BI09.Sa": [
+"Player Cues",
+"PL2517",
+1
+],
+"BI09.Sd": [
+"Player Cues",
+"PL2521",
+1
+],
+"BI09.Se": [
+"Player Cues",
+"PL2514",
+3
+],
+"BI09.Sv": [
+"Player Cues",
+"PL2526",
+2
+],
+"BI09.dr": [
+"Opponent Cues",
+"OC593",
+3
+],
+"BI09.fu": [
+"Opponent Cues",
+"OC595",
+1
+],
+"BI09.no": [
+"Opponent Cues",
+"OC588",
+4
+],
+"BI09.nt": [
+"Opponent Cues",
+"OC594",
+4
+],
+"BI09.pr": [
+"Opponent Cues",
+"OC597",
+1
+],
+"BI09.qu": [
+"Opponent Cues",
+"OC596",
+2
+],
+"BI09.si": [
+"Opponent Cues",
+"OC588",
+3
+],
+"BI09.tr": [
+"Opponent Cues",
+"OC594",
+3
+],
+"BI10.O1": [
+"Player Cues",
+"PL2556",
+1
+],
+"BI10.O2": [
+"Player Cues",
+"PL2556",
+2
+],
+"BI10.O3": [
+"Player Cues",
+"PL2555",
+4
+],
+"BI10.Oa": [
+"Player Cues",
+"PL2543",
+1
+],
+"BI10.Od": [
+"Player Cues",
+"PL2547",
+1
+],
+"BI10.Oe": [
+"Player Cues",
+"PL2540",
+3
+],
+"BI10.Ov": [
+"Player Cues",
+"PL2552",
+2
+],
+"BI10.S1": [
+"Player Cues",
+"PL2554",
+1
+],
+"BI10.S2": [
+"Player Cues",
+"PL2554",
+2
+],
+"BI10.S3": [
+"Player Cues",
+"PL2553",
+4
+],
+"BI10.Sa": [
+"Player Cues",
+"PL2541",
+1
+],
+"BI10.Sd": [
+"Player Cues",
+"PL2545",
+1
+],
+"BI10.Se": [
+"Player Cues",
+"PL2538",
+3
+],
+"BI10.Sv": [
+"Player Cues",
+"PL2550",
+2
+],
+"BI10.dr": [
+"Opponent Cues",
+"OC611",
+2
+],
+"BI10.no": [
+"Opponent Cues",
+"OC606",
+3
+],
+"BI10.nt": [
+"Opponent Cues",
+"OC612",
+3
+],
+"BI10.pl": [
+"Opponent Cues",
+"OC600",
+5
+],
+"BI10.qu": [
+"Opponent Cues",
+"OC614",
+1
+],
+"BI10.si": [
+"Opponent Cues",
+"OC606",
+2
+],
+"BI10.tr": [
+"Opponent Cues",
+"OC612",
+2
+],
+"BI11.O1": [
+"Player Cues",
+"PL2580",
+1
+],
+"BI11.O2": [
+"Player Cues",
+"PL2580",
+2
+],
+"BI11.O3": [
+"Player Cues",
+"PL2579",
+4
+],
+"BI11.Oa": [
+"Player Cues",
+"PL2567",
+1
+],
+"BI11.Od": [
+"Player Cues",
+"PL2571",
+1
+],
+"BI11.Oe": [
+"Player Cues",
+"PL2564",
+3
+],
+"BI11.Ov": [
+"Player Cues",
+"PL2576",
+2
+],
+"BI11.S1": [
+"Player Cues",
+"PL2578",
+1
+],
+"BI11.S2": [
+"Player Cues",
+"PL2578",
+2
+],
+"BI11.S3": [
+"Player Cues",
+"PL2577",
+4
+],
+"BI11.Sa": [
+"Player Cues",
+"PL2565",
+1
+],
+"BI11.Sd": [
+"Player Cues",
+"PL2569",
+1
+],
+"BI11.Se": [
+"Player Cues",
+"PL2562",
+3
+],
+"BI11.Sv": [
+"Player Cues",
+"PL2574",
+2
+],
+"BI11.dr": [
+"Opponent Cues",
+"OC629",
+1
+],
+"BI11.he": [
+"Opponent Cues",
+"OC631",
+5
+],
+"BI11.ki": [
+"Opponent Cues",
+"OC621",
+5
+],
+"BI11.no": [
+"Opponent Cues",
+"OC624",
+2
+],
+"BI11.nt": [
+"Opponent Cues",
+"OC630",
+2
+],
+"BI11.pl": [
+"Opponent Cues",
+"OC618",
+4
+],
+"BI11.si": [
+"Opponent Cues",
+"OC624",
+1
+],
+"BI11.tr": [
+"Opponent Cues",
+"OC630",
+1
+],
+"BI12.O1": [
+"Player Cues",
+"PL2604",
+1
+],
+"BI12.O2": [
+"Player Cues",
+"PL2604",
+2
+],
+"BI12.O3": [
+"Player Cues",
+"PL2603",
+4
+],
+"BI12.Oa": [
+"Player Cues",
+"PL2591",
+1
+],
+"BI12.Od": [
+"Player Cues",
+"PL2595",
+1
+],
+"BI12.Oe": [
+"Player Cues",
+"PL2588",
+3
+],
+"BI12.Ov": [
+"Player Cues",
+"PL2600",
+2
+],
+"BI12.S1": [
+"Player Cues",
+"PL2602",
+1
+],
+"BI12.S2": [
+"Player Cues",
+"PL2602",
+2
+],
+"BI12.S3": [
+"Player Cues",
+"PL2601",
+4
+],
+"BI12.Sa": [
+"Player Cues",
+"PL2589",
+1
+],
+"BI12.Sd": [
+"Player Cues",
+"PL2593",
+1
+],
+"BI12.Se": [
+"Player Cues",
+"PL2586",
+3
+],
+"BI12.Sv": [
+"Player Cues",
+"PL2598",
+2
+],
+"BI12.fu": [
+"Opponent Cues",
+"OC649",
+5
+],
+"BI12.he": [
+"Opponent Cues",
+"OC649",
+4
+],
+"BI12.ki": [
+"Opponent Cues",
+"OC639",
+4
+],
+"BI12.no": [
+"Opponent Cues",
+"OC642",
+1
+],
+"BI12.nt": [
+"Opponent Cues",
+"OC648",
+1
+],
+"BI12.pl": [
+"Opponent Cues",
+"OC636",
+3
+],
+"BI12.pr": [
+"Opponent Cues",
+"OC651",
+5
+],
+"BI13.O1": [
+"Player Cues",
+"PL2628",
+1
+],
+"BI13.O2": [
+"Player Cues",
+"PL2628",
+2
+],
+"BI13.O3": [
+"Player Cues",
+"PL2627",
+4
+],
+"BI13.Oa": [
+"Player Cues",
+"PL2615",
+1
+],
+"BI13.Od": [
+"Player Cues",
+"PL2619",
+1
+],
+"BI13.Oe": [
+"Player Cues",
+"PL2612",
+3
+],
+"BI13.Ov": [
+"Player Cues",
+"PL2624",
+2
+],
+"BI13.S1": [
+"Player Cues",
+"PL2626",
+1
+],
+"BI13.S2": [
+"Player Cues",
+"PL2626",
+2
+],
+"BI13.S3": [
+"Player Cues",
+"PL2625",
+4
+],
+"BI13.Sa": [
+"Player Cues",
+"PL2613",
+1
+],
+"BI13.Sd": [
+"Player Cues",
+"PL2617",
+1
+],
+"BI13.Se": [
+"Player Cues",
+"PL2610",
+3
+],
+"BI13.Sv": [
+"Player Cues",
+"PL2622",
+2
+],
+"BI13.fu": [
+"Opponent Cues",
+"OC667",
+4
+],
+"BI13.he": [
+"Opponent Cues",
+"OC667",
+3
+],
+"BI13.ki": [
+"Opponent Cues",
+"OC657",
+3
+],
+"BI13.pl": [
+"Opponent Cues",
+"OC654",
+2
+],
+"BI13.pr": [
+"Opponent Cues",
+"OC669",
+4
+],
+"BI13.qu": [
+"Opponent Cues",
+"OC668",
+5
+],
+"BI14.O1": [
+"Player Cues",
+"PL2652",
+1
+],
+"BI14.O2": [
+"Player Cues",
+"PL2652",
+2
+],
+"BI14.O3": [
+"Player Cues",
+"PL2651",
+4
+],
+"BI14.Oa": [
+"Player Cues",
+"PL2639",
+1
+],
+"BI14.Od": [
+"Player Cues",
+"PL2643",
+1
+],
+"BI14.Oe": [
+"Player Cues",
+"PL2636",
+3
+],
+"BI14.Ov": [
+"Player Cues",
+"PL2648",
+2
+],
+"BI14.S1": [
+"Player Cues",
+"PL2650",
+1
+],
+"BI14.S2": [
+"Player Cues",
+"PL2650",
+2
+],
+"BI14.S3": [
+"Player Cues",
+"PL2649",
+4
+],
+"BI14.Sa": [
+"Player Cues",
+"PL2637",
+1
+],
+"BI14.Sd": [
+"Player Cues",
+"PL2641",
+1
+],
+"BI14.Se": [
+"Player Cues",
+"PL2634",
+3
+],
+"BI14.Sv": [
+"Player Cues",
+"PL2646",
+2
+],
+"BI14.dr": [
+"Opponent Cues",
+"OC683",
+5
+],
+"BI14.fu": [
+"Opponent Cues",
+"OC685",
+3
+],
+"BI14.he": [
+"Opponent Cues",
+"OC685",
+2
+],
+"BI14.ki": [
+"Opponent Cues",
+"OC675",
+2
+],
+"BI14.pl": [
+"Opponent Cues",
+"OC672",
+1
+],
+"BI14.pr": [
+"Opponent Cues",
+"OC687",
+3
+],
+"BI14.qu": [
+"Opponent Cues",
+"OC686",
+4
+],
+"BI14.si": [
+"Opponent Cues",
+"OC678",
+5
+],
+"BI14.tr": [
+"Opponent Cues",
+"OC684",
+5
+],
+"BI15.O1": [
+"Player Cues",
+"PL2676",
+1
+],
+"BI15.O2": [
+"Player Cues",
+"PL2676",
+2
+],
+"BI15.O3": [
+"Player Cues",
+"PL2675",
+4
+],
+"BI15.Oa": [
+"Player Cues",
+"PL2663",
+1
+],
+"BI15.Oe": [
+"Player Cues",
+"PL2660",
+3
+],
+"BI15.Ov": [
+"Player Cues",
+"PL2672",
+2
+],
+"BI15.S1": [
+"Player Cues",
+"PL2674",
+1
+],
+"BI15.S2": [
+"Player Cues",
+"PL2674",
+2
+],
+"BI15.S3": [
+"Player Cues",
+"PL2673",
+4
+],
+"BI15.Sa": [
+"Player Cues",
+"PL2661",
+1
+],
+"BI15.Sd": [
+"Player Cues",
+"PL2665",
+1
+],
+"BI15.Se": [
+"Player Cues",
+"PL2658",
+3
+],
+"BI15.Sv": [
+"Player Cues",
+"PL2670",
+2
+],
+"BI15.dr": [
+"Opponent Cues",
+"OC701",
+4
+],
+"BI15.fu": [
+"Opponent Cues",
+"OC703",
+2
+],
+"BI15.he": [
+"Opponent Cues",
+"OC703",
+1
+],
+"BI15.ki": [
+"Opponent Cues",
+"OC693",
+1
+],
+"BI15.no": [
+"Opponent Cues",
+"OC696",
+5
+],
+"BI15.nt": [
+"Opponent Cues",
+"OC702",
+5
+],
+"BI15.pr": [
+"Opponent Cues",
+"OC705",
+2
+],
+"BI15.qu": [
+"Opponent Cues",
+"OC704",
+3
+],
+"BI15.si": [
+"Opponent Cues",
+"OC696",
+4
+],
+"BI15.tr": [
+"Opponent Cues",
+"OC702",
+4
+],
+"BI16.O1": [
+"Player Cues",
+"PL2700",
+1
+],
+"BI16.O2": [
+"Player Cues",
+"PL2700",
+2
+],
+"BI16.O3": [
+"Player Cues",
+"PL2699",
+4
+],
+"BI16.Oa": [
+"Player Cues",
+"PL2687",
+1
+],
+"BI16.Od": [
+"Player Cues",
+"PL2691",
+1
+],
+"BI16.Oe": [
+"Player Cues",
+"PL2684",
+3
+],
+"BI16.Ov": [
+"Player Cues",
+"PL2696",
+2
+],
+"BI16.S1": [
+"Player Cues",
+"PL2698",
+1
+],
+"BI16.S2": [
+"Player Cues",
+"PL2698",
+2
+],
+"BI16.S3": [
+"Player Cues",
+"PL2697",
+4
+],
+"BI16.Sa": [
+"Player Cues",
+"PL2685",
+1
+],
+"BI16.Sd": [
+"Player Cues",
+"PL2689",
+1
+],
+"BI16.Se": [
+"Player Cues",
+"PL2682",
+3
+],
+"BI16.Sv": [
+"Player Cues",
+"PL2694",
+2
+],
+"BI16.dr": [
+"Opponent Cues",
+"OC719",
+3
+],
+"BI16.fu": [
+"Opponent Cues",
+"OC721",
+1
+],
+"BI16.no": [
+"Opponent Cues",
+"OC714",
+4
+],
+"BI16.nt": [
+"Opponent Cues",
+"OC720",
+4
+],
+"BI16.pr": [
+"Opponent Cues",
+"OC723",
+1
+],
+"BI16.qu": [
+"Opponent Cues",
+"OC722",
+2
+],
+"BI16.si": [
+"Opponent Cues",
+"OC714",
+3
+],
+"BI16.tr": [
+"Opponent Cues",
+"OC720",
+3
+],
+"BI17.O1": [
+"Player Cues",
+"PL2724",
+1
+],
+"BI17.O2": [
+"Player Cues",
+"PL2724",
+2
+],
+"BI17.O3": [
+"Player Cues",
+"PL2723",
+4
+],
+"BI17.Oa": [
+"Player Cues",
+"PL2711",
+1
+],
+"BI17.Od": [
+"Player Cues",
+"PL2715",
+1
+],
+"BI17.Oe": [
+"Player Cues",
+"PL2708",
+3
+],
+"BI17.Ov": [
+"Player Cues",
+"PL2720",
+2
+],
+"BI17.S1": [
+"Player Cues",
+"PL2722",
+1
+],
+"BI17.S2": [
+"Player Cues",
+"PL2722",
+2
+],
+"BI17.S3": [
+"Player Cues",
+"PL2721",
+4
+],
+"BI17.Sa": [
+"Player Cues",
+"PL2709",
+1
+],
+"BI17.Sd": [
+"Player Cues",
+"PL2713",
+1
+],
+"BI17.Se": [
+"Player Cues",
+"PL2706",
+3
+],
+"BI17.Sv": [
+"Player Cues",
+"PL2718",
+2
+],
+"BI17.dr": [
+"Opponent Cues",
+"OC737",
+2
+],
+"BI17.no": [
+"Opponent Cues",
+"OC732",
+3
+],
+"BI17.nt": [
+"Opponent Cues",
+"OC738",
+3
+],
+"BI17.pl": [
+"Opponent Cues",
+"OC726",
+5
+],
+"BI17.qu": [
+"Opponent Cues",
+"OC740",
+1
+],
+"BI17.si": [
+"Opponent Cues",
+"OC732",
+2
+],
+"BI17.tr": [
+"Opponent Cues",
+"OC738",
+2
+],
+"BI18.O1": [
+"Player Cues",
+"PL2748",
+1
+],
+"BI18.O2": [
+"Player Cues",
+"PL2748",
+2
+],
+"BI18.O3": [
+"Player Cues",
+"PL2747",
+4
+],
+"BI18.Oa": [
+"Player Cues",
+"PL2735",
+1
+],
+"BI18.Od": [
+"Player Cues",
+"PL2739",
+1
+],
+"BI18.Oe": [
+"Player Cues",
+"PL2732",
+3
+],
+"BI18.Ov": [
+"Player Cues",
+"PL2744",
+2
+],
+"BI18.S1": [
+"Player Cues",
+"PL2746",
+1
+],
+"BI18.S2": [
+"Player Cues",
+"PL2746",
+2
+],
+"BI18.S3": [
+"Player Cues",
+"PL2745",
+4
+],
+"BI18.Sa": [
+"Player Cues",
+"PL2733",
+1
+],
+"BI18.Sd": [
+"Player Cues",
+"PL2737",
+1
+],
+"BI18.Se": [
+"Player Cues",
+"PL2730",
+3
+],
+"BI18.Sv": [
+"Player Cues",
+"PL2742",
+2
+],
+"BI18.dr": [
+"Opponent Cues",
+"OC755",
+1
+],
+"BI18.he": [
+"Opponent Cues",
+"OC757",
+5
+],
+"BI18.ki": [
+"Opponent Cues",
+"OC747",
+5
+],
+"BI18.no": [
+"Opponent Cues",
+"OC750",
+2
+],
+"BI18.nt": [
+"Opponent Cues",
+"OC756",
+2
+],
+"BI18.pl": [
+"Opponent Cues",
+"OC744",
+4
+],
+"BI18.si": [
+"Opponent Cues",
+"OC750",
+1
+],
+"BI18.tr": [
+"Opponent Cues",
+"OC756",
+1
+],
+"BI19.O1": [
+"Player Cues",
+"PL2772",
+1
+],
+"BI19.O2": [
+"Player Cues",
+"PL2772",
+2
+],
+"BI19.O3": [
+"Player Cues",
+"PL2771",
+4
+],
+"BI19.Oa": [
+"Player Cues",
+"PL2759",
+1
+],
+"BI19.Od": [
+"Player Cues",
+"PL2763",
+1
+],
+"BI19.Oe": [
+"Player Cues",
+"PL2756",
+3
+],
+"BI19.Ov": [
+"Player Cues",
+"PL2768",
+2
+],
+"BI19.S1": [
+"Player Cues",
+"PL2770",
+1
+],
+"BI19.S2": [
+"Player Cues",
+"PL2770",
+2
+],
+"BI19.S3": [
+"Player Cues",
+"PL2769",
+4
+],
+"BI19.Sa": [
+"Player Cues",
+"PL2757",
+1
+],
+"BI19.Sd": [
+"Player Cues",
+"PL2761",
+1
+],
+"BI19.Se": [
+"Player Cues",
+"PL2754",
+3
+],
+"BI19.Sv": [
+"Player Cues",
+"PL2766",
+2
+],
+"BI19.fu": [
+"Opponent Cues",
+"OC775",
+5
+],
+"BI19.he": [
+"Opponent Cues",
+"OC775",
+4
+],
+"BI19.ki": [
+"Opponent Cues",
+"OC765",
+4
+],
+"BI19.no": [
+"Opponent Cues",
+"OC768",
+1
+],
+"BI19.nt": [
+"Opponent Cues",
+"OC774",
+1
+],
+"BI19.pl": [
+"Opponent Cues",
+"OC762",
+3
+],
+"BI19.pr": [
+"Opponent Cues",
+"OC777",
+5
+],
+"BI20.O1": [
+"Player Cues",
+"PL2796",
+1
+],
+"BI20.O2": [
+"Player Cues",
+"PL2796",
+2
+],
+"BI20.O3": [
+"Player Cues",
+"PL2795",
+4
+],
+"BI20.Oa": [
+"Player Cues",
+"PL2783",
+1
+],
+"BI20.Od": [
+"Player Cues",
+"PL2787",
+1
+],
+"BI20.Oe": [
+"Player Cues",
+"PL2780",
+3
+],
+"BI20.Ov": [
+"Player Cues",
+"PL2792",
+2
+],
+"BI20.S1": [
+"Player Cues",
+"PL2794",
+1
+],
+"BI20.S2": [
+"Player Cues",
+"PL2794",
+2
+],
+"BI20.S3": [
+"Player Cues",
+"PL2793",
+4
+],
+"BI20.Sa": [
+"Player Cues",
+"PL2781",
+1
+],
+"BI20.Sd": [
+"Player Cues",
+"PL2785",
+1
+],
+"BI20.Se": [
+"Player Cues",
+"PL2778",
+3
+],
+"BI20.Sv": [
+"Player Cues",
+"PL2790",
+2
+],
+"BI20.fu": [
+"Opponent Cues",
+"OC793",
+4
+],
+"BI20.he": [
+"Opponent Cues",
+"OC793",
+3
+],
+"BI20.ki": [
+"Opponent Cues",
+"OC783",
+3
+],
+"BI20.pl": [
+"Opponent Cues",
+"OC780",
+2
+],
+"BI20.pr": [
+"Opponent Cues",
+"OC795",
+4
+],
+"BI20.qu": [
+"Opponent Cues",
+"OC794",
+5
+],
+"BI21.O1": [
+"Player Cues",
+"PL2820",
+1
+],
+"BI21.O2": [
+"Player Cues",
+"PL2820",
+2
+],
+"BI21.O3": [
+"Player Cues",
+"PL2819",
+4
+],
+"BI21.Oa": [
+"Player Cues",
+"PL2807",
+1
+],
+"BI21.Od": [
+"Player Cues",
+"PL2811",
+1
+],
+"BI21.Oe": [
+"Player Cues",
+"PL2804",
+3
+],
+"BI21.Ov": [
+"Player Cues",
+"PL2816",
+2
+],
+"BI21.S1": [
+"Player Cues",
+"PL2818",
+1
+],
+"BI21.S2": [
+"Player Cues",
+"PL2818",
+2
+],
+"BI21.S3": [
+"Player Cues",
+"PL2817",
+4
+],
+"BI21.Sa": [
+"Player Cues",
+"PL2805",
+1
+],
+"BI21.Sd": [
+"Player Cues",
+"PL2809",
+1
+],
+"BI21.Se": [
+"Player Cues",
+"PL2802",
+3
+],
+"BI21.Sv": [
+"Player Cues",
+"PL2814",
+2
+],
+"BI21.dr": [
+"Opponent Cues",
+"OC809",
+5
+],
+"BI21.fu": [
+"Opponent Cues",
+"OC811",
+3
+],
+"BI21.he": [
+"Opponent Cues",
+"OC811",
+2
+],
+"BI21.ki": [
+"Opponent Cues",
+"OC801",
+2
+],
+"BI21.pl": [
+"Opponent Cues",
+"OC798",
+1
+],
+"BI21.pr": [
+"Opponent Cues",
+"OC813",
+3
+],
+"BI21.qu": [
+"Opponent Cues",
+"OC812",
+4
+],
+"BI21.si": [
+"Opponent Cues",
+"OC804",
+5
+],
+"BI21.tr": [
+"Opponent Cues",
+"OC810",
+5
+],
+"BI22.O1": [
+"Player Cues",
+"PL2844",
+1
+],
+"BI22.O2": [
+"Player Cues",
+"PL2844",
+2
+],
+"BI22.O3": [
+"Player Cues",
+"PL2843",
+4
+],
+"BI22.Oa": [
+"Player Cues",
+"PL2831",
+1
+],
+"BI22.Od": [
+"Player Cues",
+"PL2835",
+1
+],
+"BI22.Oe": [
+"Player Cues",
+"PL2828",
+3
+],
+"BI22.Ov": [
+"Player Cues",
+"PL2840",
+2
+],
+"BI22.S1": [
+"Player Cues",
+"PL2842",
+1
+],
+"BI22.S2": [
+"Player Cues",
+"PL2842",
+2
+],
+"BI22.S3": [
+"Player Cues",
+"PL2841",
+4
+],
+"BI22.Sa": [
+"Player Cues",
+"PL2829",
+1
+],
+"BI22.Sd": [
+"Player Cues",
+"PL2833",
+1
+],
+"BI22.Se": [
+"Player Cues",
+"PL2826",
+3
+],
+"BI22.Sv": [
+"Player Cues",
+"PL2838",
+2
+],
+"BI22.dr": [
+"Opponent Cues",
+"OC827",
+4
+],
+"BI22.fu": [
+"Opponent Cues",
+"OC829",
+2
+],
+"BI22.he": [
+"Opponent Cues",
+"OC829",
+1
+],
+"BI22.ki": [
+"Opponent Cues",
+"OC819",
+1
+],
+"BI22.no": [
+"Opponent Cues",
+"OC822",
+5
+],
+"BI22.nt": [
+"Opponent Cues",
+"OC828",
+5
+],
+"BI22.pr": [
+"Opponent Cues",
+"OC831",
+2
+],
+"BI22.qu": [
+"Opponent Cues",
+"OC830",
+3
+],
+"BI22.si": [
+"Opponent Cues",
+"OC822",
+4
+],
+"BI22.tr": [
+"Opponent Cues",
+"OC828",
+4
+],
+"BI23.O1": [
+"Player Cues",
+"PL2868",
+1
+],
+"BI23.O2": [
+"Player Cues",
+"PL2868",
+2
+],
+"BI23.O3": [
+"Player Cues",
+"PL2867",
+4
+],
+"BI23.Oa": [
+"Player Cues",
+"PL2855",
+1
+],
+"BI23.Od": [
+"Player Cues",
+"PL2859",
+1
+],
+"BI23.Oe": [
+"Player Cues",
+"PL2852",
+3
+],
+"BI23.Ov": [
+"Player Cues",
+"PL2864",
+2
+],
+"BI23.S1": [
+"Player Cues",
+"PL2866",
+1
+],
+"BI23.S2": [
+"Player Cues",
+"PL2866",
+2
+],
+"BI23.S3": [
+"Player Cues",
+"PL2865",
+4
+],
+"BI23.Sa": [
+"Player Cues",
+"PL2853",
+1
+],
+"BI23.Sd": [
+"Player Cues",
+"PL2857",
+1
+],
+"BI23.Se": [
+"Player Cues",
+"PL2850",
+3
+],
+"BI23.Sv": [
+"Player Cues",
+"PL2862",
+2
+],
+"BI23.dr": [
+"Opponent Cues",
+"OC845",
+3
+],
+"BI23.fu": [
+"Opponent Cues",
+"OC847",
+1
+],
+"BI23.no": [
+"Opponent Cues",
+"OC840",
+4
+],
+"BI23.nt": [
+"Opponent Cues",
+"OC846",
+4
+],
+"BI23.pr": [
+"Opponent Cues",
+"OC849",
+1
+],
+"BI23.qu": [
+"Opponent Cues",
+"OC848",
+2
+],
+"BI23.si": [
+"Opponent Cues",
+"OC840",
+3
+],
+"BI23.tr": [
+"Opponent Cues",
+"OC846",
+3
+],
+"BI24.O1": [
+"Player Cues",
+"PL2892",
+1
+],
+"BI24.O2": [
+"Player Cues",
+"PL2892",
+2
+],
+"BI24.O3": [
+"Player Cues",
+"PL2891",
+4
+],
+"BI24.Oa": [
+"Player Cues",
+"PL2879",
+1
+],
+"BI24.Od": [
+"Player Cues",
+"PL2883",
+1
+],
+"BI24.Oe": [
+"Player Cues",
+"PL2876",
+3
+],
+"BI24.Ov": [
+"Player Cues",
+"PL2888",
+2
+],
+"BI24.S1": [
+"Player Cues",
+"PL2890",
+1
+],
+"BI24.S2": [
+"Player Cues",
+"PL2890",
+2
+],
+"BI24.S3": [
+"Player Cues",
+"PL2889",
+4
+],
+"BI24.Sa": [
+"Player Cues",
+"PL2877",
+1
+],
+"BI24.Sd": [
+"Player Cues",
+"PL2881",
+1
+],
+"BI24.Se": [
+"Player Cues",
+"PL2874",
+3
+],
+"BI24.Sv": [
+"Player Cues",
+"PL2886",
+2
+],
+"BI24.dr": [
+"Opponent Cues",
+"OC863",
+2
+],
+"BI24.no": [
+"Opponent Cues",
+"OC858",
+3
+],
+"BI24.nt": [
+"Opponent Cues",
+"OC864",
+3
+],
+"BI24.pl": [
+"Opponent Cues",
+"OC852",
+5
+],
+"BI24.qu": [
+"Opponent Cues",
+"OC866",
+1
+],
+"BI24.si": [
+"Opponent Cues",
+"OC858",
+2
+],
+"BI24.tr": [
+"Opponent Cues",
+"OC864",
+2
+],
+"BI25.O1": [
+"Player Cues",
+"PL2916",
+1
+],
+"BI25.O2": [
+"Player Cues",
+"PL2916",
+2
+],
+"BI25.O3": [
+"Player Cues",
+"PL2915",
+4
+],
+"BI25.Od": [
+"Player Cues",
+"PL2907",
+1
+],
+"BI25.Oe": [
+"Player Cues",
+"PL2900",
+3
+],
+"BI25.Ov": [
+"Player Cues",
+"PL2912",
+2
+],
+"BI25.S1": [
+"Player Cues",
+"PL2914",
+1
+],
+"BI25.S2": [
+"Player Cues",
+"PL2914",
+2
+],
+"BI25.S3": [
+"Player Cues",
+"PL2913",
+4
+],
+"BI25.Sa": [
+"Player Cues",
+"PL2901",
+1
+],
+"BI25.Sd": [
+"Player Cues",
+"PL2905",
+1
+],
+"BI25.Se": [
+"Player Cues",
+"PL2898",
+3
+],
+"BI25.Sv": [
+"Player Cues",
+"PL2910",
+2
+],
+"BI25.dr": [
+"Opponent Cues",
+"OC881",
+1
+],
+"BI25.he": [
+"Opponent Cues",
+"OC883",
+5
+],
+"BI25.ki": [
+"Opponent Cues",
+"OC873",
+5
+],
+"BI25.no": [
+"Opponent Cues",
+"OC876",
+2
+],
+"BI25.nt": [
+"Opponent Cues",
+"OC882",
+2
+],
+"BI25.pl": [
+"Opponent Cues",
+"OC870",
+4
+],
+"BI25.si": [
+"Opponent Cues",
+"OC876",
+1
+],
+"BI25.tr": [
+"Opponent Cues",
+"OC882",
+1
+],
+"BI26.O1": [
+"Player Cues",
+"PL2940",
+1
+],
+"BI26.O2": [
+"Player Cues",
+"PL2940",
+2
+],
+"BI26.O3": [
+"Player Cues",
+"PL2939",
+4
+],
+"BI26.Oa": [
+"Player Cues",
+"PL2927",
+1
+],
+"BI26.Od": [
+"Player Cues",
+"PL2931",
+1
+],
+"BI26.Oe": [
+"Player Cues",
+"PL2924",
+3
+],
+"BI26.Ov": [
+"Player Cues",
+"PL2936",
+2
+],
+"BI26.S1": [
+"Player Cues",
+"PL2938",
+1
+],
+"BI26.S2": [
+"Player Cues",
+"PL2938",
+2
+],
+"BI26.S3": [
+"Player Cues",
+"PL2937",
+4
+],
+"BI26.Sa": [
+"Player Cues",
+"PL2925",
+1
+],
+"BI26.Sd": [
+"Player Cues",
+"PL2929",
+1
+],
+"BI26.Se": [
+"Player Cues",
+"PL2922",
+3
+],
+"BI26.Sv": [
+"Player Cues",
+"PL2934",
+2
+],
+"BI26.fu": [
+"Opponent Cues",
+"OC901",
+5
+],
+"BI26.he": [
+"Opponent Cues",
+"OC901",
+4
+],
+"BI26.ki": [
+"Opponent Cues",
+"OC891",
+4
+],
+"BI26.no": [
+"Opponent Cues",
+"OC894",
+1
+],
+"BI26.nt": [
+"Opponent Cues",
+"OC900",
+1
+],
+"BI26.pl": [
+"Opponent Cues",
+"OC888",
+3
+],
+"BI26.pr": [
+"Opponent Cues",
+"OC903",
+5
+],
+"BI27.O1": [
+"Player Cues",
+"PL2964",
+1
+],
+"BI27.O2": [
+"Player Cues",
+"PL2964",
+2
+],
+"BI27.O3": [
+"Player Cues",
+"PL2963",
+4
+],
+"BI27.Oa": [
+"Player Cues",
+"PL2951",
+1
+],
+"BI27.Od": [
+"Player Cues",
+"PL2955",
+1
+],
+"BI27.Oe": [
+"Player Cues",
+"PL2948",
+3
+],
+"BI27.Ov": [
+"Player Cues",
+"PL2960",
+2
+],
+"BI27.S1": [
+"Player Cues",
+"PL2962",
+1
+],
+"BI27.S2": [
+"Player Cues",
+"PL2962",
+2
+],
+"BI27.S3": [
+"Player Cues",
+"PL2961",
+4
+],
+"BI27.Sa": [
+"Player Cues",
+"PL2949",
+1
+],
+"BI27.Sd": [
+"Player Cues",
+"PL2953",
+1
+],
+"BI27.Se": [
+"Player Cues",
+"PL2946",
+3
+],
+"BI27.Sv": [
+"Player Cues",
+"PL2958",
+2
+],
+"BI27.fu": [
+"Opponent Cues",
+"OC919",
+4
+],
+"BI27.he": [
+"Opponent Cues",
+"OC919",
+3
+],
+"BI27.ki": [
+"Opponent Cues",
+"OC909",
+3
+],
+"BI27.pl": [
+"Opponent Cues",
+"OC906",
+2
+],
+"BI27.pr": [
+"Opponent Cues",
+"OC921",
+4
+],
+"BI27.qu": [
+"Opponent Cues",
+"OC920",
+5
+],
+"BI28.O1": [
+"Player Cues",
+"PL2988",
+1
+],
+"BI28.O2": [
+"Player Cues",
+"PL2988",
+2
+],
+"BI28.O3": [
+"Player Cues",
+"PL2987",
+4
+],
+"BI28.Oa": [
+"Player Cues",
+"PL2975",
+1
+],
+"BI28.Od": [
+"Player Cues",
+"PL2979",
+1
+],
+"BI28.Oe": [
+"Player Cues",
+"PL2972",
+3
+],
+"BI28.Ov": [
+"Player Cues",
+"PL2984",
+2
+],
+"BI28.S1": [
+"Player Cues",
+"PL2986",
+1
+],
+"BI28.S2": [
+"Player Cues",
+"PL2986",
+2
+],
+"BI28.S3": [
+"Player Cues",
+"PL2985",
+4
+],
+"BI28.Sa": [
+"Player Cues",
+"PL2973",
+1
+],
+"BI28.Sd": [
+"Player Cues",
+"PL2977",
+1
+],
+"BI28.Se": [
+"Player Cues",
+"PL2970",
+3
+],
+"BI28.Sv": [
+"Player Cues",
+"PL2982",
+2
+],
+"BI28.dr": [
+"Opponent Cues",
+"OC935",
+5
+],
+"BI28.fu": [
+"Opponent Cues",
+"OC937",
+3
+],
+"BI28.he": [
+"Opponent Cues",
+"OC937",
+2
+],
+"BI28.ki": [
+"Opponent Cues",
+"OC927",
+2
+],
+"BI28.pl": [
+"Opponent Cues",
+"OC924",
+1
+],
+"BI28.pr": [
+"Opponent Cues",
+"OC939",
+3
+],
+"BI28.qu": [
+"Opponent Cues",
+"OC938",
+4
+],
+"BI28.si": [
+"Opponent Cues",
+"OC930",
+5
+],
+"BI28.tr": [
+"Opponent Cues",
+"OC936",
+5
+],
+"BI29.O1": [
+"Player Cues",
+"PL3012",
+1
+],
+"BI29.O2": [
+"Player Cues",
+"PL3012",
+2
+],
+"BI29.O3": [
+"Player Cues",
+"PL3011",
+4
+],
+"BI29.Oa": [
+"Player Cues",
+"PL2999",
+1
+],
+"BI29.Od": [
+"Player Cues",
+"PL3003",
+1
+],
+"BI29.Oe": [
+"Player Cues",
+"PL2996",
+3
+],
+"BI29.Ov": [
+"Player Cues",
+"PL3008",
+2
+],
+"BI29.S1": [
+"Player Cues",
+"PL3010",
+1
+],
+"BI29.S2": [
+"Player Cues",
+"PL3010",
+2
+],
+"BI29.S3": [
+"Player Cues",
+"PL3009",
+4
+],
+"BI29.Sa": [
+"Player Cues",
+"PL2997",
+1
+],
+"BI29.Sd": [
+"Player Cues",
+"PL3001",
+1
+],
+"BI29.Se": [
+"Player Cues",
+"PL2994",
+3
+],
+"BI29.Sv": [
+"Player Cues",
+"PL3006",
+2
+],
+"BI29.dr": [
+"Opponent Cues",
+"OC953",
+4
+],
+"BI29.fu": [
+"Opponent Cues",
+"OC955",
+2
+],
+"BI29.he": [
+"Opponent Cues",
+"OC955",
+1
+],
+"BI29.ki": [
+"Opponent Cues",
+"OC945",
+1
+],
+"BI29.no": [
+"Opponent Cues",
+"OC948",
+5
+],
+"BI29.nt": [
+"Opponent Cues",
+"OC954",
+5
+],
+"BI29.pr": [
+"Opponent Cues",
+"OC957",
+2
+],
+"BI29.qu": [
+"Opponent Cues",
+"OC956",
+3
+],
+"BI29.si": [
+"Opponent Cues",
+"OC948",
+4
+],
+"BI29.tr": [
+"Opponent Cues",
+"OC954",
+4
+],
+"BI30.O1": [
+"Player Cues",
+"PL3036",
+1
+],
+"BI30.O2": [
+"Player Cues",
+"PL3036",
+2
+],
+"BI30.O3": [
+"Player Cues",
+"PL3035",
+4
+],
+"BI30.Oa": [
+"Player Cues",
+"PL3023",
+1
+],
+"BI30.Od": [
+"Player Cues",
+"PL3027",
+1
+],
+"BI30.Oe": [
+"Player Cues",
+"PL3020",
+3
+],
+"BI30.Ov": [
+"Player Cues",
+"PL3032",
+2
+],
+"BI30.S1": [
+"Player Cues",
+"PL3034",
+1
+],
+"BI30.S2": [
+"Player Cues",
+"PL3034",
+2
+],
+"BI30.S3": [
+"Player Cues",
+"PL3033",
+4
+],
+"BI30.Sa": [
+"Player Cues",
+"PL3021",
+1
+],
+"BI30.Sd": [
+"Player Cues",
+"PL3025",
+1
+],
+"BI30.Se": [
+"Player Cues",
+"PL3018",
+3
+],
+"BI30.Sv": [
+"Player Cues",
+"PL3030",
+2
+],
+"BI30.dr": [
+"Opponent Cues",
+"OC971",
+3
+],
+"BI30.fu": [
+"Opponent Cues",
+"OC973",
+1
+],
+"BI30.no": [
+"Opponent Cues",
+"OC966",
+4
+],
+"BI30.nt": [
+"Opponent Cues",
+"OC972",
+4
+],
+"BI30.pr": [
+"Opponent Cues",
+"OC975",
+1
+],
+"BI30.qu": [
+"Opponent Cues",
+"OC974",
+2
+],
+"BI30.si": [
+"Opponent Cues",
+"OC966",
+3
+],
+"BI30.tr": [
+"Opponent Cues",
+"OC972",
+3
+],
+"BI31.O1": [
+"Player Cues",
+"PL3060",
+1
+],
+"BI31.O2": [
+"Player Cues",
+"PL3060",
+2
+],
+"BI31.O3": [
+"Player Cues",
+"PL3059",
+4
+],
+"BI31.Oa": [
+"Player Cues",
+"PL3047",
+1
+],
+"BI31.Od": [
+"Player Cues",
+"PL3051",
+1
+],
+"BI31.Oe": [
+"Player Cues",
+"PL3044",
+3
+],
+"BI31.Ov": [
+"Player Cues",
+"PL3056",
+2
+],
+"BI31.S1": [
+"Player Cues",
+"PL3058",
+1
+],
+"BI31.S2": [
+"Player Cues",
+"PL3058",
+2
+],
+"BI31.S3": [
+"Player Cues",
+"PL3057",
+4
+],
+"BI31.Sa": [
+"Player Cues",
+"PL3045",
+1
+],
+"BI31.Sd": [
+"Player Cues",
+"PL3049",
+1
+],
+"BI31.Se": [
+"Player Cues",
+"PL3042",
+3
+],
+"BI31.Sv": [
+"Player Cues",
+"PL3054",
+2
+],
+"BI31.dr": [
+"Opponent Cues",
+"OC989",
+2
+],
+"BI31.no": [
+"Opponent Cues",
+"OC984",
+3
+],
+"BI31.nt": [
+"Opponent Cues",
+"OC990",
+3
+],
+"BI31.pl": [
+"Opponent Cues",
+"OC978",
+5
+],
+"BI31.qu": [
+"Opponent Cues",
+"OC992",
+1
+],
+"BI31.si": [
+"Opponent Cues",
+"OC984",
+2
+],
+"BI31.tr": [
+"Opponent Cues",
+"OC990",
+2
+],
+"BI32.O1": [
+"Player Cues",
+"PL3084",
+1
+],
+"BI32.O2": [
+"Player Cues",
+"PL3084",
+2
+],
+"BI32.O3": [
+"Player Cues",
+"PL3083",
+4
+],
+"BI32.Oa": [
+"Player Cues",
+"PL3071",
+1
+],
+"BI32.Od": [
+"Player Cues",
+"PL3075",
+1
+],
+"BI32.Oe": [
+"Player Cues",
+"PL3068",
+3
+],
+"BI32.Ov": [
+"Player Cues",
+"PL3080",
+2
+],
+"BI32.S1": [
+"Player Cues",
+"PL3082",
+1
+],
+"BI32.S2": [
+"Player Cues",
+"PL3082",
+2
+],
+"BI32.S3": [
+"Player Cues",
+"PL3081",
+4
+],
+"BI32.Sa": [
+"Player Cues",
+"PL3069",
+1
+],
+"BI32.Sd": [
+"Player Cues",
+"PL3073",
+1
+],
+"BI32.Se": [
+"Player Cues",
+"PL3066",
+3
+],
+"BI32.Sv": [
+"Player Cues",
+"PL3078",
+2
+],
+"BI32.dr": [
+"Opponent Cues",
+"OC1007",
+1
+],
+"BI32.he": [
+"Opponent Cues",
+"OC1009",
+5
+],
+"BI32.ki": [
+"Opponent Cues",
+"OC999",
+5
+],
+"BI32.no": [
+"Opponent Cues",
+"OC1002",
+2
+],
+"BI32.nt": [
+"Opponent Cues",
+"OC1008",
+2
+],
+"BI32.pl": [
+"Opponent Cues",
+"OC996",
+4
+],
+"BI32.tr": [
+"Opponent Cues",
+"OC1008",
+1
+],
+"BI33.O1": [
+"Player Cues",
+"PL3108",
+1
+],
+"BI33.O2": [
+"Player Cues",
+"PL3108",
+2
+],
+"BI33.O3": [
+"Player Cues",
+"PL3107",
+4
+],
+"BI33.Oa": [
+"Player Cues",
+"PL3095",
+1
+],
+"BI33.Od": [
+"Player Cues",
+"PL3099",
+1
+],
+"BI33.Oe": [
+"Player Cues",
+"PL3092",
+3
+],
+"BI33.Ov": [
+"Player Cues",
+"PL3104",
+2
+],
+"BI33.S1": [
+"Player Cues",
+"PL3106",
+1
+],
+"BI33.S2": [
+"Player Cues",
+"PL3106",
+2
+],
+"BI33.S3": [
+"Player Cues",
+"PL3105",
+4
+],
+"BI33.Sa": [
+"Player Cues",
+"PL3093",
+1
+],
+"BI33.Sd": [
+"Player Cues",
+"PL3097",
+1
+],
+"BI33.Se": [
+"Player Cues",
+"PL3090",
+3
+],
+"BI33.Sv": [
+"Player Cues",
+"PL3102",
+2
+],
+"BI33.fu": [
+"Opponent Cues",
+"OC1027",
+5
+],
+"BI33.he": [
+"Opponent Cues",
+"OC1027",
+4
+],
+"BI33.ki": [
+"Opponent Cues",
+"OC1017",
+4
+],
+"BI33.no": [
+"Opponent Cues",
+"OC1020",
+1
+],
+"BI33.nt": [
+"Opponent Cues",
+"OC1026",
+1
+],
+"BI33.pl": [
+"Opponent Cues",
+"OC1014",
+3
+],
+"BI33.pr": [
+"Opponent Cues",
+"OC1029",
+5
+],
+"BI34.O1": [
+"Player Cues",
+"PL3132",
+1
+],
+"BI34.O2": [
+"Player Cues",
+"PL3132",
+2
+],
+"BI34.O3": [
+"Player Cues",
+"PL3131",
+4
+],
+"BI34.Oa": [
+"Player Cues",
+"PL3119",
+1
+],
+"BI34.Od": [
+"Player Cues",
+"PL3123",
+1
+],
+"BI34.Oe": [
+"Player Cues",
+"PL3116",
+3
+],
+"BI34.Ov": [
+"Player Cues",
+"PL3128",
+2
+],
+"BI34.S1": [
+"Player Cues",
+"PL3130",
+1
+],
+"BI34.S2": [
+"Player Cues",
+"PL3130",
+2
+],
+"BI34.S3": [
+"Player Cues",
+"PL3129",
+4
+],
+"BI34.Sa": [
+"Player Cues",
+"PL3117",
+1
+],
+"BI34.Sd": [
+"Player Cues",
+"PL3121",
+1
+],
+"BI34.Se": [
+"Player Cues",
+"PL3114",
+3
+],
+"BI34.Sv": [
+"Player Cues",
+"PL3126",
+2
+],
+"BI34.fu": [
+"Opponent Cues",
+"OC1045",
+4
+],
+"BI34.he": [
+"Opponent Cues",
+"OC1045",
+3
+],
+"BI34.ki": [
+"Opponent Cues",
+"OC1035",
+3
+],
+"BI34.pl": [
+"Opponent Cues",
+"OC1032",
+2
+],
+"BI34.pr": [
+"Opponent Cues",
+"OC1047",
+4
+],
+"BI34.qu": [
+"Opponent Cues",
+"OC1046",
+5
+],
+"BI35.O1": [
+"Player Cues",
+"PL3156",
+1
+],
+"BI35.O2": [
+"Player Cues",
+"PL3156",
+2
+],
+"BI35.O3": [
+"Player Cues",
+"PL3155",
+4
+],
+"BI35.Oa": [
+"Player Cues",
+"PL3143",
+1
+],
+"BI35.Od": [
+"Player Cues",
+"PL3147",
+1
+],
+"BI35.Oe": [
+"Player Cues",
+"PL3140",
+3
+],
+"BI35.Ov": [
+"Player Cues",
+"PL3152",
+2
+],
+"BI35.S1": [
+"Player Cues",
+"PL3154",
+1
+],
+"BI35.S2": [
+"Player Cues",
+"PL3154",
+2
+],
+"BI35.S3": [
+"Player Cues",
+"PL3153",
+4
+],
+"BI35.Sa": [
+"Player Cues",
+"PL3141",
+1
+],
+"BI35.Sd": [
+"Player Cues",
+"PL3145",
+1
+],
+"BI35.Se": [
+"Player Cues",
+"PL3138",
+3
+],
+"BI35.Sv": [
+"Player Cues",
+"PL3150",
+2
+],
+"BI35.dr": [
+"Opponent Cues",
+"OC1061",
+5
+],
+"BI35.fu": [
+"Opponent Cues",
+"OC1063",
+3
+],
+"BI35.he": [
+"Opponent Cues",
+"OC1063",
+2
+],
+"BI35.ki": [
+"Opponent Cues",
+"OC1053",
+2
+],
+"BI35.pr": [
+"Opponent Cues",
+"OC1065",
+3
+],
+"BI35.qu": [
+"Opponent Cues",
+"OC1064",
+4
+],
+"BI35.si": [
+"Opponent Cues",
+"OC1056",
+5
+],
+"BI35.tr": [
+"Opponent Cues",
+"OC1062",
+5
+],
+"BI36.O1": [
+"Player Cues",
+"PL3180",
+1
+],
+"BI36.O2": [
+"Player Cues",
+"PL3180",
+2
+],
+"BI36.O3": [
+"Player Cues",
+"PL3179",
+4
+],
+"BI36.Oa": [
+"Player Cues",
+"PL3167",
+1
+],
+"BI36.Od": [
+"Player Cues",
+"PL3171",
+1
+],
+"BI36.Oe": [
+"Player Cues",
+"PL3164",
+3
+],
+"BI36.Ov": [
+"Player Cues",
+"PL3176",
+2
+],
+"BI36.S1": [
+"Player Cues",
+"PL3178",
+1
+],
+"BI36.S2": [
+"Player Cues",
+"PL3178",
+2
+],
+"BI36.S3": [
+"Player Cues",
+"PL3177",
+4
+],
+"BI36.Sa": [
+"Player Cues",
+"PL3165",
+1
+],
+"BI36.Sd": [
+"Player Cues",
+"PL3169",
+1
+],
+"BI36.Se": [
+"Player Cues",
+"PL3162",
+3
+],
+"BI36.Sv": [
+"Player Cues",
+"PL3174",
+2
+],
+"BI36.dr": [
+"Opponent Cues",
+"OC1079",
+4
+],
+"BI36.fu": [
+"Opponent Cues",
+"OC1081",
+2
+],
+"BI36.he": [
+"Opponent Cues",
+"OC1081",
+1
+],
+"BI36.ki": [
+"Opponent Cues",
+"OC1071",
+1
+],
+"BI36.no": [
+"Opponent Cues",
+"OC1074",
+5
+],
+"BI36.nt": [
+"Opponent Cues",
+"OC1080",
+5
+],
+"BI36.pr": [
+"Opponent Cues",
+"OC1083",
+2
+],
+"BI36.qu": [
+"Opponent Cues",
+"OC1082",
+3
+],
+"BI36.si": [
+"Opponent Cues",
+"OC1074",
+4
+],
+"BI36.tr": [
+"Opponent Cues",
+"OC1080",
+4
+],
+"BI37.O1": [
+"Player Cues",
+"PL3204",
+1
+],
+"BI37.O2": [
+"Player Cues",
+"PL3204",
+2
+],
+"BI37.O3": [
+"Player Cues",
+"PL3203",
+4
+],
+"BI37.Oa": [
+"Player Cues",
+"PL3191",
+1
+],
+"BI37.Od": [
+"Player Cues",
+"PL3195",
+1
+],
+"BI37.Oe": [
+"Player Cues",
+"PL3188",
+3
+],
+"BI37.Ov": [
+"Player Cues",
+"PL3200",
+2
+],
+"BI37.S1": [
+"Player Cues",
+"PL3202",
+1
+],
+"BI37.S2": [
+"Player Cues",
+"PL3202",
+2
+],
+"BI37.S3": [
+"Player Cues",
+"PL3201",
+4
+],
+"BI37.Sa": [
+"Player Cues",
+"PL3189",
+1
+],
+"BI37.Sd": [
+"Player Cues",
+"PL3193",
+1
+],
+"BI37.Se": [
+"Player Cues",
+"PL3186",
+3
+],
+"BI37.Sv": [
+"Player Cues",
+"PL3198",
+2
+],
+"BI37.dr": [
+"Opponent Cues",
+"OC1097",
+3
+],
+"BI37.fu": [
+"Opponent Cues",
+"OC1099",
+1
+],
+"BI37.no": [
+"Opponent Cues",
+"OC1092",
+4
+],
+"BI37.nt": [
+"Opponent Cues",
+"OC1098",
+4
+],
+"BI37.pr": [
+"Opponent Cues",
+"OC1101",
+1
+],
+"BI37.qu": [
+"Opponent Cues",
+"OC1100",
+2
+],
+"BI37.si": [
+"Opponent Cues",
+"OC1092",
+3
+],
+"BI37.tr": [
+"Opponent Cues",
+"OC1098",
+3
+],
+"BI38.O1": [
+"Player Cues",
+"PL3228",
+1
+],
+"BI38.O2": [
+"Player Cues",
+"PL3228",
+2
+],
+"BI38.O3": [
+"Player Cues",
+"PL3227",
+4
+],
+"BI38.Oa": [
+"Player Cues",
+"PL3215",
+1
+],
+"BI38.Od": [
+"Player Cues",
+"PL3219",
+1
+],
+"BI38.Oe": [
+"Player Cues",
+"PL3212",
+3
+],
+"BI38.Ov": [
+"Player Cues",
+"PL3224",
+2
+],
+"BI38.S1": [
+"Player Cues",
+"PL3226",
+1
+],
+"BI38.S2": [
+"Player Cues",
+"PL3226",
+2
+],
+"BI38.S3": [
+"Player Cues",
+"PL3225",
+4
+],
+"BI38.Sa": [
+"Player Cues",
+"PL3213",
+1
+],
+"BI38.Sd": [
+"Player Cues",
+"PL3217",
+1
+],
+"BI38.Se": [
+"Player Cues",
+"PL3210",
+3
+],
+"BI38.Sv": [
+"Player Cues",
+"PL3222",
+2
+],
+"BI38.dr": [
+"Opponent Cues",
+"OC1115",
+2
+],
+"BI38.no": [
+"Opponent Cues",
+"OC1110",
+3
+],
+"BI38.nt": [
+"Opponent Cues",
+"OC1116",
+3
+],
+"BI38.pl": [
+"Opponent Cues",
+"OC1104",
+5
+],
+"BI38.qu": [
+"Opponent Cues",
+"OC1118",
+1
+],
+"BI38.si": [
+"Opponent Cues",
+"OC1110",
+2
+],
+"BI38.tr": [
+"Opponent Cues",
+"OC1116",
+2
+],
+"BI39.O1": [
+"Player Cues",
+"PL3252",
+1
+],
+"BI39.O2": [
+"Player Cues",
+"PL3252",
+2
+],
+"BI39.O3": [
+"Player Cues",
+"PL3251",
+4
+],
+"BI39.Oa": [
+"Player Cues",
+"PL3239",
+1
+],
+"BI39.Od": [
+"Player Cues",
+"PL3243",
+1
+],
+"BI39.Oe": [
+"Player Cues",
+"PL3236",
+3
+],
+"BI39.Ov": [
+"Player Cues",
+"PL3248",
+2
+],
+"BI39.S1": [
+"Player Cues",
+"PL3250",
+1
+],
+"BI39.S2": [
+"Player Cues",
+"PL3250",
+2
+],
+"BI39.S3": [
+"Player Cues",
+"PL3249",
+4
+],
+"BI39.Sa": [
+"Player Cues",
+"PL3237",
+1
+],
+"BI39.Sd": [
+"Player Cues",
+"PL3241",
+1
+],
+"BI39.Se": [
+"Player Cues",
+"PL3234",
+3
+],
+"BI39.Sv": [
+"Player Cues",
+"PL3246",
+2
+],
+"BI39.dr": [
+"Opponent Cues",
+"OC1133",
+1
+],
+"BI39.he": [
+"Opponent Cues",
+"OC1135",
+5
+],
+"BI39.ki": [
+"Opponent Cues",
+"OC1125",
+5
+],
+"BI39.no": [
+"Opponent Cues",
+"OC1128",
+2
+],
+"BI39.nt": [
+"Opponent Cues",
+"OC1134",
+2
+],
+"BI39.pl": [
+"Opponent Cues",
+"OC1122",
+4
+],
+"BI39.si": [
+"Opponent Cues",
+"OC1128",
+1
+],
+"BI39.tr": [
+"Opponent Cues",
+"OC1134",
+1
+],
+"BI40.O1": [
+"Player Cues",
+"PL3276",
+1
+],
+"BI40.O2": [
+"Player Cues",
+"PL3276",
+2
+],
+"BI40.O3": [
+"Player Cues",
+"PL3275",
+4
+],
+"BI40.Oa": [
+"Player Cues",
+"PL3263",
+1
+],
+"BI40.Od": [
+"Player Cues",
+"PL3267",
+1
+],
+"BI40.Oe": [
+"Player Cues",
+"PL3260",
+3
+],
+"BI40.Ov": [
+"Player Cues",
+"PL3272",
+2
+],
+"BI40.S1": [
+"Player Cues",
+"PL3274",
+1
+],
+"BI40.S2": [
+"Player Cues",
+"PL3274",
+2
+],
+"BI40.S3": [
+"Player Cues",
+"PL3273",
+4
+],
+"BI40.Sa": [
+"Player Cues",
+"PL3261",
+1
+],
+"BI40.Sd": [
+"Player Cues",
+"PL3265",
+1
+],
+"BI40.Se": [
+"Player Cues",
+"PL3258",
+3
+],
+"BI40.Sv": [
+"Player Cues",
+"PL3270",
+2
+],
+"BI40.fu": [
+"Opponent Cues",
+"OC1153",
+5
+],
+"BI40.he": [
+"Opponent Cues",
+"OC1153",
+4
+],
+"BI40.ki": [
+"Opponent Cues",
+"OC1143",
+4
+],
+"BI40.no": [
+"Opponent Cues",
+"OC1146",
+1
+],
+"BI40.nt": [
+"Opponent Cues",
+"OC1152",
+1
+],
+"BI40.pl": [
+"Opponent Cues",
+"OC1140",
+3
+],
+"BI40.pr": [
+"Opponent Cues",
+"OC1155",
+5
+],
+"BI41.O1": [
+"Player Cues",
+"PL3300",
+1
+],
+"BI41.O2": [
+"Player Cues",
+"PL3300",
+2
+],
+"BI41.O3": [
+"Player Cues",
+"PL3299",
+4
+],
+"BI41.Oa": [
+"Player Cues",
+"PL3287",
+1
+],
+"BI41.Od": [
+"Player Cues",
+"PL3291",
+1
+],
+"BI41.Oe": [
+"Player Cues",
+"PL3284",
+3
+],
+"BI41.Ov": [
+"Player Cues",
+"PL3296",
+2
+],
+"BI41.S1": [
+"Player Cues",
+"PL3298",
+1
+],
+"BI41.S2": [
+"Player Cues",
+"PL3298",
+2
+],
+"BI41.S3": [
+"Player Cues",
+"PL3297",
+4
+],
+"BI41.Sa": [
+"Player Cues",
+"PL3285",
+1
+],
+"BI41.Sd": [
+"Player Cues",
+"PL3289",
+1
+],
+"BI41.Se": [
+"Player Cues",
+"PL3282",
+3
+],
+"BI41.Sv": [
+"Player Cues",
+"PL3294",
+2
+],
+"BI41.fu": [
+"Opponent Cues",
+"OC1171",
+4
+],
+"BI41.he": [
+"Opponent Cues",
+"OC1171",
+3
+],
+"BI41.ki": [
+"Opponent Cues",
+"OC1161",
+3
+],
+"BI41.pl": [
+"Opponent Cues",
+"OC1158",
+2
+],
+"BI41.pr": [
+"Opponent Cues",
+"OC1173",
+4
+],
+"BI41.qu": [
+"Opponent Cues",
+"OC1172",
+5
+],
+"BI42.O1": [
+"Player Cues",
+"PL3324",
+1
+],
+"BI42.O2": [
+"Player Cues",
+"PL3324",
+2
+],
+"BI42.O3": [
+"Player Cues",
+"PL3323",
+4
+],
+"BI42.Oa": [
+"Player Cues",
+"PL3311",
+1
+],
+"BI42.Od": [
+"Player Cues",
+"PL3315",
+1
+],
+"BI42.Oe": [
+"Player Cues",
+"PL3308",
+3
+],
+"BI42.Ov": [
+"Player Cues",
+"PL3320",
+2
+],
+"BI42.S1": [
+"Player Cues",
+"PL3322",
+1
+],
+"BI42.S2": [
+"Player Cues",
+"PL3322",
+2
+],
+"BI42.S3": [
+"Player Cues",
+"PL3321",
+4
+],
+"BI42.Sa": [
+"Player Cues",
+"PL3309",
+1
+],
+"BI42.Sd": [
+"Player Cues",
+"PL3313",
+1
+],
+"BI42.Se": [
+"Player Cues",
+"PL3306",
+3
+],
+"BI42.Sv": [
+"Player Cues",
+"PL3318",
+2
+],
+"BI42.dr": [
+"Opponent Cues",
+"OC1187",
+5
+],
+"BI42.fu": [
+"Opponent Cues",
+"OC1189",
+3
+],
+"BI42.he": [
+"Opponent Cues",
+"OC1189",
+2
+],
+"BI42.ki": [
+"Opponent Cues",
+"OC1179",
+2
+],
+"BI42.pl": [
+"Opponent Cues",
+"OC1176",
+1
+],
+"BI42.pr": [
+"Opponent Cues",
+"OC1191",
+3
+],
+"BI42.qu": [
+"Opponent Cues",
+"OC1190",
+4
+],
+"BI42.si": [
+"Opponent Cues",
+"OC1182",
+5
+],
+"BI42.tr": [
+"Opponent Cues",
+"OC1188",
+5
+],
+"BI43.O1": [
+"Player Cues",
+"PL3348",
+1
+],
+"BI43.O2": [
+"Player Cues",
+"PL3348",
+2
+],
+"BI43.O3": [
+"Player Cues",
+"PL3347",
+4
+],
+"BI43.Oa": [
+"Player Cues",
+"PL3335",
+1
+],
+"BI43.Od": [
+"Player Cues",
+"PL3339",
+1
+],
+"BI43.Oe": [
+"Player Cues",
+"PL3332",
+3
+],
+"BI43.Ov": [
+"Player Cues",
+"PL3344",
+2
+],
+"BI43.S1": [
+"Player Cues",
+"PL3346",
+1
+],
+"BI43.S2": [
+"Player Cues",
+"PL3346",
+2
+],
+"BI43.S3": [
+"Player Cues",
+"PL3345",
+4
+],
+"BI43.Sa": [
+"Player Cues",
+"PL3333",
+1
+],
+"BI43.Sd": [
+"Player Cues",
+"PL3337",
+1
+],
+"BI43.Se": [
+"Player Cues",
+"PL3330",
+3
+],
+"BI43.Sv": [
+"Player Cues",
+"PL3342",
+2
+],
+"BI43.dr": [
+"Opponent Cues",
+"OC1205",
+4
+],
+"BI43.fu": [
+"Opponent Cues",
+"OC1207",
+2
+],
+"BI43.he": [
+"Opponent Cues",
+"OC1207",
+1
+],
+"BI43.ki": [
+"Opponent Cues",
+"OC1197",
+1
+],
+"BI43.no": [
+"Opponent Cues",
+"OC1200",
+5
+],
+"BI43.nt": [
+"Opponent Cues",
+"OC1206",
+5
+],
+"BI43.pr": [
+"Opponent Cues",
+"OC1209",
+2
+],
+"BI43.qu": [
+"Opponent Cues",
+"OC1208",
+3
+],
+"BI43.si": [
+"Opponent Cues",
+"OC1200",
+4
+],
+"BI43.tr": [
+"Opponent Cues",
+"OC1206",
+4
+],
+"BI44.O1": [
+"Player Cues",
+"PL3372",
+1
+],
+"BI44.O2": [
+"Player Cues",
+"PL3372",
+2
+],
+"BI44.O3": [
+"Player Cues",
+"PL3371",
+4
+],
+"BI44.Oa": [
+"Player Cues",
+"PL3359",
+1
+],
+"BI44.Od": [
+"Player Cues",
+"PL3363",
+1
+],
+"BI44.Oe": [
+"Player Cues",
+"PL3356",
+3
+],
+"BI44.Ov": [
+"Player Cues",
+"PL3368",
+2
+],
+"BI44.S1": [
+"Player Cues",
+"PL3370",
+1
+],
+"BI44.S2": [
+"Player Cues",
+"PL3370",
+2
+],
+"BI44.S3": [
+"Player Cues",
+"PL3369",
+4
+],
+"BI44.Sa": [
+"Player Cues",
+"PL3357",
+1
+],
+"BI44.Sd": [
+"Player Cues",
+"PL3361",
+1
+],
+"BI44.Se": [
+"Player Cues",
+"PL3354",
+3
+],
+"BI44.Sv": [
+"Player Cues",
+"PL3366",
+2
+],
+"BI44.dr": [
+"Opponent Cues",
+"OC1223",
+3
+],
+"BI44.fu": [
+"Opponent Cues",
+"OC1225",
+1
+],
+"BI44.no": [
+"Opponent Cues",
+"OC1218",
+4
+],
+"BI44.nt": [
+"Opponent Cues",
+"OC1224",
+4
+],
+"BI44.pr": [
+"Opponent Cues",
+"OC1227",
+1
+],
+"BI44.qu": [
+"Opponent Cues",
+"OC1226",
+2
+],
+"BI44.si": [
+"Opponent Cues",
+"OC1218",
+3
+],
+"BI44.tr": [
+"Opponent Cues",
+"OC1224",
+3
+],
+"BI45.O1": [
+"Player Cues",
+"PL3396",
+1
+],
+"BI45.O2": [
+"Player Cues",
+"PL3396",
+2
+],
+"BI45.O3": [
+"Player Cues",
+"PL3395",
+4
+],
+"BI45.Oa": [
+"Player Cues",
+"PL3383",
+1
+],
+"BI45.Od": [
+"Player Cues",
+"PL3387",
+1
+],
+"BI45.Oe": [
+"Player Cues",
+"PL3380",
+3
+],
+"BI45.Ov": [
+"Player Cues",
+"PL3392",
+2
+],
+"BI45.S1": [
+"Player Cues",
+"PL3394",
+1
+],
+"BI45.S2": [
+"Player Cues",
+"PL3394",
+2
+],
+"BI45.S3": [
+"Player Cues",
+"PL3393",
+4
+],
+"BI45.Sa": [
+"Player Cues",
+"PL3381",
+1
+],
+"BI45.Sd": [
+"Player Cues",
+"PL3385",
+1
+],
+"BI45.Se": [
+"Player Cues",
+"PL3378",
+3
+],
+"BI45.Sv": [
+"Player Cues",
+"PL3390",
+2
+],
+"BI45.dr": [
+"Opponent Cues",
+"OC1241",
+2
+],
+"BI45.no": [
+"Opponent Cues",
+"OC1236",
+3
+],
+"BI45.nt": [
+"Opponent Cues",
+"OC1242",
+3
+],
+"BI45.pl": [
+"Opponent Cues",
+"OC1230",
+5
+],
+"BI45.qu": [
+"Opponent Cues",
+"OC1244",
+1
+],
+"BI45.si": [
+"Opponent Cues",
+"OC1236",
+2
+],
+"BI45.tr": [
+"Opponent Cues",
+"OC1242",
+2
+],
+"BI46.O1": [
+"Player Cues",
+"PL3420",
+1
+],
+"BI46.O2": [
+"Player Cues",
+"PL3420",
+2
+],
+"BI46.O3": [
+"Player Cues",
+"PL3419",
+4
+],
+"BI46.Oa": [
+"Player Cues",
+"PL3407",
+1
+],
+"BI46.Od": [
+"Player Cues",
+"PL3411",
+1
+],
+"BI46.Oe": [
+"Player Cues",
+"PL3404",
+3
+],
+"BI46.Ov": [
+"Player Cues",
+"PL3416",
+2
+],
+"BI46.S1": [
+"Player Cues",
+"PL3418",
+1
+],
+"BI46.S2": [
+"Player Cues",
+"PL3418",
+2
+],
+"BI46.S3": [
+"Player Cues",
+"PL3417",
+4
+],
+"BI46.Sa": [
+"Player Cues",
+"PL3405",
+1
+],
+"BI46.Sd": [
+"Player Cues",
+"PL3409",
+1
+],
+"BI46.Se": [
+"Player Cues",
+"PL3402",
+3
+],
+"BI46.Sv": [
+"Player Cues",
+"PL3414",
+2
+],
+"BI46.dr": [
+"Opponent Cues",
+"OC1259",
+1
+],
+"BI46.he": [
+"Opponent Cues",
+"OC1261",
+5
+],
+"BI46.ki": [
+"Opponent Cues",
+"OC1251",
+5
+],
+"BI46.no": [
+"Opponent Cues",
+"OC1254",
+2
+],
+"BI46.nt": [
+"Opponent Cues",
+"OC1260",
+2
+],
+"BI46.pl": [
+"Opponent Cues",
+"OC1248",
+4
+],
+"BI46.si": [
+"Opponent Cues",
+"OC1254",
+1
+],
+"BI46.tr": [
+"Opponent Cues",
+"OC1260",
+1
+],
+"BI47.O1": [
+"Player Cues",
+"PL3444",
+1
+],
+"BI47.O2": [
+"Player Cues",
+"PL3444",
+2
+],
+"BI47.O3": [
+"Player Cues",
+"PL3443",
+4
+],
+"BI47.Oa": [
+"Player Cues",
+"PL3431",
+1
+],
+"BI47.Od": [
+"Player Cues",
+"PL3435",
+1
+],
+"BI47.Oe": [
+"Player Cues",
+"PL3428",
+3
+],
+"BI47.Ov": [
+"Player Cues",
+"PL3440",
+2
+],
+"BI47.S1": [
+"Player Cues",
+"PL3442",
+1
+],
+"BI47.S2": [
+"Player Cues",
+"PL3442",
+2
+],
+"BI47.S3": [
+"Player Cues",
+"PL3441",
+4
+],
+"BI47.Sa": [
+"Player Cues",
+"PL3429",
+1
+],
+"BI47.Sd": [
+"Player Cues",
+"PL3433",
+1
+],
+"BI47.Se": [
+"Player Cues",
+"PL3426",
+3
+],
+"BI47.Sv": [
+"Player Cues",
+"PL3438",
+2
+],
+"BI47.fu": [
+"Opponent Cues",
+"OC1279",
+5
+],
+"BI47.he": [
+"Opponent Cues",
+"OC1279",
+4
+],
+"BI47.ki": [
+"Opponent Cues",
+"OC1269",
+4
+],
+"BI47.no": [
+"Opponent Cues",
+"OC1272",
+1
+],
+"BI47.nt": [
+"Opponent Cues",
+"OC1278",
+1
+],
+"BI47.pl": [
+"Opponent Cues",
+"OC1266",
+3
+],
+"BI47.pr": [
+"Opponent Cues",
+"OC1281",
+5
+],
+"BI48.O1": [
+"Player Cues",
+"PL3468",
+1
+],
+"BI48.O2": [
+"Player Cues",
+"PL3468",
+2
+],
+"BI48.O3": [
+"Player Cues",
+"PL3467",
+4
+],
+"BI48.Oa": [
+"Player Cues",
+"PL3455",
+1
+],
+"BI48.Od": [
+"Player Cues",
+"PL3459",
+1
+],
+"BI48.Oe": [
+"Player Cues",
+"PL3452",
+3
+],
+"BI48.Ov": [
+"Player Cues",
+"PL3464",
+2
+],
+"BI48.S1": [
+"Player Cues",
+"PL3466",
+1
+],
+"BI48.S2": [
+"Player Cues",
+"PL3466",
+2
+],
+"BI48.S3": [
+"Player Cues",
+"PL3465",
+4
+],
+"BI48.Sa": [
+"Player Cues",
+"PL3453",
+1
+],
+"BI48.Sd": [
+"Player Cues",
+"PL3457",
+1
+],
+"BI48.Se": [
+"Player Cues",
+"PL3450",
+3
+],
+"BI48.Sv": [
+"Player Cues",
+"PL3462",
+2
+],
+"BI48.fu": [
+"Opponent Cues",
+"OC1297",
+4
+],
+"BI48.he": [
+"Opponent Cues",
+"OC1297",
+3
+],
+"BI48.ki": [
+"Opponent Cues",
+"OC1287",
+3
+],
+"BI48.pl": [
+"Opponent Cues",
+"OC1284",
+2
+],
+"BI48.pr": [
+"Opponent Cues",
+"OC1299",
+4
+],
+"BI48.qu": [
+"Opponent Cues",
+"OC1298",
+5
+],
+"BI49.O1": [
+"Player Cues",
+"PL3492",
+1
+],
+"BI49.O2": [
+"Player Cues",
+"PL3492",
+2
+],
+"BI49.O3": [
+"Player Cues",
+"PL3491",
+4
+],
+"BI49.Oa": [
+"Player Cues",
+"PL3479",
+1
+],
+"BI49.Od": [
+"Player Cues",
+"PL3483",
+1
+],
+"BI49.Oe": [
+"Player Cues",
+"PL3476",
+3
+],
+"BI49.Ov": [
+"Player Cues",
+"PL3488",
+2
+],
+"BI49.S1": [
+"Player Cues",
+"PL3490",
+1
+],
+"BI49.S2": [
+"Player Cues",
+"PL3490",
+2
+],
+"BI49.S3": [
+"Player Cues",
+"PL3489",
+4
+],
+"BI49.Sa": [
+"Player Cues",
+"PL3477",
+1
+],
+"BI49.Sd": [
+"Player Cues",
+"PL3481",
+1
+],
+"BI49.Se": [
+"Player Cues",
+"PL3474",
+3
+],
+"BI49.Sv": [
+"Player Cues",
+"PL3486",
+2
+],
+"BI49.dr": [
+"Opponent Cues",
+"OC1313",
+5
+],
+"BI49.fu": [
+"Opponent Cues",
+"OC1315",
+3
+],
+"BI49.he": [
+"Opponent Cues",
+"OC1315",
+2
+],
+"BI49.ki": [
+"Opponent Cues",
+"OC1305",
+2
+],
+"BI49.pl": [
+"Opponent Cues",
+"OC1302",
+1
+],
+"BI49.pr": [
+"Opponent Cues",
+"OC1317",
+3
+],
+"BI49.qu": [
+"Opponent Cues",
+"OC1316",
+4
+],
+"BI49.si": [
+"Opponent Cues",
+"OC1308",
+5
+],
+"BI49.tr": [
+"Opponent Cues",
+"OC1314",
+5
+],
+"BI50.O1": [
+"Player Cues",
+"PL3516",
+1
+],
+"BI50.O2": [
+"Player Cues",
+"PL3516",
+2
+],
+"BI50.O3": [
+"Player Cues",
+"PL3515",
+4
+],
+"BI50.Oa": [
+"Player Cues",
+"PL3503",
+1
+],
+"BI50.Od": [
+"Player Cues",
+"PL3507",
+1
+],
+"BI50.Oe": [
+"Player Cues",
+"PL3500",
+3
+],
+"BI50.Ov": [
+"Player Cues",
+"PL3512",
+2
+],
+"BI50.S1": [
+"Player Cues",
+"PL3514",
+1
+],
+"BI50.S2": [
+"Player Cues",
+"PL3514",
+2
+],
+"BI50.S3": [
+"Player Cues",
+"PL3513",
+4
+],
+"BI50.Sa": [
+"Player Cues",
+"PL3501",
+1
+],
+"BI50.Sd": [
+"Player Cues",
+"PL3505",
+1
+],
+"BI50.Se": [
+"Player Cues",
+"PL3498",
+3
+],
+"BI50.Sv": [
+"Player Cues",
+"PL3510",
+2
+],
+"BI50.dr": [
+"Opponent Cues",
+"OC1331",
+4
+],
+"BI50.fu": [
+"Opponent Cues",
+"OC1333",
+2
+],
+"BI50.he": [
+"Opponent Cues",
+"OC1333",
+1
+],
+"BI50.ki": [
+"Opponent Cues",
+"OC1323",
+1
+],
+"BI50.no": [
+"Opponent Cues",
+"OC1326",
+5
+],
+"BI50.nt": [
+"Opponent Cues",
+"OC1332",
+5
+],
+"BI50.pr": [
+"Opponent Cues",
+"OC1335",
+2
+],
+"BI50.qu": [
+"Opponent Cues",
+"OC1334",
+3
+],
+"BI50.si": [
+"Opponent Cues",
+"OC1326",
+4
+],
+"BI50.tr": [
+"Opponent Cues",
+"OC1332",
+4
+]
+}

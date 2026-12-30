@@ -433,6 +433,7 @@ Status: paused at Cameron’s direction. Full spec in generic-floor-debate-spec.
 | 2026-12-25 | "Friends," wording | The suits table and the two party leaders (OP27, OP83) still said every Appeal line opens “Friends,”. They now follow the 2026-12-17 ruling: most lines, not all. |
 | 2026-12-27 | Cameron | The Oxford comma is a rule for all content. `tools/voice_audit.py --show OXFORD` lists floor, whip, and card lines that may lack it. |
 | 2026-12-30 | Cameron's 54 marks on short lines | Section 2B: one-line texts (news, hallway, places, milestones, debate). |
+| 2026-12-30 | "Fix only the stiffest" stock debate lines | 1,090 lines of BI01 to BI50 replaced; an Emotional line speaks of the people whom the bill touches, never of one invented person, and one opening may not repeat on every bill (`tools/stock_batch.py` counts them). |
 | 2026-12-28 | Cameron's edits and popup answers | Draft 1.3: event results are scenes (about 60 words; 70 to 100 in Decision! scenes), humor in the setup only, three levels of wording, the eight review questions, word bans judged by context outside debate and card lines, staff lines name the exact answer. The short event models are retired. |
 
 # 10. To do at the next check (Cameron, 2026-12-26)

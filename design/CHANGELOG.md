@@ -5366,3 +5366,19 @@ Cameron marked 54 short lines (`design/review/VOICE_SAMPLE_PLACES_NEWS_DEBATE_20
 - **Canon:** the Alliance Caucus building in Washington (`CANON_RULINGS.md` section 38).
 - `tools/line_batch.py` shows, checks, and applies one-line texts; the batches are in `design/review/voice_lines/`.
 - All of it is a draft.
+
+## The stiffest stock debate lines of BI01 to BI50 rewritten (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Cameron's choice: "Fix only the stiffest". The lines stay in play, and only the ones that read worst were reworded.
+
+| | |
+|---|---|
+| Player lines | 14 for each bill (seven for each side), less the three that Cameron had already rewritten: 697 |
+| Opponent lines | 5 to 11 for each bill, wherever the old sentence stood: 393 |
+| Gone from the game | "Friends, we all want what is best", "Half measures are", "A rushed vote is for", "If we turn away from", "over tea may differ", "Every proposal has its quiet", "Try a plainer answer", "Say it simply, or not", "That is a trap", "Funny how your tune", and the others of the same kind |
+
+- Each new line is about its own bill: who gains, who pays, the risk, or the middle ground. No jokes, no invented people, and no line keyed to a side it does not fit.
+- Suits, verbs, and sides are as before. Only the words changed.
+- The other stock lines stay as they are (about 8,100 cells whose first five words are on 20 bills or more).
+- `tools/stock_batch.py` checks and applies them; the lines are in `design/review/voice_debate/`.
+- All of it is a draft.

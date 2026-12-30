@@ -346,3 +346,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Twelve more opponents drawn (83 of 165), with DI89 Umiko Sagawatari and DI90 Aiko Fujiwara met in the District (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Defeated pictures for the four protagonists in both outfits, icons for the twelve city gifts and the street supplies, SH76 is Pastiglie al Limone, and Aiko Fujiwara (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - News strip, hallway lines, places, and milestones in the plain voice from Cameron's 54 marks (about 3,400 texts), `tools/line_batch.py`, and slips fixed in 143 debate lines (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The stiffest stock debate lines of BI01 to BI50 rewritten for their own bill: 1,090 lines, `tools/stock_batch.py` (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
