@@ -8,8 +8,7 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 |---|---|---|
 | Done in the game | 7 | Credit and copyright line, how the game was made, fiction notice, privacy text, font notices, Godot's license, Godot's components |
 | Pictures to change | 15 clear, 14 edge cases | The Merlion (4), a red cross (1), sports brands, and carmakers' badges |
-| Questions for Cameron | 1 | The Photoroom plan |
-| Yours to settle before a release | 4 | Privacy page on the web, age ratings, store forms, receipts of the Suno and Midjourney plans |
+| Yours to settle before a release | 4 | Privacy page on the web, age ratings, store forms, receipts of the Suno, Midjourney, and Photoroom plans |
 | Worth a lawyer's hour | 3 | Game title as a trademark, copyright in AI-made art and music, the fiction notice |
 
 ## 1. What the game contains that others made
@@ -50,7 +49,7 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 |---|---|---|
 | RPG Maker VX Ace | An older game of Cameron's, similar to this one, was built with it. Nothing from it is in this game | Done |
 | ComiPo! | Cameron owns it, and used characters of his own making to hold a look or as a base for a picture | Done. Users report that commercial use is allowed; its own terms were not read |
-| Photoroom | Only to take out backgrounds. Its tool page says: "you can use Photoroom's transparent background maker for free to remove backgrounds and download images" (sent by Cameron, 2026-12-30). That speaks of the price. Its help page says that a **free account** may not be used for commercial purposes, and its terms give free accounts a license for "personal, non-commercial purposes" (seen in search results, the pages could not be opened here) | **Open before a paid release:** written confirmation from Photoroom that the cut-out pictures may be used in a commercial game, or a paid plan that covers them |
+| Photoroom | Only to take out backgrounds. Its help page and terms keep free accounts to personal, non-commercial use; a paid plan allows commercial use (seen in search results) | Done: Cameron will have it on a paid plan (2026-12-30). **Keep the receipt.** Not confirmed: whether a plan bought later also covers pictures cut out before it |
 
 **The project itself.** The GitHub repository is public and has no license file: nobody gets permission to use the work, but everybody can see and copy the art, the music, and the story. A private repository would prevent that.
 
