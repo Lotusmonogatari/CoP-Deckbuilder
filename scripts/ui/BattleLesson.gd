@@ -222,5 +222,6 @@ func _on_card_played(card_id: String, result: Dictionary) -> void:
 	if is_teaching():
 		if _steps[0] in [GAIN, HIT] and card_id == str(_cards[_steps[0]]):
 			_next()
-	elif int((result.get("applied", {}) as Dictionary).get("gaffe", 0)) > 0 and RunBeginner.note_due(GameState, RunBeginner.GAFFE) and not _notes.has(RunBeginner.GAFFE):
+	# A gaffe made during the lesson is explained after it.
+	if int((result.get("applied", {}) as Dictionary).get("gaffe", 0)) > 0 and RunBeginner.note_due(GameState, RunBeginner.GAFFE) and not _notes.has(RunBeginner.GAFFE):
 		_notes.append(RunBeginner.GAFFE)

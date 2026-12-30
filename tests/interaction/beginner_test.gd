@@ -70,7 +70,8 @@ func _lesson() -> void:
 	var lesson: BattleLesson = screen._lesson
 	var engine: BattleEngine = screen.engine
 	_expect(lesson != null and lesson.is_teaching(), "the lesson is on")
-	for step: String in [BattleLesson.BAR, BattleLesson.GAIN, BattleLesson.MEET, BattleLesson.HIT, BattleLesson.TURN]:
+	_expect(lesson._steps.size() >= 4, "it has its steps")   # a rare deck cannot pay for the Opponent card too, and leaves that step out
+	for step: String in lesson._steps.duplicate():
 		await UiWait.until(get_tree(), func() -> bool:
 			screen._banner.skip()
 			return lesson.visible and lesson.current() == step)

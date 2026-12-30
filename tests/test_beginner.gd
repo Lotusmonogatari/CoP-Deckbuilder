@@ -100,8 +100,8 @@ func _first_arena() -> BattleEngine:
 
 ## The lesson's two cards: affordable together, doing what the lesson says, and brought in without a card lost or gained.
 func test_the_lesson_finds_its_two_cards_in_any_opening_deck() -> void:
-	var pairs := 0
-	for roll in 40:
+	var short := 0
+	for roll in 400:
 		var opened := Ledger.opening_deck(DataDB.cards, DataDB.balance, roll)
 		GameState.deck.assign(opened)
 		RunBeginner.start_first_gauntlet(GameState)
@@ -117,13 +117,15 @@ func test_the_lesson_finds_its_two_cards_in_any_opening_deck() -> void:
 		var gain := engine.preview(engine.card_row(str(found["gain"])))
 		assert_gt(int(gain["self_plus"]), 0)
 		assert_eq(int(gain["gaffe"]), 0, "the lesson never asks for a gaffe")
-		if not str(found["hit"]).is_empty():
-			pairs += 1
-			assert_true(engine.state.hand.has(found["hit"]))
-			assert_true(engine.play_card(str(found["gain"]), []).get("ok", false))
-			assert_true(engine.play_card(str(found["hit"]), []).get("ok", false), "roll %d: both can be paid for" % roll)
+		if str(found["hit"]).is_empty():
+			short += 1
+			RunLevel.end_level(GameState)
+			continue
+		assert_true(engine.state.hand.has(found["hit"]), "roll %d: an Opponent card in hand" % roll)
+		assert_true(engine.play_card(str(found["gain"]), []).get("ok", false))
+		assert_true(engine.play_card(str(found["hit"]), []).get("ok", false), "roll %d: both can be paid for" % roll)
 		RunLevel.end_level(GameState)
-	assert_gt(pairs, 30, "nearly every deck has the pair")
+	assert_lt(short, 8, "fewer than two decks in a hundred leave the Opponent step out")
 
 
 func test_how_to_play_tells_the_story_and_the_lesson_again() -> void:

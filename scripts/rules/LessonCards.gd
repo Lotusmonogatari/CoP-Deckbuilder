@@ -2,7 +2,12 @@ class_name LessonCards
 extends RefCounted
 ## The two cards the guided lesson asks the player to play: one that only gains, and one that lowers the opponent (2026-12-30).
 ## An opening hand is drawn at random, so the lesson looks for them in the hand first and then in the draw pile, and changes places
-## with a card in the hand. No card is added or lost. Pure: it reads and moves the engine's own piles.
+## with a card in the hand. About three decks in a hundred have no plain Opponent card: one that also adds a gaffe or two stands in, and
+## in fewer than one in a hundred no pair can be paid for in one turn, so the lesson leaves that step out. No card is added or lost. Pure: it reads and moves the engine's own piles.
+
+
+## The most gaffes a stand-in Opponent card may add; the fewest are taken first.
+const MOST_GAFFES := 2
 
 
 ## {gain, hit}: card IDs the player can afford together this turn, "" for one the deck does not hold.
@@ -18,13 +23,14 @@ static func find(engine: BattleEngine) -> Dictionary:
 		if card.is_empty() or engine.discard_required(card) > 0:
 			continue
 		var effect := engine.preview(card)
-		if int(effect.get("gaffe", 0)) != 0:
+		var gaffe := int(effect.get("gaffe", 0))
+		if gaffe < 0 or gaffe > MOST_GAFFES:
 			continue
 		var entry := {"id": id, "cost": engine.card_cost(card), "rank": _rank(effect, engine.state.hand.has(id))}
-		if int(effect.get("self_plus", 0)) > 0 and int(effect.get("opp_minus", 0)) == 0:
+		if int(effect.get("self_plus", 0)) > 0 and int(effect.get("opp_minus", 0)) == 0 and gaffe == 0:
 			gains.append(entry)
 		elif int(effect.get("opp_minus", 0)) > 0:
-			entry["rank"] = int(entry["rank"]) + (20 if int(effect.get("self_plus", 0)) > 0 else 0)
+			entry["rank"] = int(entry["rank"]) + (20 if int(effect.get("self_plus", 0)) > 0 else 0) + 100 * gaffe
 			hits.append(entry)
 	var best := {"gain": "", "hit": ""}
 	var best_rank := 1 << 30
