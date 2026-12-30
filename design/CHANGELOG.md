@@ -5454,3 +5454,15 @@ The briefing now warns that Funds will not fit; the card after the arena says wh
 ## Mock-ups of the impact pass and the beginner section (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 
 Proposal only; nothing in the game changed. `design/proposals/impact_and_beginner_2026-12-30/PROPOSAL.md` has the two outlines and the questions for Cameron.
+
+## The result card tells the bonus for finishing a gauntlet, and every Funds giver says what the limit turned away (2026-12-30, Cameron)
+
+| Where | Before | Now |
+|---|---|---|
+| The last arena's result card | The bonus for finishing the gauntlet (and what backings pay for it) landed after the card closed, untold | "For finishing the gauntlet: ..." with the exact amounts, the organizations' icons, and what the Funds limit turned away |
+| Office Hours and the floor vote | The card named no pay at all | The same sentences as an arena |
+| Venue gifts, a lobbyist's donation, a country's weekly pay, donor groups, and events | Some named the full amount at the limit, some said nothing | The amount that landed, and the sentence about the limit |
+
+The bonus is a roll. It is now made once, before the last card is drawn, saved with the run (`level_pay_plan`), and paid exactly as told, so
+closing the game on that card does not roll it again. `RunLevelPay` holds the pay, `StageWorth` the words. No event in the workbook gives
+Funds today; the event path is ready for one that does. New Text row: `outcome.gauntlet_bonus` (draft). Tests: `tests/test_level_pay.gd`.

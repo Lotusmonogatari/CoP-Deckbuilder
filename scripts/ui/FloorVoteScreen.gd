@@ -904,6 +904,9 @@ func _show_outcome(result: Dictionary, stance_note: String = "") -> void:
 	for line: String in RequestLines.outcome_lines(GameState.last_patron_outcome):
 		_outcome_body.text += "\n" + line
 
+	if RunLevel.is_in_level(GameState):
+		StageWorth.add_to(_outcome_body, GameState.level_runner.current_stage())
+
 	_show_outcome_chips(RequestLines.outcome_entries(GameState.last_patron_outcome) + _stance_chips,
 		StatuteBook.effect_chips(DataDB.law_effects, str(engine.bill().get("bill_id", "")), passed,
 			StatuteBook.ONCE, RunAmendment.law_size(bool(engine.bill().get("amended", false)))), passed)

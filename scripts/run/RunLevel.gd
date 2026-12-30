@@ -8,6 +8,7 @@ extends RefCounted
 ## Called by the Office when the player starts a level.
 static func begin_level(gs: Node, runner: LevelRunner) -> void:
 	RunVoteRead.reset_vote_read(gs)
+	gs.level_pay_plan = {}
 	RunPromises._resume_promise_deadlines(gs)
 	gs.level_clock_started = gs.time_units
 	gs.level_runner = runner
@@ -224,8 +225,8 @@ static func _conclude_level(gs: Node, level_id: String) -> void:
 
 	if gs.last_level_outcome == LevelRunner.WON:
 		gs._cause = Text.say("record.cause_level_win")
-		_pay_level_rewards(gs)
-		_apply_level_bonus_win(gs, gs.level_runner.level)
+		# The backings and the level's own bonus, as the last result card told them.
+		RunLevelPay.pay_out(gs, RunLevelPay.planned(gs))
 		gs._cause = ""
 		if not level_id.is_empty() and not patron_level and not DecisionScenes.is_ad_hoc_level_id(level_id):
 			gs.levels_cleared[level_id] = int(gs.levels_cleared.get(level_id, 0)) + 1
@@ -347,80 +348,21 @@ static func paid_stage_of(gs: Node, stage: Dictionary, side: String) -> Dictiona
 	return paid_stage
 
 
-## What the organisations backing you pay out for winning a LEVEL — not a
-## single stage. RESOURCE_BONUS_ON_WIN's own workbook wording says "after
-## successful completion of a level", so this is called once, when
-## finish_stage() sees the level itself is won, rather than after every stage.
-##
-## Unlike the battle-start effects, this does not care who was in the
-## room: a business circle pays for the result, not the audience.
+## What the organisations backing you pay out for winning a LEVEL, not a single stage. Unlike the battle-start effects, this does not
+## care who was in the room: a business circle pays for the result, not the audience.
 static func _pay_level_rewards(gs: Node) -> void:
-	# M09's RESOURCE_BONUS_ON_WIN is what this function pays out.
-	var owned: Array = RunPurchases._effectively_owned_modifiers(gs)
-	# An organisation-triggered backing only pays while that organisation's
-	# standing is at or above its number (Cameron, 2026-10-12).
-	owned = owned.filter(func(m: Dictionary) -> bool:
-		return m.get("trigger_booster_ids", []).is_empty() \
-			or MetaRules.booster_trigger_met(m, gs.booster_standing))
-	if owned.is_empty():
-		return
-
-	# XP first — it is not a sanban row, so it goes through _move_xp rather
-	# than the clamp-and-record path the other three share.
-	var xp_bonus := ModifierEffects.level_win_resource_bonus(owned, "XP")
-	if xp_bonus != 0:
-		RunMeta._move_xp(gs, xp_bonus)
-		gs.last_xp_gained += xp_bonus
-
-	for name: String in ["Funds", "Constituency support", "Party support"]:
-		RunMeta._apply_meta_reward(gs, name, RunMeta._unless_frozen(gs, name, ModifierEffects.level_win_resource_bonus(owned, name)))
+	RunLevelPay.pay_out(gs, RunLevelPay.backing_pay(gs))
 
 
-## The level's own "bonus_win_range_*" and "win_delta_bo01..32" columns,
-## rolled and applied. Called on the same LEVEL win as _pay_level_rewards().
-##
-## [DEFAULT] "bonus win" is not a concept CLAUDE.md or the rest of the code
-## defines anywhere — there is no separate "ordinary win" the workbook
-## contrasts it with, and no flag anywhere marking some level wins as bonus
-## and others not. Rather than invent that distinction, every one of these
-## ranges is rolled on every win of the level that carries it, per the
-## brief's own fallback for this case. If Cameron means something more
-## specific by "bonus" — a clean win, a win within the turn limit, a
-## first-time clear — that is a design decision for him to make, not one
-## to guess at here.
+## A level's own "bonus_win_range_*" and "win_delta_bo01..32" columns, rolled and applied.
 static func _apply_level_bonus_win(gs: Node, level: Dictionary) -> void:
-	# Which columns are the bonus is LevelBonus's to say (2026-11-19), so the briefing's preview
-	# (LevelBonus.preview) and this payout read the same ones.
-	for key: String in LevelBonus.META_COLUMNS.keys():
-		var meta_name: String = LevelBonus.META_COLUMNS[key]
-		var rolled: int = RunMeta._roll_range(gs, level.get(key))
-		if meta_name == "Funds":
-			rolled = Difficulty.payout(rolled, DataDB.balance_base, gs.difficulty)
-		RunMeta._apply_meta_reward(gs, meta_name, RunMeta._unless_frozen(gs, meta_name, rolled))
-
-	var xp_amount := Difficulty.payout(RunMeta._roll_range(gs, level.get(LevelBonus.XP_COLUMN)), DataDB.balance_base, gs.difficulty)
-	if xp_amount != 0:
-		RunMeta._move_xp(gs, xp_amount)
-		gs.last_xp_gained += xp_amount
-
-	# Every booster gets a chance at its own win_delta_boNN column, not just
-	# the 16 that exist today — sorted by ID first so a booster added to the
-	# workbook later rolls in the same order these always have (each roll
-	# consumes the unseeded RNG, so the ORDER of these calls is part of what
-	# "behaviour-neutral" means here, not just the set of keys read).
-	var booster_ids: Array[String] = []
-	for booster: Dictionary in DataDB.boosters:
-		booster_ids.append(str(booster.get("booster_id", "")))
-	booster_ids.sort()
-	for booster_id: String in booster_ids:
-		var rolled: int = RunMeta._roll_range(gs, level.get(LevelBonus.column_for(booster_id)))
-		RunMeta._under_cause(gs, Text.say("record.cause_level_win"),
-			func() -> void: RunMeta._apply_booster_delta(gs, booster_id, rolled))
+	RunLevelPay.pay_out(gs, RunLevelPay.roll_bonus(gs, level))
 
 
 ## Clears the level, on the way back to the Office.
 static func end_level(gs: Node) -> void:
 	gs.level_runner = null
+	gs.level_pay_plan = {}
 	RunPromises._resume_promise_deadlines(gs)
 	gs.patron_runtime = {}
 	gs.scene_runtime = {}
@@ -460,6 +402,7 @@ static func abandon_level(gs: Node) -> void:
 	gs.scene_runtime = {}
 	gs.bill_assist = BillAssist.empty()
 	gs.level_runner = null
+	gs.level_pay_plan = {}
 	RunPromises._resume_promise_deadlines(gs)
 	gs.bill_stance = {}
 	gs.bill_amendment = {}
@@ -496,6 +439,8 @@ static func record_pending_stage_result(gs: Node, args: Dictionary) -> void:
 		return
 	var noted := args.duplicate(true)
 	noted["key"] = stage_checkpoint_key(gs)
+	if RunLevelPay.is_won_by(gs, str(args.get("outcome", ""))):
+		RunLevelPay.planned(gs)   # the gauntlet's bonus is rolled before the save, so reopening the game does not roll it again
 	gs.pending_stage_result = noted
 	SaveManager.save_checkpoint()
 

@@ -309,6 +309,7 @@ func _show_outcome() -> void:
 	var outcome := engine.outcome()
 	_outcome_title.text = Text.say("office_hours.done")
 	_outcome_body.text = Text.say("office_hours.summary", {"visited": outcome.get("visited", 0)})
+	StageWorth.add_to(_outcome_body, _stage)
 
 	# Same three-way label OutcomePresenter's own button uses — reused
 	# directly rather than re-worked out here, since "which stage is last"

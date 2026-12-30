@@ -98,9 +98,9 @@ static func conclude_deal(gs: Node, dropped_id: String, rewards: Array, leverage
 			LobbyistTrade.DONATION:
 				var funds := Levers.whole("trade_donation_funds")
 				var xp_gain := Levers.whole("trade_donation_xp")
-				RunMeta._apply_meta_reward(gs, "Funds", funds)
+				var given := RunMeta.give_funds(gs, funds)
 				RunMeta._move_xp(gs, xp_gain)
-				gains.append({"type": LobbyistTrade.DONATION, "funds": funds, "xp": xp_gain})
+				gains.append({"type": LobbyistTrade.DONATION, "funds": funds, "xp": xp_gain, "over": int(given["over"])})
 			LobbyistTrade.SENTIMENT:
 				RunMeta._apply_booster_delta(gs, org, Levers.whole("trade_sentiment_standing"))
 				gains.append({"type": LobbyistTrade.SENTIMENT, "org": org})

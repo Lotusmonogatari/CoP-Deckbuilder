@@ -201,7 +201,9 @@ static func _pay(gs: Node, bar: Dictionary) -> Dictionary:
 	var pay := weekly_pay(gs, bar_id, value_of(gs, bar_id))
 	RunMeta._under_cause(gs, Text.say("record.cause_bar", {"bar": str(bar.get("name", ""))}), func() -> void:
 		RunMeta._apply_meta_reward(gs, "Party support", int(pay["party"]))
-		RunMeta._apply_meta_reward(gs, "Funds", int(pay["funds"]))
+		var given := RunMeta.give_funds(gs, int(pay["funds"]))
+		pay["funds"] = int(given["landed"])
+		pay["funds_over"] = int(given["over"])
 		for id: String in pay["organizations"]:
 			RunMeta._apply_booster_delta(gs, id, int(pay["organizations"][id])))
 	return pay

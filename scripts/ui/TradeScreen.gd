@@ -409,6 +409,9 @@ func _show_deal_done(result: Dictionary) -> void:
 	_outcome_title.text = Text.say("trade.done_deal_title")
 	_outcome_body.text = Text.say("trade.done_deal_body", {
 		"component": _dropped_phrase, "name": str(_trade.get("lobbyist_name", "")), "gains": ", ".join(parts)})
+	for gain: Dictionary in result.get("gains", []):
+		if int(gain.get("over", 0)) > 0:
+			_outcome_body.text += "\n\n" + RunMeta.funds_over_line(GameState, int(gain["over"]))
 	_open_outcome()
 
 

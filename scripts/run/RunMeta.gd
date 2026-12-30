@@ -16,6 +16,20 @@ static func _apply_meta_reward(gs: Node, name: String, amount: int) -> void:
 	_record_meta_change(gs, {name: after - before}, {name: amount})
 
 
+## Gives Funds and says what became of them: { "landed": what the player has more of, "over": what the Funds limit turned away }.
+## A giver tells the player these two, never the amount it asked for (2026-12-30).
+static func give_funds(gs: Node, amount: int) -> Dictionary:
+	var before := int(gs.meta.get("Funds", 0))
+	_apply_meta_reward(gs, "Funds", amount)
+	var landed := int(gs.meta.get("Funds", 0)) - before
+	return {"landed": landed, "over": maxi(amount - landed, 0) if amount > 0 else 0}
+
+
+## The sentence for Funds the limit turned away, and where they go.
+static func funds_over_line(gs: Node, over: int) -> String:
+	return Text.say("outcome.funds_over", {"yen_over": over, "yen_limit": funds_limit(gs)})
+
+
 ## A level's range columns are {"min": x, "max": y} or null ("this level
 ## carries no such bonus"). Rolled inclusively; null or a malformed value
 ## rolls nothing, same as an unset flat reward pays nothing.

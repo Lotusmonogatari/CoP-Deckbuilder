@@ -140,6 +140,12 @@ static func _donors_card(reports: Array, look: Dictionary) -> Control:
 			lines.append(Text.say("newweek.donor_line", {"group": str(donor["name"]), "funds": int(donor["funds"]), "yen_campaign": int(donor["campaign"])}))
 	if lines.is_empty():
 		return null
+	var over := 0
+	for report: Dictionary in reports:
+		for donor: Dictionary in report.get("donors", []):
+			over += int(donor.get("over", 0))
+	if over > 0:
+		lines.append(RunMeta.funds_over_line(GameState, over))
 	var card := OfficeFrameStyles.card(look, Text.say("newweek.donor_heading"))
 	card.name = "WeekDonors"
 	for line: String in lines:
@@ -172,6 +178,8 @@ static func _bar_card(report: Dictionary, look: Dictionary) -> Control:
 		column.add_child(UiKit.line(Text.say("newweek.bar_moment", {"title": moment_title(str(report["moment"])), "change": "%+d" % int(report["moment_change"])})))
 	if int(report["party"]) != 0 or int(report["funds"]) != 0:
 		column.add_child(UiKit.line(Text.say("newweek.bar_paid", {"party": "%+d" % int(report["party"]), "funds": int(report["funds"])})))
+	if int(report.get("funds_over", 0)) > 0:
+		column.add_child(UiKit.line(RunMeta.funds_over_line(GameState, int(report["funds_over"]))))
 	var paid: Array = []
 	for id: String in report["organizations"]:
 		paid.append({"amount": int(report["organizations"][id]), "ids": [id]})

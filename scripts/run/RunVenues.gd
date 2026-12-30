@@ -548,11 +548,11 @@ static func _give_activity_effects(gs: Node, rewards: Variant, awareness_delta: 
 	var lines: Array[String] = []
 	if funds_delta != 0:
 		# Said as it landed: a gift that would pass the Funds limit is told as the part that fit.
-		var funds_before := int(gs.meta.get("Funds", 0))
-		RunMeta._apply_meta_reward(gs, "Funds", funds_delta)
-		var landed := int(gs.meta.get("Funds", 0)) - funds_before
-		if landed > 0:
-			lines.append(Text.say("venue.effect_funds", {"delta": landed}))
+		var given := RunMeta.give_funds(gs, funds_delta)
+		if int(given["landed"]) > 0:
+			lines.append(Text.say("venue.effect_funds", {"delta": int(given["landed"])}))
+		if int(given["over"]) > 0:
+			lines.append(RunMeta.funds_over_line(gs, int(given["over"])))
 	if rewards is Array and not (rewards as Array).is_empty():
 		RunMeta._apply_reward_entries(gs, rewards as Array)
 	if awareness_delta != null and int(awareness_delta) != 0:

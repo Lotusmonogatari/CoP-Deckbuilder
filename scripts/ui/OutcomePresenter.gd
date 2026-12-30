@@ -21,8 +21,8 @@ var _button: Button
 ## Where the organisation icons go (optional; without it the names are
 ## written into the body instead).
 var _boosters_box: VBoxContainer
-## The Funds this stage paid that the Funds limit turned away, worked out with the rest of what it was worth.
-var _funds_over := 0
+## What the stage was worth (StageWorth.of), worked out once while the body is written.
+var _worth := {}
 
 
 func _init(panel: PanelContainer, title: Label, headline: Label,
@@ -166,6 +166,7 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 		return "\n".join(lines)
 
 	var score := state.player_score()
+	_worth = StageWorth.of(stage, score, state.outcome) if state.outcome in ["win", "loss"] else {"lines": [], "over": 0, "orgs": {}}
 
 	# Which organisations the player's answers pleased or annoyed — WIN OR
 	# LOSS. This used to sit only on the win path below, so a lost stage's
@@ -196,11 +197,10 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 	# the same numbers GameState charges when this panel closes (2026-09-27:
 	# before this a loss said nothing, and charged nothing either).
 	if state.outcome == "loss":
-		var cost := _what_it_was_worth(stage, score, "loss")
-		if not cost.is_empty():
+		for cost: String in _worth["lines"]:
 			lines.append("")
-			lines.append(CauseLines.join(cost) + ".")
-		_add_funds_over(lines)
+			lines.append(cost)
+		_add_funds_over(lines, int(_worth["over"]))
 		_add_amendment_note(lines, stage, false)
 		return "\n".join(lines)
 
@@ -228,16 +228,15 @@ func _body_for(engine: BattleEngine, stage: Dictionary) -> String:
 
 	if state.outcome == "win":
 		_add_amendment_note(lines, stage, true)
-	var changes := _what_it_was_worth(stage, score)
-	if not changes.is_empty():
+	for gain: String in _worth["lines"]:
 		lines.append("")
-		lines.append(CauseLines.join(changes) + ".")
-	elif state.outcome == "win" and LevelRunner.rewards_are_unset(stage):
+		lines.append(gain)
+	if (_worth["lines"] as Array).is_empty() and state.outcome == "win" and LevelRunner.rewards_are_unset(stage):
 		# The truth, rather than silence that reads as a bug. Every playtest
 		# stage is in this state until Cameron sets its numbers.
 		lines.append("")
 		lines.append(Text.say("outcome.no_rewards"))
-	_add_funds_over(lines)
+	_add_funds_over(lines, int(_worth["over"]))
 
 	return "\n".join(lines)
 
@@ -251,53 +250,11 @@ func _add_amendment_note(lines: Array[String], stage: Dictionary, carried: bool)
 		else Text.say("amendment.failed"))
 
 
-## What this stage moved, worked out here rather than read back afterwards.
-##
-## GameState has not been told the stage is finished yet — that happens when
-## this panel is closed — so the numbers are asked for rather than observed.
-## Both halves, in the order they are applied, and totalled so a variable
-## moved twice reports once.
-func _what_it_was_worth(stage: Dictionary, score: int, side: String = "win") -> Array[String]:
-	var moved := {}
-	# Funds' own bonus-adjusted max (RunMeta.sanban_rows_with_bonuses(), not
-	# DataDB.sanban raw) — this panel recomputes the same deltas GameState is
-	# about to apply for real, purely to show them; reading DataDB.sanban
-	# straight would clamp Funds against the flat workbook max and show a
-	# smaller "+N Funds" than what actually lands once the player has paid
-	# to raise the cap (SH13) — bug found 2026-09-30, Cameron.
-	var sanban_rows := RunMeta.sanban_rows_with_bonuses(GameState)
-	# The row as this run pays it, so the difficulty and the Funding Freeze show here too (2026-12-30).
-	var paid := RunLevel.paid_stage_of(GameState, stage, side)
-	var flat := (MetaRules.apply_win_deltas(GameState.meta, paid, sanban_rows) if side == "win"
-		else MetaRules.apply_loss_deltas(GameState.meta, paid, sanban_rows))
-
-	_funds_over = 0
-	for half: Dictionary in [flat, MetaRules.apply_score_effects(flat["meta"], stage, score, sanban_rows)]:
-		var applied: Dictionary = half["applied"]
-		for name: String in applied.keys():
-			moved[name] = int(moved.get(name, 0)) + int(applied[name])
-		var asked := int((half["requested"] as Dictionary).get("Funds", 0))
-		if asked > 0:
-			_funds_over += asked - int(applied.get("Funds", 0))
-
-	var changes: Array[String] = []
-	for name: String in moved.keys():
-		if int(moved[name]) != 0:
-			changes.append(Text.say("reward.delta",
-				{"name": name, "amount": Phrase.meta_amount(name, int(moved[name]), true)}))
-
-	var xp := MetaRules.stage_delta(paid, side + "_delta_xp")
-	if xp > 0:
-		changes.append(Text.say("outcome.xp", {"count": xp}))
-	return changes
-
-
 ## Under the rewards: how much of the Funds the limit turned away, and where it goes. Nothing when all of it fit.
-func _add_funds_over(lines: Array[String]) -> void:
-	if _funds_over <= 0:
-		return
-	lines.append("")
-	lines.append(Text.say("outcome.funds_over", {"yen_over": _funds_over, "yen_limit": RunMeta.funds_limit(GameState)}))
+func _add_funds_over(lines: Array[String], over: int) -> void:
+	if over > 0:
+		lines.append("")
+		lines.append(RunMeta.funds_over_line(GameState, over))
 
 
 ## How this level signs off, in its own words or in none.
@@ -409,6 +366,7 @@ func _build_booster_icons(engine: BattleEngine, stage: Dictionary = {}) -> void:
 	# A room about a topic also moves that country's alignment bar, for the side the player argued (2026-12-24).
 	if engine.state.outcome == "win":
 		changes = with_drift(changes, country_changes(stage))
+	changes = with_drift(changes, _worth.get("orgs", {}))
 	if changes.is_empty():
 		return
 	# Biggest gain first, biggest loss last (stable, so a tie keeps the order

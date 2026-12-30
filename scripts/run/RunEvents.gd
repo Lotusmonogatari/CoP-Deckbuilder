@@ -187,6 +187,9 @@ static func _apply_choice_numbers(gs: Node, chosen: Dictionary, fit: String, cau
 		if rolled == 0:
 			continue
 		var variable: String = meta_columns[column]
+		if variable == "Funds" and rolled > 0:
+			lines.append_array(_give_funds(gs, rolled, cause))
+			continue
 		RunMeta._under_cause(gs, cause, func() -> void: RunMeta._apply_meta_reward(gs, variable, rolled))
 		lines.append(Text.say("event.effect_line", {"name": variable,
 			"change": Phrase.meta_amount(variable, rolled, true)}))
@@ -201,6 +204,18 @@ static func _apply_choice_numbers(gs: Node, chosen: Dictionary, fit: String, cau
 		RunAwareness.apply_delta(gs, meter, meter_rolled)
 		lines.append(Text.say("event.effect_line", {"change": "%+d" % meter_rolled,
 			"name": Text.say("awareness.district") if meter == "district" else Text.say("awareness.national")}))
+	return lines
+
+
+## Funds a choice gives, told as they landed, with what the Funds limit turned away.
+static func _give_funds(gs: Node, amount: int, cause: String) -> Array[String]:
+	var given := {}
+	RunMeta._under_cause(gs, cause, func() -> void: given.merge(RunMeta.give_funds(gs, amount)))
+	var lines: Array[String] = []
+	if int(given["landed"]) > 0:
+		lines.append(Text.say("event.effect_line", {"name": "Funds", "change": Phrase.meta_amount("Funds", int(given["landed"]), true)}))
+	if int(given["over"]) > 0:
+		lines.append(RunMeta.funds_over_line(gs, int(given["over"])))
 	return lines
 
 

@@ -176,10 +176,11 @@ static func pay_donors(gs: Node, bar_id: String) -> Array[Dictionary]:
 			continue
 		var funds := SafeNum.to_int(row.get("weekly_funds"))
 		var campaign := SafeNum.to_int(row.get("weekly_campaign_fund"))
+		var given := {}
 		RunMeta._under_cause(gs, Text.say("record.cause_donor", {"group": str(row["donor_group"])}), func() -> void:
-			RunMeta._apply_meta_reward(gs, "Funds", funds))
+			given.merge(RunMeta.give_funds(gs, funds)))
 		gs.campaign_fund = int(CampaignOffice.fund_after_income(gs.campaign_fund, campaign)["fund"])
-		paid.append({"name": str(row["donor_group"]), "funds": funds, "campaign": campaign})
+		paid.append({"name": str(row["donor_group"]), "funds": int(given["landed"]), "over": int(given["over"]), "campaign": campaign})
 	return paid
 
 
