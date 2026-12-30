@@ -2976,6 +2976,30 @@
     "gender": "G"
   },
   {
+    "character_id": "DI89",
+    "name": "Umiko Sagawatari",
+    "name_jp": "佐賀亘理海子",
+    "romaji": "Sagawatari Umiko",
+    "title": "Member, Fisheries Cooperative",
+    "site": null,
+    "note": "green winter jacket with a koi fish and kelp motif",
+    "days": null,
+    "months": "7-12",
+    "gender": "F"
+  },
+  {
+    "character_id": "DI90",
+    "name": "Aiko Fujikawa",
+    "name_jp": "冨地原愛顧",
+    "romaji": "Aiko Fujiwara",
+    "title": "Academic, Technology Research Consortium",
+    "site": null,
+    "note": "Look: Twenties to thirties, white hair swept to one side with a black tied-up back, hair clips, a black and white halter dress with a high slit, white high-heeled ankle boots, one hand behind the back",
+    "days": null,
+    "months": null,
+    "gender": "F"
+  },
+  {
     "character_id": "VEN01",
     "name": "Masayuki Katō",
     "name_jp": "加藤正幸",

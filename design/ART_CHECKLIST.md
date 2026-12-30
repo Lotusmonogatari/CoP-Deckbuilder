@@ -8,12 +8,12 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 24 / 28 |
-| Opponents | 355 / 825 |
+| Opponents | 415 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1135 |
 | Card art | 76 / 76 |
 | Backgrounds | 52 / 52 |
-| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 305 / 305 |
+| Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 307 / 307 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
 | Country icons | 6 / 6 |
@@ -85,14 +85,14 @@ stands in for every expression.
 | OP73 | Lee-min Seong | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP21 | Hee-seop Han | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP52 | Koyki Kurasno | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP66 | Nonaka Yoshie | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP66 | Nonaka Yoshie | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP48 | Kiyabu Waritai | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP76 | Shiba Momoe | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP88 | Tsukuhito Keri | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP04 | Aoi Oba | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP31 | Iwao Nagamine | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP58 | Masato Maruyama | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP90 | Tsutomu Hirano | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP58 | Masato Maruyama | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP90 | Tsutomu Hirano | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP11 | Barclay Brigham | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP12 | Chi Zoku | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP25 | Hikari Suimoto | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -107,8 +107,8 @@ stands in for every expression.
 | OP46 | Kisar Masayoshi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP20 | Gorou Kon | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP44 | Kina Kewtum | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP55 | Lyosha Morozov | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP61 | Miho Shingumi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP55 | Lyosha Morozov | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP61 | Miho Shingumi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP89 | Tsuneo Yoneda | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP95 | Xiong Xiaodan | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP38 | Katsumiko Yamamura | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -142,20 +142,20 @@ stands in for every expression.
 | OP16 | Eiji Fujioka | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP87 | Tomio Katayama | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP111 | Reiko Habutae | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP112 | Julian Beckett | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP112 | Julian Beckett | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP113 | Miyu Katsuranagi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP114 | Soutarou Ebina | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP115 | Aoba Shindou | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP116 | Torao Kishibe | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP116 | Torao Kishibe | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP117 | Nanase Orikuchi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP118 | Fumihiko Takashiro | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP119 | Chiyo Hatakenaka | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP120 | Genzou Amamiya | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP121 | Umiko Sagawatari | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP121 | Umiko Sagawatari | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP122 | Norio Machimura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP123 | Yuzuki Handa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP124 | Kotarou Shishikura | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP125 | Reona Tatebayashi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP125 | Reona Tatebayashi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP15 | Edward Grinner | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP22 | Haru Yashi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP35 | Jyurou Nishihara | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -173,14 +173,14 @@ stands in for every expression.
 | OP133 | Isamu Takaoka | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP134 | Nobuko Ezaki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP135 | Umi Sorazami | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP136 | Tsuyoshi Nakahara | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP136 | Tsuyoshi Nakahara | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP137 | Satomi Akaishi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP138 | Naoki Hamasaki | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP139 | Mayumi Okuda | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP140 | Eriko Tsunoda | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP141 | Ryo Sakaguchi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP141 | Ryo Sakaguchi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP142 | Kenji Inamura | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP143 | Aiko Fujikawa | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP143 | Aiko Fujikawa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP144 | Hisako Ogimura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP145 | Reiji Kanbara | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP146 | Tadashi Mizusawa | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -855,6 +855,8 @@ stands in for every expression.
 | DI86.png | Mitsumi Oda (whole zone) | ✓ |
 | DI87.png | Sashia Takena (whole zone) | ✓ |
 | DI88.png | Sumika Fujii, Ren Suzuki, and Riku Ishii (whole zone) | ✓ |
+| DI89.png | Umiko Sagawatari (whole zone) | ✓ |
+| DI90.png | Aiko Fujikawa (whole zone) | ✓ |
 | VEN01.png | Masayuki Katō (VN04) | ✓ |
 | VEN02.png | Marcus Yutonosona (VN06; VN07) | ✓ |
 | VEN03.png | Ume Oho (VN05) | ✓ |

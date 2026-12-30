@@ -1,6 +1,6 @@
 # Other art still needed, without the opponents (2026-12-29)
 
-Read from the data and the folders on disk. The opponents are in `op_art_priority_2026-12-29.md`. **Every visitor, staff member, accuser, campaign team member, area character, card, venue, organization, country, party, and activity has a picture.** (The six city hosts share one picture between their visitor, opponent, and area versions.)
+Read from the data and the folders on disk. The opponents are in `op_art_priority_2026-12-30.md`. **Every visitor, staff member, accuser, campaign team member, area character, card, venue, organization, country, party, and activity has a picture.** (The six city hosts share one picture between their visitor, opponent, and area versions.)
 
 ## Summary
 
