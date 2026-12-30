@@ -5513,7 +5513,17 @@ saved field: `beginner`. Tests: `tests/test_beginner.gd`, `tests/interaction/beg
 
 The page names the tools that use AI, in Cameron's words. Every kind of asset and the code were then checked for outside sources: four pictures with a
 Merlion, one with a red cross, and others with marks like those of sports brands and carmakers are listed for changing in
-`design/review/ART_NEEDED_2026-12-30.md`; nothing was changed yet. 40 pictures made from a reference picture are listed in
-`design/review/MIDJOURNEY_REFERENCES_2026-12-30.md`. The page also gives Cameron's contact address.
+`design/review/ART_NEEDED_2026-12-30.md`; nothing was changed yet. The page also gives Cameron's contact address.
 
 New rows: 42 Text. No new saved field. Tests: `tests/test_credits.gd`, `tests/interaction/credits_test.gd`.
+
+
+## Clean picture files: no prompt text, one creator (2026-12-30, Cameron)
+
+Every PNG and JPG of the project (2,181) lost its hidden notes: Midjourney's prompt, job number, and date in 208 of them, a background remover's tag
+in 353, and leftover data after the end of two (`C33` and `OP70_neutral`). Each now says Creator, Author, and Copyright: Lotus Monogatari.
+The pictures themselves are unchanged, byte for byte. `tools/clean_images.py` does it, `tools/verify.sh` checks it, and it is run for every new picture.
+
+The 210 files that came with a mark that AI made them now say, in Cameron's words: "Marked as made, edited, or informed by a digital tool with artificial
+intelligence." Older versions of the files, prompts included, are still in git history.
+The list of Midjourney reference pictures was removed: they are typically Cameron's own base pictures.

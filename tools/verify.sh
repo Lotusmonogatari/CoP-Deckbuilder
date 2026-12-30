@@ -104,6 +104,13 @@ python3 tools/test_economy_map.py > /dev/null || fail "the economy map checks (t
 python3 tools/economy_map.py --check || fail "design/economy/ is out of date: run python3 tools/economy_map.py and commit the result."
 # Excel's "repair" prompt on opening the workbook comes from broken formula records.
 python3 tools/workbook/check_formulas.py || fail "the workbook has formula records Excel would repair."
+# No prompt text inside a picture, and the same creator on all of them (Cameron, 2026-12-30). On GitHub it only
+# warns, so a fresh upload of Cameron's does not fail there; at the desk it must be fixed.
+python3 tools/clean_images.py --selftest || fail "the picture cleaner's self-test failed."
+if ! python3 tools/clean_images.py --check; then
+  [ -n "${CI:-}" ] && echo ">> WARNING: some pictures hold hidden text: run python3 tools/clean_images.py" \
+    || fail "some pictures hold hidden text: run python3 tools/clean_images.py and commit the result."
+fi
 # The helper that makes scripted edits refuse the mistakes that once corrupted a test file (2026-11-19).
 python3 tools/safe_edit.py --selftest || fail "the safe-edit helper's self-test failed."
 # Enough opponent bill lines for 30 turns without a repeat (a warning only: it

@@ -8,7 +8,7 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 |---|---|---|
 | Done in the game | 7 | Credit and copyright line, how the game was made, fiction notice, privacy text, font notices, Godot's license, Godot's components |
 | Pictures to change | 15 clear, 14 edge cases | The Merlion (4), a red cross (1), sports brands, and carmakers' badges |
-| Questions for Cameron | 3 | Reference pictures, bundled art of RPG Maker and ComiPo!, the Photoroom plan |
+| Questions for Cameron | 1 | The Photoroom plan |
 | Yours to settle before a release | 4 | Privacy page on the web, age ratings, store forms, receipts of the Suno and Midjourney plans |
 | Worth a lawyer's hour | 3 | Game title as a trademark, copyright in AI-made art and music, the fiction notice |
 
@@ -23,7 +23,7 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 | City Engraved (from Playfair Display), City Shophouse (from Righteous) | SIL Open Font License 1.1, with reserved names | The same, and a changed font may not carry the reserved name. Both were renamed | Done |
 | Antaka Brush Text (from TeX Gyre Adventor) | GUST Font License | Its license, and a new name is requested for a changed font | Done. The license text was missing from the project until now |
 | Background music (14 tracks), one story song, 3 card sounds | Suno. Their tags say 2026.12.01 and 2026.12.09 | Commercial use only for tracks made on a paid plan | Cameron: a paid plan on both dates (2026-12-30). **Keep the receipts** |
-| Pictures | 208 still carry Midjourney's tag; most others lost their tags when they were edited | Midjourney's terms. Reported by others, not confirmed: a company above 1,000,000 US dollars a year needs the Pro or Mega plan | Cameron: a paid plan (2026-12-30). **Keep the receipts** |
+| Pictures | Made with Midjourney and edited by Cameron. Prompt text was taken out of every file, and each names Lotus Monogatari as its creator (2026-12-30, `tools/clean_images.py`). 210 came with a mark that AI made them, and now say in Cameron's words: "Marked as made, edited, or informed by a digital tool with artificial intelligence." | Midjourney's terms. Reported by others, not confirmed: a company above 1,000,000 US dollars a year needs the Pro or Mega plan | Cameron: a paid plan (2026-12-30). **Keep the receipts** |
 | Card frames and backs, city drawings, skylines, brand seal, shaders | Drawn for this game with Claude; no outside source found | Nothing found | Done |
 | The game's own code (`scripts/`, `tools/`) | Written for this game. No copied code, link to a source, or outside license found in it | Nothing | Done |
 | Song lyrics in the Library | From Cameron's Yezo Song Lyrics Compendium. "Sōran, Now" quotes chants of the traditional Sōran-bushi | Nothing for a traditional song | Done |
@@ -42,15 +42,15 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 
 **How this was checked (2026-12-30).** By eye, on contact sheets: every background (Beijing's other seasons apart), icon, card, van, and character, with every pose of every opponent, and with shoes, chests, and hats enlarged. One likeness to a character of another work was seen (`CA90`); others, and a likeness to a real person, cannot be ruled out this way.
 
-**Reference pictures.** 40 pictures were made by giving Midjourney another picture to follow: `design/review/MIDJOURNEY_REFERENCES_2026-12-30.md` lists them with their links. **Open: were those pictures Cameron's own?**
+**Reference pictures.** Some pictures were made by giving Midjourney another picture to follow. Cameron (2026-12-30): those are typically other Midjourney base pictures of his own, to keep style and look consistent. Nothing open.
 
-**Tools that bring their own artwork.** Two tools on the credits page come with characters, backgrounds, or music. What they allow was not read at the source (this session could not open their sites).
+**The other tools on the credits page** (Cameron, 2026-12-30).
 
-| Tool | What was found | What to do |
+| Tool | How it was used | State |
 |---|---|---|
-| RPG Maker VX Ace | Its license for the bundled material is narrow. Users report that the material may not be used in a game made with another engine, and this game is made with Godot | **Open:** is any of its bundled art or music in the game, or was it used only to try things out? If any is in the game, replace it or ask the maker |
-| ComiPo! | Users report that commercial use is allowed, but that the characters cannot be licensed on to others | **Open:** the same question. Read its own terms if any is in the game |
-| Photoroom | Its own terms: a free account is for personal use only; a paid plan allows commercial use | **Open:** was the account a paid one? |
+| RPG Maker VX Ace | An older game of Cameron's, similar to this one, was built with it. Nothing from it is in this game | Done |
+| ComiPo! | Cameron owns it, and used characters of his own making to hold a look or as a base for a picture | Done. Users report that commercial use is allowed; its own terms were not read |
+| Photoroom | Only to take out backgrounds. Cameron reads it as free to use. Its help page and terms say that a **free account** is for personal, non-commercial use, and that a paid plan allows commercial use (seen in search results, the pages could not be opened here) | **Open:** was the account a paid one? If not, ask Photoroom whether pictures already cut out are covered once a plan is bought |
 
 **The project itself.** The GitHub repository is public and has no license file: nobody gets permission to use the work, but everybody can see and copy the art, the music, and the story. A private repository would prevent that.
 
@@ -109,8 +109,7 @@ The last sentence of the second paragraph is a promise about what you do with a 
 | Midjourney | https://docs.midjourney.com/hc/en-us/articles/27870375276557 |
 | Merlion | https://stb.gov.sg/about-stb/stb-brand-assets |
 | Red cross | https://opiniojuris.org/2026/08/20/from-medkits-to-punk-rock-pop-culture-and-the-non-negotiable-protection-of-the-red-cross-emblem/ and https://www.pcgamer.com/uk/how-the-prison-architect-developers-broke-the-geneva-conventions/ |
-| Photoroom | https://www.photoroom.com/terms-and-conditions and https://help.photoroom.com/en/articles/12523455-free-accounts-and-commercial-use |
-| RPG Maker VX Ace | https://www.rpgmakerweb.com/run-time-package (seen only in a search result) |
+| Photoroom | https://www.photoroom.com/legal/terms-and-conditions and https://help.photoroom.com/en/articles/12523455-free-accounts-and-commercial-use |
 | ComiPo! | https://steamcommunity.com/app/262490/discussions/0/558752451480147081 (users, seen only in a search result) |
 | Apple | https://developer.apple.com/distribute/app-review, https://developer.apple.com/support/upcoming-requirements/requirement-20260131a, and https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-compliance-information |
 | Google Play | https://support.google.com/googleplay/android-developer/answer/10787469 and https://support.google.com/googleplay/android-developer/answer/10144311 |
