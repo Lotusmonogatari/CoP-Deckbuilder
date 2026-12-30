@@ -1,0 +1,227 @@
+extends Node
+# Throwaway: films one moment of a real fight, as it is today or as proposed. CLIP = card|hit|down|win|loss, MODE = today|new.
+var b: Node
+var clip := OS.get_environment("CLIP")
+var fresh := OS.get_environment("MODE") == "new"
+var layer: CanvasLayer
+const GAIN := Color("#7FD08A")
+const LOSS := Color("#FF8A7A")
+
+var filming := false
+var shot := 0
+func _ready() -> void:
+	call_deferred("_go")
+	RenderingServer.frame_post_draw.connect(_film)
+func _film() -> void:
+	if not filming: return
+	get_viewport().get_texture().get_image().save_jpg(OS.get_environment("OUT") + "/%04d.jpg" % shot, 0.93); shot += 1
+func w(s: float) -> void: await get_tree().create_timer(s).timeout
+func _go() -> void:
+	var root := get_tree().root; get_tree().current_scene = null; get_parent().remove_child(self); root.add_child(self)
+	seed(7)
+	GameState.start_new_run("PC01"); GameState.awaiting_new_game = false
+	GameState.meta["Funds"] = 85000
+	Layout.energy_warning_enabled = false
+	var runner := LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04")))
+	RunLevel.begin_level(GameState, runner); await w(0.2)
+	b = load("res://scenes/battle/BattleScreen.tscn").instantiate(); root.add_child(b)
+	await w(0.8)
+	layer = CanvasLayer.new(); layer.layer = 90; add_child(layer)
+	var st: BattleState = b.engine.state
+	if OS.get_environment("INFO") != "":
+		print("OPP ", b.engine.current_opponent().get("opp_id"), " bar ", st.bar.player, "/", st.bar.opponent, "/", st.bar.threshold, " of ", st.bar.maximum, " hand ", st.hand)
+		for n: String in ["%SupportBar", "%PlayerPortrait", "%Portrait", "%ArtBox"]:
+			var c: Control = b.get_node_or_null(n); print(n, " ", c.get_global_rect() if c else null)
+	b._banner.skip(); b._banner.skip()
+	await w(0.3)
+	if OS.get_environment("INFO") == "all":
+		for c: Dictionary in DataDB.cards:
+			var p: Dictionary = b.engine.preview(c)
+			if int(p["opp_minus"]) > 4 or int(p["gaffe"]) > 1: print("ALL ", c["card_id"], " ", c["name_en"], " +", p["self_plus"], " -", p["opp_minus"], " g", p["gaffe"], " cost ", p["cost"], " disc ", p["needs_discard"], " ", c["suit"])
+	var want := OS.get_environment("HAND")
+	if want != "": st.hand.assign(Array(want.split(",")))
+	b._refresh(); await w(0.4)
+	filming = true
+	await w(0.3)
+	match clip:
+		"card": await _card(_pick("bar_opponent"))
+		"hit": await _enemy()
+		"down":
+			st.bar.opponent = 9; b._refresh(); await w(0.6); await _card(_pick("bar_opponent"))
+		"win":
+			while st.opponent_index < st.opponent_count - 1: st.opponent_index += 1
+			st.bar.opponent = 9; b._refresh(); await w(0.6); await _card(_pick("bar_opponent"))
+		"loss":
+			st.gaffe = 4; b._refresh(); await w(0.6); await _card(_pick("gaffe"))
+	await w(3.0 if clip in ["card", "hit"] else 4.4)
+	get_tree().quit()
+
+func _pick(kind: String) -> String:
+	for id: String in b.engine.state.hand:
+		var p: Dictionary = b.engine.preview(DataDB.get_card(id))
+		if OS.get_environment("INFO") != "": print(id, " ", DataDB.get_card(id).get("name_en"), " ", p)
+	return b.engine.state.hand[int(OS.get_environment("PICK"))]
+func _card(id: String) -> void:
+	b._hand.select_only(id)
+	await w(0.6)
+	if fresh: await _new_card(id)
+	else: b._play_card_now(id, [])
+func _enemy() -> void:
+	b._end_turn_asked = true
+	if fresh: await _new_enemy()
+	else: b._on_end_turn()
+
+# ---- the proposal ----
+func bar() -> Control: return b.get_node("%SupportBar")
+func them() -> Control: return b.get_node("%Portrait")
+func me() -> Control: return b.get_node("%PlayerPortrait")
+func snap(r: Rect2) -> TextureRect:
+	var img := get_viewport().get_texture().get_image()
+	var k := img.get_width() / 1080.0
+	var t := TextureRect.new(); t.texture = ImageTexture.create_from_image(img.get_region(Rect2i(r.position * k, r.size * k)))
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; t.position = r.position; t.size = r.size; t.pivot_offset = r.size / 2.0
+	layer.add_child(t); return t
+func brush(words: String, size: int, ink: Color, edge: Color) -> Label:
+	var l := Label.new(); l.text = words
+	l.add_theme_font_override("font", load("res://assets/fonts/AntakaBrushDisplay-Regular.ttf"))
+	l.add_theme_font_size_override("font_size", size); l.add_theme_color_override("font_color", ink)
+	l.add_theme_color_override("font_outline_color", edge); l.add_theme_constant_override("outline_size", 26)
+	return l
+func number(over: Control, amount: int, lift: float = 0.0) -> void:
+	if amount == 0: return
+	var l := brush("%+d%%" % amount, 170, GAIN if amount > 0 else LOSS, Color("#120c0a"))
+	layer.add_child(l); l.reset_size(); l.pivot_offset = l.size / 2.0
+	l.position = over.get_global_rect().get_center() - l.size / 2.0 + Vector2(0, 90 + lift)
+	l.scale = Vector2(2.0, 2.0); l.modulate.a = 0.0
+	var t := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(l, "scale", Vector2.ONE, 0.18); t.parallel().tween_property(l, "modulate:a", 1.0, 0.06)
+	t.tween_interval(0.75)
+	t.tween_property(l, "position:y", l.position.y - 90, 0.3).set_trans(Tween.TRANS_QUAD); t.parallel().tween_property(l, "modulate:a", 0.0, 0.3)
+	t.tween_callback(l.queue_free)
+func flash(r: Rect2, c: Color, secs: float) -> void:
+	var f := ColorRect.new(); f.color = c; f.position = r.position; f.size = r.size; layer.add_child(f)
+	var t := create_tween(); t.tween_property(f, "color:a", 0.0, secs); t.tween_callback(f.queue_free)
+func shake(power: float) -> void:
+	var t := create_tween()
+	for k: float in [1.0, -0.8, 0.55, -0.35, 0.15, 0.0]: t.tween_property(b, "position", Vector2(power * k * 0.5, power * k), 0.035)
+func knock(who: Control, by: float) -> void:
+	var x := who.position.x
+	var t := create_tween()
+	t.tween_property(who, "position:x", x + by, 0.07).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(who, "position:x", x, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	who.modulate = Color(2.4, 2.4, 2.4); create_tween().tween_property(who, "modulate", Color.WHITE, 0.25)
+func swing(from_me: int, from_them: int) -> void:
+	var s := bar(); var to_me: int = s.player; var to_them: int = s.opponent
+	s.player = from_me; s.opponent = from_them; s._refresh()
+	await w(0.12)
+	var t := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_method(func(k: float) -> void:
+		s.player = roundi(lerpf(from_me, to_me, k)); s.opponent = roundi(lerpf(from_them, to_them, k)); s._refresh(), 0.0, 1.0, 0.55)
+	await t.finished
+func stamp(words: String, plate: Color, ink: Color, at_y: float, hold: float) -> void:
+	var p := PanelContainer.new(); var box := StyleBoxFlat.new(); box.bg_color = plate
+	box.border_color = Color("#F8F1E3"); box.set_border_width_all(8)
+	box.content_margin_left = 48; box.content_margin_right = 48; box.content_margin_top = 14; box.content_margin_bottom = 22
+	box.shadow_color = Color(0, 0, 0, 0.55); box.shadow_size = 22
+	p.add_theme_stylebox_override("panel", box)
+	var l := brush(words, 96 if words.length() > 12 else 118, ink, plate); l.add_theme_constant_override("outline_size", 0); p.add_child(l)
+	layer.add_child(p); p.reset_size(); p.pivot_offset = p.size / 2.0
+	p.position = Vector2(540, at_y) - p.size / 2.0; p.rotation = deg_to_rad(-5)
+	p.scale = Vector2(2.6, 2.6); p.modulate.a = 0.0
+	var t := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(p, "scale", Vector2.ONE, 0.15); t.parallel().tween_property(p, "modulate:a", 1.0, 0.08)
+	await t.finished
+	shake(26.0)
+	await w(hold)
+	var o := create_tween(); o.tween_property(p, "modulate:a", 0.0, 0.18); await o.finished; p.queue_free()
+func ghost(of: Control) -> Control:
+	var g: Control = of.duplicate(0); g.top_level = false
+	var r := of.get_global_rect(); layer.add_child(g)
+	g.set_anchors_preset(Control.PRESET_TOP_LEFT); g.position = r.position; g.size = r.size
+	return g
+
+func _new_card(id: String) -> void:
+	var v: Control = b._hand.view_for(id)
+	var p: Dictionary = b.engine.preview(DataDB.get_card(id))
+	var hits := int(p["opp_minus"]) > 0
+	var target := them() if hits else me()
+	var state: BattleState = b.engine.state
+	var a: int = bar().player; var o: int = bar().opponent; var at_bout := state.opponent_index
+	await RenderingServer.frame_post_draw
+	var c := snap(v.get_global_rect()); v.modulate.a = 0.0
+	var t := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(c, "position", Vector2(540, 1180) - c.size / 2.0, 0.22); t.parallel().tween_property(c, "scale", Vector2(1.75, 1.75), 0.22)
+	t.tween_interval(0.16)
+	t.tween_property(c, "position", target.get_global_rect().get_center() - c.size / 2.0, 0.13).set_ease(Tween.EASE_IN)
+	t.parallel().tween_property(c, "scale", Vector2(0.45, 0.45), 0.13); t.parallel().tween_property(c, "rotation", 0.35 if hits else -0.2, 0.13)
+	await t.finished
+	c.queue_free()
+	var old_name: String = (b.get_node("%OpponentName") as Label).text
+	var old_them := ghost(them()); var room: Control = them().get_parent()
+	b._banner.set_suppressed(true)
+	b.get_node("%OutcomePanel").modulate.a = 0.0
+	b._play_card_now(id, [])
+	var over: bool = state.is_over(); var next: bool = state.opponent_index != at_bout
+	if not (over or next): old_them.queue_free()
+	else: them().visible = false
+	var hurt := old_them if (over or next) else them()
+	flash(room.get_global_rect(), Color(1, 1, 1, 0.55), 0.18)
+	var lost: int = o if (over and state.outcome == "win") or next else o - bar().opponent
+	if hits: knock(hurt, 70.0); number(them(), -lost)
+	else: knock(me(), 26.0)
+	if not (next or over) and bar().player != a: number(me(), bar().player - a, 40.0 if hits else 0.0)
+	shake(8.0 + lost * 1.6)
+	if next:
+		var shown_me: int = bar().player; var shown_them: int = bar().opponent
+		bar().opponent = 0; bar().player = a; bar()._refresh()
+		var plate: Label = b.get_node("%OpponentName"); var next_name := plate.text; plate.text = old_name
+		await w(0.45)
+		var g := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		g.tween_property(old_them, "position:x", old_them.position.x + 620, 0.4); g.parallel().tween_property(old_them, "modulate", Color(0.35, 0.35, 0.4, 0.0), 0.4)
+		await stamp("Argued down", Color("#942812"), Color("#F8F1E3"), 1040, 0.75)
+		plate.text = next_name
+		bar().player = shown_me; bar().opponent = shown_them; bar()._refresh()
+		var n := them(); var x := n.position.x; n.visible = true; n.position.x = x + 560
+		create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).tween_property(n, "position:x", x, 0.32)
+		await w(0.34)
+	elif over:
+		var win: bool = state.outcome == "win"
+		if win:
+			var s := bar(); s.opponent = o; s.player = a; s._refresh()
+			var bt := create_tween(); bt.tween_method(func(k: float) -> void: s.opponent = roundi(lerpf(o, 0, k)); s._refresh(), 0.0, 1.0, 0.4)
+			await w(0.45)
+			old_them.queue_free(); them().visible = true
+			var m := me(); var y := m.position.y
+			var mt := create_tween(); mt.tween_property(m, "position:y", y - 34, 0.12).set_ease(Tween.EASE_OUT); mt.tween_property(m, "position:y", y, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			await stamp(Text.say("outcome.carried"), Color("#1F2D5C"), Color("#F8F1E3"), 1040, 1.0)
+		else:
+			old_them.queue_free(); them().visible = true
+			var veil := ColorRect.new(); veil.color = Color(0.06, 0.05, 0.08, 0.0); veil.size = Vector2(1080, 2340); layer.add_child(veil)
+			create_tween().tween_property(veil, "color:a", 0.38, 0.6)
+			var m2 := me(); create_tween().tween_property(m2, "position:y", m2.position.y + 30, 0.6)
+			await w(0.65)
+			await stamp(Text.say("outcome.defeated"), Color("#2A2326"), Color("#F8F1E3"), 1040, 1.15)
+			create_tween().tween_property(veil, "color:a", 0.0, 0.25)
+		var out: Control = b.get_node("%OutcomePanel"); create_tween().tween_property(out, "modulate:a", 1.0, 0.2)
+	else:
+		await swing(a, o)
+		await w(0.15)
+	b._banner.set_suppressed(false)
+
+func _new_enemy() -> void:
+	var a: int = bar().player; var o: int = bar().opponent
+	var pill: Control = b.get_node("%IntentLabel"); pill.pivot_offset = pill.size / 2.0
+	var pt := create_tween(); pt.tween_property(pill, "scale", Vector2(1.14, 1.14), 0.12); pt.tween_property(pill, "scale", Vector2.ONE, 0.12)
+	await w(0.26)
+	var x := them().position.x
+	var t := create_tween(); t.tween_property(them(), "position:x", x + 40, 0.12); t.tween_property(them(), "position:x", x - 210, 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	b._banner.set_suppressed(true)
+	b._on_end_turn()
+	var back := create_tween(); back.tween_property(them(), "position:x", x, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	flash(Rect2(0, 0, 1080, 2340), Color(0.65, 0.05, 0.05, 0.35), 0.3)
+	knock(me(), -60.0); number(me(), bar().player - a); number(them(), bar().opponent - o, 40.0)
+	shake(8.0 + (a - bar().player) * 1.6)
+	await swing(a, o)
+	await w(0.15)
+	b._banner.set_suppressed(false)

@@ -1,0 +1,109 @@
+extends Node
+# Throwaway: pictures for the beginner-section mock-up.
+var root: Window
+var out := OS.get_environment("OUT")
+var look: Dictionary
+func w(s: float) -> void: await get_tree().create_timer(s).timeout
+func _ready() -> void: call_deferred("_go")
+func shot(n: String) -> void:
+	await w(0.35); await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(out + "/" + n + ".png")
+func card(words: Array, buttons: Array, at: Rect2, tag := "") -> Control:
+	var p := PanelContainer.new(); p.add_theme_stylebox_override("panel", LevelBriefingStyles.card_box(look)); p.theme = OfficeFrameStyles.card_theme(look)
+	var v := VBoxContainer.new(); v.add_theme_constant_override("separation", 18); p.add_child(v)
+	if tag != "":
+		var t := PopupCardStyles.tag(look, tag, PopupCardStyles.GOOD); t.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN; v.add_child(t)
+	for i in words.size():
+		var l := UiKit.line(words[i], "HeaderLabel" if i == 0 else ""); l.custom_minimum_size.x = 0; l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; v.add_child(l)
+	if not buttons.is_empty():
+		var h := HBoxContainer.new(); h.add_theme_constant_override("separation", 18); v.add_child(h)
+		for i in buttons.size():
+			var bt := Button.new(); bt.text = buttons[i]; bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL; bt.custom_minimum_size.y = 110
+			ConversationStyles.dress_button(bt, look, i == buttons.size() - 1 and not str(buttons[i]).begins_with("Skip")); h.add_child(bt)
+	p.position = at.position; p.size = Vector2(at.size.x, 0); return p
+func place_low(p: Control, bottom: float) -> void:
+	await get_tree().process_frame; await get_tree().process_frame
+	p.reset_size(); p.size.x = 1000; p.position = Vector2(40, bottom - p.get_combined_minimum_size().y)
+func page(n: String, bg: String, words: Array, i: int, person := "") -> void:
+	var c := Control.new(); c.size = Vector2(1080, 2340); root.add_child(c)
+	var black := ColorRect.new(); black.color = Color("#0d0b0c"); black.size = c.size; c.add_child(black)
+	var t := TextureRect.new(); t.texture = load("res://assets/backgrounds/%s.png" % bg); t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED; t.size = c.size; c.add_child(t)
+	if person != "":
+		var f := TextureRect.new(); f.texture = load(person); f.expand_mode = TextureRect.EXPAND_IGNORE_SIZE; f.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		f.position = Vector2(140, 330); f.size = Vector2(800, 1500); c.add_child(f)
+	var p := card(words, ["Skip the story", "Continue"], Rect2(40, 0, 1000, 0), "%d of 4" % i); c.add_child(p)
+	await place_low(p, 2260)
+	await shot(n); c.queue_free()
+func light(r: Rect2, words: Array, i: int, below: bool, action := "") -> CanvasLayer:
+	var l := CanvasLayer.new(); l.layer = 95; root.add_child(l)
+	var m := 14.0; r = r.grow(m)
+	for q: Rect2 in [Rect2(0, 0, 1080, r.position.y), Rect2(0, r.end.y, 1080, 2340 - r.end.y), Rect2(0, r.position.y, r.position.x, r.size.y), Rect2(r.end.x, r.position.y, 1080 - r.end.x, r.size.y)]:
+		var d := ColorRect.new(); d.color = Color(0.03, 0.02, 0.04, 0.74); d.position = q.position; d.size = q.size; l.add_child(d)
+	var edge := Panel.new(); var b := StyleBoxFlat.new(); b.draw_center = false; b.border_color = Color("#F2D06B"); b.set_border_width_all(8); b.set_corner_radius_all(10)
+	edge.add_theme_stylebox_override("panel", b); edge.position = r.position; edge.size = r.size; l.add_child(edge)
+	var p := card(words, ["Skip the lesson"] + ([action] if action != "" else []), Rect2(40, 0, 1000, 0), "Lesson %d of 6" % i); l.add_child(p)
+	await get_tree().process_frame; await get_tree().process_frame
+	p.reset_size(); p.size.x = 1000
+	var h := p.get_combined_minimum_size().y
+	p.position = Vector2(40, r.end.y + 40 if below else r.position.y - 40 - h)
+	return l
+func rect(b: Node, n: String) -> Rect2: return (b.get_node(n) as Control).get_global_rect()
+
+func _go() -> void:
+	root = get_tree().root; get_tree().current_scene = null; get_parent().remove_child(self); root.add_child(self)
+	seed(7)
+	GameState.start_new_run("PC01"); GameState.awaiting_new_game = false; Layout.energy_warning_enabled = false
+	look = OfficeFrameStyles.look()
+	var me: Dictionary = DataDB.player
+	if OS.get_environment("PART") != "office":
+		await page("s1", "TITLE", ["Yezo, October 2018", "The general election of September 2018 seated 101 members in the National Assembly. You are one of them, and this is your first week."], 1)
+		await page("s2", "DISTRICT_OFFICE_PC01", ["%s, %s" % [me["name_en"], me["party"]], str(me["blurb"])], 2, "res://assets/characters/protagonists/PC01_neutral.png")
+		await page("s3", "ST23", ["51 votes pass a bill", "Six parties share the 101 seats, and no party comes near a majority alone. The Frontier Party holds 27. With its three partners in government, it holds 65."], 3)
+		await page("s4", "ST20", ["You win votes by arguing", "You will argue in the party caucus, in committee, in front of the press, and on the floor. Your district, your party, and the organizations of Yezo follow what you say."], 4)
+		RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
+		var b: Node = load("res://scenes/battle/BattleScreen.tscn").instantiate(); root.add_child(b)
+		await w(0.8); b._banner.skip(); b._banner.skip(); await w(0.3)
+		b.engine.state.hand.assign(["C05", "C44", "C38", "C49", "C03"]); b._refresh(); await w(0.5)
+		var them: String = OpponentPresenter.display_name(b.engine)
+		var l := await light(rect(b, "%SupportBar"), ["Win support", "You start with 20% of the arena, and " + them + " starts with 40%. Reach 49% before the turns run out, and you advance to the next opponent."], 1, true, "Continue"); await shot("g1"); l.free()
+		l = await light((b.get_node("%IntentLabel") as Control).get_parent().get_global_rect(), ["See what is coming", "This is what %s will do when your turn ends. An attack takes support away from you." % them], 2, true, "Continue"); await shot("g2"); l.free()
+		var v: Control = b._hand.view_for("C05"); b._hand.select_only("C05"); await w(0.4)
+		l = await light(v.get_global_rect(), ["Play a card", "The number in the corner is the energy a card costs, and you have 3 each turn. Tap the card once to pick it up, and again to read it and play it."], 3, false); await shot("g3"); l.free()
+		b._play_card_now("C05", []); b._banner.skip(); await w(1.0)
+		l = await light(rect(b, "%SupportBar"), ["You won 4% over", "Cards marked Gain win undecided people over to you. Cards marked Opponent take support away from the other side."], 4, true, "Continue"); await shot("g4"); l.free()
+		l = await light(rect(b, "%GaffeLabel"), ["Watch your gaffes", "Some strong cards also add gaffes. At 5 gaffes you lose the arena, whatever your support is."], 5, true, "Continue"); await shot("g5"); l.free()
+		l = await light(rect(b, "%EndTurnButton"), ["End your turn", "When your energy is spent, end the turn. The other side acts, and you draw a new hand."], 6, false); await shot("g6"); l.free()
+		b.queue_free(); RunLevel.end_level(GameState); await w(0.3)
+	else:
+		var o: Node = load("res://scenes/office_hours/OfficeScreen.tscn").instantiate(); root.add_child(o); await w(1.5)
+		for x: Node in o.find_children("*", "BaseButton", true, false):
+			if (x as Control).is_visible_in_tree(): print("BTN ", x.name, " '", x.get("text"), "' ", (x as Control).get_global_rect(), " in ", x.get_parent().name)
+		var all := ["EventsButton", "PromisesButton", "ManagementButton", "InventoryButton", "ReputationButton", "AdministrationButton", "StepOutButton", "PaperworkButton"]
+		for f: Array in [
+			["o1", ["AdministrationButton"], []],
+			["o2", ["ReputationButton", "AdministrationButton"], ["Reputation", "See what your gauntlet changed: your district, your party, and the organizations that were listening."]],
+			["o3", ["EventsButton", "ManagementButton", "InventoryButton", "ReputationButton", "AdministrationButton"], ["Market", "You are near your Funds limit. The Market sells supplies for the arena, and you can raise the limit there."]],
+			["o4", all, ["Step out", "Your second week begins. You can leave the office now to meet people, visit places, and travel to your district."]]]:
+			for n: String in all: (o.find_child(n, true, false) as Control).visible = n in f[1]
+			var dates: Array = {"o2": ["2018.10.02", "6 Work Hours Left Today", "Tuesday", "火曜日", "30 hours left this week"], "o3": ["2018.10.04", "8 Work Hours Left Today", "Thursday", "木曜日", "16 hours left this week"], "o4": ["2018.10.08", "8 Work Hours Left Today", "Monday", "月曜日", "40 hours left this week"]}.get(f[0], [])
+			for x: Node in o.find_children("*", "Label", true, false):
+				var tx: String = x.text
+				if dates.is_empty(): break
+				if tx.begins_with("2018.10."): x.text = dates[0] + tx.substr(10)
+				for pair: Array in [["Work Hours Left Today", 1], ["hours left this week", 4]]:
+					if x.text.containsn(pair[0]) and not x.text.contains("2018"): x.text = dates[pair[1]]
+				for d: String in ["Monday", "Tuesday", "Thursday"]: x.text = x.text.replace(d, dates[2])
+				for d: String in ["月曜日", "火曜日", "木曜日"]: x.text = x.text.replace(d, dates[3])
+				if f[0] != "o1" and tx.length() < 90 and tx.contains("2018"): print("DATE ", x.text)
+			await w(0.3)
+			var l: CanvasLayer = null
+			if not (f[2] as Array).is_empty():
+				l = CanvasLayer.new(); l.layer = 95; root.add_child(l)
+				var veil := ColorRect.new(); veil.color = Color(0.03, 0.02, 0.04, 0.6); veil.size = Vector2(1080, 1600); l.add_child(veil)
+				var p := card(f[2], ["Later", "Open it"], Rect2(40, 0, 1000, 0), "New in your office"); l.add_child(p)
+				await place_low(p, 1590)
+			await shot(f[0])
+			if l: l.free()
+	get_tree().quit()

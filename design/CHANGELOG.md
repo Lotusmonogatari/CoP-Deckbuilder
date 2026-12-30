@@ -5450,3 +5450,7 @@ The briefing now warns that Funds will not fit; the card after the arena says wh
 - The sentence is a draft, built from Cameron's own Market note (`outcome.funds_over`).
 - Two mistakes found on the way and fixed: on the Relaxed and Harder settings the card named the standard pay, and while party support had frozen Funds it still promised them. The card and the payout now read the same row (`RunLevel.paid_stage_of`).
 - Not covered: the Funds bonus for a whole gauntlet is drawn after the last card closes, so the card cannot name it.
+
+## Mock-ups of the impact pass and the beginner section (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+
+Proposal only; nothing in the game changed. `design/proposals/impact_and_beginner_2026-12-30/PROPOSAL.md` has the two outlines and the questions for Cameron.

@@ -351,3 +351,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Shorter event results (703, now about 78 words), all 358 kept promises with their own openings, and 674 news lines without "says that" (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Four fixes from a gameplay review: Office buttons on a first launch, the Funds limit said on the briefing, a two-second wait on a yes that cannot be taken back, and a readable last-gaffe warning in every look (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The result card says what the Funds limit turned away, and names the pay of the run's own difficulty (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Mock-ups of the impact pass and the beginner section (proposal only) (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
