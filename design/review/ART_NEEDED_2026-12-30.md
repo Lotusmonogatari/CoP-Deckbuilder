@@ -140,6 +140,10 @@ Beijing changes with the season. The plain names show winter; `_SPRING`, `_SUMME
 | CITY_<CITY>_DISTRICT.png | The same for the District office | 1080 x 2337 |
 | CP10.png to CP15.png, in `assets/icons/` | Icons for the six looks | 512 x 512 |
 
+## Settled 2026-12-30: logos and emblems
+
+**Nothing is left to change in the two lists below.** Cameron uploaded 18 new pictures (`BR06`, `SINGAPORE_A`, `SINGAPORE_C`, `VEN15`, `VI132`, `CA24`, `CA58`, `CA60`, `CA65`, `CA67`, `DI16`, `PC01_VAN_1` and `_2`, `PC02_VAN_1` to `_3`, `PC03_VAN_2` and `_3`) and cleared every other picture by eye. The lists stay as a record. The uploaded JPG files are in `design/art_originals/2026-12-30/`.
+
 ## Added 2026-12-30: pictures with the Merlion
 
 The Merlion is a protected symbol of the Singapore Tourism Board (`design/LEGAL_AND_CREDITS.md`, section 2). Cameron draws a new icon. Until the new files arrive, the old ones stay in the game.

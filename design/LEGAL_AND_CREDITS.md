@@ -7,7 +7,7 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 | | Count | What |
 |---|---|---|
 | Done in the game | 7 | Credit and copyright line, how the game was made, fiction notice, privacy text, font notices, Godot's license, Godot's components |
-| Pictures to change | 15 clear, 14 edge cases | The Merlion (4), a red cross (1), sports brands, and carmakers' badges |
+| Pictures to change | 0 | Cameron replaced 18 pictures and cleared the other flagged ones by eye (2026-12-30) |
 | Yours to settle before a release | 4 | Privacy page on the web, age ratings, store forms, receipts of the Suno, Midjourney, and Photoroom plans |
 | Worth a lawyer's hour | 3 | Game title as a trademark, copyright in AI-made art and music, the fiction notice |
 
@@ -35,9 +35,9 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 
 | Symbol | Where | Rule | State |
 |---|---|---|---|
-| The Merlion | `assets/icons/BR06.png` (Singapore's icon), `assets/backgrounds/SINGAPORE_A.png` (two statues), `assets/backgrounds/SINGAPORE_C.png` (one statue), `assets/characters/area/VEN15.png` (Yū Teo's shirt, also shown when Yū Teo is an opponent or a visitor) | Protected by the Singapore Tourism Board Act. Commercial use that suggests a connection needs the board's written approval | **Change.** Cameron draws a new icon (2026-12-30) |
-| The red cross on white | `assets/characters/visitors/VI132.png` (badge on the sleeve) | Protected by the Geneva Conventions and national laws. Game makers have been told to remove it | **Change** |
-| Marks like those of sports brands and carmakers | 3 characters and 7 vans are clear; 11 characters and 3 vans are edge cases | Trademarks | **Change.** The list, file by file, is in `design/review/ART_NEEDED_2026-12-30.md` |
+| The Merlion | None left. Singapore's icon is a lion, the two Singapore backgrounds have lion statues, and Yū Teo's shirt shows lions | Protected by the Singapore Tourism Board Act. Commercial use that suggests a connection needs the board's written approval | Done: Cameron's new pictures (2026-12-30) |
+| The red cross on white | None left. The paramedic (`VI132`) wears a green star | Protected by the Geneva Conventions and national laws. Game makers have been told to remove it | Done (2026-12-30) |
+| Marks like those of sports brands and carmakers | 7 vans now carry an invented badge (車); 6 characters were redrawn | Trademarks | Done. Cameron looked at the other flagged pictures and cleared them by eye (2026-12-30). The list is in `design/review/ART_NEEDED_2026-12-30.md` |
 
 **How this was checked (2026-12-30).** By eye, on contact sheets: every background (Beijing's other seasons apart), icon, card, van, and character, with every pose of every opponent, and with shoes, chests, and hats enlarged. One likeness to a character of another work was seen (`CA90`); others, and a likeness to a real person, cannot be ruled out this way.
 

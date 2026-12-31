@@ -360,3 +360,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The beginner start: a switch on New Game, a three-page story, a five-step lesson in the first arena, and Office buttons that arrive one at a time (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Credits and Legal under Administration, and the catalog of licenses and store requirements in `design/LEGAL_AND_CREDITS.md` (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Clean picture files: no prompt text, Creator Lotus Monogatari on all 2,181, and `tools/clean_images.py` for every new one (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Eighteen new pictures without logos and emblems (lions for the Merlion, a green star, an invented van badge); the rest of the logo list cleared by Cameron (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)

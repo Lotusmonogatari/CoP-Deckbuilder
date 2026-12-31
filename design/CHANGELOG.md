@@ -5527,3 +5527,16 @@ The pictures themselves are unchanged, byte for byte. `tools/clean_images.py` do
 The 210 files that came with a mark that AI made them now say, in Cameron's words: "Marked as made, edited, or informed by a digital tool with artificial
 intelligence." Older versions of the files, prompts included, are still in git history.
 The list of Midjourney reference pictures was removed: they are typically Cameron's own base pictures.
+
+## New pictures without logos and emblems (2026-12-30, Cameron)
+
+| Pictures | What changed |
+|---|---|
+| Singapore's icon, two backgrounds, Yū Teo's shirt | Lions in place of the Merlion |
+| The paramedic (`VI132`) | A green star in place of the red cross |
+| Seven campaign vans | An invented badge (車) in place of a carmaker's |
+| `CA24`, `CA58`, `CA60`, `CA65`, `CA67`, `DI16` | No sports stripes, bottle labels, or shirt badge |
+
+Cameron cleared the other flagged pictures by eye, so nothing on the logo list is open. Sixteen files came as JPG, which cannot have a transparent
+background: the nine figures were cut out of the white by Claude, and the vans kept their old pictures with only the new badge (and the hood around it
+on `PC01_VAN_1`) brought over. The uploaded files are kept in `design/art_originals/2026-12-30/`, which the game does not load.
