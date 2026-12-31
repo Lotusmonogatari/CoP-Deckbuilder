@@ -5581,3 +5581,4 @@ sit in a caucus, because no protagonist belongs to those parties.
 - **65 hallway lines** for 26 Area Characters who had none or only one.
 - **VI196, VI197, and VI198** also come to the six general Office Hours rooms.
 - **One small change in the code:** a Site on the Area Characters tab may name a whole zone and extra places (`District; VN03`).
+- **DI84 Amami Sataka:** the Japanese name is now 佐高天文 and the romanized name Sataka Amami, to match the English name (Cameron). The surname was 佐竹, which reads Satake.
