@@ -5555,3 +5555,5 @@ The five have a written Look in the workbook.
 ## The Assembly has 62 men and 39 women (2026-12-31, Cameron)
 
 Two Library pages (LD107, LD354) said 61 men and 40 women. The Opponents tab was right, and the pages now match it.
+
+LD107 also counted the 8 members of two heritages twice, so its list added up to 109. It now uses Cameron's list of all 101: 7 are Ainu and Japanese, and 1 is American and Japanese.

@@ -429,6 +429,7 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | OP44 Kina Kewtum, OP96 Yakuwakka Yayarini (2026-12-30) | Kina is a woman, as drawn. Yakuwakka is a man, so the party keeps nine men and five women |
 | VI190 | The spelling is Meridith Tanner |
 | The National Assembly after the September 2018 election (2026-12-31) | 62 men and 39 women |
+| Heritage of the 101 members (2026-12-31) | 60 Japanese, 11 Ainu, 7 Ainu-Japanese, 7 Chinese, 6 American, 6 Korean, 2 English, 1 American-Japanese, 1 Russian |
 | Money in Yezo | Yen and US dollars are both in use |
 | VI44, Katsu Mizuhara | Is a pastor who also keeps the campaign's money |
 | Ages | When a picture and a written age clearly differ, the picture decides |
