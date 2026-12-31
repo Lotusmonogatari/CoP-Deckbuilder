@@ -5551,3 +5551,7 @@ OP44's attacking pose.
 
 Kina Kewtum (OP44) is now F, as drawn. To keep the Yezo Heritage Party at nine men and five women, Yakuwakka Yayarini (OP96, not drawn yet) is now M.
 The five have a written Look in the workbook.
+
+## The Assembly has 62 men and 39 women (2026-12-31, Cameron)
+
+Two Library pages (LD107, LD354) said 61 men and 40 women. The Opponents tab was right, and the pages now match it.

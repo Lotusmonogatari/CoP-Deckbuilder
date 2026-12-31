@@ -362,3 +362,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Clean picture files: no prompt text, Creator Lotus Monogatari on all 2,181, and `tools/clean_images.py` for every new one (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Eighteen new pictures without logos and emblems (lions for the Merlion, a green star, an invented van badge); the rest of the logo list cleared by Cameron (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Five more opponents drawn (88 of 165): OP03, OP05, OP29, OP39, and OP44; Kina Kewtum is a woman and Yakuwakka Yayarini a man (2026-12-30, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The Library now says 62 men and 39 women sat in the 2018 Assembly, as the Opponents tab does (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
