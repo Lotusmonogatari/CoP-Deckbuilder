@@ -5588,3 +5588,9 @@ sit in a caucus, because no protagonist belongs to those parties.
 Changing the look while a screen was open threw the old look's fonts away before the screen had finished measuring its words, and Godot reported an error.
 The game now holds the old look until the new one is fully on (`UiStyle.sync`). Nothing was wrong on screen: 1,075 parts of the Office had the same size
 with and without the error. The test of the news strip had found it only when it ran alone, because other tests kept the fonts in use.
+
+## Full gate after the seating and the protesters (2026-12-31, Cameron)
+
+Two things failed and are fixed. Eight of the twelve new protester questions (VQ1711 to VQ1713, VQ1715 to VQ1718, and VQ1720) gave too much: a question may
+have two strongly good answers at most, and a good answer has to cost something, so nine answers give less or cost more. The economy reports in
+`design/economy/` were out of date and have been written again. `tools/content_tests.sh` now includes the Office Hours tests, which would have found the first one.

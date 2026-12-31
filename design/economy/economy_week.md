@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 83 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-485 levers in 103 groups (by the first word of the key):
+513 levers in 107 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -118,6 +118,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **audio** (1): `audio_default_volume`
 - **awareness** (2): `awareness_gaffe_roll_delta`, `awareness_maximum`
 - **bar** (5): `bar_extreme_warning_points`, `bar_folder_gap_weeks`, `bar_history_kept`, `bar_history_shown`, `bar_moment_every_weeks`
+- **beginner** (7): `beginner_lesson_example_support`, `beginner_lesson_pause_seconds`, `beginner_market_after_gauntlets`, `beginner_market_funds_share`, `beginner_office_management_after_gauntlets`, `beginner_reputation_after_gauntlets`, `beginner_whole_office_week`
 - **bill** (3): `bill_position_lean_threshold`, `bill_question_share_percent`, `bill_vote_stage`
 - **blunder** (3): `blunder_cancel_xp_tier_1`, `blunder_cancel_xp_tier_2`, `blunder_cancelled_chance_factor`
 - **brief** (2): `brief_standard_energy`, `brief_standard_hand`
@@ -129,6 +130,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **city** (2): `city_look_alignment_needed`, `city_battle_figures`
 - **claim** (1): `claim_repeat_weeks`
 - **colleague** (2): `colleague_lend_reward_scandal`, `colleague_lend_segment`
+- **commit** (1): `commit_hold_seconds`
 - **count** (1): `count_list_places`
 - **credibility** (1): `credibility_debit_recovery_percent`
 - **custom** (1): `custom_law_scale_percent`
@@ -146,11 +148,13 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **event** (1): `event_default_cooldown_hours`
 - **events** (1): `events_coming_up_days`
 - **exhaustion** (2): `exhaustion_energy_lost`, `exhaustion_overtime_hours`
+- **first** (1): `first_gauntlet`
 - **guard** (1): `guard_cap`
 - **hall** (12): `hall_area_warmth`, `hall_every_days`, `hall_first_after_days`, `hall_hostile_moves`, `hall_hostile_pay_percent`, `hall_laws_recalled`, `hall_mustering_every_days`, `hall_open_days`, `hall_player_start`, `hall_support_most`, `hall_support_per_law`, `hall_turns`
 - **hand** (1): `hand_card_overlap_percent`
 - **hosted** (12): `hosted_awareness_divisor`, `hosted_awareness_max`, `hosted_awareness_min`, `hosted_bad_evening_net`, `hosted_event_own_organization_guest_percent`, `hosted_event_promise_subjects_shown`, `hosted_event_vote_promise_reaction`, `hosted_good_evening_net`, `hosted_org_standing_cap`, `hosted_patron_weight`, `hosted_promises_shown`, `hosted_roster_size`
 - **icon** (1): `icon_size_smallest`
+- **impact** (19): `impact_amount_seconds`, `impact_amount_size`, `impact_bar_seconds`, `impact_card_hold_seconds`, `impact_card_rise_seconds`, `impact_card_scale`, `impact_card_strike_seconds`, `impact_flash_strength`, `impact_knock_pixels`, `impact_lunge_pixels`, `impact_shake_per_point`, `impact_shake_pixels`, `impact_short_speed`, `impact_speed`, `impact_stamp_down_seconds`, `impact_stamp_loss_seconds`, `impact_stamp_size`, `impact_stamp_win_seconds`, `impact_wound_strength`
 - **keep** (1): `keep_in_touch_step_xp`
 - **last** (4): `last_call_bills`, `last_call_bills_shown`, `last_call_kept_percent`, `last_call_warning_days`
 - **late** (3): `late_level_moves_caucus_percent`, `late_level_moves_press_room_percent`, `late_level_moves_survival_room_percent`
