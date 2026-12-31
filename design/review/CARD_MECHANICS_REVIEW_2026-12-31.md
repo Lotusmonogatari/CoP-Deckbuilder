@@ -5,6 +5,9 @@ A review only. **No card, rule, or number in the game was changed.** It follows 
 
 **Section 9 was added later the same day.** It tests stronger opponents and fewer turns, and it withdraws one suggestion: attack cards 2 points stronger.
 
+**A change of name (Cameron asked, 2026-12-31):** what this page calls an "answering card" is a card that **gets ahead of** an attack or a gain. The game shows the
+opponent's next move at the start of the turn, and the card has a bonus if it is played on a turn when that move has been announced. It is played before the move happens.
+
 ## 1. Executive summary
 
 **Refine the 70 cards you have. Do not add more yet.**

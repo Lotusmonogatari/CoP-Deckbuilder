@@ -5613,3 +5613,8 @@ On paper only; nothing in the game changed. `design/review/CARD_DRAFT_2026-12-31
 the opponent's announced move (two in each suit), the highest Attack and Gain bonus goes up by 2 in Tier 1 and Tier 2, and opponents begin 10 higher in Committees,
 Lobbyist Meetings, and Policy Studies. Tested with the drafted cards: the first gauntlets become too easy (96 of 100), and Press Conferences get much harder in Tier 2.
 Both are tuned after his edits. The older workbook's "Today" column showed the set-aside first batch for 11 cards; the new one shows the game.
+
+## "Gets ahead of", not "answers" (2026-12-31, Cameron)
+
+In `design/review/CARD_DRAFT_2026-12-31.xlsx` the 12 new cards are now said to get ahead of an attack or a gain, because the player acts after the move is announced and
+before it happens. The reasons for the 12 cards are reworded to match. No number changed, and nothing is in the game.

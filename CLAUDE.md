@@ -371,3 +371,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Review of the card mechanics: refine the 70 cards before adding any, with the order and four decisions (document only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Stronger opponents and fewer turns tested: varied moves with answering cards, not flat bigger moves; stronger attack cards withdrawn (document only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The card draft to edit, `design/review/CARD_DRAFT_2026-12-31.xlsx`: 12 answering cards, wider opponent moves in Tier 1 and Tier 2, and higher starts in three kinds of arena (on paper only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The card draft says "gets ahead of" an attack or a gain, not "answers" (on paper only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)

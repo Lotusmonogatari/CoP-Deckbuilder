@@ -13,10 +13,10 @@
 | Answer an accusation with a card | Outline only, "not now" |
 | The Law You Carried | Dropped: the Word Kept cards already do it |
 
-**Read first when picking this up:** `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md`. It tested this draft again and suggests cards that answer the opponent's
+**Read first when picking this up:** `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md`. It tested this draft again and suggests cards that get ahead of the opponent's
 announced move, and opponents whose moves vary more (section 9), before Cameron edits the 70 cards (not approved yet).
 
-**The draft to edit is now `design/review/CARD_DRAFT_2026-12-31.xlsx`** (Cameron's go, 2026-12-31): the same 70 cards with 12 answering cards, opponents whose highest
+**The draft to edit is now `design/review/CARD_DRAFT_2026-12-31.xlsx`** (Cameron's go, 2026-12-31): the same 70 cards, 12 of them with a bonus for getting ahead of an announced attack or gain, opponents whose highest
 Attack and Gain bonus is 2 more in Tier 1 and Tier 2, and opponents who begin 10 higher in Committees, Lobbyist Meetings, and Policy Studies. Turns stay as they are.
 The first batch's 2 more for every opponent is dropped. Nothing is in the game. Known before his edits: the first gauntlets are too easy (96 of 100), and Press
 Conferences fall well below today in Tier 2.

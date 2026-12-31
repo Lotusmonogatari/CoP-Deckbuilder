@@ -49,9 +49,9 @@ SC={i:round(100*sum(G['careful/three'+i][k]-base[k] for k in base)/len(base)) fo
 # ---- tab 1
 s=W['1 All 70 cards']; col={s.cell(2,i).value:i for i in range(1,s.max_column+1)}; last=s.max_column
 s.unmerge_cells('A1:R1'); s.merge_cells('A1:S1')
-s['A1']=("Change any yellow cell, or write in Your note. The 12 cards marked Answer (green) are new on 2026.12.31. To make another card an answer, pick attack or gain in the last column. "
+s['A1']=("Change any yellow cell, or write in Your note. The 12 cards marked Gets ahead (green) are new on 2026.12.31: each has a bonus on a turn when the opponent has announced an attack, or a gain. To give another card such a bonus, pick attack or gain in the last column. "
  "Test = points added to (+) or taken from (-) the opening deck's fights won by three copies of the card, each measured beside its own full set of 70. Differences under about 5 may be chance."); s.row_dimensions[1].height=44
-c=s.cell(2,last+1,'Answers the move'); c._style=copy.copy(s.cell(2,col['Your note'])._style); s.column_dimensions[L(last+1)].width=12
+c=s.cell(2,last+1,'Gets ahead of'); c._style=copy.copy(s.cell(2,col['Your note'])._style); s.column_dimensions[L(last+1)].width=12
 old={}; seen=set()
 for r in range(3,73):
     i=s.cell(r,1).value; put(s.cell(r,last+1),None,Y)
@@ -59,7 +59,7 @@ for r in range(3,73):
     v=answers.A[i]; seen.add(i)
     old[i]=[s.cell(r,col[k]).value for k in('Name','Suit','Tier','Energy','Draft','Role')]
     for k,x in zip(('Gain','Opponent −','Guard','Draw','Gaffe'),v[:5]): s.cell(r,col[k]).value=x
-    s.cell(r,col['Bonus size']).value=v[7]; s.cell(r,col['Bonus size']).alignment=al('center'); s.cell(r,col['Role']).value='Answer'; s.cell(r,col['Role']).fill=NEW; s.cell(r,col['Role']).font=f(bold=True)
+    s.cell(r,col['Bonus size']).value=v[7]; s.cell(r,col['Bonus size']).alignment=al('center'); s.cell(r,col['Role']).value='Gets ahead'; s.cell(r,col['Role']).fill=NEW; s.cell(r,col['Role']).font=f(bold=True)
     s.cell(r,col['Draft']).value=text(v); s.cell(r,col['Draft']).fill=NEW; s.cell(r,last+1).value=v[5]; s.cell(r,col['Test draft']).value=SC[i]
 assert seen==set(answers.A)
 cards=json.load(open(R+'data/cards.json')); cards=cards if isinstance(cards,list) else next(v for v in cards.values() if isinstance(v,list)); live={x['card_id']:x for x in cards}; fixed=[]
@@ -77,20 +77,18 @@ q=W['Suits']; roles=C.defaultdict(C.Counter); br=C.defaultdict(list)
 for r in range(3,73):
     roles[s.cell(r,4).value][s.cell(r,col['Role']).value]+=1
     if s.cell(r,col['Role']).value=='Breaker': br[s.cell(r,4).value].append(s.cell(r,3).value)
-q['A1']='Each suit with its job, its signature, and how a deck with seven of its cards does. The counts include the 12 answering cards. The fights won were measured on 2026-12-27, before those 12 changed. Gaps under about 5 points may be chance (7 in the Press Conference).'; q.row_dimensions[1].height=44
+q['A1']='Each suit with its job, its signature, and how a deck with seven of its cards does. The counts include the 12 cards that get ahead of a move. The fights won were measured on 2026-12-27, before those 12 changed. Gaps under about 5 points may be chance (7 in the Press Conference).'; q.row_dimensions[1].height=44
 qh=[q.cell(2,i).value for i in range(1,13)]; q.unmerge_cells('A1:L1'); q.merge_cells('A1:M1')
-c=q.cell(2,13,'Answering cards'); c._style=copy.copy(q.cell(2,4)._style); q.column_dimensions['M'].width=11
+c=q.cell(2,13,'Cards that get ahead'); c._style=copy.copy(q.cell(2,4)._style); q.column_dimensions['M'].width=11
 for r in range(3,9):
     k=q.cell(r,1).value
     for n,t in(('Signature','Signature cards'),('Plain','Plain cards'),('Own trick','Cards with their own trick')): q.cell(r,qh.index(t)+1).value=roles[k][n]
-    q.cell(r,qh.index('Breakers')+1).value=', '.join(br[k]) or None; put(q.cell(r,13),roles[k]['Answer'])
+    q.cell(r,qh.index('Breakers')+1).value=', '.join(br[k]) or None; put(q.cell(r,13),roles[k]['Gets ahead'])
 # ---- tab 2: answering cards
-s2=sheet('2 Answering cards','For reading only: change the numbers on tab 1. Before each turn the game already shows what the opponent will do. These cards are a little weaker on their own and stronger when that move is the one they answer. Every suit has two: one for an attack and one for a gain.',[8,25,13,6,8,12,38,46,36,10])
-WHY={'C02':'A plain answer to an accusation','C27':'Wins over people while the opponent is gathering them','C09':'Asks people to stand together when attacked. It gives up its Party Members bonus','C35':'Keeps members in line when the opponent is winning them over',
-'C15':'Finds the contradiction in what the opponent just claimed','C42':'Presses the opponent while they promise something','C18':'An attack makes people choose a side','C17':'Labels the opponent while they court the crowd',
-'C21':'Slips past an accusation and turns it back','C23':'Changes the subject while the opponent is winning people','C31':'Anger has more force when the opponent struck first','C32':'Speaks over the opponent while they win people'}
+s2=sheet('2 Cards that get ahead','For reading only: change the numbers on tab 1. At the start of each turn the game already shows what the opponent will do when you end it. These cards are a little weaker on their own, and stronger if you play them on a turn when that move has been announced. You act before the opponent does. Every suit has two: one for an attack and one for a gain.',[8,25,13,6,8,12,38,46,36,10])
+WHY={'C02': 'Speaks plainly before the accusation lands', 'C27': 'Reaches people before the opponent does', 'C09': 'Asks people to stand together before the attack comes. It gives up its Party Members bonus', 'C35': 'Keeps members in line before the opponent can win them over', 'C15': 'Points out the contradiction before the opponent can attack with it', 'C42': 'Presses for an answer before the opponent can make promises', 'C18': 'Makes people choose a side before the attack', 'C17': 'Labels the opponent before they court the crowd', 'C21': 'Slips past an accusation before it is made', 'C23': 'Changes the subject before the opponent can win people', 'C31': 'Shows anger at what the opponent is about to do', 'C32': 'Speaks up before the opponent can win people'}
 order=['C02','C27','C09','C35','C15','C42','C18','C17','C21','C23','C31','C32']
-table(s2,2,['ID','Name','Suit','Tier','Energy','Answers','Draft of 2026.12.27','New draft','Why this card','Test'],[[i,old[i][0],old[i][1],old[i][2],old[i][3],answers.A[i][5].capitalize(),old[i][4],text(answers.A[i]),WHY[i],SC[i]] for i in order],wid=[8,25,13,6,8,12,38,46,36,10]); s2.freeze_panes='C3'
+table(s2,2,['ID','Name','Suit','Tier','Energy','Gets ahead of','Draft of 2026.12.27','New draft','Why this card','Test'],[[i,old[i][0],old[i][1],old[i][2],old[i][3],answers.A[i][5].capitalize(),old[i][4],text(answers.A[i]),WHY[i],SC[i]] for i in order],wid=[8,25,13,6,8,12,38,46,36,10]); s2.freeze_panes='C3'
 for r in range(3,15): s2.cell(r,10).number_format='+0;-0;0'; s2.cell(r,8).fill=NEW
 # ---- tab 3: opponents' moves
 s3=sheet('3 Opponent moves','Change the yellow cells. The bonus is added to each Attack and each Gain an opponent makes, rolled between the low and the high number every time. Raising only the high number makes some turns quiet and some dangerous.',[30,16,16,16,16,46])
