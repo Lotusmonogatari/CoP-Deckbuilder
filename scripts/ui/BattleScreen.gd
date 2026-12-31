@@ -1613,9 +1613,12 @@ func _warns_of_waste() -> bool:
 	return Layout.energy_warning_enabled and not OS.has_environment("COP_NO_END_TURN_CHECK") and engine.would_waste_energy()
 
 
-## End turn's words: how much energy would be lost, then the question, else its plain name.
+## End turn's words: how much energy would be lost, then the question, else what a clean turn does to the gaffe meter, else its plain name.
 func _word_end_turn() -> void:
-	if not _warns_of_waste():
+	var cooling := engine.cool_off_due()
+	if not _warns_of_waste() and cooling > 0:
+		_end_turn_button.text = Text.say("battle.end_turn_cooling", {"amount": cooling})
+	elif not _warns_of_waste():
 		_end_turn_button.text = Text.say("battle.end_turn")
 	elif _end_turn_asked:
 		_end_turn_button.text = Text.say("battle.end_turn_sure")
@@ -1727,6 +1730,15 @@ func _turn_notices(result: Dictionary, asks_questions: bool) -> Array[String]:
 			lines.append(passed_text)
 		else:
 			_messages.say(passed_text)
+
+	# A clean turn lowered the gaffe meter. Not said when a new opponent has just stepped up, whose fresh start may have emptied it anyway.
+	var cooled := int(result.get("cooled_off", 0))
+	if cooled > 0 and not engine.state.is_over() and (result.get("bout_won", {}) as Dictionary).is_empty():
+		var cooled_text := Text.say("battle.cooled_off", {"amount": cooled})
+		if asks_questions:
+			lines.append(cooled_text)
+		else:
+			_messages.say(cooled_text)
 
 	if bool(result.get("moderator_ignored", false)) and not engine.state.is_over():
 		lines.append(Text.say("battle.moderator_ignored", {"rise": Levers.whole("debate_ignored_rise")}))

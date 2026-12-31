@@ -99,9 +99,11 @@ static func data_tokens() -> Dictionary:
 	var suit_names: Array = []
 	for row in DataDB.suits:
 		suit_names.append(str((row as Dictionary).get("element", "")))
-	return HowToPlay.live_tokens(DataDB.stages, DataDB.rules, DataDB.taste_questions(),
+	var tokens := HowToPlay.live_tokens(DataDB.stages, DataDB.rules, DataDB.taste_questions(),
 		suit_names, BattleSetup.booster_names(),
 		Text.say("how_to_play.style_line", {"style": "{style}", "names": "{names}"}))
+	tokens["cool_off"] = Levers.whole("cool_off_per_clean_turn")
+	return tokens
 
 
 ## The guide's content as rows for Overlay.open(). With nothing written yet,

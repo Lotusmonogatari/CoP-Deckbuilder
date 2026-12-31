@@ -70,6 +70,9 @@ var next_card_discount := 0
 ## cost nothing and a pool stage can leave energy unspent quite legitimately.
 var cards_played_this_turn := 0
 
+## Whether any card played this turn added a gaffe. A turn with a card played and no gaffe added cools the meter (BattleEngine.cool_off_due()).
+var gaffe_added_this_turn := false
+
 ## How many of this turn's questions have been answered. A press conference
 ## presents one a turn and a study session two; cards beyond that play
 ## normally without consuming a reporter.

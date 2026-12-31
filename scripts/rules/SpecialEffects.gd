@@ -7,11 +7,7 @@ extends RefCounted
 ## the size of the effect lives in `special_value` so it stays a number in the
 ## workbook rather than a number buried in code.
 ##
-## NOTE: the `special` and `special_value` columns do not exist in the
-## workbook yet. They are proposed in design/proposals/. Everything here is
-## written and tested, and starts working for a card the moment the column is
-## filled in for it. Until then these cards play as their plain numbers, and
-## the exporter says so in its report.
+## A condition's bonus goes to the card's Gain. The same key with `attack_` in front puts it on the Opponent number instead (2026-12-31).
 ##
 ## ADDING A NEW ONE
 ## Add a case to `_apply_named()` below, then tell Cameron the key to put in the
@@ -28,6 +24,9 @@ extends RefCounted
 ## workbook value against, so every value it can actually be needs to appear
 ## literally.
 const TARGET_SEGMENT_BONUS_PREFIX := "bonus_if_target_segment_ge_"
+
+## In front of a condition's key: its bonus takes more support from the opponent instead of adding to the player's own gain.
+const ATTACK_PREFIX := "attack_"
 
 const KNOWN_KEYS := [
 	"bonus_if_kanban_ge_60",
@@ -50,6 +49,11 @@ const KNOWN_KEYS := [
 	"bonus_if_behind",
 	"discount_next_card_this_turn",
 	"scale_per_20_target_segment",
+	"bonus_if_opponent_will_attack",
+	"bonus_if_opponent_will_gain",
+	"attack_bonus_if_self_gaffe_0",
+	"attack_bonus_if_opponent_will_attack",
+	"attack_bonus_if_opponent_will_gain",
 	ONE_USE,
 ]
 
@@ -76,6 +80,7 @@ const ONE_USE := "one_use"
 ##   self_gaffe          the player's own gaffe meter
 ##   player_support      where the player stands on the bar
 ##   opponent_support    where the opponent stands on it
+##   opponent_will       the move the opponent has announced: attack, gain, block or none
 static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dictionary) -> Dictionary:
 	var result := effect.duplicate()
 	result["flags"] = effect.get("flags", {}).duplicate()
@@ -92,11 +97,29 @@ static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dic
 	var amount := 0 if value == null else int(value)
 	var share := float(context.get("segment_share", 0.0))
 
+	# Which of the card's two support numbers a bonus is added to.
+	var number := "self_plus"
+	if special_key.begins_with(ATTACK_PREFIX):
+		number = "opp_minus"
+		special_key = special_key.trim_prefix(ATTACK_PREFIX)
+
 	if special_key.begins_with(TARGET_SEGMENT_BONUS_PREFIX):
-		_add_target_segment_bonus(special_key, amount, share, result)
+		_add_target_segment_bonus(special_key, amount, share, result, number)
 	else:
-		_apply_named(special_key, amount, share, result, context)
+		_apply_named(special_key, amount, share, result, context, number)
 	return result
+
+
+## True for an effect that only makes the card's attack stronger. Where the opponent's support cannot be lowered, such an effect does nothing.
+static func only_helps_the_attack(key: Variant) -> bool:
+	var special_key := "" if key == null else str(key)
+	return special_key.begins_with(ATTACK_PREFIX) or special_key in ["pierce_guard", "bonus_opp_minus_if_opp_gaffe"]
+
+
+## Adds a condition's bonus to one of the two support numbers. Changes `result` in place.
+static func _add_bonus(result: Dictionary, number: String, amount: int) -> void:
+	result[number] = int(result.get(number, 0)) + amount
+	result["flags"]["special_triggered"] = true
 
 
 ## The whole ge_10 .. ge_100 family in one place: the threshold is the
@@ -104,16 +127,15 @@ static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dic
 ## C09 (>= 50%) are the same effect at two different marks rather than
 ## two effects to maintain.
 ## Changes `result` in place.
-static func _add_target_segment_bonus(special_key: String, amount: int, share: float, result: Dictionary) -> void:
+static func _add_target_segment_bonus(special_key: String, amount: int, share: float, result: Dictionary, number: String) -> void:
 	var threshold := int(special_key.substr(TARGET_SEGMENT_BONUS_PREFIX.length()))
 	if share >= threshold / 100.0:
-		result["self_plus"] = int(result.get("self_plus", 0)) + amount
-		result["flags"]["special_triggered"] = true
+		_add_bonus(result, number, amount)
 
 
 ## Every other effect, one case per key. Changes `result` in place.
 static func _apply_named(special_key: String, amount: int, share: float, result: Dictionary,
-		context: Dictionary) -> void:
+		context: Dictionary, number: String) -> void:
 	match special_key:
 		ONE_USE:
 			# Plays as its plain numbers; the battle engine drops it instead of discarding it.
@@ -125,8 +147,7 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 			# for the next card that wants a Reputation threshold instead of
 			# an audience one.
 			if int(context.get("kanban", 0)) >= Levers.whole("special_effects_reputation_threshold"):
-				result["self_plus"] = int(result.get("self_plus", 0)) + amount
-				result["flags"]["special_triggered"] = true
+				_add_bonus(result, number, amount)
 
 		"double_if_target_segment_ge_50":
 			# C06: "Gain 4; doubled if Constituents >= 50%."
@@ -165,8 +186,17 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 			# C25, C29: "+N more if YOUR gaffe meter is 0."
 			# The reward for a clean record, and the reason to keep one.
 			if int(context.get("self_gaffe", 0)) == 0:
-				result["self_plus"] = int(result.get("self_plus", 0)) + amount
-				result["flags"]["special_triggered"] = true
+				_add_bonus(result, number, amount)
+
+		"bonus_if_opponent_will_attack":
+			# "+N more if the opponent is about to attack." The move is the one on the screen since the turn began, so the player can plan
+			# around it (Cameron, 2026-12-31). A room with nobody to announce a move never pays this.
+			if str(context.get("opponent_will", "")) == "attack":
+				_add_bonus(result, number, amount)
+
+		"bonus_if_opponent_will_gain":
+			if str(context.get("opponent_will", "")) == "gain":
+				_add_bonus(result, number, amount)
 
 		"bonus_if_behind":
 			# C33, C53: "+N more if you trail the opponent in support."
@@ -175,8 +205,7 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 			# that also fires when you are even would be a card that fires
 			# most of the time.
 			if int(context.get("player_support", 0)) < int(context.get("opponent_support", 0)):
-				result["self_plus"] = int(result.get("self_plus", 0)) + amount
-				result["flags"]["special_triggered"] = true
+				_add_bonus(result, number, amount)
 
 		"scale_per_20_target_segment":
 			# "+N more to gain for every 20% of the audience (up to +5)."

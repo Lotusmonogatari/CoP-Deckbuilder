@@ -104,7 +104,7 @@
     "group": "Cards",
     "heading_en": "Gaffes",
     "heading_jp": null,
-    "body_en": "Some cards add to your gaffe meter. Fill it and the debate is lost. The limit changes from arena to arena, from {gaffe_min} to {gaffe_max}, and is always on screen.",
+    "body_en": "Some cards add to your gaffe meter, and filling it loses the debate. The limit changes from arena to arena, from {gaffe_min} to {gaffe_max}, and is always on screen. A turn with at least one card played, and none that adds a gaffe, lowers the meter by {cool_off}.",
     "screenshot": null,
     "caption": null,
     "video": null
@@ -203,7 +203,7 @@
     "group": "Cards",
     "heading_en": "Card numbers change as you play",
     "heading_jp": null,
-    "body_en": "The numbers on a card are worked out again after every card you play, so what a card shows is what it will do right now. Boosts and discounts from one card apply to your next card this turn only, and some cards give extra only while your gaffe meter is clean or while you are behind. Cards aimed at one audience can give extra as that audience grows in the stands, and Arena rules shows the mix.",
+    "body_en": "The numbers on a card are worked out again after every card you play, so what a card shows is what it will do right now, and a boost or discount from one card applies to your next card this turn only. Some cards give extra while your gaffe meter is empty, while you are behind, or when the opponent is about to attack or gain, and the opponent's next move is always on screen. Cards aimed at one audience give extra when enough of it is in the stands, and Arena rules shows the mix.",
     "screenshot": null,
     "caption": null,
     "video": null

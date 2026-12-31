@@ -95,7 +95,7 @@ func test_every_cards_face_carries_all_it_will_do_and_the_play_matches() -> void
 					assert_string_contains(face, "Ignores", where)
 
 				# 3. No audience conditions, no "answers this question", no bonus commentary.
-				for banned in ["more to gain", "Includes +", "Doubled", "≥", "Answers this question", "trail the opponent", "gaffe meter is 0"]:
+				for banned in ["more to gain", "Includes +", "Doubled", "≥", "Answers this question", "trail the opponent", "gaffe meter is 0", "is about to"]:
 					assert_false(face.contains(banned), where + ": the face does not say '%s'" % banned)
 
 				# 4. Playing it does what the preview said, at the cost shown.

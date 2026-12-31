@@ -1,6 +1,7 @@
 # Card revision proposal (saved 2026-12-28)
 
-**On hold.** Cameron is putting playtest issues first. This page is the one place to pick the card work up again.
+**In the game since 2026-12-31** (Cameron: "Revise existing cards. Hold on new ones. Merge so i can play test"). The 70 cards, the opponents' moves, and the higher starts are as in
+`design/review/CARD_DRAFT_2026-12-31.xlsx`, with Cool Off. New cards beyond the 70 stay on hold. The rest of this page is the record of how the draft came about.
 
 ## Executive summary
 

@@ -678,5 +678,6 @@
   "beginner_whole_office_week": 2,
   "beginner_lesson_example_support": 44,
   "beginner_lesson_pause_seconds": 0.35,
+  "cool_off_per_clean_turn": 1,
   "xp_tiers": {}
 }

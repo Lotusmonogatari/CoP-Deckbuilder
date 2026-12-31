@@ -5618,3 +5618,21 @@ Both are tuned after his edits. The older workbook's "Today" column showed the s
 
 In `design/review/CARD_DRAFT_2026-12-31.xlsx` the 12 new cards are now said to get ahead of an attack or a gain, because the player acts after the move is announced and
 before it happens. The reasons for the 12 cards are reworded to match. No number changed, and nothing is in the game.
+
+## The 70 revised cards are in the game (2026-12-31, Cameron)
+
+Cameron: "Revise existing cards. Hold on new ones. Merge so i can play test". Built as drafted in `design/review/CARD_DRAFT_2026-12-31.xlsx`; no card was added or removed.
+
+| Part | What changed |
+|---|---|
+| Cards tab | Numbers, text, and conditions of all 70 cards. Formal Apology costs 2 (was 3), Work the Crowd First costs 0 (was 1), C68 is "Let Your Voice Break" (was "Words from the Soul"). Type follows each card's largest number |
+| Getting ahead | Twelve of the 70 pay a bonus while the opponent's announced move is an attack or a gain (`bonus_if_opponent_will_attack`, `bonus_if_opponent_will_gain`) |
+| Bonuses on attacks | `attack_` in front of a condition's key puts its bonus on the Opponent number |
+| Cool Off | A turn with a card played and no gaffe added lowers the gaffe meter by 1 (Balance "Cool Off Per Clean Turn"). The End turn button and a notice say so |
+| Opponents tab | Attack and Gain bonus 1 to 5 in Tier 1 (was 1 to 3) and 3 to 7 in Tier 2 (was 3 to 5) |
+| Stages tab | The opponent starts 10 higher in 162 Committees, 68 Lobbyist Meetings, and 113 Policy Studies |
+| A card face | A card that only attacks says "Nothing this card does counts in this arena" where the opponent's support cannot be lowered. A bonus or a pierce used to hide that |
+| How to Play | "Gaffes" and "Card numbers change as you play" reworded |
+
+To watch in the playtest: the first gauntlets are probably too easy, press conferences in Tier 2 much harder, and Duplicitous the weakest suit.
+Tests: `test_gets_ahead.gd`, `test_cool_off.gd`.

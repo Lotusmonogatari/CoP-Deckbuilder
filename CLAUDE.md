@@ -372,3 +372,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Stronger opponents and fewer turns tested: varied moves with answering cards, not flat bigger moves; stronger attack cards withdrawn (document only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The card draft to edit, `design/review/CARD_DRAFT_2026-12-31.xlsx`: 12 answering cards, wider opponent moves in Tier 1 and Tier 2, and higher starts in three kinds of arena (on paper only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The card draft says "gets ahead of" an attack or a gain, not "answers" (on paper only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The 70 revised cards are in the game: a condition for each suit, twelve that get ahead of the announced move, Cool Off, stronger Tier 1 and Tier 2 opponents, and higher starts in three kinds of arena; no new cards (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -178,6 +178,7 @@ func test_every_known_special_key_is_handled() -> void:
 			"affinity": 1.0, "segment_share": 1.0, "kanban": 99,
 			"opponent_gaffe": 1, "self_gaffe": 0,
 			"player_support": 10, "opponent_support": 20,
+			"opponent_will": key.get_slice("_if_opponent_will_", 1),
 		})
 		assert_true(effect["flags"].get("special_triggered", false),
 			"'%s' is in KNOWN_KEYS but does nothing" % key)
