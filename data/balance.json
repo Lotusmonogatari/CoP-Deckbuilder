@@ -679,5 +679,6 @@
   "beginner_lesson_example_support": 44,
   "beginner_lesson_pause_seconds": 0.35,
   "cool_off_per_clean_turn": 1,
+  "card_title_rest_seconds": 0.8,
   "xp_tiers": {}
 }

@@ -373,3 +373,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The card draft to edit, `design/review/CARD_DRAFT_2026-12-31.xlsx`: 12 answering cards, wider opponent moves in Tier 1 and Tier 2, and higher starts in three kinds of arena (on paper only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The card draft says "gets ahead of" an attack or a gain, not "answers" (on paper only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The 70 revised cards are in the game: a condition for each suit, twelve that get ahead of the announced move, Cool Off, stronger Tier 1 and Tier 2 opponents, and higher starts in three kinds of arena; no new cards (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
+- A selected card's name in the hand is written at full size and scrolls when it is longer than its plate (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)

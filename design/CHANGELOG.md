@@ -5636,3 +5636,9 @@ Cameron: "Revise existing cards. Hold on new ones. Merge so i can play test". Bu
 
 To watch in the playtest: the first gauntlets are probably too easy, press conferences in Tier 2 much harder, and Duplicitous the weakest suit.
 Tests: `test_gets_ahead.gd`, `test_cool_off.gd`.
+
+## A selected card's name scrolls (2026-12-31, Cameron)
+
+The first tap on a card in the hand now writes its name at full size, and a name longer than its plate scrolls (57 of the 76 are longer). It rests 0.8 seconds first
+(Balance "Card Title Rest Seconds", a draft), moves at the Office news strip's speed, and starts again each time the card is selected. A name that fits stands still,
+and a card put back shows its small, still name as before. `CardView._fit_name_label`, `TitleScroll`; tests in `test_title_scroll.gd`.

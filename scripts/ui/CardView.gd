@@ -34,8 +34,11 @@ signal dropped(card_id: String)
 ## Tapped once and waiting for a second tap or Read (BattleScreen).
 var selected := false:
 	set(value):
+		var changed := selected != value
 		selected = value
 		_update_tag()
+		if changed and _name_label != null:
+			_fit_name_label()
 		if not _lifting:
 			self_modulate = PICK_TINT if picked else (SELECT_TINT if value else Color.WHITE)
 
@@ -339,25 +342,9 @@ func show_card(card_row: Dictionary) -> void:
 	# has made this card cheaper than the workbook says.
 	show_cost(int(card_row.get("cost", 0)))
 	_name_label.text = str(card_row.get("name_en", "Unnamed"))
-	_fit_name_label()
 	_effect_label.text = str(card_row.get("effect_text", ""))
 	_frame.texture = frame_for(str(card_row.get("suit", "")))
-	var name_box := name_box_for(str(card_row.get("suit", "")))
-	# Centered ON the plate: a plate shorter than the title's own line height
-	# (the Appeal frame's) used to make the label grow downward from its top
-	# edge, so the title sat low. Equal anchors at the plate's middle and
-	# offsets of half the label's real height keep it centered whatever the
-	# plate's size (2026-10-31, Cameron's playtest).
-	var plate_middle := name_box.x + name_box.y / 2.0
-	var half_line := maxf(_name_label.get_minimum_size().y, name_box.y * HEIGHT) / 2.0
-	# The letters (capitals and tall lower-case, no tails) sit a little above
-	# the middle of the font's line box, so the box is nudged down by that
-	# much to put the LETTERS in the middle of the plate.
-	var nudge := TITLE_INK_BIAS * float(_name_label.get_theme_font_size("font_size"))
-	_name_label.anchor_top = plate_middle
-	_name_label.anchor_bottom = plate_middle
-	_name_label.offset_top = -half_line + nudge
-	_name_label.offset_bottom = half_line + nudge
+	_fit_name_label()
 	# By card ID (data/art.json's `card` folder) when it has been drawn;
 	# PLACEHOLDER_CARD_ART otherwise, the one shared stand-in every undrawn
 	# card uses (see its own comment above).
@@ -376,13 +363,45 @@ func show_card(card_row: Dictionary) -> void:
 
 ## Shrinks the name until it fits its one-line bar, so a long name such as
 ## "Drown Them in Detail" is read in full instead of ending in "...".
+##
+## A selected card's name is written at full size instead, and scrolls when it
+## is longer than the bar (Cameron, 2026-12-31). The scroll starts again each
+## time the card is selected.
 func _fit_name_label() -> void:
 	var available := (size.x if size.x > 0.0 else WIDTH) * NAME_RECT.size.x - 8.0
 	var font_size := NAME_FONT_SIZE
-	while font_size > NAME_FONT_SIZE_MIN and CARD_FONT.get_string_size(
+	while not selected and font_size > NAME_FONT_SIZE_MIN and CARD_FONT.get_string_size(
 			_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > available:
 		font_size -= 1
-	_name_label.add_theme_font_size_override("font_size", font_size)
+	# Only when it changes: writing it again on every redraw of the hand would start the scroll over.
+	if _name_label.get_theme_font_size("font_size") != font_size:
+		_name_label.add_theme_font_size_override("font_size", font_size)
+	_place_name()
+	var scroll := _name_label.get_node_or_null("TitleScroll") as TitleScroll
+	if not selected:
+		TitleScroll.stop(_name_label)
+	elif scroll == null or not scroll.is_scrolling():
+		TitleScroll.attach(_name_label, Levers.num("card_title_rest_seconds"))
+
+
+## Stands the name in the middle of the plate its suit's frame has.
+func _place_name() -> void:
+	var name_box := name_box_for(str(card.get("suit", "")))
+	# Centered ON the plate: a plate shorter than the title's own line height
+	# (the Appeal frame's) used to make the label grow downward from its top
+	# edge, so the title sat low. Equal anchors at the plate's middle and
+	# offsets of half the label's real height keep it centered whatever the
+	# plate's size (2026-10-31, Cameron's playtest).
+	var plate_middle := name_box.x + name_box.y / 2.0
+	var half_line := maxf(_name_label.get_minimum_size().y, name_box.y * HEIGHT) / 2.0
+	# The letters (capitals and tall lower-case, no tails) sit a little above
+	# the middle of the font's line box, so the box is nudged down by that
+	# much to put the LETTERS in the middle of the plate.
+	var nudge := TITLE_INK_BIAS * float(_name_label.get_theme_font_size("font_size"))
+	_name_label.anchor_top = plate_middle
+	_name_label.anchor_bottom = plate_middle
+	_name_label.offset_top = -half_line + nudge
+	_name_label.offset_bottom = half_line + nudge
 
 
 ## What this card costs RIGHT NOW, which is not always what is printed on it.

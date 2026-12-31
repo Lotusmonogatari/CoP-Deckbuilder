@@ -6,7 +6,8 @@ extends Control
 ##
 ## It is a child of the title's own Label. The Label keeps its text (the Details panel and the tests read it) and draws its plate; only its
 ## letters are hidden, and a second Label moves them inside a box that clips at the plate's edges.
-## Speed: the ticker's own switch (Rules tab, ticker_speed_px_per_sec). Rest and gap: Balance tab, "Stage Title".
+## Speed: the ticker's own switch (Rules tab, ticker_speed_px_per_sec). Rest and gap: Balance tab, "Stage Title". A card's name, which
+## scrolls only while the card is selected in the hand (2026-12-31), has a rest of its own, "Card Title".
 
 ## Room above and below the letters before they are clipped: the tails of g and y reach past the line in the cities' fonts.
 const SPARE := 10.0
@@ -15,10 +16,13 @@ var _title: Label
 var _words := Label.new()
 var _distance := 0.0
 var _elapsed := 0.0
+var _rest := 0.0
+var _stopped := false
 
 
-## Gives `title` its scroller (once), and measures it again whenever its size, font or text size changes.
-static func attach(title: Label) -> TitleScroll:
+## Gives `title` its scroller (once), and measures it again whenever its size, font or text size changes. `rest` is how many seconds the
+## words stand still before they move; the stage title's own rest when it is left out.
+static func attach(title: Label, rest := -1.0) -> TitleScroll:
 	var found := title.get_node_or_null("TitleScroll") as TitleScroll
 	if found == null:
 		found = TitleScroll.new()
@@ -27,8 +31,18 @@ static func attach(title: Label) -> TitleScroll:
 		title.add_child(found)
 		title.resized.connect(found.fit)
 		title.theme_changed.connect(found.fit)
+	found._rest = rest if rest >= 0.0 else Levers.num("stage_title_rest_seconds")
+	found._stopped = false
 	found.fit()
 	return found
+
+
+## Puts a title back as an ordinary label. Does nothing to one that never scrolled.
+static func stop(title: Label) -> void:
+	var found := title.get_node_or_null("TitleScroll") as TitleScroll
+	if found != null:
+		found._stopped = true
+		found.fit()
 
 
 ## How far left the words stand after `elapsed` seconds: nothing while resting, then `speed` a second up to `distance`, then from the start.
@@ -57,7 +71,7 @@ func fit() -> void:
 	var font := _title.get_theme_font("font")
 	var font_size := _title.get_theme_font_size("font_size")
 	var width := font.get_string_size(_title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-	var too_long := size.x > 1.0 and ceilf(width) > size.x
+	var too_long := not _stopped and size.x > 1.0 and ceilf(width) > size.x
 	visible = too_long
 	set_process(too_long)
 	_title.visible_characters = 0 if too_long else -1
@@ -74,10 +88,14 @@ func fit() -> void:
 	_words.add_theme_font_size_override("font_size", font_size)
 	_words.add_theme_color_override("font_color", _title.get_theme_color("font_color"))
 	_words.text = first + _title.text
-	_words.position = Vector2(0.0, SPARE + box.get_margin(SIDE_TOP))
 	_words.reset_size()
+	# Where the title's own letters stood: a plate taller than its line keeps a centered title in its middle.
+	var top := box.get_margin(SIDE_TOP)
+	if _title.vertical_alignment == VERTICAL_ALIGNMENT_CENTER:
+		top = maxf(top, (_title.size.y - _words.size.y) / 2.0)
+	_words.position = Vector2(0.0, SPARE + top)
 
 
 func _process(delta: float) -> void:
 	_elapsed += delta
-	_words.position.x = -offset_at(_elapsed, _distance, float(DataDB.rules.get("ticker_speed_px_per_sec", 50)), Levers.num("stage_title_rest_seconds"))
+	_words.position.x = -offset_at(_elapsed, _distance, float(DataDB.rules.get("ticker_speed_px_per_sec", 50)), _rest)
