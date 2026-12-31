@@ -13,6 +13,9 @@
 | Answer an accusation with a card | Outline only, "not now" |
 | The Law You Carried | Dropped: the Word Kept cards already do it |
 
+**Read first when picking this up:** `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md`. It tested this draft again and suggests cards that answer the opponent's
+announced move, and stronger attacks, before Cameron edits the 70 cards (not approved yet).
+
 ## The identities
 
 | Suit | Job | Signature | Adds to |

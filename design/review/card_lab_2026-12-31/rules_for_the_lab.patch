@@ -1,0 +1,156 @@
+diff --git a/scripts/rules/BattleEngine.gd b/scripts/rules/BattleEngine.gd
+index aa5a1c00..fc9aad87 100644
+--- a/scripts/rules/BattleEngine.gd
++++ b/scripts/rules/BattleEngine.gd
+@@ -599,6 +599,8 @@ func _apply_effect(effect: Dictionary) -> Dictionary:
+ 		gaffe *= _gaffe_multiplier()
+ 	state.gaffe = maxi(state.gaffe + gaffe, 0)
+ 	applied["gaffe"] = state.gaffe - before_gaffe
++	if gaffe > 0:
++		state.gaffe_added_this_turn = true
+ 
+ 	applied["drawn"] = _draw(int(effect.get("draw", 0)))
+ 
+@@ -676,6 +678,10 @@ func end_turn() -> Dictionary:
+ 	if passed:
+ 		_pass_penalty()
+ 
++	# A clean turn cools the gaffe meter, before the opponent answers.
++	var cooled := cool_off_due()
++	state.gaffe -= cooled
++
+ 	_discard_rest_of_hand()
+ 
+ 	# Step 5: the opponent acts — if there is one. In a press conference the
+@@ -721,6 +727,7 @@ func end_turn() -> Dictionary:
+ 	return {
+ 		"ok": true,
+ 		"passed": passed,
++		"cooled_off": cooled,
+ 		"intent": intent,
+ 		"opponent": opponent_result,
+ 		"bout_won": bout_won,
+@@ -732,6 +739,14 @@ func end_turn() -> Dictionary:
+ 	}
+ 
+ 
++## How far the gaffe meter drops if the turn ended now (Cool Off, 2026-12-27, Cameron). A clean turn is one with at least one card played and
++## none that added a gaffe; passing does not cool. Never more than is on the meter. The amount is a Balance row, and 0 turns the rule off.
++func cool_off_due() -> int:
++	if state.is_over() or state.cards_played_this_turn == 0 or state.gaffe_added_this_turn:
++		return 0
++	return clampi(Levers.whole("cool_off_per_clean_turn"), 0, state.gaffe)
++
++
+ ## Step 4: the rest of the hand goes, unless the switch says otherwise.
+ ##
+ ## A hand you cannot replace is the exception. In a press conference you
+@@ -764,6 +779,7 @@ func _clear_turn_counters() -> void:
+ 	state.next_card_discount = 0
+ 	state.next_intent_revealed = false
+ 	state.cards_played_this_turn = 0
++	state.gaffe_added_this_turn = false
+ 	state.items_used_this_turn = {}
+ 	state.questions_answered_this_turn = 0
+ 
+@@ -1309,6 +1325,7 @@ func card_cost(card: Dictionary) -> int:
+ func _standing_context() -> Dictionary:
+ 	return {
+ 		"self_gaffe": state.gaffe,
++		"verb": str(current_intent().get("verb", "")),
+ 		"player_support": state.bar.player if state.bar != null else 0,
+ 		"opponent_support": state.bar.opponent if state.bar != null else 0,
+ 	}
+@@ -1332,6 +1349,7 @@ func preview(card: Dictionary) -> Dictionary:
+ 		"opponent_gaffe": state.opponent_gaffe,
+ 		"next_card_bonus": state.next_card_bonus,
+ 		"self_gaffe": state.gaffe,
++		"verb": str(current_intent().get("verb", "")),
+ 		"player_support": state.bar.player if state.bar != null else 0,
+ 		"opponent_support": state.bar.opponent if state.bar != null else 0,
+ 	})
+@@ -1646,7 +1664,7 @@ func _grade_of(card: Dictionary, question: Dictionary) -> String:
+ const CHECKPOINT_FIELDS := [
+ 	"deck", "hand", "discard", "turn", "energy", "energy_max", "block",
+ 	"opponent_block", "next_card_bonus", "next_card_discount",
+-	"cards_played_this_turn", "questions_answered_this_turn",
++	"cards_played_this_turn", "gaffe_added_this_turn", "questions_answered_this_turn",
+ 	"items_used_this_turn", "turn_limit_bonus", "gaffe", "opponent_gaffe",
+ 	"next_intent_revealed", "question_index", "declined_questions",
+ 	"weak_answers", "pleased_boosters", "displeased_boosters",
+@@ -1886,6 +1904,7 @@ func _reset_for_new_bout() -> void:
+ 	# A fresh bout is a fresh turn: what was played against the last opponent
+ 	# must not hide a pass against this one.
+ 	state.cards_played_this_turn = 0
++	state.gaffe_added_this_turn = false
+ 	state.items_used_this_turn = {}
+ 	state.questions_answered_this_turn = 0
+ 
+diff --git a/scripts/rules/BattleState.gd b/scripts/rules/BattleState.gd
+index aef9dde7..53cc0118 100644
+--- a/scripts/rules/BattleState.gd
++++ b/scripts/rules/BattleState.gd
+@@ -70,6 +70,9 @@ var next_card_discount := 0
+ ## cost nothing and a pool stage can leave energy unspent quite legitimately.
+ var cards_played_this_turn := 0
+ 
++## Whether any card played this turn added a gaffe. A turn with a card played and no gaffe added cools the meter (BattleEngine.cool_off_due()).
++var gaffe_added_this_turn := false
++
+ ## How many of this turn's questions have been answered. A press conference
+ ## presents one a turn and a study session two; cards beyond that play
+ ## normally without consuming a reporter.
+diff --git a/scripts/rules/SpecialEffects.gd b/scripts/rules/SpecialEffects.gd
+index 685ea097..a498be81 100644
+--- a/scripts/rules/SpecialEffects.gd
++++ b/scripts/rules/SpecialEffects.gd
+@@ -29,7 +29,9 @@ extends RefCounted
+ ## literally.
+ const TARGET_SEGMENT_BONUS_PREFIX := "bonus_if_target_segment_ge_"
+ 
++static var blind := false
+ const KNOWN_KEYS := [
++	"answer_attack", "answer_gain",
+ 	"bonus_if_kanban_ge_60",
+ 	"double_if_target_segment_ge_50",
+ 	"bonus_if_target_segment_ge_10",
+@@ -84,7 +86,7 @@ static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dic
+ 		return result
+ 
+ 	var special_key := str(key)
+-	if not KNOWN_KEYS.has(special_key):
++	if not KNOWN_KEYS.has(special_key.trim_prefix("attack_")):
+ 		push_warning("SpecialEffects: no effect called '%s'. The card will play as its plain numbers." % special_key)
+ 		return result
+ 
+@@ -92,6 +94,17 @@ static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dic
+ 	var amount := 0 if value == null else int(value)
+ 	var share := float(context.get("segment_share", 0.0))
+ 
++	if special_key.begins_with("attack_"):
++		var gain := int(result.get("self_plus", 0))
++		result["self_plus"] = int(result.get("opp_minus", 0))
++		special_key = special_key.trim_prefix("attack_")
++		if special_key.begins_with(TARGET_SEGMENT_BONUS_PREFIX):
++			_add_target_segment_bonus(special_key, amount, share, result)
++		else:
++			_apply_named(special_key, amount, share, result, context)
++		result["opp_minus"] = int(result["self_plus"])
++		result["self_plus"] = gain
++		return result
+ 	if special_key.begins_with(TARGET_SEGMENT_BONUS_PREFIX):
+ 		_add_target_segment_bonus(special_key, amount, share, result)
+ 	else:
+@@ -119,6 +132,12 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
+ 			# Plays as its plain numbers; the battle engine drops it instead of discarding it.
+ 			result["flags"]["special_triggered"] = true
+ 
++		"answer_attack", "answer_gain":
++			if blind:
++				result["self_plus"] = int(result.get("self_plus", 0)) + roundi(amount / 3.0)
++			elif str(context.get("verb", "")) == special_key.trim_prefix("answer_"):
++				result["self_plus"] = int(result.get("self_plus", 0)) + amount
++
+ 		"bonus_if_kanban_ge_60":
+ 			# "Gain N; +M more if Kanban (Reputation) >= 60." Not used by any
+ 			# card today (C04 moved to the target-segment family above), kept

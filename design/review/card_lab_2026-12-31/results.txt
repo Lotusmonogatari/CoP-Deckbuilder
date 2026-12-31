@@ -1,0 +1,113 @@
+draft 0   noattack          95.5% n=600 better 27 worse 3 turns 6.2 cards 22.0
+draft 0   half              93.5% n=600 better 13 worse 1 turns 5.4 cards 19.2
+draft 0   careful           91.5% n=600 better 0 worse 0 turns 5.6 cards 19.4
+draft 0   nogaffe           90.7% n=600 better 13 worse 18 turns 5.6 cards 19.2
+draft 0   noplan            90.5% n=600 better 10 worse 16 turns 5.6 cards 19.6
+draft 0   noguard           90.2% n=600 better 11 worse 19 turns 5.7 cards 19.6
+draft 0   bignum            68.7% n=600 better 5 worse 142 turns 8.1 cards 21.1
+draft 0   random            44.0% n=600 better 12 worse 297 turns 5.7 cards 16.7
+   texture {'afford': 3.96, 'all': 0.0, 'close': 0.46, 'gaffe': 0.13, 'hand': 5.0, 'one_way': 0.16, 'plan': 0.03, 'turns': 1.0, 'unspent': 0.28, 'ways': 3.91}
+today 0   half/fitted       98.2% n=400 better 2 worse 0 turns 3.9 cards 11.4
+today 0   careful/fitted    97.8% n=400 better 0 worse 0 turns 3.9 cards 11.2
+today 0   noplan/fitted     97.8% n=400 better 0 worse 0 turns 3.9 cards 11.2
+today 0   bignum/fitted     96.0% n=400 better 5 worse 12 turns 5.7 cards 13.4
+today 0   noattack          84.8% n=600 better 60 worse 27 turns 8.3 cards 23.9
+today 0   half              80.5% n=600 better 15 worse 8 turns 8.0 cards 22.9
+today 0   careful           79.3% n=600 better 0 worse 0 turns 8.0 cards 22.9
+today 0   noplan            78.3% n=600 better 5 worse 11 turns 8.1 cards 22.9
+today 0   noguard           77.0% n=600 better 15 worse 29 turns 8.1 cards 22.7
+today 0   nogaffe           75.2% n=600 better 24 worse 49 turns 8.2 cards 22.4
+today 0   random/fitted     74.0% n=400 better 4 worse 99 turns 7.8 cards 19.7
+today 0   bignum            48.0% n=600 better 15 worse 203 turns 9.6 cards 22.2
+today 0   random            19.2% n=600 better 5 worse 366 turns 5.1 cards 13.6
+   texture {'afford': 3.93, 'all': 0.0, 'close': 0.47, 'gaffe': 0.18, 'hand': 4.99, 'one_way': 0.15, 'plan': 0.02, 'turns': 1.0, 'unspent': 0.35, 'ways': 4.04}
+today 2   careful/fitted    96.5% n=400 better 0 worse 0 turns 4.1 cards 11.9
+today 2   noplan/fitted     96.2% n=400 better 1 worse 2 turns 4.1 cards 11.9
+today 2   bignum/fitted     87.8% n=400 better 6 worse 41 turns 6.4 cards 14.7
+today 2   careful           54.2% n=400 better 0 worse 0 turns 8.2 cards 22.1
+today 2   bignum            23.2% n=400 better 17 worse 141 turns 8.7 cards 19.2
+   texture {'afford': 3.91, 'all': 0.0, 'close': 0.47, 'gaffe': 0.17, 'hand': 4.99, 'one_way': 0.14, 'plan': 0.04, 'turns': 1.0, 'unspent': 0.33, 'ways': 3.99}
+atk1-0 x  careful/allavg_fitted  98.2% n=400 better 0 worse 0 turns 4.8 cards 10.8
+atk1-0 x  careful/plus28avg_fitted  94.2% n=400 better 0 worse 0 turns 5.7 cards 16.2
+atk1-0 x  careful/plus16avg_fitted  94.0% n=400 better 0 worse 0 turns 6.3 cards 18.7
+atk1-0 x  bignum/allavg_fitted  93.8% n=400 better 0 worse 0 turns 7.1 cards 13.2
+atk1-0 x  careful/plus8avg_fitted  90.8% n=400 better 0 worse 0 turns 6.9 cards 20.6
+atk1-0 x  careful/plus4avg_fitted  88.5% n=400 better 0 worse 0 turns 7.3 cards 21.9
+atk1-0 x  bignum/plus28avg_fitted  84.2% n=400 better 0 worse 0 turns 7.9 cards 18.6
+atk1-0 x  bignum/plus16avg_fitted  80.8% n=400 better 0 worse 0 turns 8.3 cards 20.3
+atk1-0 x  careful/guard3    76.5% n=400 better 0 worse 0 turns 8.4 cards 23.5
+atk1-0 x  noguard/guard3    75.8% n=400 better 0 worse 0 turns 8.3 cards 22.9
+atk1-0 x  noplan/guard3     74.2% n=400 better 0 worse 0 turns 8.4 cards 23.5
+atk1-0 x  bignum/plus8avg_fitted  72.8% n=400 better 0 worse 0 turns 8.9 cards 22.4
+atk1-0 x  bignum/plus4avg_fitted  70.2% n=400 better 0 worse 0 turns 9.1 cards 22.9
+atk1-0 x  random/plus16avg_fitted  54.8% n=400 better 0 worse 0 turns 9.1 cards 24.8
+atk1-0 x  random/allavg_fitted  54.0% n=400 better 0 worse 0 turns 9.2 cards 19.6
+atk1-2 x  careful/allavg_fitted  92.8% n=400 better 0 worse 0 turns 5.5 cards 12.0
+atk1-2 x  careful/plus16avg_fitted  81.5% n=400 better 0 worse 0 turns 7.1 cards 20.5
+atk1-2 x  bignum/allavg_fitted  77.5% n=400 better 0 worse 0 turns 7.5 cards 13.8
+atk1-2 x  careful/plus8avg_fitted  76.2% n=400 better 0 worse 0 turns 7.7 cards 22.3
+atk1-2 x  bignum/plus16avg_fitted  56.0% n=400 better 0 worse 0 turns 8.6 cards 20.6
+atk1-2 x  bignum/plus8avg_fitted  42.5% n=400 better 0 worse 0 turns 8.8 cards 20.9
+atk2-0 x  noattack          71.0% n=400 better 46 worse 33 turns 8.2 cards 22.8
+atk2-0 x  careful/guard3    69.8% n=400 better 0 worse 0 turns 8.5 cards 23.7
+atk2-0 x  noplan            68.0% n=400 better 8 worse 7 turns 8.1 cards 22.7
+atk2-0 x  careful           67.8% n=400 better 0 worse 0 turns 8.1 cards 22.6
+atk2-0 x  noguard           67.5% n=400 better 16 worse 17 turns 8.1 cards 22.6
+atk2-0 x  noplan/guard3     65.8% n=400 better 0 worse 0 turns 8.5 cards 23.4
+atk2-0 x  noguard/guard3    63.2% n=400 better 0 worse 0 turns 8.5 cards 23.0
+   texture {'afford': 3.9, 'all': 0.0, 'close': 0.47, 'gaffe': 0.18, 'hand': 4.99, 'one_way': 0.15, 'plan': 0.02, 'turns': 1.0, 'unspent': 0.34, 'ways': 3.98}
+atk3-0 x  noplan            53.8% n=400 better 17 worse 9 turns 8.3 cards 22.6
+atk3-0 x  careful/guard3    53.8% n=400 better 0 worse 0 turns 8.4 cards 22.9
+atk3-0 x  noattack          53.2% n=400 better 40 worse 34 turns 8.4 cards 22.4
+atk3-0 x  noguard           52.8% n=400 better 22 worse 18 turns 8.3 cards 22.5
+atk3-0 x  careful           51.8% n=400 better 0 worse 0 turns 8.2 cards 22.2
+atk3-0 x  noplan/guard3     51.2% n=400 better 0 worse 0 turns 8.3 cards 22.3
+atk3-0 x  noguard/guard3    51.0% n=400 better 0 worse 0 turns 8.5 cards 22.5
+   texture {'afford': 3.89, 'all': 0.0, 'close': 0.46, 'gaffe': 0.17, 'hand': 4.98, 'one_way': 0.15, 'plan': 0.03, 'turns': 1.0, 'unspent': 0.34, 'ways': 3.95}
+ans,fade1,atk1 x noattack          81.5% n=400 better 45 worse 24 turns 8.2 cards 23.4
+ans,fade1,atk1 x careful           76.2% n=400 better 0 worse 0 turns 8.0 cards 22.6
+ans,fade1,atk1 x noplan            76.0% n=400 better 4 worse 5 turns 8.1 cards 22.8
+ans,fade1,atk1 x bignum            45.2% n=400 better 12 worse 136 turns 9.4 cards 21.6
+ans,fade1,atk1 x random            18.2% n=400 better 2 worse 234 turns 5.1 cards 13.6
+   texture {'afford': 3.91, 'all': 0.0, 'close': 0.46, 'gaffe': 0.18, 'hand': 4.99, 'one_way': 0.15, 'plan': 0.02, 'turns': 1.0, 'unspent': 0.34, 'ways': 4.02}
+ans3,fade,atk1 x noattack          89.0% n=400 better 52 worse 15 turns 8.0 cards 23.3
+ans3,fade,atk1 x careful           79.8% n=400 better 0 worse 0 turns 7.9 cards 22.6
+ans3,fade,atk1 x noplan            76.8% n=400 better 10 worse 22 turns 8.0 cards 22.7
+ans3,fade,atk1 x bignum            51.2% n=400 better 16 worse 130 turns 9.7 cards 22.4
+ans3,fade,atk1 x random            21.5% n=400 better 3 worse 236 turns 5.1 cards 13.9
+   texture {'afford': 3.91, 'all': 0.0, 'close': 0.45, 'gaffe': 0.18, 'hand': 4.99, 'one_way': 0.15, 'plan': 0.09, 'turns': 1.0, 'unspent': 0.36, 'ways': 4.0}
+ans3,fade1,atk1 x noattack          85.2% n=400 better 57 worse 21 turns 8.1 cards 23.5
+ans3,fade1,atk1 x careful           76.2% n=400 better 0 worse 0 turns 8.0 cards 22.6
+ans3,fade1,atk1 x noplan            74.8% n=400 better 11 worse 17 turns 8.0 cards 22.7
+ans3,fade1,atk1 x bignum            49.0% n=400 better 16 worse 125 turns 9.5 cards 22.0
+ans3,fade1,atk1 x random            20.0% n=400 better 2 worse 227 turns 5.2 cards 13.9
+   texture {'afford': 3.91, 'all': 0.0, 'close': 0.46, 'gaffe': 0.18, 'hand': 4.99, 'one_way': 0.15, 'plan': 0.1, 'turns': 1.0, 'unspent': 0.36, 'ways': 4.0}
+ans3,fade1,atk2 x noattack          72.0% n=400 better 48 worse 33 turns 8.3 cards 23.4
+ans3,fade1,atk2 x careful           68.2% n=400 better 0 worse 0 turns 8.1 cards 22.7
+ans3,fade1,atk2 x noplan            65.5% n=400 better 10 worse 21 turns 8.2 cards 22.8
+ans3,fade1,atk2 x bignum            35.5% n=400 better 13 worse 144 turns 9.2 cards 20.6
+ans3,fade1,atk2 x random            15.5% n=400 better 2 worse 213 turns 5.0 cards 13.4
+   texture {'afford': 3.91, 'all': 0.0, 'close': 0.46, 'gaffe': 0.17, 'hand': 4.99, 'one_way': 0.15, 'plan': 0.1, 'turns': 1.0, 'unspent': 0.35, 'ways': 4.02}
+ans4,fade1,atk1.5 x noattack          80.5% n=400 better 52 worse 18 turns 8.3 cards 23.6
+ans4,fade1,atk1.5 x careful           72.0% n=400 better 0 worse 0 turns 8.0 cards 22.5
+ans4,fade1,atk1.5 x noplan            70.8% n=400 better 18 worse 23 turns 7.9 cards 22.4
+ans4,fade1,atk1.5 x bignum            43.2% n=400 better 16 worse 131 turns 9.4 cards 21.5
+ans4,fade1,atk1.5 x random            18.2% n=400 better 3 worse 218 turns 5.0 cards 13.6
+   texture {'afford': 3.91, 'all': 0.0, 'close': 0.46, 'gaffe': 0.17, 'hand': 4.99, 'one_way': 0.15, 'plan': 0.12, 'turns': 1.0, 'unspent': 0.35, 'ways': 4.02}
+up0,tier2 x noattack          60.8% n=400 better 58 worse 32 turns 8.2 cards 22.3
+up0,tier2 x half              57.2% n=400 better 18 worse 6 turns 8.1 cards 22.2
+up0,tier2 x careful           54.2% n=400 better 0 worse 0 turns 8.2 cards 22.1
+up0,tier2 x noplan            54.2% n=400 better 10 worse 10 turns 8.2 cards 22.2
+   texture {'afford': 3.91, 'all': 0.0, 'close': 0.47, 'gaffe': 0.17, 'hand': 4.99, 'one_way': 0.14, 'plan': 0.04, 'turns': 1.0, 'unspent': 0.33, 'ways': 3.99}
+up1,tier0 x noattack          87.0% n=400 better 47 worse 23 turns 8.0 cards 23.0
+up1,tier0 x half              85.0% n=400 better 20 worse 4 turns 7.0 cards 20.4
+up1,tier0 x careful           81.0% n=400 better 0 worse 0 turns 7.1 cards 20.5
+   texture {'afford': 3.94, 'all': 0.0, 'close': 0.46, 'gaffe': 0.16, 'hand': 4.99, 'one_way': 0.14, 'plan': 0.02, 'turns': 1.0, 'unspent': 0.37, 'ways': 4.05}
+up2,tier0 x noattack          89.0% n=400 better 43 worse 25 turns 7.8 cards 22.3
+up2,tier0 x half              88.0% n=400 better 18 worse 4 turns 6.2 cards 18.3
+up2,tier0 x careful           84.5% n=400 better 0 worse 0 turns 6.3 cards 18.2
+   texture {'afford': 3.95, 'all': 0.0, 'close': 0.46, 'gaffe': 0.14, 'hand': 4.99, 'one_way': 0.14, 'plan': 0.01, 'turns': 1.0, 'unspent': 0.43, 'ways': 4.05}
+up3,tier0 x half              90.5% n=400 better 15 worse 4 turns 5.5 cards 16.4
+up3,tier0 x noattack          90.0% n=400 better 28 worse 19 turns 7.4 cards 21.2
+up3,tier0 x careful           87.8% n=400 better 0 worse 0 turns 5.5 cards 16.4
+   texture {'afford': 3.93, 'all': 0.0, 'close': 0.44, 'gaffe': 0.13, 'hand': 4.99, 'one_way': 0.13, 'plan': 0.01, 'turns': 1.0, 'unspent': 0.47, 'ways': 4.02}

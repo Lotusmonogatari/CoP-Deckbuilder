@@ -5594,3 +5594,9 @@ with and without the error. The test of the news strip had found it only when it
 Two things failed and are fixed. Eight of the twelve new protester questions (VQ1711 to VQ1713, VQ1715 to VQ1718, and VQ1720) gave too much: a question may
 have two strongly good answers at most, and a good answer has to cost something, so nine answers give less or cost more. The economy reports in
 `design/economy/` were out of date and have been written again. `tools/content_tests.sh` now includes the Office Hours tests, which would have found the first one.
+
+## Review of the card mechanics: refine before expanding (2026-12-31, Cameron)
+
+A review only; nothing in the game changed. `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md` measures how much good play matters, what the opponent's announced
+move changes (2% of turns), why attack cards do not pay, how fast a bigger collection outgrows the opponents, and how slowly cards arrive (4 to 12 new cards in 80
+gauntlets). It recommends refining the 70 cards, then tuning the opponents, then new players, and only then more cards. Four decisions wait for Cameron.

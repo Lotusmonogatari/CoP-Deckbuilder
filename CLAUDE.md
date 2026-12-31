@@ -368,3 +368,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Protesters against either outcome of every bill (196 lines), the two protest groups as visitors with scenes and events, and 65 hallway lines for people who had none (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The font error when the look changes: the old look's fonts are held until the new one is on (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Full gate after the seating and the protesters: nine answers of the new protester questions give less or cost more, the economy reports refreshed, and the Office Hours tests added to `tools/content_tests.sh` (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Review of the card mechanics: refine the 70 cards before adding any, with the order and four decisions (document only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
