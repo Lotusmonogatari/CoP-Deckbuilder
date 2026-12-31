@@ -4,12 +4,12 @@ Five pictures each: neutral, attacking, guarding, gaining, damaged. PNG, transpa
 
 | | Opponents |
 |---|---|
-| All five pictures drawn | 93 of 165 |
-| Nothing drawn: they show a plain dark figure | 63 |
+| All five pictures drawn | 94 of 165 |
+| Nothing drawn: they show a plain dark figure | 62 |
 | One borrowed picture for every expression | 9 |
-| Pictures still to draw | 360 |
+| Pictures still to draw | 355 |
 
-Rows 1 to 43 go by how many rooms can seat the opponent, most first. Rows 44 to 63 are your own group, in your order. OP03, OP05, OP29, OP39, and OP44 came in later the same day, and OP24, OP36, OP42, OP47, and OP75 on 2026-12-31.
+Rows 1 to 43 go by how many rooms can seat the opponent, most first. Rows 44 to 62 are your own group, in your order. OP03, OP05, OP29, OP39, and OP44 came in later the same day, and OP07, OP24, OP36, OP42, OP47, and OP75 on 2026-12-31.
 
 ## 1. Nothing drawn yet
 
@@ -64,20 +64,19 @@ Rows 1 to 43 go by how many rooms can seat the opponent, most first. Rows 44 to 
 | 47 | OP37 | Kang Guang | FP | F | 25 | 5 of 5 |
 | 48 | OP84 | Tian Zhao Bo | BU | M | 22 | 5 of 5 |
 | 49 | OP18 | Gavin Ronaldson | KJT | M | 88 | 5 of 5 |
-| 50 | OP07 | Arisu Fukunaga | FP | F | 139 | 5 of 5 |
-| 51 | OP16 | Eiji Fujioka | FP | F | 83 | 5 of 5 |
-| 52 | OP23 | Harumi Asato | KJT | F | 27 | 5 of 5 |
-| 53 | OP50 | Kokuni Yatsumachi | BU | M | 18 | 5 of 5 |
-| 54 | OP57 | Masanori Shizugata | BU | M | 16 | 5 of 5 |
-| 55 | OP59 | Masayoshi Sera | KJT | M | 113 | 5 of 5 |
-| 56 | OP71 | Ran Sachiko | BU | F | 78 | 5 of 5 |
-| 57 | OP81 | Taiyou Nigate | BU | M | 69 | 5 of 5 |
-| 58 | OP82 | Tama Tsujikonō | FP | M | 58 | 5 of 5 |
-| 59 | OP85 | Tobira Hideyoshi | FPI | M | 70 | 5 of 5 |
-| 60 | OP97 | Yoshi Toda | CI | M | 40 | 5 of 5 |
-| 61 | OP98 | Yoshida Cho | KJT | F | 29 | 5 of 5 |
-| 62 | OP34 | Tae-jun Jung | FP | M | 16 | 5 of 5 |
-| 63 | OP74 | Yun-hee Seong | BU | F | 23 | 5 of 5 |
+| 50 | OP16 | Eiji Fujioka | FP | F | 83 | 5 of 5 |
+| 51 | OP23 | Harumi Asato | KJT | F | 27 | 5 of 5 |
+| 52 | OP50 | Kokuni Yatsumachi | BU | M | 18 | 5 of 5 |
+| 53 | OP57 | Masanori Shizugata | BU | M | 16 | 5 of 5 |
+| 54 | OP59 | Masayoshi Sera | KJT | M | 113 | 5 of 5 |
+| 55 | OP71 | Ran Sachiko | BU | F | 78 | 5 of 5 |
+| 56 | OP81 | Taiyou Nigate | BU | M | 69 | 5 of 5 |
+| 57 | OP82 | Tama Tsujikonō | FP | M | 58 | 5 of 5 |
+| 58 | OP85 | Tobira Hideyoshi | FPI | M | 70 | 5 of 5 |
+| 59 | OP97 | Yoshi Toda | CI | M | 40 | 5 of 5 |
+| 60 | OP98 | Yoshida Cho | KJT | F | 29 | 5 of 5 |
+| 61 | OP34 | Tae-jun Jung | FP | M | 16 | 5 of 5 |
+| 62 | OP74 | Yun-hee Seong | BU | F | 23 | 5 of 5 |
 
 ## 2. One borrowed picture
 
