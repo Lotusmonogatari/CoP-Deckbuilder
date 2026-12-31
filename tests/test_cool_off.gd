@@ -28,6 +28,7 @@ func _engine() -> BattleEngine:
 	for row: Dictionary in [CLEAN, DIRTY, SORRY]:
 		cards[row["card_id"]] = TestFixtures.card(row)
 	config["cards"] = cards
+	config["cool_off"] = true
 	var engine := BattleEngine.new()
 	assert_true(engine.setup(config), "%s" % [engine.setup_problems])
 	engine.state.gaffe_limit = 9
@@ -44,6 +45,32 @@ func test_a_clean_turn_lowers_the_meter_and_says_so() -> void:
 	assert_eq(int(engine.end_turn()["cooled_off"]), 1)
 	assert_eq(engine.state.gaffe, 2)
 	assert_eq(engine.cool_off_due(), 0, "the new turn starts from nothing played")
+
+
+func test_nothing_cools_until_the_speech_coach_has_taught_it() -> void:
+	GameState.start_new_run("PC01")
+	GameState.calendar = {"week": 2, "phase": "work", "hours": 0}
+	GameState.office_location = Offices.CAPITOL
+	var stage := DataDB.get_stage("ST02")
+	assert_false(bool(BattleSetup.for_playtest_stage(stage)["cool_off"]), "a new game has not learned it")
+	var engine := _engine()
+	engine.state.cool_off_learned = false
+	engine.play_card("CLEAN")
+	assert_eq(engine.cool_off_due(), 0)
+	assert_eq(int(engine.end_turn()["cooled_off"]), 0)
+	assert_eq(engine.state.gaffe, 3)
+	# The lesson: its price and what it gives are said first, it is taken once, and it needs no other lesson.
+	var lesson: Dictionary = DataDB.venue_activities.filter(RunVenues.is_cool_off_lesson)[0]
+	var id := str(lesson["activity_id"])
+	GameState.meta["Funds"] = int(lesson["funds"])
+	assert_eq(RunVenues.activity_gives_lines(GameState, lesson), [Text.say("venue.effect_cool_off", {"amount": 1})] as Array[String])
+	assert_eq(RunVenues.activity_refusal(GameState, id), "")
+	assert_true(bool(RunVenues.do_activity(GameState, id)["ok"]))
+	assert_eq(int(GameState.meta["Funds"]), 0)
+	assert_true(RunVenues.cool_off_learned(GameState))
+	assert_eq(RunVenues.activity_refusal(GameState, id), Text.say("venue.refuse_learned"))
+	assert_eq(RunVenues.gaffe_sense_tier(GameState), 0, "it is not one of the gaffe lessons")
+	assert_true(bool(BattleSetup.for_playtest_stage(stage)["cool_off"]), "and the next fight knows")
 
 
 func test_passing_does_not_cool() -> void:

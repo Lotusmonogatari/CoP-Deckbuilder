@@ -5642,3 +5642,16 @@ Tests: `test_gets_ahead.gd`, `test_cool_off.gd`.
 The first tap on a card in the hand now writes its name at full size, and a name longer than its plate scrolls (57 of the 76 are longer). It rests 0.8 seconds first
 (Balance "Card Title Rest Seconds", a draft), moves at the Office news strip's speed, and starts again each time the card is selected. A name that fits stands still,
 and a card put back shows its small, still name as before. `CardView._fit_name_label`, `TitleScroll`; tests in `test_title_scroll.gd`.
+
+## The Speech Coach: a lesson, his own room, and lines; guard piercing checked; 269 debate lines (2026-12-31, Cameron)
+
+| Part | What changed |
+|---|---|
+| Cool Off is learned | The clean turn that lowers the gaffe meter by 1 no longer comes with a new game. The Speech Coach teaches it once: "Learn to keep your composure" (VA56), 2 hours and 40,000円, a draft price. Saved games start without it, too. It stands apart from the two gaffe lessons, which keep their order. The card says what it gives before it is paid for, and How to Play (HT10) says where it comes from |
+| Masayuki Katō in his room | His picture moved from the Rhetoric Training page to the Speech Coach's own page, standing in the studio with his name |
+| He speaks | 34 drafted lines (VL3807 to VL3840) in the pop-up with his full figure, on most visits. His introduction comes first and once. Three lines answer a low Reputation, Constituency support, or Party support, and one is for winter |
+| Guard piercing | It works: all 8 cards were played against 0, 1, 3, and 5 Guard, and each attack lands as if that much Guard were not there. The Guard it ignores is left in place, not used up. The battle message now says so ("3 of Itō's guard ignored"); it said nothing before |
+| Debate lines | 269 lines in 187 Opponent Cues rows (OC18522 to OC18708) for the short pools of 29 bills. 240 may be said by anyone, so they ask or explain and take no side. `tools/cue_coverage.py` at the gate's setting now finds no short pool. The lines are in `design/review/voice_debate/fill_2026-12-31.txt`; `tools/fill_batch.py` checks and adds them |
+| Economy report | Refreshed |
+
+All words are Claude's drafts. Tests: `test_guard_piercing.gd` (new), `test_cool_off.gd`, `test_speech_coach.gd`.

@@ -92,6 +92,11 @@ static func player_move(result: Dictionary, stage: Dictionary,
 		parts.append(Text.say("narration.guard_stopped",
 			{"who": _their(opponent_name), "count": stopped}))
 
+	# A card that ignores Guard says how much it got past, or the player cannot tell that it did (Cameron, 2026-12-31).
+	var pierced := int(applied.get("guard_pierced", 0))
+	if pierced > 0:
+		parts.append(Text.say("narration.guard_pierced", {"who": _their(opponent_name), "count": pierced}))
+
 	var lost := int(applied.get("opponent_lost", 0))
 	if lost > 0:
 		parts.append(Text.say("narration.argued_away",

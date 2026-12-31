@@ -6042,6 +6042,8 @@ def check_venues(data, report):
             report.error(where, "Chance must be 1 or more (1 in N)")
         if activity.get("kind") not in VENUE_KINDS:
             report.error(where, f"Kind {activity.get('kind')!r} must be one of {', '.join(VENUE_KINDS)}")
+        if activity.get("kind") == "learn" and (activity.get("condition_type") or "") not in ("", "cool_off"):
+            report.error(where, f"A lesson's Condition Type is {activity.get('condition_type')!r}; it must be blank (a gaffe lesson) or 'cool_off'")
         if activity.get("pool"):
             activity_pools.add(str(activity["pool"]))
             if str(activity["pool"]) not in VENUE_POOLS and str(activity["pool"]) not in pools_abroad:

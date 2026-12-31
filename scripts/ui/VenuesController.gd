@@ -504,14 +504,58 @@ func _show_activities(venue: Dictionary) -> void:
 	var venue_id := str(venue.get("venue_id", ""))
 	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = [UiKit.line(str(venue.get("blurb", "")))]
-	if not CityLook.active():
+	var host := RunVenues.venue_host(venue_id)
+	if not host.is_empty():
+		rows = [_host_picture(venue, host), _host_words(host), rows[0]]
+	elif not CityLook.active():
 		rows.push_front(RoomFill.mark(_picture(_venue_picture_id(venue), 460)))
 	rows.append_array(_stage_rows(venue_id))
 	for activity: Dictionary in RunVenues.venue_activities_of(GameState, venue_id):
 		rows.append(VenueActivityViews.card(look, activity, _on_do_activity, _on_activity))
 	var frame := OfficeScreenFrame.new()
-	frame.setup(_city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue)))
+	var page := _city_page({"title": str(venue.get("name", venue_id)), "subtitle": UiKit.jp(venue), "chips": _chips(), "rows": rows}, _venue_picture_id(venue))
+	if not host.is_empty():
+		page.erase("banner")   # the room is drawn with its person in it, so a city look does not draw it a second time above
+	frame.setup(page)
 	_venue_panel.open_frame(frame)
+
+
+## The room with the person who runs it standing in it (the Speech Coach, Cameron 2026-12-31; he stood on the Rhetoric Training page before).
+func _host_picture(venue: Dictionary, host: Dictionary) -> Control:
+	var room := _picture(_venue_picture_id(venue), 640)
+	room.clip_contents = true
+	var person := PlaceholderArt.new()
+	person.name = "VenueHost"
+	person.kind = PlaceholderArt.Kind.CHARACTER
+	person.art_id = str(host.get("character_id", ""))
+	person.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	person.offset_top = 40.0
+	person.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	room.add_child(person)
+	return RoomFill.mark(room)
+
+
+## Under the room: the person's name with the Japanese as a muted accent beside it, and their title.
+func _host_words(host: Dictionary) -> Control:
+	var words := UiKit.tight_column()
+	var name_row := HBoxContainer.new()
+	name_row.add_theme_constant_override("separation", 12)
+	var name_label := UiKit.heading(str(host.get("name", "")))
+	name_label.name = "HostName"
+	name_label.set_meta(UiKit.ONE_LINE_META, true)
+	name_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name_row.add_child(name_label)
+	var japanese := UiKit.line(UiKit.jp(host), "SmallLabel")
+	japanese.name = "HostNameJp"
+	japanese.visible = not japanese.text.is_empty()
+	japanese.custom_minimum_size.x = 0.0
+	japanese.set_meta(UiKit.ONE_LINE_META, true)
+	japanese.autowrap_mode = TextServer.AUTOWRAP_OFF
+	japanese.size_flags_vertical = Control.SIZE_SHRINK_END
+	name_row.add_child(japanese)
+	words.add_child(name_row)
+	words.add_child(UiKit.line(str(host.get("title", "")), "SmallLabel"))
+	return words
 
 
 ## The Stage's header: the events on today (name and blurb) and who is on stage; "Nothing is on today" when neither. Other venues add nothing.

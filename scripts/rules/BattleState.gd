@@ -94,6 +94,9 @@ var item_gaffe_double := false
 ## The Speech Coach's gaffe lessons learned (0 to 2): what tint a card that would add gaffes may wear.
 var gaffe_sense := 0
 
+## Whether the player has learned to keep their composure at the Speech Coach, so that a clean turn lowers the gaffe meter.
+var cool_off_learned := false
+
 ## Set by the same item (ENERGY_TURNS): how many more turn starts hand out one extra energy.
 var energy_surge_turns := 0
 

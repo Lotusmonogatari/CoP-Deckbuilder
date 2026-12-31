@@ -1765,5 +1765,32 @@
     "extra_rewards": null,
     "or_xp": null,
     "bar_effects": null
+  },
+  {
+    "activity_id": "VA56",
+    "venue_id": "VN04",
+    "kind": "learn",
+    "name": "Learn to keep your composure",
+    "icon": "ACT_TRAIN",
+    "pool": null,
+    "hours": 2,
+    "funds": 40000,
+    "xp": null,
+    "per_day": null,
+    "per_week": null,
+    "condition_type": "cool_off",
+    "condition_target": null,
+    "condition_op": null,
+    "condition_value": null,
+    "rewards": null,
+    "district_delta": null,
+    "staff_hours": null,
+    "bonus_after_uses": null,
+    "bonus_staff_hours": null,
+    "result_text": "The Speech Coach plays back a speech in which one bad sentence led to three more. You practice stopping, breathing, and saying the next sentence with care. From now on you will recover while you speak.",
+    "chance": null,
+    "extra_rewards": null,
+    "or_xp": null,
+    "bar_effects": null
   }
 ]

@@ -235,6 +235,7 @@ func _setup_limits(config: Dictionary) -> void:
 	# below zero: backing cannot put the meter into credit.
 	state.gaffe = maxi(int(config.get("starting_gaffe", 0)), 0)
 	state.gaffe_sense = int(config.get("gaffe_sense", 0))
+	state.cool_off_learned = bool(config.get("cool_off", false))
 	state.guard_cap = int(_rules.get("guard_cap", 5))
 
 
@@ -740,9 +741,10 @@ func end_turn() -> Dictionary:
 
 
 ## How far the gaffe meter drops if the turn ended now (Cool Off, Cameron). A clean turn is one with at least one card played and none that
-## added a gaffe; passing does not cool. Never more than is on the meter. The amount is a Balance row, and 0 turns the rule off.
+## added a gaffe; passing does not cool. Never more than is on the meter. The amount is a Balance row, and 0 turns the rule off. Nothing until the
+## Speech Coach has taught it (Cameron, 2026-12-31).
 func cool_off_due() -> int:
-	if state.is_over() or state.cards_played_this_turn == 0 or state.gaffe_added_this_turn:
+	if not state.cool_off_learned or state.is_over() or state.cards_played_this_turn == 0 or state.gaffe_added_this_turn:
 		return 0
 	return clampi(Levers.whole("cool_off_per_clean_turn"), 0, state.gaffe)
 

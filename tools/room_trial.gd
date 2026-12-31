@@ -15,6 +15,8 @@ extends "res://tools/playtest_optimal.gd"
 ## AS WRITTEN: ROOM_TRIAL_STAGES="ST05;ST21;ST02" plays each room with its own numbers instead, and says why fights were lost: the gaffe
 ## meter filled, or time (or the room's own line) ran out. Leave ROOM_TRIAL_STAGE and ROOM_TRIAL_ROOMS out.
 ##
+## ROOM_TRIAL_COMPOSURE=1 plays as someone who has taken the Speech Coach's composure lesson (Cool Off); blank has not.
+##
 ## ROOM_TRIAL_TIER=2 plays every fight as in a Tier 2 level (the Opponents tab's bonuses and move rates); blank is Tier 0.
 
 const KITS := ["opening", "middle", "strong"]
@@ -90,6 +92,9 @@ func _fight(stage_id: String, kit: String, i: int) -> bool:
 	seed(hash("room:%d" % i))
 	GameState.start_new_run(_protagonist)
 	_deal_seeded_opening(i)
+	if not OS.get_environment("ROOM_TRIAL_COMPOSURE").is_empty():
+		for activity: Dictionary in DataDB.venue_activities.filter(RunVenues.is_cool_off_lesson):
+			GameState.venue_activity_totals[str(activity["activity_id"])] = 1
 	GameState.inventory = {}   # no items: the bot drinks PC03's starting sake (gaffes doubled) every fight and talks itself out in two turns
 	if kit != "opening":
 		_give_cards(kit)

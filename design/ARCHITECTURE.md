@@ -91,6 +91,7 @@ A field read through `gs` has no known type to the compiler: write `var x: int =
 | `python3 tools/content_depth.py` | The three-times rule: every room holds at least three times the content a run meets |
 | `tools/playtest_optimal.tscn`, `tools/rubric_playtest.tscn`, `tools/strategy_playtest.tscn` | Bot trials of a stage, the organization/bill rubric, and strategy runs |
 | `tools/cue_coverage.py` | Which opponent bill-line pools would repeat within 30 turns |
+| `tools/fill_batch.py` | Checks a file of new debate lines against the voice guide and adds them to the short pools |
 
 A new `class_name` script is invisible to tests until `.tools/godot --headless --path . --import` has run. Screenshots need a real display (`xvfb-run -a -s "-screen 0 1080x2340x24" … --path .`), not `--headless`. A screenshot or click driver must be added to the scene root (`get_tree().root.add_child.call_deferred(driver)`), or the scene change frees it. Delete throwaway drivers before committing.
 

@@ -350,7 +350,15 @@ func _buy(supplies: Overlay, item_id: String) -> bool:
 ## seen and learned, each adding exactly the card shown.
 func _walk_rhetoric_training(office: Node) -> bool:
 	await _click(office.find_child("StepOutButton", true, false) as Control)
+	GameState.overheard_moves = 5   # the coach speaks on most visits: make this one of them, so that his pop-up is clicked through
 	await _click((office.get_node("VenueMapPanel") as Overlay).find_child("Venue_VN04", true, false) as Control)
+	await get_tree().create_timer(0.8).timeout
+	var greeting := office.get_node("VenueLinePanel") as Overlay
+	if not greeting.visible:
+		_failures.append("the Speech Coach says nothing when the player comes in")
+		return false
+	await _click(greeting.find_child("Confirm", true, false) as Control)
+	await get_tree().create_timer(0.5).timeout
 	await _click((office.get_node("VenuePanel") as Overlay).find_child("Activity_VN04", true, false) as Control)
 	# The Speech Coach opens the Rhetoric Training page unchanged; its rows live in the management panel's frame.
 	var training := office.get_node("%ManagementPanel") as Overlay

@@ -371,6 +371,31 @@ static func gaffe_sense_tier(gs: Node) -> int:
 	return tier
 
 
+## The lesson that teaches Cool Off (Cameron, 2026-12-31): a learn row whose Condition Type is this. It stands apart from the gaffe lessons above, so
+## it can be taken before, between, or after them.
+const COOL_OFF_LESSON := "cool_off"
+
+
+static func is_cool_off_lesson(activity: Dictionary) -> bool:
+	return str(activity.get("condition_type", "")) == COOL_OFF_LESSON
+
+
+## Whether a turn without a slip lowers the gaffe meter: only once the Speech Coach has taught it.
+static func cool_off_learned(gs: Node) -> bool:
+	return DataDB.venue_activities.any(func(row: Dictionary) -> bool:
+		return str(row.get("kind", "")) == "learn" and is_cool_off_lesson(row) and activity_times_done(gs, str(row.get("activity_id", ""))) > 0)
+
+
+## The person who runs a training place, who stands in its room: the Area Character whose Site is that place. {} anywhere else.
+static func venue_host(venue_id: String) -> Dictionary:
+	if str(VenueRules.activity_of(DataDB.venue_activities, venue_id).get("kind", "")) != "train":
+		return {}
+	for person: Dictionary in DataDB.area_characters:
+		if AreaCharacters.sites(person) == ([venue_id] as Array[String]):
+			return person
+	return {}
+
+
 ## Times still allowed today; -1 when there is no daily limit.
 static func activity_left_today(gs: Node, activity_id: String) -> int:
 	return VenueActivities.left_today(venue_activity(gs, activity_id), gs.venue_activity_log, venue_today(gs))
@@ -410,7 +435,7 @@ static func activity_refusal(gs: Node, activity_id: String) -> String:
 		var lesson := int(activity.get("condition_value", 1)) if activity.get("condition_value") != null else 1
 		if activity_times_done(gs, activity_id) > 0:
 			return Text.say("venue.refuse_learned")
-		if lesson > gaffe_sense_tier(gs) + 1:
+		if not is_cool_off_lesson(activity) and lesson > gaffe_sense_tier(gs) + 1:
 			return Text.say("venue.refuse_learn_first")
 	match VenueRules.visit_refusal(activity, RunCalendar.work_hours_left(gs) - venue_walk_hours(gs, venue_id), int(gs.meta.get("Funds", 0)), gs.xp):
 		"hours": return Text.say("venue.refuse_hours_weekend" if RunCalendar.in_weekend(gs) else "venue.refuse_hours")
@@ -599,7 +624,9 @@ static func _bar_effects(gs: Node, activity: Dictionary) -> Dictionary:
 ## What an activity will give if done now, as lines (its rewards, awareness and staff hours, the bonus included once earned).
 static func activity_gives_lines(gs: Node, activity: Dictionary) -> Array[String]:
 	var lines := activity_reward_lines(gs, activity.get("rewards"), activity.get("district_delta"))
-	if str(activity.get("kind", "")) == "learn":
+	if str(activity.get("kind", "")) == "learn" and is_cool_off_lesson(activity):
+		lines.append(Text.say("venue.effect_cool_off", {"amount": Levers.whole("cool_off_per_clean_turn")}))
+	elif str(activity.get("kind", "")) == "learn":
 		lines.append(Text.say("venue.effect_sense_2" if int(activity.get("condition_value", 1)) >= 2 else "venue.effect_sense_1"))
 	if activity.get("or_xp") != null and not lines.is_empty():
 		# Rewards or XP, one drawn: told as one line before it is done ("Gives one of: A and B, or XP +50").

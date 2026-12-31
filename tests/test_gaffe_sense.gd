@@ -47,7 +47,7 @@ func test_a_card_with_no_gaffe_never_glows() -> void:
 func test_the_lessons_are_in_the_workbook_in_order() -> void:
 	var tiers: Array[int] = []
 	for row: Dictionary in DataDB.venue_activities:
-		if str(row.get("kind", "")) == "learn":
+		if str(row.get("kind", "")) == "learn" and not RunVenues.is_cool_off_lesson(row):
 			tiers.append(int(row["condition_value"]))
 			assert_eq(str(row["venue_id"]), "VN04", "at the Speech Coach")
 	tiers.sort()

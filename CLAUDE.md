@@ -374,3 +374,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The card draft says "gets ahead of" an attack or a gain, not "answers" (on paper only) (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The 70 revised cards are in the game: a condition for each suit, twelve that get ahead of the announced move, Cool Off, stronger Tier 1 and Tier 2 opponents, and higher starts in three kinds of arena; no new cards (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A selected card's name in the hand is written at full size and scrolls when it is longer than its plate (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Cool Off is a lesson at the Speech Coach, who now stands in his room and speaks (34 lines); guard piercing checked on all 8 cards and told in the battle message; 269 debate lines for 29 bills (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -1,0 +1,298 @@
+# BI20
+App/gain: Friends, dairy, wine, machinery, and autos are all in this agreement. I will tell you plainly what each one means for your district.
+# BI37
+Dat/gain: I have set the levy beside the dividend for a small household and for a large one, and I will read out both results.
+# BI54
+App/attack: Friends, before we open every file, can we agree on who trains the clerks who have kept the paper ones?
+# BI55
+Emo/attack: Please think of the last house on the longest route, in February, and tell me who will empty that bin!
+# BI61
+Emo/attack: There are children who cross that water to see a doctor! Have you asked what they need from this schedule?
+Emo/attack: Please, say something to the families in Rebun, and do not hide behind the ministry's timetable!
+App/attack: Friends, how many winter sailings would you call enough? I would like us to settle that number together.
+Dat/attack: The act sets a minimum number of sailings, but it does not say how a cancelled one is counted. How would you count it?
+Div/attack: Island families and city passengers both want a service that runs. Which of them will you tell to wait?
+Dup/attack: I am sure that you have read the subsidy clause closely. You looked so surprised when it was mentioned.
+# BI62
+Ear/attack: If a drained parcel harms the coast after it is approved, what can the ministry do under this act?
+Emo/attack: Farmers and kelp fishers live an hour apart on that coast! What will you say to them when they are both in front of you?
+Dat/attack: How many parcels does the act define, and how large are they together? You have spoken for some time without giving either number.
+Div/attack: You will have to face the dairy cooperative or the fishers after this vote. Have you decided which?
+Div/attack: The fund pays for ditches and fences and says nothing about kelp. Did you notice, or were you hoping that we would not?
+Dup/attack: How kind of you to speak for the wetland and for the farms. I wonder which of them believes you.
+# BI63
+Ear/attack: The act allows a ship to be held and pays the shipper after two days. Can you explain what should happen on the first day?
+Emo/attack: There are crews on those ships who have not been home in months! Have you given them one thought?
+Dat/attack: Mandatory checks mean that every foreign vessel is counted. How many inspectors would that take in each port?
+Dat/attack: What did a two-day delay cost a shipper last year? Without that figure, nobody can say what the port fund needs.
+Div/attack: The Coast Guard wants a clear order and the shippers want a clear berth. Which of them have you disappointed so far?
+Dup/attack: I hear that you were very reassuring to the shippers, and just as reassuring to the port workers. That must have been tiring.
+# BI64
+Emo/attack: Thirty years is a whole working life for a crane driver! Have you told anyone on the quay what you intend?
+Emo/attack: These families have two years written down for them and nothing after that! Please speak to them, not to me!
+Dat/attack: The lease may run for thirty years. In which of those years does the investment in the berths have to be finished?
+Div/attack: The investors and the dockworkers are both listening. I notice that you have only looked at one side of the hall.
+Dup/attack: You speak so warmly about the terminal workers. Did you mention the two years to them, or did it slip your mind?
+# BI65
+Emo/attack: One family has worked that field for generations! Can you say what will happen to it after ten years?
+Emo/attack: Young farmers are asking whether they have a future on that land! Give them an answer that they can take home!
+Dat/attack: Yield reports go to the prefecture each year. Who reads them, and what happens when a field reports nothing?
+Div/attack: The cooperative and the investor cannot both have the first offer. Tell the village which one you chose.
+Dup/attack: I am told that you know a great deal about farmland. Perhaps you could remind us what the area limit is for.
+# BI66
+Emo/attack: People on that quay do not know who will sign their next contract! Can you at least tell them when they will know?
+Emo/attack: Five years of waiting for a buyout could ruin a small operator! Did you think of that?
+Dat/attack: An independent appraiser sets the price of the buyout. Which year's earnings should the appraiser use?
+Div/attack: Fishers land their catch at the same berths that you are arguing over. Which side did you take when they called you?
+Dup/attack: It was generous of you to promise the port to everybody. I look forward to seeing how you divide it.
+# BI67
+App/attack: Friends, if the money covers either the lights or the breakwater in the first year, which would you ask the crews to wait for?
+Dat/attack: Each harbor reports its losses once a year. How would you compare a harbor with six boats to one with sixty?
+Dat/attack: The grants run for five years. What does it cost to keep a rescue boat crewed in the sixth?
+Div/attack: Some harbors will be on the first list and some will not. Read us the names of the ones that you would leave off.
+Div/attack: Mutsu Bay is waiting, and so is Ōma. You have found a way to tell both of them nothing.
+Dup/attack: I hear that you have a favorite harbor on that list. I am sure that it is there entirely on its merits.
+Dup/attack: You were very moving about the rescue crews. Did they ask you about the breakwater, or were you spared that?
+# BI68
+Emo/attack: Pickers will be living in that housing after a full day on a ladder! Have you seen it? Has anyone here seen it?
+App/attack: Friends, a grower, a picker, and a neighbor should all be able to read this visa and understand it. Can you explain it that simply?
+Dat/attack: Vacancies must be posted locally first. For how many days, and who counts the replies?
+Div/attack: Local pickers want the wage, and growers want the harvest in. You have told each of them that you agree.
+Dup/attack: I am told that the brokers speak very highly of you. I would not read anything into it.
+Dup/attack: You sound so certain about the wage floor. It must be a comfort that you will never have to live on it.
+# BI70
+Ear/attack: The act names three trades and asks for a posted vacancy in each. Can you tell us how long a posting should stay up?
+Ear/attack: Permanent residency follows "steady work" in this act. How many months would you call steady?
+Ear/attack: The committee reviews port housing once a year. What should a worker do who arrives the week after the review?
+Ear/gain: I have read all five sections, and I will take questions on any of them, including the one about housing.
+Ear/gain: The permit names an employer and a vacancy. I can show you both on one form, and explain what each side has to do.
+Ear/block: You have described the act in general. I would rather keep to the three trades that are written in it.
+Ear/block: The rents in the port towns are a fair question. It will be answered by the yearly review, so let us talk about what the review must contain.
+Emo/attack: These are people with grandparents from Japan and children in Lima! Talk about them as if they could hear you!
+Emo/attack: A family is waiting on a letter from the permit office! What would you write in it?
+Emo/attack: Please, stop saying "labor supply" and say "people"! That is who will live beside the refinery!
+Emo/attack: The new families will need help in their first winter in the port towns! Will you be there to give it?
+App/attack: Friends, can we name one thing that the new workers and the present ones both need? I would start with a place to live.
+App/attack: Friends, who should sit down with the port towns before the first permit is signed? I am asking you to choose a name.
+Dat/attack: You mentioned shortages in three trades. Were those counted in the same month, and by the same office?
+Dat/attack: How many openings in copper refining were posted last year, and how many were filled? We need both numbers to judge the first one.
+Dat/attack: A yearly report on housing tells us what happened to rents after the fact. Which figure would warn us before?
+Dat/attack: The permit office would run a second lane. What does one application cost now, and what would it cost with two lanes?
+Div/attack: The importers know what they want from this act, and so do the people on the night shift. Who has heard a straight answer from you?
+Div/attack: You praise family ties in one speech and count shifts in the next. The port towns have heard both.
+Div/gain: The port towns asked for a member who would read them the whole act, and I am the one who did.
+Div/block: You would like this to be a quarrel between newcomers and neighbors. I will not help you start it.
+Dup/attack: I hear that you have been very hopeful with the importers and very sympathetic with the unions. How do you keep the two apart?
+Dup/attack: It is lovely to hear you talk about heritage. I am sure that the refinery owners were touched as well.
+# BI71
+Ear/attack: Section two asks for a nurse or a parent beside the child. What should a clinic do when neither is free?
+Ear/gain: The regulation covers follow-up care and minor illness and keeps first exams in person. I will explain where that line is drawn.
+Ear/block: You ask about emergencies. They stay in person under section two, so let us talk about the visits that the regulation does cover.
+Emo/attack: A parent with a feverish child wants to know where to go, not how the standard is worded! Can you tell them?
+App/attack: Friends, which visits would you be comfortable holding by video for a child of your own? Let us begin with those.
+App/attack: Friends, a village clinic and a city hospital will read the same rule. How do we make sure that both can follow it?
+Dat/attack: How far does a family in your district drive to see a pediatrician? You have talked about distance without giving one.
+Dat/attack: The regulation has a trial period and then a yearly review. What will be measured during the trial, and compared with what?
+Dat/attack: What does a secure link cost a clinic with two doctors? A price for a large hospital does not answer that.
+Dat/attack: "Quickly" is the word that the regulation uses for the visit that must follow a concern. How many hours is that?
+Div/attack: Clinics are asking who pays for the equipment, and parents are asking whether it is safe. You have answered neither of them.
+Div/attack: You cannot tell the villages that you are bringing them a doctor and tell the ministry that it will cost nothing.
+Div/attack: The nurses will have to make this work, or explain why it is gone. When did you last ask them?
+Dup/attack: You are so attentive to the children. I trust that the companies selling the tablets have not taken up too much of your time.
+Dup/attack: I hear that your own clinic is ten minutes from your door. How convenient that must be when you speak about distance.
+Dup/attack: Such confidence in the picture quality. Did anybody show you what it looks like in a village after it snows?
+Dup/attack: I would never say that you have not read section four. I only noticed that you stopped at three.
+# BI72
+Ear/attack: An inn must pay no less than the local wage for the same work. Who decides what the local wage is in a town with two inns?
+Ear/attack: The ministry keeps the list of towns. If a town is left off, how does it ask to be added?
+Ear/gain: This visa lasts one season, covers three kinds of work, and applies in the listed towns. I can answer for each of those limits.
+Ear/block: The yearly report will show which posts went unfilled. I would rather argue from that than from one story about one inn.
+Dat/attack: How many applicants did the average posting receive last winter? You have told us about empty posts and nothing about replies.
+Dat/gain: I have compared the wage offered, the days posted, and the local applicants for each trade, and I will put the table in the record.
+Dat/block: Your figure counts every hotel in the prefecture. The regulation covers only the listed towns, so the two cannot be compared.
+# BI73
+Ear/attack: The regulation covers staff who work a full season. What happens to a cleaner who is let go a week before the end of it?
+Emo/attack: People lose their coverage on the same day that they lose their shift! Look at them and tell them what you plan to do!
+App/attack: Friends, an inn with six workers and a hotel with six hundred would both pay into this. What would be fair to each of them?
+App/attack: Friends, may we agree on what a full season is before we argue about who pays for the rest of the year?
+Dat/attack: What does one month of coverage cost for one worker? You have given us a yearly total and no way to check it.
+Dat/attack: The employer and the health fund split the cost. In what proportion, and which of you worked it out for a small inn?
+Dat/attack: How many seasonal workers went without coverage last summer? I have seen an estimate, but not the count behind it.
+Dat/attack: Small inns may pool their staff into one plan. How many inns does a pool need before the premium comes down?
+Div/attack: The innkeepers think that you are on their side, and so do their staff. One of them will be surprised by your vote.
+Div/attack: Workers from abroad and workers from the next street are covered by the same rule. Do you agree with that? Say so in front of both.
+Div/attack: You talk about the health fund as if it belonged to you. The people who pay into it would like a word.
+Dup/attack: How thoughtful of you to visit the inns in the high season. Did you go back when the staff had left?
+Dup/attack: I hear that you told one owner not to worry about the premium. I am sure that the others would enjoy the same promise.
+Dup/attack: You have such sympathy for the housekeepers. Do any of them know your name?
+Dup/attack: I would not call it a contradiction. You simply gave the fund one number and the inns another.
+# BI74
+Ear/attack: The hospital must offer posts first to the present contract cleaners. What should it do when there are more cleaners than posts?
+Ear/attack: Wards under isolation must carry a clear warning. Who puts up the sign in the middle of the night, and who checks it?
+Ear/gain: I have read the regulation with the infection wards in mind, and I can tell you what changes there on the first day.
+Ear/gain: There are three parts to this: who employs the cleaner, what training they receive, and how the hospital pays. I will take them in that order.
+Ear/block: The phase-in exists because hospitals cannot do this in a week. Let us talk about how long it should be.
+Ear/block: You are asking about cost, and it is a fair question. Each hospital has its own pay scale, so one answer will not fit them all.
+Emo/attack/F: They clean the isolation wards for less than the people working beside them! How can you ask them to wait again?
+Dat/attack: What does a hospital pay a contractor for one cleaner, and how much of that reaches the cleaner? Bring us both figures.
+Dat/block: Your total includes hospitals that hire directly today. Take those out, and then we can discuss what the change costs.
+Dup/attack: You say such kind things about the cleaners. I hope that the contractors were not offended.
+# BI75
+Ear/attack: Section two begins with medicine, the grid, and payments. In which order would you do them if the money covered only one this year?
+Ear/block: Ferries, family visits, and the fishing agreements are left as they are. I would ask that we keep to what the act does change.
+Emo/attack/F: One supplier for insulin, and one bad week at sea! Will you tell a patient that we saw it coming and did nothing?
+Emo/block/F: Nobody is asking you to turn against a neighbor! We are asking for a second box of medicine on the shelf!
+Dat/block/A: You count the systems with one source. You do not count what a second contract costs in the years when nothing goes wrong.
+# BI76
+Ear/attack: A ministry may differ from Japan's rule if it publishes a reason. What would you accept as a good reason?
+Ear/attack/F: A nurse trained in Tokyo waits months to do the same work here. What do you gain by making them wait?
+Ear/gain: The exclusions are Ainu rights, the reserved seats, the official languages, and defense. I will read each one into the record.
+Ear/block: The Assembly may stop any match by a vote. If you are worried about one of them, name it, and we can discuss that one.
+Dat/attack: The desks must report a cost and a saving for each match. Who checks the saving a year later?
+Dat/gain: I have sorted the proposed matches by ministry, so that every member can see how many fall to each committee.
+Dat/block/F: You count the rules that would change. Most of them already say the same thing in both countries, and I can show you the list.
+# BI77
+Ear/attack: The bases would be reduced step by step. Which one do you think should come first, and why that one?
+Ear/attack: The second supplier must not be American. Have you asked the people who service the equipment how long a change would take?
+Ear/gain: There are three separate questions in this act: the bases, the suppliers, and the reserves. I am prepared to answer each on its own.
+Ear/gain: I have met the towns beside the bases and the workers inside them. I will tell you what both of them asked for.
+Ear/block: The act asks for a negotiation, and its result would be reported to the committee. I will not guess at the result here.
+Ear/block: I hear the concern about wages at the bases. Put it to the Committee on Foreign Affairs in writing, because it belongs in the yearly report.
+Emo/attack: The people who live beside that runway have waited years for a plain word from us! Give them one!
+Emo/gain: I have listened to the base workers and to their neighbors, and I will carry both of their voices into this vote!
+Emo/block: Do not tell me that I have forgotten the workers! I came here from their gate!
+App/attack: Friends, if the first base closed in five years, what would you want ready in the town by then?
+App/attack: Friends, could we ask the pension funds what they need from the reserves before we argue about the share?
+App/gain: Friends, I will bring the towns beside the bases, the suppliers, and the Ministry of Finance to one table, and I will report what they say.
+App/block: Friends, a disagreement about suppliers is not a disagreement about friendship. Let us keep the two apart.
+Dat/attack: The act sets a limit on dollar reserves but gives no figure in the summary. What share do you believe is safe?
+Dat/gain: I have placed the wages, the rents, and the contracts for each base on one page. Every member may have a copy.
+Dat/block: Your figure covers all military spending. The act concerns the bases and the second supplier, and those are separate lines.
+# BI78
+Ear/attack: The Assembly must vote to keep a rule of its own. How much notice would you want before such a vote?
+Ear/attack: The committee publishes each American change and its date. Who tells the small workshops, and how?
+Ear/attack/F: Our exporters pay for two inspections of one machine. Which of the two would you defend to them?
+Ear/gain: I have read the list of goods line by line, and I can say which industries it touches in this district.
+Ear/gain: The act covers goods, bank reports, and secure communications. I will explain what each change would mean for an ordinary business.
+Ear/block: You are speaking about every standard at once. The act names a list, so please tell me which item worries you.
+Ear/block/F: The Assembly can keep any rule it chooses to keep. This act does not take that vote away from us.
+Emo/attack: There is a workshop owner here who does not know whether their tools will be legal next year! Tell them something!
+Emo/gain: I want the factory and the small workshop to survive this, and I will not sit down until we have talked about both!
+Emo/block: Please do not say that I am against our allies! I am asking what this does to people at home!
+App/attack: Friends, which three items would you take off the list today? If we agree on those, we can talk about the rest.
+App/gain: Friends, I will ask the committee to send every change to the chambers of commerce on the day that it is published.
+App/block: Friends, our own inspectors and theirs both do careful work. We can respect them and discuss the rule.
+Dat/attack: How often did the American standards change last year for the goods on this list? That is how often we would have to vote.
+Dat/attack: You say that one inspection is cheaper. Cheaper by how much for a firm with ten workers?
+Dat/gain: I have matched the listed goods to the firms that make them here. The table shows which ones export and which do not.
+Dat/block: That saving was worked out for large exporters. Please do not present it as an average for every business.
+Dat/block/F: You count the rules that we would adopt. Count the inspections that would end, too, and put the two side by side.
+# BI79
+Ear/attack: The plant in Muroran will take time to build. Where should the refinery buy its ore until it opens?
+Ear/attack: The act ends the fast track for food from Peru. Can you explain what that has to do with copper?
+Ear/gain: I have walked through the three sections with refinery workers, and I can tell you which one they asked about most.
+Ear/block: The ministry reports each year on the plant, the ore, and the jobs. I would like the debate to use the same three headings.
+Emo/attack: Refinery families read the news about every blocked road and wonder about their pay! What can you promise them?
+Emo/attack/A: Shopkeepers from Peru built their lives here, and one line in section three takes their stock away! Why punish them?
+Emo/block/A: Do not tell me that this is only about ore! There are families whose shops depend on that food!
+Emo/block/A: Peru has been a steady partner! This act punishes it for the weather in its mountains!
+App/attack: Friends, could we fund the recycling plant and give the refinery a date that it can plan around?
+Dat/attack: What share of our ore comes from the largest supplier now, and what share would the act allow? The gap is the real cost.
+Dat/attack: How many tons of scrap does Yezo collect in a year? The plant needs a supply just as the refinery does.
+Dat/gain: I have listed every country that sells us copper ore, with its price and its delays. We can judge the limit from that.
+Dat/block: You are quoting the price from a month when the road was blocked. Use a whole year, and the argument changes.
+# BI80
+Ear/attack: The act sets joint rules on the consent of mining communities. Who would speak for a community that is divided?
+Ear/attack: Most trade in food becomes free. Which harvest in your district would meet those imports first?
+Ear/gain: Mining consent, fishing seasons, and work permits are three different promises. I will take questions on them one at a time.
+Ear/block: The committee will report on farms, ports, and permits every year. I would like to see farms at the top of that report.
+Emo/attack: Growers are in their greenhouses before sunrise, and we have not told them what this act will do to their prices!
+Emo/block: I care about the fishers and about the growers, and I will not be told to pick one before we have read the act!
+App/attack: Friends, what would a grower need to hear from us before the first shipment arrives? Help me write it down.
+App/gain: Friends, I will ask for the fishing seasons to be settled first, because both countries need them and nobody here objects.
+App/block: Friends, the office in Lima is a small part of this act. Please, let us return to the food and the permits.
+# BI81
+Ear/attack: The act ends the use of European rules on labels, data, and machinery. What applies in a workshop on the day after?
+Ear/attack: The ministries have a set period to write our own rules. Which ministry do you expect to finish last?
+Ear/gain: Three kinds of rules are at stake here. I will say for each one what we have, what we lose, and what we must write.
+Ear/gain: I asked the craftspeople who export and those who sell at home, and I will tell you where they disagree.
+Ear/block: An exporter may go on using the European rule for those goods. The question before us is what is sold at home.
+Ear/block: A vote on each foreign rule takes time. I am willing to discuss how much time, if you are willing to name a figure.
+Emo/attack: Parents read those labels because their children have allergies! What will be on the jar while we are writing our own?
+Emo/gain: I will stand up for the workshop and for the child with an allergy, because they live on the same street!
+Emo/block: Do not call me careless about safety! I have sat beside people who were hurt at those machines!
+App/attack: Friends, which European rule would each of you keep today? Let us make that list before we write another.
+App/gain: Friends, I will ask the ministries to begin with food labels, so that no family has to guess what is in a jar.
+App/block: Friends, we can write our own rules and thank those who wrote the last ones. I would like us to do both politely.
+Dat/attack: How many of these rules has the Assembly ever voted on? Give us the number, and tell us who counted.
+Dat/attack: What does a second set of labels cost a small jam maker? You have talked about principles, and this one has a price.
+Dat/gain: I have divided the rules into labels, data, and machinery, with the ministry responsible for each. It takes up one page.
+Dat/gain: I asked how long it takes a ministry to write one rule. The answer is in this table, and it should decide the length of the period.
+Dat/block: You have counted rules that apply only to exports. Those do not change under this act, so please subtract them.
+Div/attack: You tell the craftspeople that you will free them and tell the shoppers that nothing will change. Both of them are here.
+# BI82
+Ear/attack: The act takes four years. What should a workshop do in the first year, and who will tell its owner?
+Ear/attack/F: Our craftspeople work to one set of rules for Europe and another for home. Why would you keep them doing both?
+Ear/gain: Food, data, work, and machinery come under this act. I will say which of them reaches a small inn, and when.
+Ear/block: The committee will report how many workshops closed and how many opened. Let us agree to judge the act by that report.
+Ear/block/F: The rules arrive over four years, with a fund behind them. That is a slower pace than you are describing.
+Emo/attack: An innkeeper asked me if the kitchen would have to close! I had no answer, and I do not think that you have one either!
+Emo/gain: I want workers to go home unhurt and small workshops to stay open, and I will fight for both in this act!
+Emo/block: You talk as if I had never met a craftsperson! I know what those pages will ask of them!
+App/attack: Friends, what would a workshop of four people need from the fund in its first month? Let us start from there.
+Dat/attack: How many workshops have fewer than five employees? The cost of this act depends on that number, and I have not heard it.
+Dat/attack/F: Exporters pay to be inspected twice under two sets of rules. What is your figure for leaving that as it is?
+Dat/block/F: You are counting pages. Count the trades that each page applies to, and most workshops have a short list.
+# BI83
+Ear/attack: The schedule sets a share for each year. What should the ministry do if no new supplier is ready in time?
+Ear/gain: Rare earths, port equipment, and payments each have their own problem. I will explain what the act asks of each one.
+Ear/block: The Ministry of Finance would report the cost to shoppers every year. I would rather wait for that figure than argue over a guess.
+Ear/block/F: The act does not close the market. It asks us to have a second supplier before we need one.
+Emo/attack: Small shops are wondering what they will have left to sell! Have you spoken to even one of them?
+Emo/block/F: This is not about disliking anyone! It is about a factory that has to close because one ship did not come!
+Dat/attack: What would the same port crane cost from the next supplier on the list? The schedule cannot be judged without that price.
+Dat/gain: I have put the present share, the target share, and the years between them in one table for each of the three goods.
+Dat/block: You are adding up all of our trade with China. The act covers three categories, so please give us the total for those.
+# BI84
+Ear/attack: Shops could settle payments in yuan beside the yen and the dollar. Who explains the exchange rate to a small shop?
+Ear/gain: Ports, payments, and standards are joined in this act. I will describe them separately, so that nobody votes for one by accident.
+Ear/block: The Assembly may end the link by a vote. Before we argue about that, let us ask how long ending it would take.
+Ear/block/A: A vote can end the agreement. It cannot give our harbor staff back the system that they stopped using.
+Emo/block/A: You promise cheaper crates! I am asking who can see inside them, and nobody will tell me!
+Dat/attack: How many days does a container wait at customs now, and at which desk does it wait? The answer tells us what to fix.
+Dat/attack: The Banking Supervision Bureau reports on payments every quarter. What amount of yuan would make you worry?
+Dat/attack: How many of the listed goods would need new testing equipment here? The act accepts the standards but does not price the tests.
+Dat/gain: I have separated the savings from shared forms and the savings from shared payments. They are very different sizes.
+Dat/gain: Every port reports its waiting times in a different way. I have put them in the same units, and the comparison is in the annex.
+Dat/block: That is one port in one month. Show us the year, and include the ports that trade mostly with other countries.
+Dat/block: You are quoting the saving before the cost of training. The harbor staff would like to see both.
+Div/attack: The exporters want speed and the plants want certainty. You have been to see both, and you promised each of them everything.
+Div/block: You want me to choose between two foreign countries. I was elected to choose for this one.
+Dup/attack: I am told that the exporters found you very agreeable. I wonder if the banks were given the same impression.
+Dup/gain: A few people in the harbor offices have been kind enough to speak to me. They have questions, and I promised to ask them gently.
+Dup/block: What an interesting accusation. I would answer it, but I would hate to embarrass whoever gave it to you.
+# BI85
+Ear/attack: Bank records, government data, and cargo insurance would all move home. Which one would you trust to move first?
+Ear/attack/A: A public insurer would take the cargo that private firms refuse. Why should taxpayers carry the risks that experts turned down?
+Ear/gain: The act has three parts and one deadline. I will tell you what each part needs before that deadline can be met.
+Ear/gain/A: Bring the government's own files home, and I will help you. Leave the ships insured where they are insured today.
+Ear/block/A: The bureau will report on the change each year. An exporter whose cargo is refused cannot wait a year for a report.
+Ear/block/A: I do not object to a data center in a cold town. I object to moving three systems by the same date.
+Emo/block/A: You talk about pride, and there are crews at sea who need to know that they are insured! Think of them first!
+Dat/attack: How many cold towns have power to spare in January, when every home is heated? The act depends on that number.
+Dat/attack: How many permanent jobs does a data center bring once it is built? Please leave the construction crews out of the count.
+Dat/gain: I have the cost of storing our records abroad for each ministry. Now we can compare it with the cost of storing them here.
+Dat/block: That estimate assumes that every office moves on time. Tell us what a delay of six months would add.
+Dat/block/A: You show the fees that we would save. Show the reserve that a public insurer has to hold, and then take one from the other.
+Div/attack: You promised the cold towns a building and the exporters an easy change. One of them will be at your door in a year.
+# BI86
+Ear/attack: The bureau may investigate any official without permission. Who would investigate the bureau?
+Ear/attack/F: A builder who loses a contract today cannot find out why. How can you ask them to accept that for another year?
+Ear/gain: Banking, data, and public contracts are three large subjects. I will say where I think the act is clear on each, and where it is not.
+Ear/block: Small lenders have a set period to comply. Let us discuss how long it should be, because that is what they are asking me.
+Emo/attack: A town with one lender is a town with one chance! Have you told the people there what these rules would ask of it?
+Emo/block/F: I am tired of explaining to honest builders why the job went to a friend! Give them a bureau that will ask!
+Emo/block/A: These lenders kept farms alive in bad years! Do not tell me that they need a rule book from a city across the sea!
+App/attack: Friends, may we ask the smallest lender in the hills to read the banking rules and tell us what they would cost?
+Dat/attack: How many public contracts had only one bidder last year? That number should come before any speech about clean contracts.
+Dat/block: You are comparing a city with a country of villages. Adjust for that, and I will gladly discuss the result.

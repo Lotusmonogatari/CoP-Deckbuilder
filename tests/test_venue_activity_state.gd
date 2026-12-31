@@ -174,11 +174,11 @@ func test_the_use_counts_are_part_of_the_save() -> void:
 		assert_true(GameState._SAVED_FIELDS.has(field), field + " is saved with the run")
 
 
-func test_the_speech_coach_lists_training_two_practice_activities_and_two_gaffe_lessons() -> void:
+func test_the_speech_coach_lists_training_two_practice_activities_and_three_lessons() -> void:
 	GameState.office_location = Offices.CAPITOL
 	var names: Array = RunVenues.venue_activities_of(GameState, "VN04").map(func(a: Dictionary) -> String: return str(a["name"]))
 	assert_eq(names, ["Rhetoric Training", "Practice your talking points", "Work on your speech timing",
-		"Learn to hear a slip coming", "Learn to feel a slip at the edge"])
+		"Learn to hear a slip coming", "Learn to feel a slip at the edge", str(RunVenues.venue_activity(GameState, "VA56")["name"])])
 
 
 func test_the_gaffe_lessons_go_in_order_and_once() -> void:

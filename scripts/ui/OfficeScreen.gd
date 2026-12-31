@@ -139,8 +139,6 @@ var _event_launch := {}
 ## The picture chosen for each event as it was shown, reused on its result screen.
 var _event_pictures: Dictionary = {}
 ## The biggest a staff picture is drawn on the profile.
-## The speech coach's Area Characters row (his name, kanji and title come from it; his picture is its ID).
-const COACH_ID := "VEN01"
 const STAFF_PORTRAIT_MAX := Vector2(480, 860)
 var _election_panel: Overlay
 var _events_button: Button
@@ -2542,42 +2540,11 @@ func _show_speech_coach_page() -> void:
 
 ## The Rhetoric Training tab: the blurb, then one card for each training session. (XP and Funds are chips now.)
 func _rhetoric_cards(look: Dictionary) -> Array[Control]:
-	# The speech coach's picture (assets/characters/area/VEN01.png, an Area Characters row) beside the page's own introduction (2026-11-22).
-	var coach_card := OfficeFrameStyles.card(look)
-	coach_card.name = "SpeechCoachCard"
-	var coach_row := HBoxContainer.new()
-	coach_row.add_theme_constant_override("separation", 16)
-	var coach := PlaceholderArt.new()
-	coach.name = "SpeechCoach"
-	coach.kind = PlaceholderArt.Kind.CHARACTER
-	coach.art_id = COACH_ID
-	coach.custom_minimum_size = Vector2(240, 270)
-	coach.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	coach_row.add_child(coach)
-	var coach_words := UiKit.tight_column()
-	coach_words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	# His name with the surname in kanji as a muted accent beside it, then his title, then the page's introduction.
-	var name_row := HBoxContainer.new()
-	name_row.add_theme_constant_override("separation", 12)
-	var coach_name := UiKit.heading(str(DataDB.get_area_character(COACH_ID).get("name", "")))
-	coach_name.name = "CoachName"
-	coach_name.set_meta(UiKit.ONE_LINE_META, true)
-	coach_name.autowrap_mode = TextServer.AUTOWRAP_OFF
-	name_row.add_child(coach_name)
-	var coach_name_jp := UiKit.line(UiKit.jp(DataDB.get_area_character(COACH_ID)), "SmallLabel")
-	coach_name_jp.name = "CoachNameJp"
-	coach_name_jp.visible = not coach_name_jp.text.is_empty()
-	coach_name_jp.custom_minimum_size.x = 0.0
-	coach_name_jp.set_meta(UiKit.ONE_LINE_META, true)
-	coach_name_jp.autowrap_mode = TextServer.AUTOWRAP_OFF
-	coach_name_jp.size_flags_vertical = Control.SIZE_SHRINK_END
-	name_row.add_child(coach_name_jp)
-	coach_words.add_child(name_row)
-	coach_words.add_child(UiKit.line(str(DataDB.get_area_character(COACH_ID).get("title", "")), "SmallLabel"))
-	coach_words.add_child(UiKit.line(Text.say("rhetoric.blurb"), "SmallLabel"))
-	coach_row.add_child(coach_words)
-	coach_card.get_node("Column").add_child(coach_row)
-	var rows: Array[Control] = [coach_card]
+	# The page's own introduction. The coach stands in his room now, not here (Cameron, 2026-12-31).
+	var intro := OfficeFrameStyles.card(look)
+	intro.name = "TrainingIntro"
+	intro.get_node("Column").add_child(UiKit.line(Text.say("rhetoric.blurb"), "SmallLabel"))
+	var rows: Array[Control] = [intro]
 	# A coupon the player holds is named here (P14b, 2026-11-20): it is redeemed from the items, not taken off a price below.
 	for coupon: Dictionary in DataDB.shop:
 		var held := RunInventory.item_count(GameState, str(coupon.get("item_id", ""))) if coupon.get("free_card_tier") != null else 0
