@@ -1,0 +1,89 @@
+Opponent test, 2026-12-31. sw = top of the attack and gain ranges raised; mv = both ends raised; st = opponent start; t8/t9 = turns x0.8/x0.9; c_ = attack cards +2 and 12 answering cards; p_ans = 12 answering cards only; mix10 = +10 start in Committees, Lobbyist Meetings, and Policy Studies. (a/b) = fights that player won and the careful one lost / the reverse.
+### batch 1
+== tier 0 deck opening
+c_only    n=320 careful 83  noplan 82(6/10)  bignum 47(4/118)  noattack 89(33/14)  plan 8% close 46% gaffeloss 0 turns 7.4 | Commi:100 Floor:60 Town:90 Press:88 Caucu:52 Lobby:100 Polic:100 TV:95 Media:92
+base      n=320 careful 76  noplan 73(1/11)  bignum 35(11/142)  noattack 85(43/14)  plan 2% close 45% gaffeloss 0 turns 8.9 | Commi:80 Floor:73 Town:69 Press:85 Caucu:52 Lobby:100 Polic:95 TV:85 Media:67
+start6    n=320 careful 75  noplan 72(1/9)  bignum 34(6/137)  noattack 83(38/13)  plan 1% close 46% gaffeloss 0 turns 9.2 | Commi:75 Floor:78 Town:65 Press:85 Caucu:50 Lobby:95 Polic:95 TV:85 Media:67
+start10   n=320 careful 72  noplan 70(2/9)  bignum 31(8/139)  noattack 78(44/24)  plan 1% close 45% gaffeloss 0 turns 9.4 | Commi:68 Floor:70 Town:69 Press:85 Caucu:48 Lobby:85 Polic:90 TV:90 Media:67
+c_mv2     n=320 careful 71  noplan 67(10/24)  bignum 36(8/121)  noattack 79(52/28)  plan 9% close 47% gaffeloss 0 turns 7.9 | Commi:97 Floor:43 Town:85 Press:62 Caucu:35 Lobby:100 Polic:100 TV:70 Media:83
+c_t8      n=320 careful 70  noplan 68(9/15)  bignum 35(5/117)  noattack 75(50/33)  plan 8% close 46% gaffeloss 0 turns 7.1 | Commi:98 Floor:35 Town:69 Press:88 Caucu:18 Lobby:100 Polic:100 TV:95 Media:75
+c_mv3     n=320 careful 67  noplan 64(10/20)  bignum 29(6/126)  noattack 71(49/37)  plan 9% close 47% gaffeloss 0 turns 8.1 | Commi:97 Floor:38 Town:77 Press:60 Caucu:28 Lobby:100 Polic:100 TV:60 Media:75
+c_mv2t9   n=320 careful 64  noplan 60(10/24)  bignum 30(9/118)  noattack 69(50/35)  plan 9% close 46% gaffeloss 0 turns 7.7 | Commi:95 Floor:32 Town:71 Press:62 Caucu:22 Lobby:100 Polic:95 TV:70 Media:67
+move2     n=320 careful 60  noplan 58(9/16)  bignum 22(10/129)  noattack 71(53/18)  plan 3% close 46% gaffeloss 0 turns 9.2 | Commi:57 Floor:63 Town:58 Press:58 Caucu:35 Lobby:100 Polic:70 TV:70 Media:50
+turn8     n=320 careful 56  noplan 57(7/4)  bignum 24(8/109)  noattack 68(54/16)  plan 2% close 46% gaffeloss 0 turns 7.8 | Commi:38 Floor:52 Town:35 Press:85 Caucu:25 Lobby:100 Polic:100 TV:85 Media:58
+mv2st6    n=320 careful 56  noplan 53(12/21)  bignum 19(9/125)  noattack 67(50/15)  plan 3% close 46% gaffeloss 0 turns 9.4 | Commi:43 Floor:60 Town:54 Press:58 Caucu:28 Lobby:95 Polic:80 TV:70 Media:58
+c_all     n=320 careful 53  noplan 48(8/24)  bignum 22(10/108)  noattack 58(53/36)  plan 9% close 45% gaffeloss 0 turns 7.8 | Commi:82 Floor:28 Town:40 Press:62 Caucu:10 Lobby:90 Polic:85 TV:70 Media:58
+move3     n=320 careful 52  noplan 50(12/16)  bignum 18(8/117)  noattack 59(47/22)  plan 3% close 46% gaffeloss 0 turns 9.2 | Commi:52 Floor:58 Town:44 Press:35 Caucu:32 Lobby:100 Polic:65 TV:60 Media:50
+turn7     n=320 careful 48  noplan 47(2/5)  bignum 18(5/99)  noattack 51(31/21)  plan 1% close 45% gaffeloss 0 turns 7.0 | Commi:30 Floor:30 Town:27 Press:85 Caucu:18 Lobby:95 Polic:100 TV:85 Media:58
+mv2t8     n=320 careful 44  noplan 41(6/14)  bignum 16(10/99)  noattack 53(48/19)  plan 3% close 45% gaffeloss 0 turns 7.9 | Commi:35 Floor:38 Town:27 Press:58 Caucu:12 Lobby:100 Polic:85 TV:70 Media:33
+all       n=320 careful 42  noplan 39(6/16)  bignum 13(5/100)  noattack 49(44/22)  plan 3% close 45% gaffeloss 0 turns 8.0 | Commi:25 Floor:40 Town:29 Press:58 Caucu:10 Lobby:90 Polic:95 TV:70 Media:42
+### batch 2
+== tier 0 deck plus8avg_fitted
+base      n=320 careful 89  bignum 66(8/81)  plan 2% close 57% gaffeloss 0 turns 7.7 | Commi:95 Floor:88 Town:90 Press:90 Caucu:82 Lobby:90 Polic:95 TV:85 Media:75
+c_only    n=320 careful 88  bignum 71(7/61)  plan 9% close 53% gaffeloss 0 turns 5.8 | Commi:100 Floor:72 Town:100 Press:80 Caucu:75 Lobby:100 Polic:100 TV:80 Media:92
+start6    n=320 careful 86  bignum 63(7/79)  plan 2% close 56% gaffeloss 0 turns 8.2 | Commi:90 Floor:90 Town:79 Press:90 Caucu:85 Lobby:65 Polic:95 TV:85 Media:75
+c_mv2     n=320 careful 80  bignum 61(6/65)  plan 10% close 53% gaffeloss 0 turns 6.1 | Commi:100 Floor:55 Town:98 Press:72 Caucu:55 Lobby:100 Polic:95 TV:70 Media:92
+move2     n=320 careful 77  bignum 49(14/102)  plan 4% close 56% gaffeloss 0 turns 8.0 | Commi:83 Floor:82 Town:77 Press:65 Caucu:62 Lobby:90 Polic:95 TV:65 Media:75
+c_mv3     n=320 careful 77  bignum 55(8/78)  plan 11% close 54% gaffeloss 0 turns 6.2 | Commi:100 Floor:60 Town:96 Press:52 Caucu:50 Lobby:100 Polic:95 TV:60 Media:92
+turn8     n=320 careful 76  bignum 46(11/106)  plan 3% close 57% gaffeloss 0 turns 7.2 | Commi:80 Floor:70 Town:71 Press:90 Caucu:50 Lobby:90 Polic:95 TV:85 Media:75
+c_all     n=320 careful 71  bignum 42(6/96)  plan 10% close 52% gaffeloss 0 turns 6.4 | Commi:98 Floor:40 Town:81 Press:72 Caucu:28 Lobby:100 Polic:95 TV:75 Media:83
+move3     n=320 careful 70  bignum 44(15/100)  plan 5% close 56% gaffeloss 0 turns 8.3 | Commi:77 Floor:78 Town:69 Press:52 Caucu:55 Lobby:85 Polic:95 TV:55 Media:75
+all       n=320 careful 59  bignum 31(16/108)  plan 4% close 55% gaffeloss 0 turns 7.8 | Commi:63 Floor:70 Town:48 Press:65 Caucu:32 Lobby:65 Polic:85 TV:55 Media:58
+== tier 2 deck plus8avg_fitted
+c_only    n=320 careful 79  plan 10% close 53% gaffeloss 0 turns 6.4 | Commi:100 Floor:43 Town:96 Press:75 Caucu:62 Lobby:100 Polic:95 TV:80 Media:92
+base      n=320 careful 70  plan 6% close 57% gaffeloss 0 turns 8.5 | Commi:70 Floor:77 Town:56 Press:62 Caucu:60 Lobby:85 Polic:90 TV:85 Media:75
+c_mv2     n=320 careful 68  plan 11% close 53% gaffeloss 0 turns 6.7 | Commi:100 Floor:45 Town:85 Press:25 Caucu:42 Lobby:100 Polic:95 TV:70 Media:83
+start6    n=320 careful 65  plan 5% close 56% gaffeloss 0 turns 8.9 | Commi:65 Floor:72 Town:56 Press:62 Caucu:60 Lobby:60 Polic:65 TV:85 Media:67
+c_mv3     n=320 careful 62  plan 11% close 53% gaffeloss 0 turns 6.9 | Commi:98 Floor:35 Town:77 Press:15 Caucu:38 Lobby:100 Polic:90 TV:60 Media:75
+turn8     n=320 careful 56  plan 5% close 57% gaffeloss 0 turns 7.8 | Commi:60 Floor:53 Town:40 Press:62 Caucu:28 Lobby:80 Polic:85 TV:85 Media:50
+move2     n=320 careful 55  plan 5% close 56% gaffeloss 0 turns 8.9 | Commi:62 Floor:62 Town:48 Press:38 Caucu:38 Lobby:80 Polic:75 TV:65 Media:50
+c_all     n=320 careful 52  plan 11% close 51% gaffeloss 0 turns 6.8 | Commi:93 Floor:22 Town:46 Press:25 Caucu:15 Lobby:100 Polic:75 TV:75 Media:75
+move3     n=320 careful 47  plan 6% close 55% gaffeloss 0 turns 8.9 | Commi:55 Floor:48 Town:46 Press:18 Caucu:28 Lobby:80 Polic:75 TV:55 Media:50
+all       n=320 careful 37  plan 5% close 54% gaffeloss 0 turns 8.0 | Commi:37 Floor:40 Town:31 Press:38 Caucu:22 Lobby:55 Polic:35 TV:55 Media:33
+### batch 3
+== tier 0 deck opening
+c_sw4     n=320 careful 69  noplan 65(9/21)  bignum 38(10/109)  noattack 77(54/27)  noguard 65(11/23)  plan 8% close 46% gaffeloss 0 turns 8.0 | Commi:98 Floor:40 Town:71 Press:68 Caucu:32 Lobby:100 Polic:95 TV:70 Media:83
+c_sw6     n=320 careful 63  noplan 62(14/18)  bignum 31(10/113)  noattack 70(48/27)  noguard 62(13/19)  plan 9% close 46% gaffeloss 0 turns 8.1 | Commi:93 Floor:43 Town:62 Press:45 Caucu:30 Lobby:100 Polic:85 TV:65 Media:92
+sw4       n=320 careful 61  noplan 56(4/21)  bignum 22(10/135)  noattack 67(41/23)  noguard 53(13/40)  plan 3% close 45% gaffeloss 0 turns 9.1 | Commi:58 Floor:70 Town:56 Press:55 Caucu:42 Lobby:100 Polic:70 TV:65 Media:50
+sw6       n=320 careful 46  noplan 47(11/8)  bignum 17(8/103)  noattack 58(50/14)  noguard 43(9/18)  plan 3% close 46% gaffeloss 0 turns 9.1 | Commi:42 Floor:52 Town:42 Press:32 Caucu:28 Lobby:95 Polic:50 TV:60 Media:58
+== tier 2 deck plus8avg_fitted
+c_sw4     n=320 careful 68  plan 11% close 53% gaffeloss 0 turns 6.6 | Commi:100 Floor:42 Town:85 Press:30 Caucu:50 Lobby:100 Polic:95 TV:60 Media:83
+c_sw6     n=320 careful 64  plan 10% close 53% gaffeloss 0 turns 6.8 | Commi:100 Floor:40 Town:75 Press:20 Caucu:38 Lobby:100 Polic:95 TV:65 Media:75
+sw4       n=320 careful 55  plan 6% close 56% gaffeloss 0 turns 8.6 | Commi:60 Floor:60 Town:48 Press:30 Caucu:50 Lobby:80 Polic:65 TV:60 Media:58
+sw6       n=320 careful 50  plan 6% close 55% gaffeloss 0 turns 8.8 | Commi:60 Floor:58 Town:44 Press:22 Caucu:28 Lobby:80 Polic:70 TV:55 Media:50
+### batch 4
+== tier 0 deck opening
+p_ans     n=320 careful 77  noplan 75(7/13)  bignum 39(5/124)  noattack 85(42/15)  noguard 74(8/17)  plan 9% close 45% gaffeloss 0 turns 9.1 | Commi:85 Floor:73 Town:60 Press:88 Caucu:52 Lobby:95 Polic:95 TV:95 Media:67
+p_ans_mv1 n=320 careful 70  noplan 68(10/16)  bignum 33(11/129)  noattack 82(57/18)  noguard 68(13/20)  plan 10% close 46% gaffeloss 0 turns 9.0 | Commi:75 Floor:73 Town:52 Press:80 Caucu:42 Lobby:95 Polic:85 TV:75 Media:75
+mv1       n=320 careful 68  noplan 66(7/14)  bignum 30(12/133)  noattack 78(52/19)  noguard 61(10/32)  plan 2% close 45% gaffeloss 0 turns 9.1 | Commi:72 Floor:70 Town:58 Press:70 Caucu:45 Lobby:100 Polic:85 TV:80 Media:50
+p_ans_sw2 n=320 careful 67  noplan 65(16/23)  bignum 31(10/126)  noattack 79(49/12)  noguard 64(13/22)  plan 10% close 45% gaffeloss 0 turns 9.2 | Commi:73 Floor:73 Town:56 Press:72 Caucu:30 Lobby:95 Polic:80 TV:80 Media:67
+turn9     n=320 careful 64  noplan 62(2/7)  bignum 28(12/127)  noattack 76(57/20)  noguard 61(14/23)  plan 1% close 46% gaffeloss 0 turns 8.3 | Commi:53 Floor:62 Town:46 Press:85 Caucu:42 Lobby:100 Polic:100 TV:85 Media:50
+p_ans_sw4 n=320 careful 61  noplan 59(16/20)  bignum 23(6/126)  noattack 71(51/19)  noguard 56(12/26)  plan 10% close 45% gaffeloss 0 turns 9.1 | Commi:55 Floor:70 Town:46 Press:68 Caucu:35 Lobby:95 Polic:75 TV:70 Media:67
+p_ans_sw2t9 n=320 careful 59  noplan 58(18/21)  bignum 25(9/118)  noattack 71(55/17)  noguard 56(18/28)  plan 10% close 46% gaffeloss 0 turns 8.3 | Commi:53 Floor:62 Town:38 Press:72 Caucu:30 Lobby:90 Polic:95 TV:80 Media:58
+== tier 2 deck plus8avg_fitted
+p_ans     n=320 careful 76  plan 13% close 57% gaffeloss 0 turns 8.3 | Commi:77 Floor:80 Town:62 Press:80 Caucu:68 Lobby:85 Polic:95 TV:90 Media:50
+p_ans_mv1 n=320 careful 70  plan 13% close 56% gaffeloss 0 turns 8.5 | Commi:70 Floor:72 Town:58 Press:70 Caucu:60 Lobby:80 Polic:95 TV:90 Media:50
+p_ans_sw2 n=320 careful 68  plan 12% close 56% gaffeloss 0 turns 8.5 | Commi:68 Floor:73 Town:54 Press:60 Caucu:58 Lobby:80 Polic:95 TV:85 Media:50
+turn9     n=320 careful 63  plan 5% close 57% gaffeloss 0 turns 8.2 | Commi:65 Floor:68 Town:44 Press:62 Caucu:45 Lobby:80 Polic:90 TV:85 Media:58
+p_ans_sw2t9 n=320 careful 63  plan 12% close 57% gaffeloss 0 turns 8.1 | Commi:67 Floor:62 Town:48 Press:60 Caucu:45 Lobby:85 Polic:90 TV:85 Media:58
+mv1       n=320 careful 62  plan 6% close 57% gaffeloss 0 turns 8.6 | Commi:63 Floor:68 Town:54 Press:50 Caucu:48 Lobby:80 Polic:75 TV:75 Media:67
+p_ans_sw4 n=320 careful 60  plan 13% close 56% gaffeloss 0 turns 8.6 | Commi:67 Floor:65 Town:50 Press:40 Caucu:48 Lobby:90 Polic:80 TV:75 Media:50
+### batch 5
+== tier 0 deck opening
+p_ans     n=640 careful 80  noplan 78(22/35)  noguard 80(22/25)  plan 9% close 45% gaffeloss 0 turns 8.8 | Commi:82 Floor:79 Town:76 Press:92 Caucu:59 Lobby:98 Polic:100 TV:78 Media:71
+base      n=640 careful 77  noplan 77(14/11)  noguard 78(28/23)  plan 1% close 46% gaffeloss 0 turns 8.9 | Commi:82 Floor:75 Town:73 Press:85 Caucu:52 Lobby:92 Polic:100 TV:75 Media:67
+p_ans_sw4 n=640 careful 68  noplan 62(23/55)  noguard 63(22/49)  plan 10% close 45% gaffeloss 0 turns 9.1 | Commi:66 Floor:66 Town:61 Press:74 Caucu:46 Lobby:95 Polic:95 TV:75 Media:54
+sw4       n=640 careful 63  noplan 62(18/25)  noguard 61(27/39)  plan 2% close 46% gaffeloss 0 turns 9.2 | Commi:65 Floor:65 Town:54 Press:59 Caucu:41 Lobby:88 Polic:98 TV:70 Media:50
+move2     n=640 careful 60  noplan 61(19/18)  noguard 59(30/39)  plan 3% close 46% gaffeloss 0 turns 9.3 | Commi:68 Floor:63 Town:53 Press:44 Caucu:41 Lobby:90 Polic:95 TV:62 Media:50
+### batch 6
+== tier 0 deck opening
+mix10     n=320 careful 74  noplan 70(7/19)  bignum 35(5/129)  noattack 83(46/17)  plan 10% close 46% gaffeloss 0 turns 9.5 | Commi:77 Floor:73 Town:60 Press:88 Caucu:52 Lobby:80 Polic:90 TV:95 Media:67
+== tier 0 deck plus8avg_fitted
+p_ans     n=320 careful 88  plan 10% close 56% gaffeloss 0 turns 7.6 | Commi:88 Floor:83 Town:92 Press:92 Caucu:80 Lobby:95 Polic:100 TV:90 Media:67
+mix10     n=320 careful 86  plan 10% close 56% gaffeloss 0 turns 8.2 | Commi:90 Floor:83 Town:92 Press:92 Caucu:80 Lobby:70 Polic:90 TV:90 Media:67
+mix10sw2  n=320 careful 82  plan 11% close 56% gaffeloss 0 turns 8.4 | Commi:77 Floor:85 Town:85 Press:85 Caucu:80 Lobby:75 Polic:90 TV:85 Media:67
+== tier 2 deck plus16avg_fitted
+base      n=320 careful 77  plan 4% close 51% gaffeloss 0 turns 8.1 | Commi:85 Floor:83 Town:73 Press:72 Caucu:60 Lobby:75 Polic:85 TV:90 Media:58
+mix10sw2  n=320 careful 71  plan 10% close 52% gaffeloss 0 turns 8.6 | Commi:70 Floor:80 Town:73 Press:58 Caucu:68 Lobby:65 Polic:75 TV:80 Media:75
+== tier 2 deck plus8avg_fitted
+mix10sw2  n=320 careful 63  plan 13% close 57% gaffeloss 0 turns 9.0 | Commi:62 Floor:73 Town:54 Press:60 Caucu:58 Lobby:55 Polic:70 TV:85 Media:50

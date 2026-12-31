@@ -26,6 +26,18 @@ func _run() -> void:
 	var up := int(OS.get_environment("LAB_UP"))
 	for c: Dictionary in DataDB.cards:
 		if _i(c, "opp_minus") > 0: c["opp_minus"] = _i(c, "opp_minus") + up
+	var mv := int(OS.get_environment("LAB_MV"))
+	for row: Dictionary in DataDB.opponents:
+		for key: String in ["intent_attack_range", "intent_gain_range"]:
+			if row.get(key) is Dictionary and int(row[key].get("max", 0)) > 0:
+				row[key] = {"min": int(row[key]["min"]) + mv, "max": int(row[key]["max"]) + mv + int(OS.get_environment("LAB_SW"))}
+		var gd := int(OS.get_environment("LAB_GD"))
+		if row.get("intent_block_range") is Dictionary and int(row["intent_block_range"].get("max", 0)) > 0:
+			row["intent_block_range"] = {"min": int(row["intent_block_range"]["min"]) + gd, "max": int(row["intent_block_range"]["max"]) + gd}
+	var tn := float(OS.get_environment("LAB_TN")) if not OS.get_environment("LAB_TN").is_empty() else 1.0
+	for row: Dictionary in DataDB.stages:
+		if row.get("opp_start") != null and int(row["opp_start"]) > 0 and (OS.get_environment("LAB_EASY").is_empty() or str(row.get("stage_type")) in ["Committee", "Lobbyist Meeting", "Policy Study"]): row["opp_start"] = int(row["opp_start"]) + int(OS.get_environment("LAB_ST"))
+		if str(row.get("bar_model")) == "Shared_pool" and row.get("turn_limit") != null: row["turn_limit"] = roundi(int(row["turn_limit"]) * tn)
 	var ans := OS.get_environment("LAB_ANS")
 	if not ans.is_empty():
 		for id: String in ["C27", "C05", "C35", "C13", "C17", "C21"]: _answer(id, "answer_attack", ans)
@@ -39,15 +51,19 @@ func _run() -> void:
 		deck_kind = p[1] if p.size() > 1 else "opening"
 		for k: String in tex: tex[k] = 0
 		var won := 0
+		var rec: Array = []
 		var bits := ""
 		var t0 := _turns_ended
 		var c0 := _cards_played
 		var ms := Time.get_ticks_msec()
 		for i in range(from, from + n):
+			var tb := _turns_ended
+			_last_fight = ""
 			var a := _fight(stages[i % stages.size()], deck_kind, i)
+			rec.append([_turns_ended - tb, 0 if a else (2 if _filled_the_gaffe_meter() else 1)])
 			won += int(a)
 			bits += "1" if a else "0"
-		print("LAB ", JSON.stringify({"who": w, "won": won, "n": n, "from": from, "turns": _turns_ended - t0, "cards": _cards_played - c0, "tex": tex, "bits": bits, "ms": Time.get_ticks_msec() - ms}))
+		print("LAB ", JSON.stringify({"who": w, "won": won, "n": n, "from": from, "turns": _turns_ended - t0, "cards": _cards_played - c0, "tex": tex, "rec": rec, "bits": bits, "ms": Time.get_ticks_msec() - ms}))
 	get_tree().quit(0)
 
 func _score_card(engine: BattleEngine, card: Dictionary) -> Dictionary:

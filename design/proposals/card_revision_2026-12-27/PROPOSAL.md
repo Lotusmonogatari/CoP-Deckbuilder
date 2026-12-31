@@ -14,7 +14,7 @@
 | The Law You Carried | Dropped: the Word Kept cards already do it |
 
 **Read first when picking this up:** `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md`. It tested this draft again and suggests cards that answer the opponent's
-announced move, and stronger attacks, before Cameron edits the 70 cards (not approved yet).
+announced move, and opponents whose moves vary more (section 9), before Cameron edits the 70 cards (not approved yet).
 
 ## The identities
 

@@ -3,6 +3,8 @@
 A review only. **No card, rule, or number in the game was changed.** It follows `CARD_REVIEW_2026-12-27.md` and the card revision on hold in
 `design/proposals/card_revision_2026-12-27/PROPOSAL.md`.
 
+**Section 9 was added later the same day.** It tests stronger opponents and fewer turns, and it withdraws one suggestion: attack cards 2 points stronger.
+
 ## 1. Executive summary
 
 **Refine the 70 cards you have. Do not add more yet.**
@@ -79,7 +81,7 @@ That is 4 to 12 new cards in 80 gauntlets, so most of the 70 are never seen. A 7
 | | Change | What the test says | Size |
 |---|---|---|---|
 | **1** | **Cards that answer the announced move.** About 12 cards give 1 less on their own, and 3 more when the opponent has announced an attack (six cards) or a gain (six cards) | The announced move now changes 9% of turns, not 2%. Careful play stays at 80%, so fights are not easier | About 20 lines of rules, wording on the card, and a test |
-| **2** | **Attack cards 2 points stronger** | At 2 more, playing attacks with judgment is as good as ignoring them (88% and 89%) | Numbers in the workbook. Makes fights 5 to 8 points easier, so it needs step 4 |
+| **2** | **Withdrawn, see section 9.** Attack cards 2 points stronger | At 2 more, playing attacks with judgment is as good as ignoring them (88% and 89%) | Numbers in the workbook. Makes fights 5 to 8 points easier, so it needs step 4 |
 | **3** | **The 70-card draft** | Gives each suit its job. Divisive and Data Driven gain most. Duplicitous is still weakest | Drafted. Needs your edits |
 | **4** | **Opponents tuned last**, against a player with about 8 new cards | Every step above but the first makes fights easier | Numbers in the workbook |
 
@@ -109,7 +111,7 @@ the announced move won 77%, against 80%. It gives a reason to look, not a new ga
 
 | Step | What | Start it when |
 |---|---|---|
-| 1 | Add the answering cards and the stronger attacks to the draft workbook, on paper | You say so |
+| 1 | Add the answering cards to the draft workbook, on paper | You say so |
 | 2 | You edit the 70 cards once, with everything in view | Step 1 is in the workbook |
 | 3 | Test the edited set, fix Duplicitous, tune the opponents, and show you the numbers | Your edits are back |
 | 4 | Put it in the game | You approve the numbers |
@@ -124,7 +126,7 @@ The other order is to let players try today's cards first. It gives a true "befo
 | | Question | Recommendation |
 |---|---|---|
 | 1 | Should some cards answer the opponent's announced move? | Yes, about 12, two in each suit |
-| 2 | Should attacks be 2 points stronger? You left them alone in December, before this test | Yes, together with the opponent pass |
+| 2 | Should attacks be 2 points stronger? | **No** (changed after section 9). Leave them alone, as you ruled on December 27 |
 | 3 | How often should a careful player win? | About 80% at the start, and 65% to 70% against Tier 2 opponents with 8 new cards |
 | 4 | Cards before new players, or after? | Before |
 
@@ -132,3 +134,97 @@ The other order is to let players try today's cards first. It gives a true "befo
 
 `design/review/card_lab_2026-12-31/` holds the two test scripts (`lab.gd`, `pace.gd`), the test-only rules patch, every result, and the campaigns. They
 extend `tools/room_trial.gd` and `tools/playtest_optimal.gd`, and run only in a copy of the project with the patch applied.
+
+## 9. Stronger opponents and fewer turns (added 2026-12-31)
+
+Cameron asked whether fewer turns, a higher opponent start, or opponent moves 2 to 3 points bigger would make the arenas more calculated. Each was tested on
+the same 320 fights, and the main comparison on 640 more. Nothing in the game was changed.
+
+### In short
+
+| Lever | Harder? | More calculated? | View |
+|---|---|---|---|
+| Moves 2 or 3 points bigger, every time | Yes, a lot | No. The announcement still does not matter | Not this way |
+| **Moves that vary more** (same low end, higher top) | Yes, about as much | **Yes, together with answering cards** | **Use this** |
+| Opponent starts 6 or 10 higher | Hardly | No | Only in three easy kinds of room |
+| Fewer turns | Yes, very unevenly | More wins come in the last two turns, but the choices are the same | Hold |
+| All three together | Too much | No | No |
+
+### Each lever alone
+
+Careful play, fights won in percent.
+
+| Setting | Opening deck, first gauntlets | 8 more cards, first gauntlets | 8 more cards, Tier 2 |
+|---|---|---|---|
+| Today | 76 | 89 | 70 |
+| Opponent starts 6 higher | 75 | 86 | 65 |
+| Opponent starts 10 higher | 72 | Not tested | Not tested |
+| Moves 1 higher | 68 | Not tested | 62 |
+| Moves 2 higher | 60 | 77 | 55 |
+| Moves 3 higher | 52 | 70 | 47 |
+| One fifth fewer turns (10 becomes 8) | 56 | 76 | 56 |
+| Three tenths fewer turns (10 becomes 7) | 48 | Not tested | Not tested |
+| Moves 2 higher, start 6 higher, and one fifth fewer turns | 42 | 59 | 37 |
+
+### Where each lever lands (opening deck)
+
+Each kind of room had 12 to 60 fights, so read only the large differences.
+
+| Room | Today | Start 10 higher | Moves 2 higher | One fifth fewer turns |
+|---|---|---|---|---|
+| Committee | 80 | 68 | 57 | 38 |
+| Floor Debate | 73 | 70 | 63 | 52 |
+| Town Hall | 69 | 69 | 58 | 35 |
+| Press Conference | 85 | 85 | 58 | Not cut |
+| Caucus | 52 | 48 | 35 | 25 |
+| Lobbyist Meeting | 100 | 85 | 100 | 100 |
+| Policy Study | 95 | 90 | 70 | 100 |
+| TV Debate | 85 | 90 | 70 | Not cut |
+| Media Ambush | 67 | 67 | 50 | 58 |
+
+Turns were not cut in TV Debates, where lasting to the end is the win, so fewer turns would make them easier. A Press Conference has one question a turn.
+
+### Bigger moves or more varied moves
+
+An opponent who gains 2 to 4 today would gain 4 to 6 with bigger moves, or 2 to 8 with varied ones. The average is the same. With varied moves some turns are
+quiet and some are dangerous, so the announcement is worth reading. Over 960 fights with the opening deck:
+
+| Setting | Careful play wins | Points lost by ignoring the announced move |
+|---|---|---|
+| Today | 77 | 1 (may be chance) |
+| Moves 2 higher | 60 | 1 (may be chance) |
+| Varied moves, top 4 higher | 62 | 3 |
+| Answering cards only | 79 | 2 |
+| **Answering cards and varied moves, top 4 higher** | 66 | **4** |
+
+With the last setting, ignoring Guard also costs about 4 points. These are modest gains, but they are the only settings where reading the opponent clearly pays.
+
+### Why attack cards should stay as they are
+
+With attacks 2 points stronger, a careful player with 8 more cards wins every Committee, but Floor Debates fall from 88% to 72%, because the
+player spends energy on attacks that do not win seats. The answering cards alone do not do this.
+
+### Suggested setting
+
+| Part | Change | Where it lives |
+|---|---|---|
+| 1 | About 12 answering cards, two in each suit | About 20 lines of rules, a test, and card wording |
+| 2 | In Tier 1 and Tier 2 gauntlets, the top of opponents' Attack and Gain bonuses goes up by 2 | Workbook only, columns that exist |
+| 3 | Opponents start 10 higher in Committees, Lobbyist Meetings, and Policy Studies | Workbook only |
+| 4 | Turns, attack cards, and the first gauntlets' moves stay as they are | Nothing |
+
+| Player | Today | Suggested |
+|---|---|---|
+| Opening deck, first gauntlets | 76 | 74 |
+| 8 more cards, Tier 2 | 70 | 63 |
+| 16 more cards, Tier 2 | 77 | 71 |
+
+Without part 3, the Tier 2 player with 8 more cards wins 68%.
+
+### Limits
+
+| Limit | What it means |
+|---|---|
+| The test player thinks one turn at a time | It cannot show whether fewer turns reward a person who plans ahead. Real players can |
+| Tier 1 was not tested | Part 2 needs a check there before it goes in |
+| Harder pressure | Of its two changes in the arena, the higher start (6) hardly matters. The lower gaffe limit was not tested. Varied moves would suit it |

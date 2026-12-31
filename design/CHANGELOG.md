@@ -5600,3 +5600,9 @@ have two strongly good answers at most, and a good answer has to cost something,
 A review only; nothing in the game changed. `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md` measures how much good play matters, what the opponent's announced
 move changes (2% of turns), why attack cards do not pay, how fast a bigger collection outgrows the opponents, and how slowly cards arrive (4 to 12 new cards in 80
 gauntlets). It recommends refining the 70 cards, then tuning the opponents, then new players, and only then more cards. Four decisions wait for Cameron.
+
+## Stronger opponents and fewer turns, tested (2026-12-31, Cameron)
+
+A test only; nothing in the game changed. Section 9 of `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md` compares fewer turns, a higher opponent start, and bigger
+opponent moves. All but the start make fights much harder, and none makes the opponent's announced move matter. Moves that vary more, with cards that answer them, do. The
+suggestion of attack cards 2 points stronger is withdrawn, because it makes Committees automatic and Floor Debates worse.
