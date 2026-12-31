@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 28 / 28 |
-| Opponents | 415 / 825 |
+| Opponents | 440 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1135 |
 | Card art | 76 / 76 |
@@ -42,7 +42,7 @@ stands in for every expression.
 | OP67 | Okabe Hideriai | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP80 | Soma Umehori | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP83 | Teinei Macmillan | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP29 | Imekanu Resu | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP29 | Imekanu Resu | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP36 | Kakuei Sato | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP91 | Utemaru Naizen | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP47 | Kitahime Haibi | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -106,7 +106,7 @@ stands in for every expression.
 | OP43 | Kimiko Chinen | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP46 | Kisar Masayoshi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP20 | Gorou Kon | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP44 | Kina Kewtum | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP44 | Kina Kewtum | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP55 | Lyosha Morozov | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP61 | Miho Shingumi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP89 | Tsuneo Yoneda | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -122,12 +122,12 @@ stands in for every expression.
 | OP101 | Yuriko Mayeda | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP77 | Shizutake Matsumae | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP62 | Minami Okirasnunipa | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP05 | Aptoas Ahun | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP05 | Aptoas Ahun | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP32 | Jiayi Gong | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP39 | Kaya Ukor | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP39 | Kaya Ukor | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP41 | Kenta Hamasaki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP97 | Yoshi Toda | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP03 | Ani Aman | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP03 | Ani Aman | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP07 | Arisu Fukunaga | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP49 | Kiyomi Gima | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP53 | Leonard Ridgway | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -1202,8 +1202,8 @@ stands in for every expression.
 | DS02 (Mandatory) | EV111 | ST02 ✓ | DEC_PLACE_CAPITOL_1 ✓ | OP10 ✓ |
 | DS03 (Optional) | EV112 | none named | DEC_PLACE_DISTRICT_1 ✓ | VI95 ✓ |
 | DS04 (Optional) | EV113 | none named | DEC_PLACE_CAPITOL_1 ✓ | VI23 ✓ |
-| DS05 (Mandatory) | EV114 | none named | DEC_PLACE_CAPITOL_1 ✓ | OP29 ☐ |
-| DS06 (Mandatory) | EV115 | none named | DEC_PLACE_CAPITOL_1 ✓ | OP29 ☐ |
+| DS05 (Mandatory) | EV114 | none named | DEC_PLACE_CAPITOL_1 ✓ | OP29 ✓ |
+| DS06 (Mandatory) | EV115 | none named | DEC_PLACE_CAPITOL_1 ✓ | OP29 ✓ |
 | DS07 (Mandatory) | EV116 | none named | DEC_PLACE_CAPITOL_1 ✓ | none |
 | DS08 (Mandatory) | EV117 | ST02 ✓ | DEC_PLACE_CAPITOL_1 ✓ | OP27 ✓ |
 | DS09 (Mandatory) | EV118 | ST02 ✓ | DEC_PLACE_CAPITOL_1 ✓ | OP27 ✓ |

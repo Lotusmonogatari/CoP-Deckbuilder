@@ -5539,4 +5539,15 @@ The list of Midjourney reference pictures was removed: they are typically Camero
 
 Cameron cleared the other flagged pictures by eye, so nothing on the logo list is open. Sixteen files came as JPG, which cannot have a transparent
 background: the nine figures were cut out of the white by Claude, and the vans kept their old pictures with only the new badge (and the hood around it
-on `PC01_VAN_1`) brought over. The uploaded files are kept in `design/art_originals/2026-12-30/`, which the game does not load.
+on `PC01_VAN_1`) brought over. The uploaded JPG files were
+deleted afterward at his word.
+
+## Five more opponents drawn (2026-12-30, Cameron)
+
+All six pictures for OP03 Ani Aman, OP05 Aptoas Ahun, OP29 Imekanu Resu, OP39 Kaya Ukor, and OP44 Kina Kewtum: 88 of 165 opponents are now drawn in
+full. Each was trimmed to the figure, cleaned of hidden text, and imported at q90 like the rest. Three crouching or kneeling poses (OP05 and OP44
+defeated, OP39 guarding) keep empty space above them, so nobody grows from one pose to the next. A strip of ground shadow was taken out of
+OP44's attacking pose.
+
+Kina Kewtum (OP44) is now F, as drawn. To keep the Yezo Heritage Party at nine men and five women, Yakuwakka Yayarini (OP96, not drawn yet) is now M.
+The five have a written Look in the workbook.

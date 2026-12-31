@@ -426,6 +426,7 @@ A donor group is a group of businesses that gains from a law passed when an alig
 | VEN17, Keisuke Hatano | Is a wine reporter |
 | VEN28, Caleb Thornbury | Is an international student from Australia |
 | OP79 Sikanna Sapanipa, OP69 Pirkaike Tsuki | Wear the mouth tattoo of Ainu women |
+| OP44 Kina Kewtum, OP96 Yakuwakka Yayarini (2026-12-30) | Kina is a woman, as drawn. Yakuwakka is a man, so the party keeps nine men and five women |
 | VI190 | The spelling is Meridith Tanner |
 | Money in Yezo | Yen and US dollars are both in use |
 | VI44, Katsu Mizuhara | Is a pastor who also keeps the campaign's money |
