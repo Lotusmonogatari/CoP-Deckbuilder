@@ -5557,3 +5557,8 @@ The five have a written Look in the workbook.
 Two Library pages (LD107, LD354) said 61 men and 40 women. The Opponents tab was right, and the pages now match it.
 
 LD107 also counted the 8 members of two heritages twice, so its list added up to 109. It now uses Cameron's list of all 101: 7 are Ainu and Japanese, and 1 is American and Japanese.
+
+## Five more opponents drawn (2026-12-31, Cameron)
+
+Hideaki Terada (OP24), Kakuei Sato (OP36), Keu Shibatani (OP42), Kitahime Haibi (OP47), and Seta Anramasu (OP75), six poses each: 93 of 165 opponents are drawn.
+The pictures are trimmed to the figure and carry the clean file information. Three bent poses (OP24 attacking, OP36 defeated, OP75 defeated) keep empty space above them, so nobody grows from one pose to the next. The five have a written Look in the workbook (Claude's draft, from the pictures).

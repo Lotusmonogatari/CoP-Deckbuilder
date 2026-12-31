@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 28 / 28 |
-| Opponents | 440 / 825 |
+| Opponents | 465 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1135 |
 | Card art | 76 / 76 |
@@ -43,9 +43,9 @@ stands in for every expression.
 | OP80 | Soma Umehori | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP83 | Teinei Macmillan | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP29 | Imekanu Resu | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP36 | Kakuei Sato | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP36 | Kakuei Sato | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP91 | Utemaru Naizen | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP47 | Kitahime Haibi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP47 | Kitahime Haibi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP82 | Tama Tsujikonō | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP78 | Siatuy Sanota | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP33 | Juba Kasumu | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -70,15 +70,15 @@ stands in for every expression.
 | OP81 | Taiyou Nigate | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP17 | Furukawa Hideki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP23 | Harumi Asato | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP24 | Hideaki Terada | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP24 | Hideaki Terada | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP37 | Kang Guang | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP64 | Noah Kain | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP75 | Seta Anramasu | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP75 | Seta Anramasu | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP92 | Walter Peard | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP01 | Ayala Taiyounokage | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP51 | Kotake Kasumu | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP30 | Isoroku Adams | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP42 | Keu Shibatani | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP42 | Keu Shibatani | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP71 | Ran Sachiko | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP54 | Luo Guang | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP63 | Namgung Ryung | ☐ | ☐ | ☐ | ☐ | ☐ |

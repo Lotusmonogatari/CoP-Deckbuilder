@@ -4,12 +4,12 @@ Five pictures each: neutral, attacking, guarding, gaining, damaged. PNG, transpa
 
 | | Opponents |
 |---|---|
-| All five pictures drawn | 88 of 165 |
-| Nothing drawn: they show a plain dark figure | 68 |
+| All five pictures drawn | 93 of 165 |
+| Nothing drawn: they show a plain dark figure | 63 |
 | One borrowed picture for every expression | 9 |
-| Pictures still to draw | 385 |
+| Pictures still to draw | 360 |
 
-Rows 1 to 43 go by how many rooms can seat the opponent, most first. Rows 44 to 68 are your own group, in your order. OP03, OP05, OP29, OP39, and OP44 came in later the same day.
+Rows 1 to 43 go by how many rooms can seat the opponent, most first. Rows 44 to 63 are your own group, in your order. OP03, OP05, OP29, OP39, and OP44 came in later the same day, and OP24, OP36, OP42, OP47, and OP75 on 2026-12-31.
 
 ## 1. Nothing drawn yet
 
@@ -58,31 +58,26 @@ Rows 1 to 43 go by how many rooms can seat the opponent, most first. Rows 44 to 
 | 41 | OP131 | Yuto Hanazono | Students United | M | 9 | 5 of 5 |
 | 42 | OP148 | Sōjirō Urushibara | Yezo Artisans Guild | M | 7 | 5 of 5 |
 | 43 | OP150 | Shun Takemura | Commuter Committee | M | 5 | 5 of 5 |
-| 44 | OP75 | Seta Anramasu | YHP | M | 28 | 5 of 5 |
-| 45 | OP42 | Keu Shibatani | YHP | M | 83 | 5 of 5 |
-| 46 | OP64 | Noah Kain | FP | M | 28 | 5 of 5 |
-| 47 | OP92 | Walter Peard | KJT | M | 27 | 5 of 5 |
-| 48 | OP32 | Jiayi Gong | FP | M | 34 | 5 of 5 |
-| 49 | OP37 | Kang Guang | FP | F | 25 | 5 of 5 |
-| 50 | OP84 | Tian Zhao Bo | BU | M | 22 | 5 of 5 |
-| 51 | OP18 | Gavin Ronaldson | KJT | M | 88 | 5 of 5 |
-| 52 | OP07 | Arisu Fukunaga | FP | F | 139 | 5 of 5 |
-| 53 | OP16 | Eiji Fujioka | FP | F | 83 | 5 of 5 |
-| 54 | OP23 | Harumi Asato | KJT | F | 27 | 5 of 5 |
-| 55 | OP24 | Hideaki Terada | CI | M | 33 | 5 of 5 |
-| 56 | OP36 | Kakuei Sato | FPI | M | 55 | 5 of 5 |
-| 57 | OP47 | Kitahime Haibi | FPI | F | 57 | 5 of 5 |
-| 58 | OP50 | Kokuni Yatsumachi | BU | M | 18 | 5 of 5 |
-| 59 | OP57 | Masanori Shizugata | BU | M | 16 | 5 of 5 |
-| 60 | OP59 | Masayoshi Sera | KJT | M | 113 | 5 of 5 |
-| 61 | OP71 | Ran Sachiko | BU | F | 78 | 5 of 5 |
-| 62 | OP81 | Taiyou Nigate | BU | M | 69 | 5 of 5 |
-| 63 | OP82 | Tama Tsujikonō | FP | M | 58 | 5 of 5 |
-| 64 | OP85 | Tobira Hideyoshi | FPI | M | 70 | 5 of 5 |
-| 65 | OP97 | Yoshi Toda | CI | M | 40 | 5 of 5 |
-| 66 | OP98 | Yoshida Cho | KJT | F | 29 | 5 of 5 |
-| 67 | OP34 | Tae-jun Jung | FP | M | 16 | 5 of 5 |
-| 68 | OP74 | Yun-hee Seong | BU | F | 23 | 5 of 5 |
+| 44 | OP64 | Noah Kain | FP | M | 28 | 5 of 5 |
+| 45 | OP92 | Walter Peard | KJT | M | 27 | 5 of 5 |
+| 46 | OP32 | Jiayi Gong | FP | M | 34 | 5 of 5 |
+| 47 | OP37 | Kang Guang | FP | F | 25 | 5 of 5 |
+| 48 | OP84 | Tian Zhao Bo | BU | M | 22 | 5 of 5 |
+| 49 | OP18 | Gavin Ronaldson | KJT | M | 88 | 5 of 5 |
+| 50 | OP07 | Arisu Fukunaga | FP | F | 139 | 5 of 5 |
+| 51 | OP16 | Eiji Fujioka | FP | F | 83 | 5 of 5 |
+| 52 | OP23 | Harumi Asato | KJT | F | 27 | 5 of 5 |
+| 53 | OP50 | Kokuni Yatsumachi | BU | M | 18 | 5 of 5 |
+| 54 | OP57 | Masanori Shizugata | BU | M | 16 | 5 of 5 |
+| 55 | OP59 | Masayoshi Sera | KJT | M | 113 | 5 of 5 |
+| 56 | OP71 | Ran Sachiko | BU | F | 78 | 5 of 5 |
+| 57 | OP81 | Taiyou Nigate | BU | M | 69 | 5 of 5 |
+| 58 | OP82 | Tama Tsujikonō | FP | M | 58 | 5 of 5 |
+| 59 | OP85 | Tobira Hideyoshi | FPI | M | 70 | 5 of 5 |
+| 60 | OP97 | Yoshi Toda | CI | M | 40 | 5 of 5 |
+| 61 | OP98 | Yoshida Cho | KJT | F | 29 | 5 of 5 |
+| 62 | OP34 | Tae-jun Jung | FP | M | 16 | 5 of 5 |
+| 63 | OP74 | Yun-hee Seong | BU | F | 23 | 5 of 5 |
 
 ## 2. One borrowed picture
 
