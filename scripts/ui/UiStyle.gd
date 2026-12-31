@@ -11,6 +11,9 @@ extends RefCounted
 static var _index: Dictionary = {}
 static var _index_rows := -1
 static var _applied := ""
+## The overlay the theme wears now. Held on purpose (2026-12-31): merging a new look drops the old one's fonts while screens that are open
+## still measure their words with them, and Godot then reports "Parameter fd is null". Holding it keeps those fonts until the swap is done.
+static var _worn: Theme = null
 ## A style being tried on the New Game screen before any run owns it ("" = none). While set it is the style in use.
 static var trying := ""
 ## The campaign skin (P22) a campaign screen is being built in ("" = none) and the player's party colour the skin's accent family takes. While it is
@@ -147,7 +150,9 @@ static func sync() -> bool:
 	var theme := ThemeDB.get_project_theme()
 	if theme == null:
 		return false
-	theme.merge_with(overlay(style))
+	var next := overlay(style)
+	theme.merge_with(next)
+	_worn = next   # only now may the look before it go
 	_applied = style
 	BaseImage.reset_cache()
 	return true

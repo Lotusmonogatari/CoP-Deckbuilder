@@ -366,3 +366,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Seven more opponents drawn (95 of 165): OP07, OP24, OP36, OP42, OP47, OP53, and OP75 (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Every opponent but thirteen can sit in at least 60 rooms: 85 people given about 2,860 seats (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Protesters against either outcome of every bill (196 lines), the two protest groups as visitors with scenes and events, and 65 hallway lines for people who had none (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The font error when the look changes: the old look's fonts are held until the new one is on (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)

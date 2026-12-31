@@ -5582,3 +5582,9 @@ sit in a caucus, because no protagonist belongs to those parties.
 - **VI196, VI197, and VI198** also come to the six general Office Hours rooms.
 - **One small change in the code:** a Site on the Area Characters tab may name a whole zone and extra places (`District; VN03`).
 - **DI84 Amami Sataka:** the Japanese name is now 佐高天文 and the romanized name Sataka Amami, to match the English name (Cameron). The surname was 佐竹, which reads Satake.
+
+## The font error when the look changes (2026-12-31, Cameron)
+
+Changing the look while a screen was open threw the old look's fonts away before the screen had finished measuring its words, and Godot reported an error.
+The game now holds the old look until the new one is fully on (`UiStyle.sync`). Nothing was wrong on screen: 1,075 parts of the Office had the same size
+with and without the error. The test of the news strip had found it only when it ran alone, because other tests kept the fonts in use.
