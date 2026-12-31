@@ -5558,7 +5558,7 @@ Two Library pages (LD107, LD354) said 61 men and 40 women. The Opponents tab was
 
 LD107 also counted the 8 members of two heritages twice, so its list added up to 109. It now uses Cameron's list of all 101: 7 are Ainu and Japanese, and 1 is American and Japanese.
 
-## Six more opponents drawn (2026-12-31, Cameron)
+## Seven more opponents drawn (2026-12-31, Cameron)
 
-Arisu Fukunaga (OP07), Hideaki Terada (OP24), Kakuei Sato (OP36), Keu Shibatani (OP42), Kitahime Haibi (OP47), and Seta Anramasu (OP75), six poses each: 94 of 165 opponents are drawn.
-The pictures are trimmed to the figure and carry the clean file information. Four bent poses (OP07 defeated, OP24 attacking, OP36 defeated, OP75 defeated) keep empty space above them, so nobody grows from one pose to the next. The six have a written Look in the workbook (Claude's draft, from the pictures).
+Arisu Fukunaga (OP07), Hideaki Terada (OP24), Kakuei Sato (OP36), Keu Shibatani (OP42), Kitahime Haibi (OP47), Leonard Ridgway (OP53), and Seta Anramasu (OP75), six poses each: 95 of 165 opponents are drawn.
+The pictures are trimmed to the figure and carry the clean file information. Five bent poses (OP07 defeated, OP24 attacking, OP36 defeated, OP53 defeated, OP75 defeated) keep empty space above them, so nobody grows from one pose to the next. The seven have a written Look in the workbook (Claude's draft, from the pictures).

@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 28 / 28 |
-| Opponents | 470 / 825 |
+| Opponents | 475 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1135 |
 | Card art | 76 / 76 |
@@ -130,7 +130,7 @@ stands in for every expression.
 | OP03 | Ani Aman | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP07 | Arisu Fukunaga | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP49 | Kiyomi Gima | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP53 | Leonard Ridgway | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP53 | Leonard Ridgway | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP86 | Tomihisa Shimao | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP93 | Xiang Huang | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP96 | Yakuwakka Yayarini | ☐ | ☐ | ☐ | ☐ | ☐ |
