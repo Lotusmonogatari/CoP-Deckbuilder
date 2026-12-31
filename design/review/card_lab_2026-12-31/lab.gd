@@ -14,7 +14,12 @@ func _run() -> void:
 			for k: String in row: card[k] = int(row[k]) if row[k] is float else row[k]
 		DataDB.get_card("C03")["cost"] = 2
 		DataDB.get_card("C11")["cost"] = 0
+		if OS.get_environment("LAB_ANSFILE") != "":
+			for row: Dictionary in JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("LAB_ANSFILE"))):
+				var card := DataDB.get_card(str(row["card_id"]))
+				for k: String in row: card[k] = int(row[k]) if row[k] is float else row[k]
 		for row: Dictionary in DataDB.opponents:
+			if OS.get_environment("LAB_FLAT") == "0": break
 			for key: String in ["intent_attack_range", "intent_gain_range"]:
 				if row.get(key) is Dictionary and int(row[key].get("max", 0)) > 0:
 					row[key] = {"min": int(row[key]["min"]) + 2, "max": int(row[key]["max"]) + 2}
@@ -38,6 +43,10 @@ func _run() -> void:
 	for row: Dictionary in DataDB.stages:
 		if row.get("opp_start") != null and int(row["opp_start"]) > 0 and (OS.get_environment("LAB_EASY").is_empty() or str(row.get("stage_type")) in ["Committee", "Lobbyist Meeting", "Policy Study"]): row["opp_start"] = int(row["opp_start"]) + int(OS.get_environment("LAB_ST"))
 		if str(row.get("bar_model")) == "Shared_pool" and row.get("turn_limit") != null: row["turn_limit"] = roundi(int(row["turn_limit"]) * tn)
+	var tier_top := int(OS.get_environment("LAB_TB"))
+	for row: Dictionary in DataDB.opponents:
+		for key: String in ["tier_1_attack_bonus", "tier_1_gain_bonus", "tier_2_attack_bonus", "tier_2_gain_bonus"]:
+			if row.get(key) is Dictionary: row[key] = {"min": int(row[key]["min"]), "max": int(row[key]["max"]) + tier_top}
 	var ans := OS.get_environment("LAB_ANS")
 	if not ans.is_empty():
 		for id: String in ["C27", "C05", "C35", "C13", "C17", "C21"]: _answer(id, "answer_attack", ans)
@@ -186,13 +195,24 @@ func _suit_worth(suit: String) -> float:
 			_avg[str(row["element"])] = sum / ids.size()
 	return float(_avg.get(suit, 1.0))
 func _give_cards(kit: String) -> void:
-	if kit == "guard3":
+	if kit == "guard3" or kit.begins_with("three"):
 		return
 	super(kit)
 func _rebuild_deck() -> void:
+	if deck_kind.begins_with("three"): return
 	if deck_kind == "guard3":
 		var add := ["C02", "C21", "C50"]
 		for i in 3:
 			if not GameState.deck.has(add[i]): GameState.deck[[2, 7, 12][i]] = add[i]
 		return
 	super()
+
+func _deal_seeded_opening(deck_seed: int) -> void:
+	super(deck_seed)
+	if deck_kind.begins_with("three"):
+		for slot in [2, 7, 12]:
+			if slot < GameState.deck.size(): GameState.deck[slot] = deck_kind.trim_prefix("three")
+func _card_strength(card: Dictionary) -> float:
+	var out := super(card)
+	if not deck_kind.contains("wise"): return out
+	return out - 0.55 * float(_i(card, "opp_minus")) * _suit_worth(str(card.get("suit", "")))

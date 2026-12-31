@@ -5606,3 +5606,10 @@ gauntlets). It recommends refining the 70 cards, then tuning the opponents, then
 A test only; nothing in the game changed. Section 9 of `design/review/CARD_MECHANICS_REVIEW_2026-12-31.md` compares fewer turns, a higher opponent start, and bigger
 opponent moves. All but the start make fights much harder, and none makes the opponent's announced move matter. Moves that vary more, with cards that answer them, do. The
 suggestion of attack cards 2 points stronger is withdrawn, because it makes Committees automatic and Floor Debates worse.
+
+## The card draft with answering cards and stronger opponents (2026-12-31, Cameron)
+
+On paper only; nothing in the game changed. `design/review/CARD_DRAFT_2026-12-31.xlsx` replaces the December 27 draft for Cameron's edits: 12 of the 70 cards now answer
+the opponent's announced move (two in each suit), the highest Attack and Gain bonus goes up by 2 in Tier 1 and Tier 2, and opponents begin 10 higher in Committees,
+Lobbyist Meetings, and Policy Studies. Tested with the drafted cards: the first gauntlets become too easy (96 of 100), and Press Conferences get much harder in Tier 2.
+Both are tuned after his edits. The older workbook's "Today" column showed the set-aside first batch for 11 cards; the new one shows the game.

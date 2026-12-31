@@ -228,3 +228,23 @@ Without part 3, the Tier 2 player with 8 more cards wins 68%.
 | The test player thinks one turn at a time | It cannot show whether fewer turns reward a person who plans ahead. Real players can |
 | Tier 1 was not tested | Part 2 needs a check there before it goes in |
 | Harder pressure | Of its two changes in the arena, the higher start (6) hardly matters. The lower gaffe limit was not tested. Varied moves would suit it |
+
+## 10. The same settings with the drafted cards (added 2026-12-31)
+
+Cameron said to go ahead with parts 1 to 4 on paper. They are in `design/review/CARD_DRAFT_2026-12-31.xlsx`, and nothing is in the game. Section 9 was measured with
+today's cards. With the 70 drafted cards the picture changes:
+
+| Player (fights won out of 100) | Today | The new workbook |
+|---|---|---|
+| Opening deck, first gauntlets | 76 | 96 |
+| 8 more cards, Tier 1 | 84 | 78 |
+| 8 more cards, Tier 2 | 70 | 72 |
+| 8 more cards, few attacks in the deck, Tier 1 | 92 | 93 |
+| 8 more cards, few attacks in the deck, Tier 2 | 79 | 79 |
+
+| Finding | What to do |
+|---|---|
+| The first gauntlets become too easy, so "leave their opponents alone" fits today's cards, not the new ones | Tune them after Cameron's edits |
+| Committees, Lobbyist Meetings, and Policy Studies are still nearly always won | The higher start is not enough beside the bigger attacks |
+| Press Conferences in Tier 2 fall from 62 to 22, or from 88 to 42 with few attacks in the deck | The draft moved points from gains to attacks, which do nothing there |
+| The announced move changes 11% to 13% of turns, from 2% to 6% | The answering cards do their job |
