@@ -10184,7 +10184,13 @@
       "ST386",
       "ST404",
       "ST424",
-      "ST109"
+      "ST109",
+      "ST07",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
     ],
     "reward": [
       {
@@ -10215,7 +10221,13 @@
       "ST414",
       "ST114",
       "ST399",
-      "ST360"
+      "ST360",
+      "ST07",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
     ],
     "reward": [
       {
@@ -10258,7 +10270,13 @@
       "ST119",
       "ST181",
       "ST267",
-      "ST868"
+      "ST868",
+      "ST07",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
     ],
     "reward": [
       {
@@ -10424,5 +10442,139 @@
     ],
     "location": "Tokyo",
     "gender": "F"
+  },
+  {
+    "visitor_id": "CA92",
+    "name_en": "Nozomi Wada, Sota Yoshida, and Naoki Menemoto",
+    "name_jp": "和田のぞみ・吉田そた・目根本なおき",
+    "romaji": "Wada Nozomi, Yoshida Sota, and Menemoto Naoki",
+    "title": "Protesters",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO22",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO15",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO22",
+        "delta": -2
+      }
+    ],
+    "location": "Capitol",
+    "gender": "G"
+  },
+  {
+    "visitor_id": "DI88",
+    "name_en": "Sumika Fujii, Ren Suzuki, and Riku Ishii",
+    "name_jp": "藤井澄花・鈴木蓮・石井璃久",
+    "romaji": "Fujii Sumika, Suzuki Ren, and Ishii Riku",
+    "title": "Protesters",
+    "stages": [
+      "ST07",
+      "ST101",
+      "ST102",
+      "ST103",
+      "ST104",
+      "ST105",
+      "ST106",
+      "ST107",
+      "ST108",
+      "ST109",
+      "ST110",
+      "ST111",
+      "ST112",
+      "ST113",
+      "ST114",
+      "ST115",
+      "ST116",
+      "ST117",
+      "ST118",
+      "ST119",
+      "ST120",
+      "ST121",
+      "ST145",
+      "ST153",
+      "ST170",
+      "ST176",
+      "ST181",
+      "ST193",
+      "ST213",
+      "ST227",
+      "ST243",
+      "ST253",
+      "ST274",
+      "ST275",
+      "ST276",
+      "ST281",
+      "ST282"
+    ],
+    "reward": [
+      {
+        "target": "BO11",
+        "delta": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      {
+        "target": "BO06",
+        "delta": 1
+      }
+    ],
+    "penalty": [
+      {
+        "target": "BO11",
+        "delta": -2
+      }
+    ],
+    "location": "District",
+    "gender": "G"
   }
 ]

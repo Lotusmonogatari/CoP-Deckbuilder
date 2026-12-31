@@ -5483,7 +5483,9 @@ def area_allowed(character, venue):
     cid = str(character.get("character_id"))
     sites = [s.strip() for s in str(character.get("site") or "").replace(",", ";").split(";") if s.strip()]
     if sites and str(venue.get("venue_id")) not in sites:
-        return False
+        return venue.get("zone") in sites   # a Site may name a whole zone (2026-12-31)
+    if set(sites) & set(AREA_PREFIX_ZONES.values()):
+        return True   # the zone, and this place besides
     if cid.startswith("VEN"):
         return bool(sites)
     return venue.get("zone") == AREA_PREFIX_ZONES.get(cid[:2])
@@ -5903,10 +5905,13 @@ def check_area_characters(data, report):
         if prefix == "VEN" and not sites:
             report.error(where, "A VEN## person needs a Site: the venue ID(s) they stand in, such as VN04")
         check_schedule_cells(row, where, report)
+        own_zone = AREA_PREFIX_ZONES.get(prefix)
         for site in sites:
+            if own_zone and site == own_zone:
+                continue   # "District; VN03": the whole zone, and places besides (2026-12-31)
             if site not in venues:
                 report.error(where, f"Site '{site}' is not a venue ID in the Venues tab")
-            elif prefix in AREA_PREFIX_ZONES and venues[site].get("zone") != AREA_PREFIX_ZONES[prefix]:
+            elif own_zone and own_zone not in sites and venues[site].get("zone") != own_zone:
                 report.error(where, f"Site '{site}' is in the {venues[site].get('zone')}, but a {prefix}## person belongs to the {AREA_PREFIX_ZONES[prefix]}")
 
 

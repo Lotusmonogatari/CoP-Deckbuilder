@@ -5562,3 +5562,22 @@ LD107 also counted the 8 members of two heritages twice, so its list added up to
 
 Arisu Fukunaga (OP07), Hideaki Terada (OP24), Kakuei Sato (OP36), Keu Shibatani (OP42), Kitahime Haibi (OP47), Leonard Ridgway (OP53), and Seta Anramasu (OP75), six poses each: 95 of 165 opponents are drawn.
 The pictures are trimmed to the figure and carry the clean file information. Five bent poses (OP07 defeated, OP24 attacking, OP36 defeated, OP53 defeated, OP75 defeated) keep empty space above them, so nobody grows from one pose to the next. The seven have a written Look in the workbook (Claude's draft, from the pictures).
+
+## Every opponent in at least 60 rooms (2026-12-31, Cameron)
+
+85 opponents could sit in fewer than 60 rooms that a player can reach. They now have at least 60 each (about 2,860 seats added in the Stage column of
+the Opponents tab). A person was added where they fit: their committee owns the bill, the bill touches their committee, their organization has a stake,
+their party meets, or they live in the district of the town hall. Thirteen stay under 60 on purpose: the four protagonists' own rows, the three whips, and
+the six city hosts. A caucus now draws from about 15 people and not 10. Butsutou, Yezo Heritage Party, and Five Point Independents members never
+sit in a caucus, because no protagonist belongs to those parties.
+
+## Protesters after every vote, and lines for the people who had none (2026-12-31, Cameron; Claude's drafts)
+
+- **Protest lines:** 196 lines, two for each of the 98 bills (one if it passed, one if it failed), each under 20 words and each arguing for the side that
+  lost. The two groups of protesters (CA92 and DI88) say them at the Capitol Gardens, the Sapporo Super Station, and the Sapporo Stage.
+- **The protesters as visitors:** both groups come to Office Hours with six questions each (VQ1710 to VQ1721), and each has a Decision! scene of its own
+  (DS252, DS253).
+- **Nine events** (EV925 to EV933) about the protesters, the astronomy club, the hockey players, and the singer and the record producer.
+- **65 hallway lines** for 26 Area Characters who had none or only one.
+- **VI196, VI197, and VI198** also come to the six general Office Hours rooms.
+- **One small change in the code:** a Site on the Area Characters tab may name a whole zone and extra places (`District; VN03`).

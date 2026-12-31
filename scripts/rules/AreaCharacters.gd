@@ -1,7 +1,8 @@
 class_name AreaCharacters
 extends RefCounted
 ## The open-world people (2026-11-25, Cameron): VEN## stand in the venue(s) their Site names, CA## in the Capital Area, CB## in the Capitol
-## interior, DI## in the District. A zone person's Site is blank (the whole zone) or narrows them to venues of that zone. A venue line that
+## interior, DI## in the District. A zone person's Site is blank (the whole zone), narrows them to venues of that zone, or names the zone and
+## extra venues elsewhere ("District; VN03"). A venue line that
 ## names the speaker `area` takes someone from the venue's pool, chosen from a seed so a reload never reshuffles. Pure: no screens, no
 ## autoloads, no files (the tests prove it).
 
@@ -38,11 +39,19 @@ static func sites(character: Dictionary) -> Array[String]:
 static func appears_at(character: Dictionary, venue: Dictionary) -> bool:
 	var named := sites(character)
 	if not named.is_empty() and not named.has(str(venue.get("venue_id", ""))):
-		return false
+		return named.has(str(venue.get("zone", "")))   # a Site that names a zone means every place of it (2026-12-31)
+	if AreaCharacters._goes_beyond_zone(named):
+		return true   # this very place is on the Site, beside a whole zone: the protesters come to the Capitol, too
 	var id := str(character.get("character_id", ""))
 	if id.begins_with("VEN"):
 		return not named.is_empty()
 	return str(venue.get("zone", "")) == str(ZONE_OF_PREFIX.get(id.substr(0, 2), ""))
+
+
+## True when a Site names a whole zone and places besides ("District; VN03"): the person keeps the zone and also turns up at those places,
+## in whatever zone they are (Cameron, 2026-12-31: the protesters at the Capitol Gardens, Sapporo Station, and the Sapporo Stage).
+static func _goes_beyond_zone(named: Array[String]) -> bool:
+	return named.any(func(place: String) -> bool: return ZONE_OF_PREFIX.values().has(place))
 
 
 ## Everyone who may appear at a venue, in the tab's order.

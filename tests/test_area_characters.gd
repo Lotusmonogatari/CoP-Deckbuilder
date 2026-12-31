@@ -246,3 +246,33 @@ func test_the_step_out_map_chips_follow_the_hours_a_venue_spends() -> void:
 		texts.append((chip as Label).text)
 	assert_has(texts, RunCalendar.hours_left_line(GameState), "the map's hours chip shows the hours left now")
 	assert_does_not_have(texts, before, "and not the old line")
+
+
+# --- A Site that names a whole zone and places besides (2026-12-31): the protesters ---------------------------------------------------
+
+func test_a_site_with_a_zone_keeps_the_zone_and_adds_the_places_it_names() -> void:
+	var person := {"character_id": "DI77", "site": "District; VN03"}
+	assert_true(AreaCharacters.appears_at(person, {"venue_id": "VN09", "zone": "District"}), "still in their own zone")
+	assert_true(AreaCharacters.appears_at(person, {"venue_id": "", "zone": "District"}), "and among the people of a District walk")
+	assert_true(AreaCharacters.appears_at(person, {"venue_id": "VN03", "zone": "Capitol Building"}), "and at the place named")
+	assert_false(AreaCharacters.appears_at(person, {"venue_id": "VN01", "zone": "Capitol Building"}), "and at no other place of that zone")
+
+
+## Cameron, 2026-12-31: protesters oppose whichever way a bill went, at three places, in fewer than 20 words.
+func test_the_protesters_oppose_either_outcome_of_every_bill() -> void:
+	var protesters: Array = DataDB.area_characters.filter(func(row: Dictionary) -> bool: return str(row.get("title", "")) == "Protesters") \
+		.map(func(row: Dictionary) -> String: return str(row["character_id"]))
+	assert_gt(protesters.size(), 1)
+	var found := {}
+	for line: Dictionary in DataDB.venue_lines:
+		if not str(line.get("note", "")).begins_with("The protesters against the outcome."):
+			continue
+		found[str(line["after_law"])] = true
+		assert_lt(str(line["text"]).split(" ", false).size(), 20, str(line["line_id"]))
+		for speaker: String in AreaCharacters.speakers_of(str(line["speaker"])):
+			assert_true(protesters.has(speaker), "%s is spoken by a protester" % line["line_id"])
+		assert_eq(OverheardLines.tokens(line["where"]).size(), 3, str(line["line_id"]))
+	for bill_id: String in DataDB.floor_votes:
+		for outcome: String in ["passed", "failed"]:
+			assert_true(found.has("%s %s" % [bill_id, outcome]), "%s %s has a protest line" % [bill_id, outcome])
+
