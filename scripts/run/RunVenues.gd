@@ -474,6 +474,8 @@ static func do_activity(gs: Node, activity_id: String) -> Dictionary:
 	match str(activity.get("kind", "")):
 		"listen": heard = _stage_listen(gs, str(activity.get("venue_id", "")), activity_id, before)
 		"perform": heard = _stage_perform(gs, str(activity.get("venue_id", "")), activity_id, before)
+	if not heard.is_empty():
+		heard["music"] = RunMusic.hear(gs, str(heard.get("performer", "")), "%d|%d|song|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before])
 	# A 1-in-N extra (Catch Up on Paperwork: a standing point with a party organization or Members of Parliament), from a seed of the run, the
 	# day and how many times this has been done, so a reload does not change the luck.
 	if VenueChoices.hits(activity.get("chance"), hash("%d|%d|activity|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before])):
@@ -501,6 +503,15 @@ static func stage_events_today(gs: Node) -> Array:
 ## Who is on stage at a venue today: an event's Performer, and the scheduled people (VEN04, VEN05) on their own days and months.
 static func stage_performers(gs: Node, venue_id: String) -> Array:
 	return StageEvents.performers(DataDB.stage_events, venue_today(gs), DataDB.area_characters, venue_row(gs, venue_id), weekday_today(gs), gs.current_month())
+
+
+## The person in charge of a venue, as a character ID: the VEN person sited there who keeps no days or months of their own (the Sapporo
+## Stage's director); "" when there is none.
+static func venue_director(venue_id: String) -> String:
+	for person: Dictionary in DataDB.area_characters:
+		if str(person.get("character_id", "")).begins_with("VEN") and not AreaCharacters.is_scheduled(person) and AreaCharacters.sites(person).has(venue_id):
+			return str(person["character_id"])
+	return ""
 
 
 ## Whether a line's speaker (a person, "area" or "VEN04|VEN05") is about today: a named person on their schedule, a list when one of them is.
@@ -531,15 +542,21 @@ static func _speakers_about(gs: Node, cell: String) -> Array[String]:
 	return out
 
 
+## Who plays while the player sits and listens: one of the people on stage today, drawn from a seed; "" when nobody is.
+static func _playing_now(gs: Node, venue_id: String, before: int) -> String:
+	var performers := stage_performers(gs, venue_id)
+	return "" if performers.is_empty() else str((performers[absi(hash("%d|%d|plays|%d" % [gs.run_seed, venue_today(gs), before])) % performers.size()] as Dictionary).get("character_id", ""))
+
+
 ## Sit and Listen: one eligible line from the Stage's pool (its own lines first, then the Capital Area's) and who says it, drawn from a seed.
 static func _stage_listen(gs: Node, venue_id: String, activity_id: String, before: int) -> Dictionary:
 	var seed_text := "%d|%d|listen|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before]
 	var line := OverheardLines.pick(DataDB.venue_lines, venue_row(gs, venue_id), "", venue_context(gs), [], int(DataDB.get_balance("overheard_specific_boost", 5)),
 		hash(seed_text), func(line: Dictionary) -> bool: return _line_speaker_about(gs, line))
 	if line.is_empty():
-		return {"speaker": "", "text": Text.say("stage.nobody_said")}
+		return {"speaker": "", "text": Text.say("stage.nobody_said"), "performer": _playing_now(gs, venue_id, before)}
 	return {"speaker": _venue_speaker(gs, line.get("speaker"), venue_id, "listen|%d|%d" % [venue_today(gs), before]), "text": str(line.get("text", "")),
-		"unlocked": _line_heard(gs, line)}
+		"unlocked": _line_heard(gs, line), "performer": _playing_now(gs, venue_id, before)}
 
 
 ## Watch the Performance: who is on stage (drawn if several) and one of their lines; "" when they have none.
@@ -555,7 +572,7 @@ static func _stage_perform(gs: Node, venue_id: String, activity_id: String, befo
 		return AreaCharacters.speakers_of(str(line.get("speaker", "")) if line.get("speaker") != null else "").has(id)
 	var line := OverheardLines.pick(DataDB.venue_lines, venue_row(gs, venue_id), "", venue_context(gs), [], int(DataDB.get_balance("overheard_specific_boost", 5)),
 		hash("%d|%d|perform-line|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before]), own)
-	return {"speaker": id, "text": str(line.get("text", "")) if not line.is_empty() else "", "unlocked": _line_heard(gs, line)}
+	return {"speaker": id, "text": str(line.get("text", "")) if not line.is_empty() else "", "unlocked": _line_heard(gs, line), "performer": id}
 
 
 ## An activity with both Rewards and Or XP gives one of them, drawn from a seed: its rewards, or its XP.

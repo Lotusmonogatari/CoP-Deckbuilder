@@ -76,7 +76,7 @@ static func tickets_on_sale(gs: Node, region_row: Dictionary) -> bool:
 ## gifts) is sold only there. Everything with no Region ID is unaffected.
 static func market_sells(gs: Node, item: Dictionary) -> bool:
 	if item.get("region_id") == null:
-		return true
+		return RunMusic.on_sale(gs, str(item.get("item_id", "")))
 	var row := region(str(item["region_id"]))
 	return str(row.get("ticket_item", "")) == str(item.get("item_id", "")) and tickets_on_sale(gs, row)
 
@@ -87,7 +87,8 @@ static func goods_here(gs: Node) -> Array:
 	if here.is_empty():
 		return []
 	return DataDB.shop.filter(func(item: Dictionary) -> bool:
-		return str(item.get("region_id", "")) == str(here["region_id"]) and str(item.get("item_id", "")) != str(here.get("ticket_item", "")))
+		return str(item.get("region_id", "")) == str(here["region_id"]) and str(item.get("item_id", "")) != str(here.get("ticket_item", "")) \
+			and RunMusic.on_sale(gs, str(item.get("item_id", ""))))
 
 
 # --- The way there and back ---------------------------------------------------------------------------------------------------------

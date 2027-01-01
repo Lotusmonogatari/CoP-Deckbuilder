@@ -5655,3 +5655,21 @@ and a card put back shows its small, still name as before. `CardView._fit_name_l
 | Economy report | Refreshed |
 
 All words are Claude's drafts. Tests: `test_guard_piercing.gd` (new), `test_cool_off.gd`, `test_speech_coach.gd`.
+
+## 2027-01-01: Songs on CD, the stage director's offer, the BO4 video, and "Do this" under the text
+
+Asked for by Cameron, from his uploads of 25 songs, one video, and three icons.
+
+| What | Now |
+|---|---|
+| Activity buttons (Speech Coach and every other place) | The button is under the text at full width and says only "Do this". The card above it already gives the price. In the city looks the button had stood beside the text and squeezed it into a column |
+| IR, AK, ZB songs | 12 CDs. Each day the player first hears Ciarán Doyle, Akahime, or Zenbō on the Sapporo Stage, one of their songs plays and its CD goes on sale at the Marketplace (50,000円, 25,000円, 15,000円) |
+| The stage director | When the song has played to its end and the player is still at the Stage, Ume Oho offers the CD for 10,000円 less |
+| CJ and PE songs | The music during a visit to Tokyo and to Lima. Their CDs are sold only there, one at a time, 55,000円 each |
+| BO4 | In the music from the start, and its video is on the Library page "Under the TV Tower" (LD157) |
+| Music tracks screen | Lists the CDs the player has, with each song's own title and its Japanese title under it; titles have more room |
+
+- Files have plain names (`ak01_capital_beneath_the_waves.ogg`), as the project needs. The songs were re-encoded to 96 kbps like the rest (the originals are in git history); the video is as uploaded, with a poster frame.
+- The English names of the songs titled in Japanese are Claude's drafts, as are the CD descriptions and the director's words.
+- New: `RunMusic`, `StageOffer`, `tests/test_songs.gd`, 24 Shop rows, 7 Text rows, one Balance row. The saved run has one new field, `songs_heard`.
+- PE has no icon yet: its CDs and its group show the plain music icon. A file named `music_pe.png` is used for the group at once; the Icon cells of SH104 to SH110 then need that name.

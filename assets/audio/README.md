@@ -2,7 +2,7 @@
 
 | Folder | What |
 |---|---|
-| `music/` | The background-music playlist, played in the order `data/sounds.json` lists it (Y1 to Y12, then MH1 and MH2) and looping back to the first. |
+| `music/` | The background-music playlist, played in the order `data/sounds.json` lists it (Y1 to Y12, MH1, MH2, then BO4) and looping back to the first, and the songs on CD (IR, AK, ZB, CJ, PE), which join it once bought. File name: `<group><number>_<title>.ogg`, 96 kbps. |
 | `songs/` | Songs inside the story (BO1, KH1). Not in the playlist. |
 
 Other sounds (effects, button sounds, voice lines) are still empty: drop an `.ogg` in here and name it in

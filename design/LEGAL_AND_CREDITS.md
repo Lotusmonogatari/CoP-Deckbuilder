@@ -22,11 +22,13 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 | City Engraved (from Playfair Display), City Shophouse (from Righteous) | SIL Open Font License 1.1, with reserved names | The same, and a changed font may not carry the reserved name. Both were renamed | Done |
 | Antaka Brush Text (from TeX Gyre Adventor) | GUST Font License | Its license, and a new name is requested for a changed font | Done. The license text was missing from the project until now |
 | Background music (14 tracks), one story song, 3 card sounds | Suno. Their tags say 2026.12.01 and 2026.12.09 | Commercial use only for tracks made on a paid plan | Cameron: a paid plan on both dates (2026-12-30). **Keep the receipts** |
+| 25 more songs (IR, AK, ZB, CJ, PE, and BO4), added 2027-01-01 | Suno. Their tags say 2026.12.31 | As above | **Cameron to confirm** the paid plan covered 2026.12.31, and keep that receipt too |
 | Pictures | Made with Midjourney and edited by Cameron. Prompt text was taken out of every file, and each names Lotus Monogatari as its creator (2026-12-30, `tools/clean_images.py`). 210 came with a mark that AI made them, and now say in Cameron's words: "Marked as made, edited, or informed by a digital tool with artificial intelligence." | Midjourney's terms. Reported by others, not confirmed: a company above 1,000,000 US dollars a year needs the Pro or Mega plan | Cameron: a paid plan (2026-12-30). **Keep the receipts** |
 | Card frames and backs, city drawings, skylines, brand seal, shaders | Drawn for this game with Claude; no outside source found | Nothing found | Done |
 | The game's own code (`scripts/`, `tools/`) | Written for this game. No copied code, link to a source, or outside license found in it | Nothing | Done |
 | Song lyrics in the Library | From Cameron's Yezo Song Lyrics Compendium. "Sōran, Now" quotes chants of the traditional Sōran-bushi | Nothing for a traditional song | Done |
 | Concert video `ne3_concert_1` | Midjourney pictures and Suno sound (Cameron, 2026-12-30) | As above | Done, on the same paid plans |
+| Concert video `bo4_concert_1`, added 2027-01-01 | Not said yet; its song is Suno's | As above | **Cameron to confirm** the tool that made the picture |
 | GUT (tests) and the other tools in `design/`, `tools/` | MIT and others | Not part of the exported game | Nothing owed |
 
 A new font needs a line on the page: `tests/test_credits.gd` fails until it has one. New music, sounds, or pictures made by someone else need a row here and a credit.

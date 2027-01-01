@@ -160,11 +160,13 @@ func show_item(item_id: String) -> void:
 	rows.append(UiKit.line(str(item.get("description", "")), "SmallLabel"))
 	# A Staff Assignments item opened where it cannot be used says where to use
 	# it (below) instead of "Takes effect immediately", which would be untrue here.
-	if not (Items.is_staff_item(item) and not Items.usable_in(item, context)):
+	# A CD is only listened to (its description says where), so nothing is said of using it.
+	var cd := RunMusic.is_cd(item_id)
+	if not cd and not (Items.is_staff_item(item) and not Items.usable_in(item, context)):
 		rows.append(UiKit.line(Items.timing_line(item, context, Text.phrase()), "SmallLabel"))
 
 	var refusal := _refusal(item_id, item)
-	if not refusal.is_empty():
+	if not refusal.is_empty() and not cd:
 		rows.append(UiKit.line(refusal))
 
 	# An item that takes hours, with none left: the Use button stays but is

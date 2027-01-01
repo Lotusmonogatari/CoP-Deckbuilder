@@ -57,6 +57,19 @@ static func build(background_id: String, speaker_id: String, facts: Dictionary =
 	return root
 
 
+## Puts the scene behind the card an Overlay is showing, over an opaque ground, with the speaker ("" for the venue alone) and their name
+## plate on the card's top edge. Returns the scene, which the caller takes down.
+static func stand_behind(panel: Overlay, background_id: String, speaker_id: String) -> Control:
+	var scene := build(background_id, speaker_id, VenueViews.speaker_facts(speaker_id) if not speaker_id.is_empty() else {})
+	var card_host := panel.get_node("CardHost") as Control
+	panel.add_child(scene)
+	panel.move_child(scene, card_host.get_index())
+	if not speaker_id.is_empty() and card_host.get_child_count() > 0:
+		follow_card(scene, card_host.get_child(0) as Control)
+	panel.set_ground(OfficeFrameStyles.look()["ground"])
+	return scene
+
+
 ## Ties the name plate to the line's card (Cameron, 2026-12-07): the plate rests just above the card's top edge, on the right, and moves up
 ## when the card grows (a codex line, a tip, larger text) instead of being covered. `scene` is what `build` returned; `card` is the card
 ## that sits over it. Nothing happens when the scene has no plate.

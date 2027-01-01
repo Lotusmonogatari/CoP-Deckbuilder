@@ -413,3 +413,5 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 **2026-12-28, after one way back, nothing deleted:** Text rows no code asks for any more: `ui.back_office`, `venue.screen_back`, `city.map_back`, `city.back_to_map`, `station.back_concourse`, `briefing.back_levels`, `codex.back_to_desk`, `desk.back`, `draft.back_to_orgs`, `event.heading_arrives`.
 
 **2026-12-29, nothing deleted:** the "Response - Right" and "Response - Wrong" columns of the Visitor Questions tab (744 rows of older, short replies). The game falls back to them only when a question has no reply for the chosen letter, and every question has all four, so no player sees them.
+
+**2027-01-01, nothing deleted:** Text row `venue.act_do_short`, which no code asks for since an activity's button says only "Do this".

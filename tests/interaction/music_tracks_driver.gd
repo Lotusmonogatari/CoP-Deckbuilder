@@ -33,7 +33,7 @@ func _run() -> void:
 	await _click(opener)
 	await _wait(0.4)
 	var panel := office.get_node("MusicTracksPanel")
-	var files := MusicPlaylist.files(DataDB.playlist)
+	var files := MusicPlaylist.files(RunMusic.mine(GameState))
 	var groups := MusicTracks.groups(files)
 	if groups.is_empty():
 		_failures.append("the playlist is empty, so there is nothing to list")

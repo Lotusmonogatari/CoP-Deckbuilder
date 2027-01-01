@@ -43,42 +43,15 @@ static func card(look: Dictionary, activity: Dictionary, on_do: Callable, on_ope
 	var button := Button.new()
 	button.name = "Activity_" + id
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
-	button.text = _do_words(activity, LevelBriefingStyles.in_city(look)) if why.is_empty() else why
+	button.text = Text.say("venue.act_do") if why.is_empty() else why   # the card above it says what it is and costs (2027-01-01)
 	button.disabled = not why.is_empty()
 	OfficeFrameStyles.dress_card_button(button, look, why.is_empty())
 	if why.is_empty():
 		button.pressed.connect(on_open.bind(str(activity.get("venue_id", ""))) if visit else on_do.bind(id))
+	column.add_child(button)
 	if LevelBriefingStyles.in_city(look) and why.is_empty():
-		_beside(card, column, button, look)
-	else:
-		column.add_child(button)
+		CityLook.dress_filled(button, int(look["turn"]) - 1)   # filled, in the colour of the card's frame
 	return card
-
-
-## A city's card: its words on the left and a filled button on the right, in the colour of the card's frame.
-static func _beside(card: PanelContainer, column: VBoxContainer, button: Button, look: Dictionary) -> void:
-	var row := HBoxContainer.new()
-	row.name = "Row"
-	row.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(12.0)))
-	card.remove_child(column)
-	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	column.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(3.0)))
-	row.add_child(column)
-	row.add_child(button)
-	card.add_child(row)
-	CityLook.dress_filled(button, int(look["turn"]) - 1)
-	button.autowrap_mode = TextServer.AUTOWRAP_OFF
-	button.set_meta(UiKit.ONE_LINE_META, true)
-	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-
-## The button names the activity and its price; the narrow one beside a city's card, only the price.
-static func _do_words(activity: Dictionary, narrow: bool) -> String:
-	var cost := cost_text(activity)
-	if not narrow and not cost.is_empty() and str(activity.get("name", "")).contains(cost):
-		return str(activity["name"])   # "Place 1,000円 in the saisenbako" has said it
-	var words := {"activity": str(activity.get("name", "")), "cost": cost if not cost.is_empty() else Text.say("venue.activity_free")}
-	return Text.say("venue.act_do_short", words) if narrow else Text.say("venue.act_do", words)
 
 
 ## "2 hours · 15,000円", or "" for an activity that is free.

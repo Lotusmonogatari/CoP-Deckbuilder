@@ -2,7 +2,7 @@ class_name MusicTracksPanel
 extends RefCounted
 ## The Music tracks screen in Administration (2026-12-20, Cameron): every track of the background playlist, grouped by the code at the
 ## front of its file name (Y, MH, ...), each with its ID, its name and an On/Off switch. A group's card has its icon and a button that
-## switches the whole group. Which tracks exist comes from sounds.json's playlist; the splitting of file names is MusicTracks; what is
+## switches the whole group. Which tracks are listed is RunMusic's (sounds.json's playlist, and the CDs the player holds); the splitting of file names is MusicTracks; what is
 ## switched off is kept by Layout, and the music skips it (Audio). A new group in the playlist needs no code here.
 
 const ICON_PATH := "res://assets/icons/%s.png"
@@ -13,6 +13,8 @@ var _panel: Overlay
 var _switches: Dictionary = {}
 var _group_parts: Array = []
 var _silent_note: Label
+## The playlist entry of each track listed, by file name: its title and its Japanese title.
+var _entries: Dictionary = {}
 
 
 func _init(panel: Overlay) -> void:
@@ -44,7 +46,11 @@ func open() -> void:
 	_silent_note.name = "MusicAllOff"
 	_silent_note.custom_minimum_size.x = 0.0
 	rows.append(_silent_note)
-	for group: Dictionary in MusicTracks.groups(MusicPlaylist.files(DataDB.playlist)):
+	var mine := RunMusic.mine(GameState)
+	_entries = {}
+	for entry: Dictionary in mine:
+		_entries[str(entry["file"])] = entry
+	for group: Dictionary in MusicTracks.groups(MusicPlaylist.files(mine)):
 		rows.append(_group_card(look, group))
 	var frame := OfficeScreenFrame.new()
 	frame.setup({"title": Text.say("music.title"), "subtitle": "", "chips": [], "rows": rows})
@@ -97,18 +103,27 @@ func _track_row(look: Dictionary, track: Dictionary) -> Control:
 	line.add_theme_constant_override("separation", int(OfficeFrameStyles.len_px(12.0)))
 	var id_label := UiKit.line(str(track["id"]), "SmallLabel")
 	id_label.name = "TrackId"
-	id_label.custom_minimum_size.x = OfficeFrameStyles.len_px(80.0)
+	id_label.custom_minimum_size.x = OfficeFrameStyles.len_px(44.0)
+	id_label.size_flags_horizontal = Control.SIZE_FILL   # only as wide as its ID: the title has the rest
 	id_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(id_label)
-	var name_label := UiKit.line(str(track["name"]))
+	var entry: Dictionary = _entries.get(str(track["file"]), {})
+	var names := UiKit.tight_column()
+	names.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	names.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var name_label := UiKit.line(str(entry.get("title", track["name"])))
 	name_label.name = "TrackName"
 	name_label.custom_minimum_size.x = 0.0
-	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	name_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	line.add_child(name_label)
+	names.add_child(name_label)
+	if not str(entry.get("title_jp", "")).is_empty():
+		var jp := UiKit.line(str(entry["title_jp"]), "SmallLabel")
+		jp.name = "TrackNameJp"
+		jp.custom_minimum_size.x = 0.0
+		names.add_child(jp)
+	line.add_child(names)
 	var switch_button := Button.new()
 	switch_button.name = "TrackSwitch_" + str(track["id"])
-	switch_button.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(130.0), OfficeFrameStyles.touch_height())
+	switch_button.custom_minimum_size = Vector2(OfficeFrameStyles.len_px(76.0), OfficeFrameStyles.touch_height())
 	switch_button.pressed.connect(_on_track_pressed.bind(str(track["file"])))
 	line.add_child(switch_button)
 	_switches[str(track["file"])] = {"button": switch_button, "look": look}

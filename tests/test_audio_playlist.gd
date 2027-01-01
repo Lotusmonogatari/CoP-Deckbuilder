@@ -1,46 +1,48 @@
 extends GutTest
-## The background music playlist (2026-12-01, Cameron): Y1 to Y12, then MH1 and MH2, one after another and back to the
-## first. It reads the real data/sounds.json and the real files; nothing here types a track count or a file name.
+## The background music playlist (2026-12-01, Cameron): Y1 to Y12, then MH1 and MH2, then the tracks added later, one after
+## another and back to the first. A new game's tracks: songs on CD have tests of their own (test_songs.gd). It reads the real data/sounds.json and the real files; nothing here types a track count or a file name.
 
 func after_each() -> void:
 	Audio.stop_music()
-	Audio._playlist_index = -1
+	Audio._playlist_file = ""
+
+
+func before_each() -> void:
+	GameState.inventory = {}
 
 
 func _names() -> Array[String]:
-	return MusicPlaylist.files(DataDB.playlist)
+	return MusicPlaylist.files(RunMusic.mine(GameState))
 
 
-## The number in a track's file name ("music/y10_evening_bulletin.ogg" gives 10) and its series ("y" or "mh").
+## The number in a track's file name ("music/y10_evening_bulletin.ogg" gives 10) and its series ("y", "mh", "bo" ...).
 func _series(file: String) -> String:
-	return "mh" if file.begins_with("music/mh") else "y"
+	return str(MusicTracks.parse(file)["group"]).to_lower()
 
 
 func _number(file: String) -> int:
-	var regex := RegEx.create_from_string("music/(?:y|mh)(\\d+)_")
-	var hit := regex.search(file)
-	return int(hit.get_string(1)) if hit != null else -1
+	return int(MusicTracks.parse(file)["number"])
 
 
 func test_the_y_series_comes_first_in_number_order_then_the_mh_tracks() -> void:
 	var names := _names()
 	assert_gt(names.size(), 0, "there is a playlist")
-	var seen_mh := false
-	var last := {"y": 0, "mh": 0}
+	var seen: Array[String] = []
+	var last := {}
 	for file in names:
 		var series := _series(file)
 		assert_gt(_number(file), 0, "%s has a number" % file)
-		if series == "mh":
-			seen_mh = true
-		assert_false(seen_mh and series == "y", "%s: no Y track after the MH tracks begin" % file)
-		assert_gt(_number(file), int(last[series]), "%s follows the one before it in its series" % file)
+		if not seen.has(series):
+			seen.append(series)
+		assert_eq(seen[-1], series, "%s: a series is not taken up again after another begins" % file)
+		assert_gt(_number(file), int(last.get(series, 0)), "%s follows the one before it in its series" % file)
 		last[series] = _number(file)
 	assert_eq(_number(names[0]), 1, "it starts with Y1")
-	assert_eq(_series(names[0]), "y")
+	assert_eq(seen.slice(0, 2), ["y", "mh"] as Array[String])
 
 
 func test_every_listed_track_is_a_real_file() -> void:
-	for file in _names():
+	for file in MusicPlaylist.files(DataDB.playlist):
 		assert_true(ResourceLoader.exists(Audio.AUDIO_PATH + file), file)
 
 

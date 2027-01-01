@@ -21,7 +21,7 @@ Game_Workbook.xlsx ──export_data.py──► data/*.json ──► DataDB �
 | `Text` | Looks up every sentence from `data/strings.json` (the Text tab) and fills its placeholders |
 | `GameState` | The run's **fields** and the saved-fields list; starting, saving, loading and resetting a run; the clock. What a run *does* (rewards, levels, staff, venues, campaign ...) is in `scripts/run/` (section 3a) |
 | `SaveManager` | One slot at `user://savegame.json`, plus one manual backup; when it saves is in `GAME_SYSTEMS.md` section 2 |
-| `Audio` | Listens to `EventBus` and plays whatever `data/sounds.json` names. Four buses (Music, Effects, Speech, Interface) set by the five Sound sliders (`Layout.volume_level`, `VolumeMath`). It plays the background-music `playlist` of `sounds.json` (`MusicPlaylist`); no effect or voice files exist yet, so those are silent, and a missing file logs one quiet line |
+| `Audio` | Listens to `EventBus` and plays whatever `data/sounds.json` names. Four buses (Music, Effects, Speech, Interface) set by the five Sound sliders (`Layout.volume_level`, `VolumeMath`). It plays the background-music `playlist` of `sounds.json` (`MusicPlaylist`); no effect or voice files exist yet, so those are silent, and a missing file logs one quiet line Which tracks take turns is `RunMusic`'s to say (the CDs held, or the city visited); `play_song` plays one song by itself and `song_finished` tells its end. |
 | `Layout` | Keeps every full-screen container ("Safe" for screens, "Margin" for panels) inside the device's safe area |
 | `Reporter` | Loads last. The problem report: hold three fingers or both volume buttons for two seconds; keeps the black box (recent actions and errors) and offers a report after a crash. See the addendum of 2026-11-19 |
 

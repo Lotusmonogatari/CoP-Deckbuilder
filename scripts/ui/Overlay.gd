@@ -320,6 +320,11 @@ func ask(title: String, lines: Array[Control], yes_text: String, yes: Callable) 
 	UiKit.hold_commit(_confirm)   # yes waits a moment, so a second tap in the same place cannot answer the question (2026-12-30, Cameron)
 
 
+## The card's yes waits a moment before it can be pressed (UiKit.hold_commit): for a card that comes up by itself.
+func hold_confirm() -> void:
+	UiKit.hold_commit(_confirm)
+
+
 ## True while a pop-up card is showing.
 func has_card() -> bool:
 	return _card_host != null

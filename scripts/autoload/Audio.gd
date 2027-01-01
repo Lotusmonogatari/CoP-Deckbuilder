@@ -48,10 +48,15 @@ var _last_card_sound := ""
 var _music: AudioStreamPlayer = null
 var _speech: AudioStreamPlayer = null
 
-## The playlist: the place in DataDB.playlist's playable files that is playing (or last played), and whether the music
-## player is playing one of its tracks (a cosmetic package's track or a one-off music sound sets this false).
-var _playlist_index := -1
+## The playlist: the track that is playing (or last played), and whether the music player is playing one of its tracks (a cosmetic
+## package's track, a song on the Sapporo Stage or a one-off music sound sets this false).
+var _playlist_file := ""
 var _music_is_playlist := false
+## A song asked for by itself (play_song) has played to its end; the Sapporo Stage listens for it.
+signal song_finished(file: String)
+## True while a song asked for by itself plays (play_song); the playlist goes on after it.
+var _music_is_song := false
+var _song_file := ""
 
 ## Filenames already reported missing, so a sound that is not there is
 ## mentioned once rather than on every card played.
@@ -121,6 +126,7 @@ func _cosmetic_music_override(sound_name: String) -> String:
 
 func stop_music() -> void:
 	_music_is_playlist = false
+	_music_is_song = false
 	if _music != null:
 		_music.stop()
 
@@ -145,30 +151,47 @@ func has_playlist() -> bool:
 	return not MusicPlaylist.files(DataDB.playlist).is_empty()
 
 
-## Starts the playlist if it is not already playing. Idempotent, so every screen can ask for music without restarting it.
+## The tracks that take turns now: a visited city's own songs while the player is there (2027-01-01), otherwise the player's music. A city
+## whose songs are all switched off leaves the player's own.
+func tracks() -> Array[String]:
+	var city := MusicPlaylist.files(RunMusic.of_the_city(GameState))
+	return city if MusicPlaylist.first_playable(city, 0, _can_play) >= 0 else MusicPlaylist.files(RunMusic.mine(GameState))
+
+
+## Starts the playlist if it is not already playing. Idempotent, so every screen can ask for music without restarting it. A track that no
+## longer belongs (the player has landed in a city, or is home again) gives way.
 func start_playlist() -> void:
-	if _music_is_playlist and _music != null and _music.playing:
+	var at := tracks().find(_playlist_file)
+	if _music_is_playlist and _music != null and _music.playing and at >= 0:
 		return
-	_play_playlist_from(maxi(_playlist_index, 0))
+	_play_playlist_from(maxi(at, 0))
 
 
 ## Moves on to the next track (wrapping after the last). The player calls this when a track ends.
 func advance_playlist() -> void:
-	var names := MusicPlaylist.files(DataDB.playlist)
-	_play_playlist_from(MusicPlaylist.next_index(_playlist_index, names.size()))
+	var names := tracks()
+	_play_playlist_from(MusicPlaylist.next_index(names.find(_playlist_file), names.size()))
 
 
 ## The file name now playing from the playlist, or "" when it is not.
 func playlist_now_playing() -> String:
-	var names := MusicPlaylist.files(DataDB.playlist)
-	if not _music_is_playlist or _playlist_index < 0 or _playlist_index >= names.size():
-		return ""
-	return names[_playlist_index]
+	return _playlist_file if _music_is_playlist else ""
+
+
+## Plays one song by its file name (a performer on the Sapporo Stage), even one the player does not own or has switched off. The playlist
+## goes on when it ends, or when the next screen asks for its music.
+func play_song(file: String) -> void:
+	var stream := _stream(file)
+	if stream == null:
+		return
+	_play_music_stream(stream, false)
+	_music_is_song = true   # after _play_music_stream, which clears it
+	_song_file = file
 
 
 ## Plays the first track from `start` on whose file exists; a track that is not there is skipped.
 func _play_playlist_from(start: int) -> void:
-	var names := MusicPlaylist.files(DataDB.playlist)
+	var names := tracks()
 	var at := MusicPlaylist.first_playable(names, start, _can_play)
 	if at < 0:
 		# Nothing is left to play (every track switched off, or no file there): silence.
@@ -177,14 +200,17 @@ func _play_playlist_from(start: int) -> void:
 	var stream := _stream(names[at])
 	if stream == null:
 		return
-	_playlist_index = at
+	_playlist_file = names[at]
 	_play_music_stream(stream, false)
 	_music_is_playlist = true   # after _play_music_stream, which clears it for any other music
 
 
 func _on_music_finished() -> void:
-	if _music_is_playlist:
+	var was_song := _music_is_song
+	if _music_is_playlist or was_song:
 		advance_playlist()
+	if was_song:
+		song_finished.emit(_song_file)
 
 
 ## A playlist track plays when its file is there and the player has not switched it off.
@@ -409,6 +435,7 @@ func _play_effect(stream: AudioStream) -> void:
 ## and once as a one-shot sting would take whichever setting played last.
 func _play_music_stream(stream: AudioStream, should_loop: bool) -> void:
 	_music_is_playlist = false
+	_music_is_song = false
 	var mine := stream.duplicate() as AudioStream
 	if mine is AudioStreamOggVorbis:
 		(mine as AudioStreamOggVorbis).loop = should_loop

@@ -18,8 +18,14 @@
   "every screen and battle without a break, so while it has tracks the per-room names",
   "(music_office, music_battle, music_title) do not start anything of their own; a",
   "cosmetic music package whose own track has a file still takes over. 'file' is under",
-  "assets/audio/; 'title' is only a note for people (the file name is plain ASCII).",
+  "assets/audio/; 'title' (and 'title_jp' beside it) is the name in Administration's track list (the file name is plain ASCII).",
   "BO1 and KH1 (assets/audio/songs/) are songs inside the story, not background music.",
+  "",
+  "SONGS ON CD (2027-01-01, Cameron). An entry with an 'item' joins the music once the player holds that CD, a row of the",
+  "Shop tab (its price, icon, and, for a city's own songs, its Region ID). 'performer' is the Area Character who plays it on",
+  "the Sapporo Stage: the Marketplace sells the CD once it was heard there, one more song each day that performer is heard.",
+  "A city's songs are sold there, one at a time in this order, and they are the music played during a visit. An entry with",
+  "no 'item' is in the music from the start (BO4, for now). RunMusic holds these rules.",
   "",
   "CARD SOUNDS BY STRENGTH (2026-12-09, Cameron). A played card is sorted by what it did in the room (support gained plus",
   "opposition lost) into the stems card_played_low, card_played_mid or card_played_high. The two limits are the Balance",
@@ -54,20 +60,212 @@
   "silent, the same as a missing file. Copy PC01's block to start another."
  ],
  "playlist": [
-  {"file": "music/y01_the_northern_chamber.ogg", "title": "The Northern Chamber"},
-  {"file": "music/y02_corridors_of_the_assembly.ogg", "title": "Corridors of the Assembly"},
-  {"file": "music/y03_opening_statements.ogg", "title": "Opening Statements"},
-  {"file": "music/y04_drift_ice.ogg", "title": "Drift Ice"},
-  {"file": "music/y05_backroom_arithmetic.ogg", "title": "Backroom Arithmetic"},
-  {"file": "music/y06_rebuttal.ogg", "title": "Rebuttal"},
-  {"file": "music/y07_tsugaru_crossing.ogg", "title": "Tsugaru Crossing"},
-  {"file": "music/y08_recess.ogg", "title": "Recess"},
-  {"file": "music/y09_point_of_order.ogg", "title": "Point of Order"},
-  {"file": "music/y10_evening_bulletin.ogg", "title": "Evening Bulletin"},
-  {"file": "music/y11_the_count.ogg", "title": "The Count"},
-  {"file": "music/y12_nemuro_dawn.ogg", "title": "Nemuro Dawn"},
-  {"file": "music/mh01_fall_on_lake_akan_haibi_2018.ogg", "title": "Fall on Lake Akan (Haibi, 2018)"},
-  {"file": "music/mh02_to_the_northern_sky_haibi_2000.ogg", "title": "北の空へ (Millennium Bonds: To the Northern Sky) (Haibi, 2000)"}
+  {
+   "file": "music/y01_the_northern_chamber.ogg",
+   "title": "The Northern Chamber"
+  },
+  {
+   "file": "music/y02_corridors_of_the_assembly.ogg",
+   "title": "Corridors of the Assembly"
+  },
+  {
+   "file": "music/y03_opening_statements.ogg",
+   "title": "Opening Statements"
+  },
+  {
+   "file": "music/y04_drift_ice.ogg",
+   "title": "Drift Ice"
+  },
+  {
+   "file": "music/y05_backroom_arithmetic.ogg",
+   "title": "Backroom Arithmetic"
+  },
+  {
+   "file": "music/y06_rebuttal.ogg",
+   "title": "Rebuttal"
+  },
+  {
+   "file": "music/y07_tsugaru_crossing.ogg",
+   "title": "Tsugaru Crossing"
+  },
+  {
+   "file": "music/y08_recess.ogg",
+   "title": "Recess"
+  },
+  {
+   "file": "music/y09_point_of_order.ogg",
+   "title": "Point of Order"
+  },
+  {
+   "file": "music/y10_evening_bulletin.ogg",
+   "title": "Evening Bulletin"
+  },
+  {
+   "file": "music/y11_the_count.ogg",
+   "title": "The Count"
+  },
+  {
+   "file": "music/y12_nemuro_dawn.ogg",
+   "title": "Nemuro Dawn"
+  },
+  {
+   "file": "music/mh01_fall_on_lake_akan_haibi_2018.ogg",
+   "title": "Fall on Lake Akan (Haibi, 2018)"
+  },
+  {
+   "file": "music/mh02_to_the_northern_sky_haibi_2000.ogg",
+   "title": "Millennium Bonds: To the Northern Sky (Haibi, 2000)",
+   "title_jp": "北の空へ"
+  },
+  {
+   "file": "music/bo04_under_the_tv_tower.ogg",
+   "title": "Under the TV Tower",
+   "title_jp": "テレビとうの したで"
+  },
+  {
+   "file": "music/ir01_no_rain_at_midnight.ogg",
+   "title": "No Rain at Midnight",
+   "item": "SH87",
+   "performer": "VEN09"
+  },
+  {
+   "file": "music/ir02_lingering_gaze_as_the_door_swings.ogg",
+   "title": "Lingering Gaze as the Door Swings",
+   "item": "SH88",
+   "performer": "VEN09"
+  },
+  {
+   "file": "music/ir03_warm_window.ogg",
+   "title": "Warm Window",
+   "item": "SH89",
+   "performer": "VEN09"
+  },
+  {
+   "file": "music/ak01_capital_beneath_the_waves.ogg",
+   "title": "The Capital beneath the Waves",
+   "title_jp": "なみの したの みやこ",
+   "item": "SH90",
+   "performer": "VEN05"
+  },
+  {
+   "file": "music/ak02_atsumoris_flute.ogg",
+   "title": "Atsumori's Flute",
+   "title_jp": "あつもりの ふえ",
+   "item": "SH91",
+   "performer": "VEN05"
+  },
+  {
+   "file": "music/ak03_color_of_the_flowers.ogg",
+   "title": "The Color of the Flowers",
+   "title_jp": "はなの いろは",
+   "item": "SH92",
+   "performer": "VEN05"
+  },
+  {
+   "file": "music/ak04_in_spring_the_dawn.ogg",
+   "title": "In Spring, the Dawn",
+   "title_jp": "はるは あけぼの",
+   "item": "SH93",
+   "performer": "VEN05"
+  },
+  {
+   "file": "music/ak05_gion_shoja.ogg",
+   "title": "Gion Shōja",
+   "title_jp": "ぎおんしょうじゃ",
+   "item": "SH94",
+   "performer": "VEN05"
+  },
+  {
+   "file": "music/zb01_trip_after_trip.ogg",
+   "title": "Trip after Trip",
+   "title_jp": "たびの たび",
+   "item": "SH95",
+   "performer": "VEN04"
+  },
+  {
+   "file": "music/zb02_how_about_squid.ogg",
+   "title": "How about Squid?",
+   "title_jp": "いかは いかが",
+   "item": "SH96",
+   "performer": "VEN04"
+  },
+  {
+   "file": "music/zb03_the_next_bus_is_tomorrow.ogg",
+   "title": "The Next Bus Is Tomorrow",
+   "title_jp": "つぎの バスは あした",
+   "item": "SH97",
+   "performer": "VEN04"
+  },
+  {
+   "file": "music/zb04_peeling_promises.ogg",
+   "title": "Peeling Promises",
+   "title_jp": "はがれる こうやく",
+   "item": "SH98",
+   "performer": "VEN04"
+  },
+  {
+   "file": "music/cj01_blue_sky_blessing.ogg",
+   "title": "Blue Sky Blessing",
+   "item": "SH99"
+  },
+  {
+   "file": "music/cj02_neon_heartache.ogg",
+   "title": "Neon Heartache",
+   "item": "SH100"
+  },
+  {
+   "file": "music/cj03_rooftop_lounge.ogg",
+   "title": "Rooftop Lounge",
+   "item": "SH101"
+  },
+  {
+   "file": "music/cj04_neon_stroll.ogg",
+   "title": "Neon Stroll",
+   "item": "SH102"
+  },
+  {
+   "file": "music/cj05_momonaku.ogg",
+   "title": "Momonaku",
+   "title_jp": "モモナク",
+   "item": "SH103"
+  },
+  {
+   "file": "music/pe01_pasame_el_sol.ogg",
+   "title": "Pásame el Sol",
+   "item": "SH104"
+  },
+  {
+   "file": "music/pe02_mesa_con_dos_abuelas.ogg",
+   "title": "Mesa con Dos Abuelas",
+   "item": "SH105"
+  },
+  {
+   "file": "music/pe03_carta_de_medianoche.ogg",
+   "title": "Carta de Medianoche",
+   "item": "SH106"
+  },
+  {
+   "file": "music/pe04_dos_fiestas_una_luna.ogg",
+   "title": "Dos Fiestas, Una Luna",
+   "item": "SH107"
+  },
+  {
+   "file": "music/pe05_del_polo_al_polo.ogg",
+   "title": "Del Polo al Polo",
+   "title_jp": "きたの はてから みなみの はてへ",
+   "item": "SH108"
+  },
+  {
+   "file": "music/pe06_dos_costas_un_aplauso.ogg",
+   "title": "Dos Costas, Un Aplauso",
+   "item": "SH109"
+  },
+  {
+   "file": "music/pe07_fiesta_de_los_siete_colores.ogg",
+   "title": "Fiesta de los Siete Colores",
+   "title_jp": "ななつの いろの まつり",
+   "item": "SH110"
+  }
  ],
  "sounds": {
   "card_played": {

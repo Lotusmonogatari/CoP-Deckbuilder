@@ -40,6 +40,11 @@ var _trip_hooks: Dictionary = {}
 var _current_venue := ""
 
 
+## The venue the player is in (its page or a line heard there), and the offer of the CD of the song that played there.
+var _at_venue := ""
+var _stage_offer: StageOffer
+
+
 ## Builds the panels on the Office and the Step out button under `after_button`.
 func setup(office: Control, after_button: Button, open_coach_page: Callable, on_spent: Callable, trip_hooks: Dictionary = {}) -> void:
 	_office = office
@@ -62,6 +67,14 @@ func setup(office: Control, after_button: Button, open_coach_page: Callable, on_
 	_result_panel = _panel("VenueResultPanel")
 	_result_panel.closed.connect(_on_result_closed)
 	_goods_panel = _panel("GoodsPanel")
+	_stage_offer = StageOffer.new()
+	_stage_offer.setup(_panel("StageOfferPanel"), func() -> void:
+		_on_spent.call()
+		if _venue_panel.visible and _in_venue(_stage_offer.venue_id):
+			show_venue(_stage_offer.venue_id))   # the Funds on its page are today's
+	Audio.song_finished.connect(func(file: String) -> void:
+		if _in_venue(_stage_offer.venue_id):
+			_stage_offer.song_ended(file))
 	_library = LibraryController.new()
 	_library.setup(office, self, _venue_panel, _chips)
 	_campaign = CampaignController.new()
@@ -367,12 +380,18 @@ static func venue_picture_id(venue: Dictionary, month: int, table: Dictionary) -
 
 
 func _venue_picture_id(venue: Dictionary) -> String:
+	return picture_of(venue)
+
+
+## The venue's background picture this month.
+static func picture_of(venue: Dictionary) -> String:
 	return venue_picture_id(venue, GameState.current_month(), DataDB.rules.get("seasons", {}))
 
 
 # --- A venue's screen ---------------------------------------------------------------------------------------------------------------
 
 func show_venue(venue_id: String) -> void:
+	_at_venue = venue_id
 	var venue := RunVenues.venue_row(GameState, venue_id)
 	var activity := VenueRules.activity_of(DataDB.venue_activities, venue_id)
 	if venue.is_empty():
@@ -607,6 +626,7 @@ func _on_do_activity(activity_id: String) -> void:
 			var person := DataDB.get_area_character(str(heard.get("speaker", "")))
 			extra.append(Text.say("stage.watched", {"name": str(person.get("name", ""))}))
 			extra.append_array(done["effects"])
+		extra.append_array(_song_lines(heard.get("music", {}), venue_id))
 		# A milestone this use reached (Cameron, 2026-11-29: milestones work on every kind of activity) is told on a card of its own once the
 		# person's card is gone (a tester's note, 2026-11-30), not in the person's card.
 		_pending_gifts = (done["gifts"] as Array).duplicate()
@@ -625,6 +645,19 @@ func _on_do_activity(activity_id: String) -> void:
 		_after_result = _show_milestones.bind((done["gifts"] as Array).duplicate(), show_venue.bind(venue_id))
 	_result_panel.open_card({"tag": Text.say("venue.tag_done"), "meta": str(activity.get("name", "")), "body": body}, "",
 		Text.say("venue.back_to", {"venue": str(RunVenues.venue_row(GameState, venue_id).get("name", ""))}))
+
+
+## The song the performer plays while the player listens (2027-01-01, Cameron): it starts, and the card names it, and its CD when it comes out.
+func _song_lines(music: Dictionary, venue_id: String) -> Array[String]:
+	if music.is_empty():
+		return []
+	var song: Dictionary = music["song"]
+	_stage_offer.venue_id = venue_id
+	Audio.play_song(str(song["file"]))
+	var lines: Array[String] = [Text.say("stage.song", {"title": str(song["title"])})]
+	if not str(music["released"]).is_empty():
+		lines.append(Text.say("stage.song_cd", {"price": _yen_price(DataDB.get_shop_item(str(music["released"])))}))
+	return lines
 
 
 ## What a shop abroad sells (the gift hall, 2026-12-24): the Market's own item cards. Leaving it goes back to the place.
@@ -835,12 +868,17 @@ func _show_tracks(venue_id: String) -> void:
 	_tracks_panel.open_frame(frame)
 
 
+## Whether the player is still in this venue: its page, a line heard there or a result card is up.
+func _in_venue(venue_id: String) -> bool:
+	return venue_id == _at_venue and not venue_id.is_empty() and (_venue_panel.visible or _line_panel.visible or _result_panel.visible)
+
+
 ## Every venue screen closed: the Office calls this when a trip begins, so the other office is what shows when the card fades.
 func close_all() -> void:
 	_after_result = Callable()
 	_result_venue = ""   # a trip leaves; the venue screen is not drawn again behind it
 	_library.close_all()
-	for panel: Overlay in [_result_panel, _goods_panel, _tracks_panel, _line_panel, _venue_panel, _map_panel, _tips_panel]:
+	for panel: Overlay in [_stage_offer.panel, _result_panel, _goods_panel, _tracks_panel, _line_panel, _venue_panel, _map_panel, _tips_panel]:
 		if panel != null and panel.visible:
 			panel.close()
 
@@ -861,6 +899,7 @@ func _hear(venue_id: String) -> void:
 ## card over the Office (Cameron, 2026-11-25). Split from `_hear` so a screen can be drawn from a line without dealing one.
 func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, confirm_text: String = "", extra_lines: Array = []) -> void:
 	_clear_scene()
+	_at_venue = venue_id
 	var venue := RunVenues.venue_row(GameState, venue_id)
 	var pool := str(heard.get("where", ""))
 	var speaker := str(heard.get("speaker", ""))
@@ -901,14 +940,7 @@ func _show_heard(venue_id: String, heard: Dictionary, overheard: bool = false, c
 		confirm_text if not confirm_text.is_empty() else (Text.say("venue.overheard_continue") if overheard else (Text.say("venue.come_back") if done else Text.say("venue.keep_listening"))),
 		Text.say("venue.back_to", {"venue": str(venue.get("name", ""))}), overheard or not done)
 	# The scene sits behind the card, over an opaque ground (the pop-up's usual scrim would show the Office through the picture).
-	_scene = VenueSceneViews.build(_venue_picture_id(venue), speaker if has_figure else "", VenueViews.speaker_facts(speaker) if has_figure else {})
-	_line_panel.add_child(_scene)
-	_line_panel.move_child(_scene, _line_panel.get_node("CardHost").get_index())
-	# The name plate rests on the card's top edge and rises with it.
-	var card_host := _line_panel.get_node("CardHost") as Control
-	if has_figure and card_host.get_child_count() > 0:
-		VenueSceneViews.follow_card(_scene, card_host.get_child(0) as Control)
-	_line_panel.set_ground(OfficeFrameStyles.look()["ground"])
+	_scene = VenueSceneViews.stand_behind(_line_panel, _venue_picture_id(venue), speaker if has_figure else "")
 
 
 ## The scene of the last overheard line is taken down before another line or the pop-up closing.
