@@ -1,13 +1,15 @@
 # Other art still needed, without the opponents (2026-12-30)
 
-Read from the data and the folders on disk. The opponents are in `op_art_priority_2026-12-30.md`. **Every visitor, staff member, accuser, campaign team member, area character, card, venue, organization, country, party, and activity has a picture.** (The six city hosts share one picture between their visitor, opponent, and area versions.)
+Read from the data and the folders on disk. The opponents are in `op_art_priority_2026-12-30.md`. **Every visitor, staff member, accuser, campaign team member, area character, venue, organization, country, party, and activity has a picture, and every card but the 15 party cards (added 2027-01-01).** (The six city hosts share one picture between their visitor, opponent, and area versions.)
 
 ## Summary
 
 | # | What | Files | What the player sees today |
 |---|---|---|---|
 | 1 | Portraits of the campaign rivals | 20 | A green box with the file name, in the debate |
-| | **Needed** | **20** | |
+| 1b | Scenes for the party cards | 15 | The stand-in card picture |
+| 1c | Inventory icons for the one-use party cards | 9 | A plain stand-in |
+| | **Needed** | **44** | |
 | 2 | Pictures for events that have none | up to 64 | The event shows without a picture |
 | 3 | Painted versions of the city drawings | 42, and 18 for Beijing's seasons | The drawings from the mock-ups |
 | 4 | Painted skylines behind the city looks at home | 18 | Drawn by Claude |
@@ -44,6 +46,44 @@ Folder `assets/characters/`, 1024 x 1536, whole figure, transparent background. 
 | RV18_neutral.png | Ryūnosuke Sannohe | M | Keizaijiyuutou | Jyurou Nishihara | Owns four hotels and has slept in none of them this year. |
 | RV19_neutral.png | Tsuruko Nanbu | F | Yezo Heritage Party | Jyurou Nishihara | Taught half the district to write, and still corrects its letters. |
 | RV20_neutral.png | Wataru Sakuraba | M | Global Fraternity Association | Jyurou Nishihara | Speaks five languages, and is misunderstood in all of them. |
+
+## 1b. Party cards (added 2027-01-01)
+
+Folder `assets/cards/art/`, 1232 x 928 (landscape, 4:3), a full scene with no transparent background, like the other cards. The suit's frame goes around it by itself. The names are still drafts; a file keeps its number if a name changes.
+
+| File | Card | Suit | Party | Given by | What it does |
+|---|---|---|---|---|---|
+| C77.png | Clear the Path | Earnest | Keizaijiyuutou | The whip, for Directives | Gain 3. Opponent −6. Ignores all of the opponent's Guard. One use. |
+| C78.png | On Our Own Ground | Divisive | Country Initiative | The whip, for Directives | Gain 7. Gaffe +2. One use. |
+| C79.png | From the Edge of the Map | Appeal | Frontier Party | The whip, for Directives | Discard 1 card. Gain 3. Draw 2. One use. |
+| C80.png | Open to the World | Earnest | Keizaijiyuutou | The leader, for votes | Gain 6. Opponent −10. Ignores all of the opponent's Guard. One use. |
+| C81.png | Our Industries, Our Customs | Divisive | Country Initiative | The leader, for votes | Gain 16. Gaffe +3. One use. |
+| C82.png | Farms and Fisheries First | Appeal | Frontier Party | The leader, for votes | Discard 3 cards. Gain 4. Draw 5. One use. |
+| C83.png | A Cautious Hand | Data Driven | Butsutou | The leader, for votes | Gain 4. The opponent's announced move does not happen. Reduce your gaffe meter by 2. One use. |
+| C84.png | At the Center of Public Life | Emotional | Yezo Heritage Party | The leader, for votes | Gain half the distance to the opponent's support, at least 6 and at most 16. One use. |
+| C85.png | Power Close to Home | Duplicitous | Five Point Independents | The leader, for votes | Draw 2. Your next card this turn costs 3 less. One use. |
+| C86.png | Growth First | Earnest | Keizaijiyuutou | The leader, for a high opinion | Gain 6. Opponent −9. Ignores all of the opponent's Guard. |
+| C87.png | Yezo First | Divisive | Country Initiative | The leader, for a high opinion | Gain 18. Gaffe +3. |
+| C88.png | Every Valley, Every Port | Appeal | Frontier Party | The leader, for a high opinion | Discard 2 cards. Gain 1. Draw 3. Once a turn. |
+| C89.png | Conscience in Public Life | Data Driven | Butsutou | The leader, for a high opinion | Gain 7. Guard 3. Draw 1. Empties your gaffe meter. |
+| C90.png | Here First, Here Still | Emotional | Yezo Heritage Party | The leader, for a high opinion | Gain 5. Stays in your hand until played. +2 more to gain for each turn it waits (up to +6). |
+| C91.png | No Party to Ask | Duplicitous | Five Point Independents | The leader, for a high opinion | Gain 6. Opponent −6. Draw 1. Gaffe +1. Counts at the strength of the suit this arena favors most. |
+
+## 1c. Icons for the one-use party cards (added 2027-01-01)
+
+Folder `assets/icons/`, square, 512 x 512 or larger, transparent. They stand for the card in the player's inventory. The six cards given for a high opinion go into the deck and need no icon.
+
+| File | Item | Suit | Party |
+|---|---|---|---|
+| SH111.png | Clear the Path | Earnest | Keizaijiyuutou |
+| SH112.png | On Our Own Ground | Divisive | Country Initiative |
+| SH113.png | From the Edge of the Map | Appeal | Frontier Party |
+| SH114.png | Open to the World | Earnest | Keizaijiyuutou |
+| SH115.png | Our Industries, Our Customs | Divisive | Country Initiative |
+| SH116.png | Farms and Fisheries First | Appeal | Frontier Party |
+| SH117.png | A Cautious Hand | Data Driven | Butsutou |
+| SH118.png | At the Center of Public Life | Emotional | Yezo Heritage Party |
+| SH119.png | Power Close to Home | Duplicitous | Five Point Independents |
 
 ## 2. Events with no picture
 
