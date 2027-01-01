@@ -1,6 +1,6 @@
 # Party cards: the ladder (2027-01-01, second version)
 
-**On paper only. Nothing in the game was changed.** This puts Cameron's answers to `PARTY_CARDS.md` together. Names, numbers, and wording are drafts.
+**Built on 2027-01-01** with Cameron's answers (80 for the opinion, the whip's weekly Directives, a new one every five). How it works now is in `design/GAME_SYSTEMS.md` section 7. The rest of this page is the paper he approved. It puts Cameron's answers to `PARTY_CARDS.md` together. Names, numbers, and wording are drafts.
 
 ## Executive summary
 

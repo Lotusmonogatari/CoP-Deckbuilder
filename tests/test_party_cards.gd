@@ -64,31 +64,41 @@ func test_no_opening_deck_training_or_word_kept_item_holds_one() -> void:
 
 # --- earning them -----------------------------------------------------------
 
-func test_votes_on_a_partys_side_count_and_give_its_card_at_every_full_count() -> void:
+## Votes until the next one fills the count.
+func _one_vote_short(party_id: String) -> void:
+	GameState.party_votes[party_id] = Levers.whole("party_card_votes_needed") - 1
+
+
+func test_votes_on_a_partys_side_count_and_its_leader_has_a_card_at_every_full_count() -> void:
 	var bill := {"bill_id": "BI01", "positions": [{"party_id": OWN, "disposition": "Supportive"}, {"party_id": OTHER, "disposition": "Opposed"},
 		{"party_id": "PT01", "disposition": "Neutral"}]}
-	var needed := Levers.whole("party_card_votes_needed")
-	var item := _item(OWN, RunPartyCards.STEP_VOTES)
-	var words := {"item": str(DataDB.get_shop_item(item)["name"])}
-	for turn: int in needed - 1:
-		assert_eq(RunPartyCards.vote_preview(GameState, bill, "Yes"), "", "vote %d" % (turn + 1))
-		assert_eq(RunPartyCards.vote_recorded(GameState, bill, "Yes").size(), 0)
-	assert_true(RunPartyCards.vote_preview(GameState, bill, "Yes").contains(words["item"]), "said before the vote")
-	assert_eq(RunPartyCards.vote_preview(GameState, bill, "No"), "")
+	for turn: int in Levers.whole("party_card_votes_needed") - 1:
+		RunPartyCards.vote_recorded(GameState, bill, "Yes")
 	RunPartyCards.vote_recorded(GameState, bill, "Abstain")
-	assert_eq(RunPartyCards.votes_with(GameState, OWN), needed - 1, "abstaining is nobody's side")
-	assert_true(RunPartyCards.vote_recorded(GameState, bill, "Yes")[0].contains(words["item"]), "and after it")
-	assert_eq(RunInventory.item_count(GameState, item), 1)
+	assert_eq(RunPartyCards.next_gift(GameState), {}, "abstaining is nobody's side")
+	RunPartyCards.vote_recorded(GameState, bill, "Yes")
+	var gift := RunPartyCards.next_gift(GameState)
+	assert_eq(str(gift["giver"]), str(DataDB.get_party_by_id(OWN)["leader_opp_id"]))
 	assert_eq(RunPartyCards.votes_toward_next(GameState, OWN), 0)
 	assert_eq(RunPartyCards.votes_with(GameState, OTHER), 0)
 	assert_eq(RunPartyCards.votes_with(GameState, "PT01"), 0, "a neutral party has no side")
-	# The next full count gives another, and a full inventory says that it is full.
-	GameState.inventory[item] = Items.stack_cap(DataDB.get_shop_item(item))
-	for turn: int in needed - 1:
-		RunPartyCards.vote_recorded(GameState, bill, "Yes")
-	assert_eq(RunPartyCards.vote_preview(GameState, bill, "Yes"), "", "nothing promised that cannot be given")
-	assert_eq(RunPartyCards.vote_recorded(GameState, bill, "Yes").size(), 1)
-	assert_eq(RunInventory.item_count(GameState, item), Items.stack_cap(DataDB.get_shop_item(item)))
+	# It is the player's once the pop-up is read.
+	var item := _item(OWN, RunPartyCards.STEP_VOTES)
+	assert_eq(RunInventory.item_count(GameState, item), 0)
+	RunPartyCards.take_gift(GameState)
+	assert_eq(RunInventory.item_count(GameState, item), 1)
+	assert_eq(RunPartyCards.next_gift(GameState), {})
+
+
+func test_a_card_waits_while_the_inventory_has_no_room_for_it() -> void:
+	var item := _item(OTHER, RunPartyCards.STEP_VOTES)
+	var cap := Items.stack_cap(DataDB.get_shop_item(item))
+	GameState.inventory[item] = cap
+	_one_vote_short(OTHER)
+	RunPartyCards.vote_recorded(GameState, {"positions": [{"party_id": OTHER, "disposition": "Opposed"}]}, "No")
+	assert_eq(RunPartyCards.next_gift(GameState), {}, "nobody offers what cannot be taken")
+	GameState.inventory[item] = cap - 1
+	assert_eq(str(RunPartyCards.next_gift(GameState)["item"]["item_id"]), item, "and it is not lost")
 
 
 func test_a_recorded_floor_vote_counts_and_an_absence_does_not() -> void:
@@ -99,32 +109,48 @@ func test_a_recorded_floor_vote_counts_and_an_absence_does_not() -> void:
 	RunParties.record_floor_vote(GameState, bill, result, "Yes", true)
 	assert_eq(RunPartyCards.votes_with(GameState, party), 0)
 	GameState.statute_book.clear()
-	GameState.party_votes[party] = Levers.whole("party_card_votes_needed") - 1
+	_one_vote_short(party)
 	RunParties.record_floor_vote(GameState, bill, result, "Yes")
-	assert_eq(RunInventory.item_count(GameState, _item(party, RunPartyCards.STEP_VOTES)), 1)
-	assert_true("\n".join(GameState.last_law_lines).contains(str(DataDB.get_shop_item(_item(party, RunPartyCards.STEP_VOTES))["name"])), "told after the vote")
+	assert_eq(str(RunPartyCards.next_gift(GameState)["card"]["party"]), party)
 
 
-func test_met_directives_give_the_own_partys_card() -> void:
-	var item := _item(OWN, RunPartyCards.STEP_DIRECTIVE)
+func test_met_directives_bring_the_whip_with_the_own_partys_card() -> void:
 	for turn: int in Levers.whole("party_card_directives_needed") - 1:
-		assert_eq(RunPartyCards.directive_met(GameState).size(), 0)
-	assert_eq(RunInventory.item_count(GameState, item), 0)
-	assert_eq(RunPartyCards.directive_met(GameState).size(), 1)
-	assert_eq(RunInventory.item_count(GameState, item), 1)
-	assert_true(RunDirective.card_progress_text(GameState).contains(str(DataDB.get_shop_item(item)["name"])))
+		RunPartyCards.directive_met(GameState)
+	assert_eq(RunPartyCards.next_gift(GameState), {})
+	RunPartyCards.directive_met(GameState)
+	var gift := RunPartyCards.next_gift(GameState)
+	assert_eq(str(gift["giver"]), str(DataDB.get_party_by_id(OWN)["chief_whip_opp_id"]))
+	assert_eq(str(gift["item"]["item_id"]), _item(OWN, RunPartyCards.STEP_DIRECTIVE))
+
+
+func test_everyone_who_gives_a_card_is_a_real_person_with_something_to_say() -> void:
+	for card: Dictionary in DataDB.party_cards + DataDB.one_use_cards:
+		if card.get("party") == null:
+			continue
+		GameState.party_gifts.assign([str(card["card_id"])])
+		var gift := RunPartyCards.next_gift(GameState)
+		assert_false(DataDB.get_opponent(str(gift["giver"])).is_empty(), str(card["card_id"]))
+		assert_ne(str(card.get("giver_line", "")), "", str(card["card_id"]))
+		var page := PartyGiftView.config(gift)
+		assert_eq(str(page["title"]), str(DataDB.get_opponent(str(gift["giver"]))["name"]))
+		for part: Control in page["body"]:
+			part.free()
 
 
 func test_a_high_opinion_gives_the_card_once_and_a_low_one_rests_it() -> void:
 	var id := _keeper(OTHER)
 	_opinion(OTHER, Levers.whole("party_card_opinion_needed") - 2)
 	RunPartyCards.check_opinions(GameState)
-	assert_false(GameState.owned_cards.has(id), "not yet")
+	assert_false(GameState.party_gifts.has(id), "not yet")
 	_opinion(OTHER, Levers.whole("party_card_opinion_needed") + 1)
 	RunPartyCards.check_opinions(GameState)
 	RunPartyCards.check_opinions(GameState)
+	assert_eq(GameState.party_gifts.count(id), 1)
+	RunPartyCards.take_gift(GameState)
+	RunPartyCards.check_opinions(GameState)
 	assert_eq(GameState.owned_cards.count(id), 1)
-	assert_eq(GameState.pending_trigger_alerts.filter(func(a: Dictionary) -> bool: return a["kind"] == "party_card").size(), 1, "told once")
+	assert_eq(GameState.party_gifts.size(), 0, "given once")
 	# Into the deck, then the party cools: the card steps out and another takes its place.
 	GameState.deck[0] = id
 	assert_eq(RunInventory.deck_refusal(GameState, GameState.deck), "")
@@ -159,13 +185,14 @@ func test_the_counts_and_the_cards_come_back_from_a_save() -> void:
 	GameState.party_votes = {OWN: 3}
 	GameState.directives_met = 4
 	GameState.party_cards_given.assign([_keeper(OTHER)])
+	GameState.party_gifts.assign([_keeper(OTHER)])
 	var save: Dictionary = str_to_var(var_to_str(GameState.to_save()))   # as SaveManager writes it
 	GameState.start_new_run("PC02")
 	assert_eq(RunPartyCards.votes_with(GameState, OWN), 0, "a new game starts from nothing")
 	GameState.load_save(save)
 	assert_eq(RunPartyCards.votes_with(GameState, OWN), 3)
 	assert_eq(RunPartyCards.directives_toward_next(GameState), 4)
-	assert_true(GameState.party_cards_given.has(_keeper(OTHER)))
+	assert_true(GameState.party_cards_given.has(_keeper(OTHER)) and GameState.party_gifts.has(_keeper(OTHER)))
 
 
 # --- the fight --------------------------------------------------------------
@@ -266,3 +293,13 @@ func test_every_party_card_says_what_it_does() -> void:
 		assert_ne(face, "", str(card["card_id"]))
 		assert_eq(face.contains(Text.say("card.special_one_use")), BattleEngine.is_one_use(card), str(card["card_id"]))
 		assert_eq(face.contains(Text.say("card.special_once_a_turn")), BattleEngine.is_once_a_turn(card), str(card["card_id"]))
+
+
+func test_a_pop_up_never_enlarges_the_words_printed_on_a_card() -> void:
+	var face: CardView = autofree(CardView.new())
+	face.show_card(RunPartyCards.card_of("PT01", RunPartyCards.STEP_VOTES))
+	add_child(face)
+	await wait_process_frames(2)
+	var before := face.find_children("*", "Label", true, false).map(func(label: Label) -> int: return label.get_theme_font_size("font_size"))
+	ComfortFit.boost(face, ComfortFit.FACTORS[0])
+	assert_eq(face.find_children("*", "Label", true, false).map(func(label: Label) -> int: return label.get_theme_font_size("font_size")), before)

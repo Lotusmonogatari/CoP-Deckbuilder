@@ -488,6 +488,8 @@ A hosted event's last step (the promises) is a pool, not a fixed list. **Event O
 
 **A one-use card (2026-12-24).** A Cards row with Special `one_use` (no Tier, no XP) is given only by an item: write its Card ID in the Shop row's Grants (`C71 +1`), Use In Stage Yes, In Marketplace No.
 
+**A party card (2027-01-01).** A Cards row with a **Party** (`PT03`) and a **Party Step** (`Directive`, `Votes`, or `Opinion`), no Tier and no XP; one card for each party and step, with a **Giver Line**: what the whip (Directive) or the party's leader says when they hand it over, without naming their own party or calling it a card. Directive and Votes cards are **One Use** `Yes` and need a Shop row whose Grants names them, as above. **Once A Turn** `Yes` limits any card to one play a turn.
+
 **Dates on a level (2026-12-24).** Levels columns **Seasons** and **Activation Duration** (`YYYY.MM.DD to YYYY.MM.DD`) are ready to fill; both have a note on the header. Blank means always.
 
 ## Scenes for a broken promise (2026-12-24)

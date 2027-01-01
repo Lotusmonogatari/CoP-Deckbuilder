@@ -234,6 +234,31 @@ A few cards break their suit's pattern on purpose. Twelve cards, two in each sui
 A press conference announces the reporter's move the same way. The keys are `bonus_if_opponent_will_attack` and `bonus_if_opponent_will_gain`; `attack_` in front of a condition's key puts its bonus on the Opponent number (`SpecialEffects.ATTACK_PREFIX`).
 The card's face shows the number with every bonus that applies now; the back says the condition. A card's Type (Gain, Attack, Defend, Buff) follows its largest number.
 
+**Party cards (2027-01-01, Cameron).** Each party has one suit and one rare effect, and gives cards that use it. They are Cards-tab rows with a **Party** and a **Party Step**:
+
+| Party Step | Given by | Earned by | What the player gets |
+|---|---|---|---|
+| Directive | The player's own party (KJT, CI, FP) | Every 5 of the whip's weekly Directives met | A one-use card, as an item in the Personal inventory |
+| Votes | Any party | Every 5 bill votes on its side: Aye when it is Supportive, Nay when it is Opposed. Abstaining, an absence, and a neutral party never count | A stronger one-use card, as an item |
+| Opinion | Any party | Its opinion of the player at 80 or more | A card for good, in the collection |
+
+| Party | Suit | The effect of its cards |
+|---|---|---|
+| Keizaijiyuutou | Earnest | Attacks past all Guard |
+| Country Initiative | Divisive | Very large gains that add gaffes |
+| Frontier Party | Appeal | Costs nothing, and trades cards in the hand for new ones |
+| Butsutou | Data Driven | Stops the opponent's announced move; empties the gaffe meter |
+| Yezo Heritage Party | Emotional | Closes half the distance to the opponent; waits in the hand and grows |
+| Five Point Independents | Duplicitous | Makes the next card free; counts at the strength of the suit the arena favors most |
+
+- A deck holds at most **three** cards given for good (one-use cards are items and do not count). No opening deck, Rhetoric Training, or shop draws a party card.
+- A card given for good **rests** while that party's opinion is under 60: it stays in the collection, no deck can hold it, and another card takes its place. The Office says so, and it returns at 60.
+- **The player is not told beforehand** (2027-01-01, Cameron: "I dont need everything telegraphed to the player, it gets cluttered"). On the next visit to the Office, the chief whip (Directives) or the party's leader (votes and opinion) comes up in a pop-up, says a line, and hands over the card. One comes at a time.
+- Each one-use item stacks to 5. With no room left, the giver waits until there is.
+- **Once A Turn** (Cards tab) limits a card to one play a turn. A card that waits keeps its place in the hand at the turn's end.
+- The deck page says which party gave a card, and when one is resting. The line the giver says is the Cards tab's **Giver Line**.
+- Every number is a Balance row named "Party Card: ...". Code: `RunPartyCards.gd`, `PartyGiftView.gd`, and the keys at the top of `SpecialEffects.gd`.
+
 **Where the opponent begins.** Committees, Lobbyist Meetings, and Policy Studies start the opponent 10 higher than before (Stages tab, Opp start; 2026-12-31, Cameron), because the revised cards made them nearly automatic.
 
 **Winning people over.** Undecided people come across for 1 point; people already opposed cost 1 (60%), 2 (30%) or 3 (10%) points, rolled per person; leftover points mid-conversion are lost. Where the opponent's number is not part of the win condition (press conference, scored caucus) lowering it does nothing.
@@ -367,6 +392,7 @@ Everything below lives in the autoload `GameState`. **Saved** means it is in `_S
 |---|---|---|
 | `bill_stance` | The lean taken on this level's bill, the standing it has cost, whether the vote was cast | yes |
 | `weekly_directive` | The party whip's Directive for this week: week, party, organization, starting standing, target, cue, reward, penalty, whether it has been read; `{ "week", "none": true }` for a week with nothing to give | yes |
+| `party_votes`, `directives_met`, `party_cards_given`, `party_gifts` | Bill votes on each party's side, Directives met, the party cards given for good (each once in a run), and the cards earned and not yet handed over | yes |
 | `bill_assist` | Seats won over or worked against for the vote in front of the player | yes |
 | `statute_book` | One entry per bill voted on (Legislative Work) | yes |
 | `assembly_seats` | Parties whose seats an election changed, `{party_id: seats}`; `{}` is the Assembly of 2018. `DataDB.seat_the_assembly` puts it into the parties and deals every bill's typed votes out again (`SeatChange`): a party that lost seats keeps its proportions; one that won seats keeps every old vote, and its new members vote Aye or Nay, never abstaining, by the party's side, else the larger of its Ayes and Nays, else Aye and Nay in turn. **Test version (2026-12-27):** only the "New Assembly" test start fills it; no election does yet | yes |

@@ -1186,7 +1186,7 @@ SHEETS = {
         # "XP to unlock" is optional: the economy is being priced by
         # playtest rather than by the sheet, so a missing column is fine.
         "optional": ["XP to unlock", "Special", "Special value", "Special note",
-                     "Discard To Play", "Discard For Draw", "Party", "Party Step", "One Use", "Once A Turn"],
+                     "Discard To Play", "Discard For Draw", "Party", "Party Step", "One Use", "Once A Turn", "Giver Line"],
         "columns": [
             ("Card ID", "card_id", "id"),
             ("Name (EN)", "name_en", "str"),
@@ -1219,6 +1219,7 @@ SHEETS = {
             ("Party Step", "party_step", "str"),
             ("One Use", "one_use", "str"),
             ("Once A Turn", "once_a_turn", "str"),
+            ("Giver Line", "giver_line", "str"),   # what the whip or the party's leader says when they hand the card over
         ],
     },
     "Modifiers": {
@@ -3386,6 +3387,8 @@ def check_party_cards(data, report):
         if (party, step) in seen:
             report.error("cards", f"{cid} and {seen[(party, step)]} are both the {step} card of {party}")
         seen[(party, step)] = cid
+        if not card.get("giver_line"):
+            report.error("cards", f"{cid} is a party card with no Giver Line: the whip or the leader would say nothing")
         if step == "Opinion" and card.get("one_use") == "Yes":
             report.error("cards", f"{cid} is given for a high opinion, so it cannot be One Use")
         if step in ("Directive", "Votes") and (card.get("one_use") != "Yes" or cid not in granted):

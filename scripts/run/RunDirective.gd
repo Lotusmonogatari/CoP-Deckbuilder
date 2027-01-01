@@ -88,15 +88,6 @@ static func weekly_directive_effects_text(gs: Node, entries: Array) -> String:
 	return ", ".join(PackedStringArray(parts))
 
 
-## What meeting this Directive does toward the party's own card, for the card that asks for it; "" for a party with no such card.
-static func card_progress_text(gs: Node) -> String:
-	var item := RunPartyCards.item_of(str(RunPartyCards.card_of(RunParties.own_party_id(gs), RunPartyCards.STEP_DIRECTIVE).get("card_id", "")))
-	if item.is_empty():
-		return ""
-	return Text.say("party_card.directive_line", {"met": RunPartyCards.directives_toward_next(gs),
-		"count": Levers.whole("party_card_directives_needed"), "item": str(item.get("name", ""))})
-
-
 ## The week ends: the Directive is met or missed, its reward or penalty is applied, and the lines for the week's report come back.
 static func settle_weekly_directive(gs: Node) -> Array[String]:
 	var lines: Array[String] = []
@@ -115,5 +106,5 @@ static func settle_weekly_directive(gs: Node) -> Array[String]:
 		{"whip": str(view["whip"]), "booster": str(view["booster"]), "moved": "%+d" % int(view["moved"]), "target": "%+d" % int(view["target"]),
 		"effects": RunMeta._describe_grant_outcomes(gs, applied)}))
 	if met:
-		lines.append_array(RunPartyCards.directive_met(gs))
+		RunPartyCards.directive_met(gs)
 	return lines

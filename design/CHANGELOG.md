@@ -5682,3 +5682,16 @@ party on the bill. All drafts were played in test fights in a separate copy of t
 
 Cameron's answers the same day joined the concepts into a ladder (`PARTY_CARDS_LADDER.md`): a small one-use card from the player's own party for five whip missions, a strong one-use favor from any party
 for five votes on its side, and a permanent card at a very high opinion, with three party cards in a deck at most. Fifteen cards are drafted and tested. Still open: 80 or 90 for the opinion.
+
+## Party cards in the game (2027-01-01, Cameron)
+
+The ladder of `PARTY_CARDS_LADDER.md` is built, with Cameron's answers: an opinion of 80, the whip's weekly Directives, and another one-use card at every five.
+
+- **Fifteen cards** (C77 to C91) and nine items (SH111 to SH119). Three are small cards from the player's own party for 5 Directives met, six are one-use cards for 5 votes on a party's side, and six are cards for good at an opinion of 80.
+- **New in a fight:** a card can stop the opponent's announced move, close half the distance, wait in the hand and grow, empty the gaffe meter, or count at the strength of the suit the arena favors most. One card can be played once a turn.
+- **Two limits:** three cards given for good in a deck, and a card rests while its party's opinion is under 60.
+- **How the player gets one:** the chief whip or the party's leader comes up in a pop-up in the Office, says a line, and hands over the card. Nothing tells the player beforehand (Cameron, the same day: no advance notices, they clutter). So this is an exception to "say what a choice gives before it is made".
+- The Cards tab has five new columns (Party, Party Step, One Use, Once A Turn, Giver Line). There are 8 Balance rows and 17 Text rows. The saved run has four new fields; an older save starts its counts from zero.
+- Also fixed: a pop-up with room to spare enlarged the words printed on a card, and cut off long names and effects (Rhetoric Training, the deck's View, and the new pop-up).
+- Also fixed: the words on the opponent's pill stand in the middle when it has no seal (a wait, or a stopped move).
+- All names and wording are drafts, the 15 spoken lines included. The Japanese names are Claude's drafts too. The 15 pictures are not drawn, so the cards show the stand-in picture.

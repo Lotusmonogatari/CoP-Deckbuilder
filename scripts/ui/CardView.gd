@@ -328,6 +328,9 @@ func _build() -> void:
 	_effect_label.add_theme_constant_override("line_spacing", 0)
 	_effect_label.clip_text = true
 	add_child(_effect_label)
+	# All of them are fitted to the card's own boxes: a pop-up with room to spare must not enlarge them past those (ComfortFit, 2027-01-01).
+	for printed: Node in find_children("*", "Label", true, false):
+		printed.set_meta(ComfortFit.SKIP_META, true)
 
 
 ## Fills the card in from a row of cards.json.

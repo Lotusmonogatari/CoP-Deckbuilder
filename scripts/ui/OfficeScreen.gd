@@ -172,6 +172,7 @@ var _blunder_panel: Overlay
 var _accusation_panel: Overlay
 ## The party whip's Directive for the week (2026-11-29): a card at the start of each week, read once.
 var _directive_panel: Overlay
+var _party_gift_panel: Overlay
 var _draft_ids: Array = []
 ## The draft adds a second member visit (2026-11-05).
 var _draft_extra_visit := false
@@ -622,7 +623,7 @@ func _build() -> void:
 	# Nothing owed to the run comes up while the New Game screen is about to open (a first launch, or the restyle that reloads the Office
 	# when a theme is tried there): the whip's Directive appeared over "Choose your champion" before this check (tester report, 2026-11-30).
 	var choosing_champion := GameState.awaiting_new_game or not _resume_new_game.is_empty()
-	if not _week_report_open and not choosing_champion and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_accusation_if_any() or _show_directive_if_unseen()):
+	if not _week_report_open and not choosing_champion and (_show_campaign_card_if_due() or _show_blunder_if_any() or _show_accusation_if_any() or _show_party_gift_if_any() or _show_directive_if_unseen()):
 		_install_room_objects()   # the page behind the card is dressed too: it showed the plain list of buttons (playtest, 2026-12-28)
 		_building = false
 		return
@@ -775,6 +776,12 @@ func _build_card_panels() -> void:
 	_directive_panel.show_back = false
 	_directive_panel.confirmed.connect(_on_directive_read)
 	add_child(_directive_panel)
+	_party_gift_panel = Overlay.new()
+	_party_gift_panel.name = "PartyGiftPanel"
+	_party_gift_panel.dismissable = false
+	_party_gift_panel.show_back = false
+	_party_gift_panel.confirmed.connect(_on_party_gift_taken)
+	add_child(_party_gift_panel)
 	_blunder_panel = Overlay.new()
 	_blunder_panel.name = "BlunderPanel"
 	_blunder_panel.dismissable = false
@@ -1161,12 +1168,27 @@ func _show_directive_if_unseen() -> bool:
 		UiKit.line(Text.say("directive.if_met", {"effects": RunDirective.weekly_directive_effects_text(GameState, view["reward"])}), "SmallLabel"),
 		UiKit.line(Text.say("directive.if_missed", {"effects": RunDirective.weekly_directive_effects_text(GameState, view["penalty"])}), "SmallLabel"),
 	]
-	var toward_card := RunDirective.card_progress_text(GameState)
-	if not toward_card.is_empty():
-		body.append(UiKit.line(toward_card, "SmallLabel"))
 	_directive_panel.open_card({"tag": Text.say("directive.tag"), "tag_kind": PopupCardStyles.ACCENT, "title": Text.say("directive.title"),
 		"body": body}, Text.say("directive.understood"))
 	return true
+
+
+## The whip, or a party's leader, hands the player the card they have earned (RunPartyCards, 2027-01-01). Nothing says beforehand that one
+## is coming (Cameron). True when a card went up; one at a time, and the Office builds again for the next.
+func _show_party_gift_if_any() -> bool:
+	if RunLevel.is_in_level(GameState) or _party_gift_panel == null:
+		return false
+	var gift := RunPartyCards.next_gift(GameState)
+	if gift.is_empty():
+		return false
+	_party_gift_panel.open_card(PartyGiftView.config(gift), Text.say("event.continue"))
+	return true
+
+
+func _on_party_gift_taken() -> void:
+	RunPartyCards.take_gift(GameState)
+	SaveManager.autosave()
+	_build.call_deferred()
 
 
 ## A Directive card is read: the cue card leads to the information card, and that one is the end of it. The Office builds again to
@@ -2147,7 +2169,7 @@ const TRIGGER_ALERT_KEYS := {
 	"funding_freeze": {"entered": "office.trigger.funding_freeze.entered", "left": "office.trigger.funding_freeze.left"},
 	"gaffe_penalty": {"entered": "office.trigger.gaffe_penalty.entered"},
 	"steering_committee": {"entered": "office.trigger.steering_committee.entered", "left": "office.trigger.steering_committee.left"},
-	"party_card": {"entered": "office.trigger.party_card.entered", "left": "office.trigger.party_card.left"},   # a party's card earned, or at rest
+	"party_card": {"left": "office.trigger.party_card.left"},   # a party's card is at rest
 	"town_hall": {"entered": "office.trigger.town_hall.entered", "left": "office.trigger.town_hall.left"},
 	# A whip fight lost (P15, 2026-11-23): the vote is locked to what the whip asked, or, after two losses, to Abstain.
 	"whip_lost": {"entered": "office.trigger.whip_lost.entered", "abstain": "office.trigger.whip_lost.abstain"},
@@ -3176,7 +3198,6 @@ func _show_party_detail(party_id: String) -> void:
 	head_column.add_child(UiKit.line(Text.say("party_opinion.detail", {"direct": detail["direct"],
 		"stakeholder": "—" if held == PartyOpinion.NO_SCORE else str(held)}), "SmallLabel"))
 	rows.append(head)
-	rows.append(PartyCardsView.card(party_id, look))
 	rows.append(_ground_line(Text.say("party_opinion.popup_blurb"), look))
 
 	# --- Allies, then Rivals, one card each

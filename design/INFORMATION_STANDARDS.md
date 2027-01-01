@@ -6,7 +6,7 @@
 
 | # | Standard |
 |---|---|
-| 1 | **Say what a choice costs and gives before it is made, and what it did after.** Nothing the player pays or earns may be a surprise. |
+| 1 | **Say what a choice costs and gives before it is made, and what it did after.** Nothing the player pays or earns may be a surprise. Two rewards are surprises on purpose (Cameron): an earned city look, and a card a party gives (2027-01-01, "I dont need everything telegraphed to the player, it gets cluttered"). |
 | 2 | **Refuse with a reason.** A button the player cannot press shows why on the button, never silence. |
 | 3 | **One idea, one name.** Use the terms in section 2 everywhere; never show an internal ID, a romaji name or a code word. |
 | 4 | **Every sentence is a row in the Text tab** (or a workbook cell), asked for by a literal key. No sentence in a script. |

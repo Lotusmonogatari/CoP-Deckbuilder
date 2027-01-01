@@ -285,7 +285,7 @@ static func record_floor_vote(gs: Node, bill: Dictionary, result: Dictionary, ch
 	_apply_party_tier_lean(gs, bill_id, bool(law["passed"]))
 	gs.last_law_lines.append_array(RunExtremes.on_law_decided(gs, bill_id, bool(law["passed"])))
 	if not absent:
-		gs.last_law_lines.append_array(RunPartyCards.vote_recorded(gs, bill, choice))
+		RunPartyCards.vote_recorded(gs, bill, choice)
 	if gs.patron_requests.has(bill_id):
 		RunPatron._resolve_patron_vote(gs, bill_id, bool(law["passed"]))
 
