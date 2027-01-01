@@ -5,6 +5,9 @@ extends RefCounted
 ## the one tapped. Two Overlays, both owned by the Office; this class only fills
 ## them. The rules (order, colours, who has been met) are in CharacterCodex.
 
+## The portrait's share of the screen's height on the detail page: what is left under the name and over the facts.
+const PORTRAIT_SHARE := 0.6
+
 var _list: Overlay
 var _detail: Overlay
 
@@ -92,32 +95,39 @@ static func _paint(button: Button, color: Color, look: Dictionary) -> void:
 
 
 func _show(entry: Dictionary) -> void:
+	var look := OfficeFrameStyles.look()
 	var rows: Array[Control] = []
+	var facts: Array[Control] = []
 	if not bool(entry["met"]):
-		rows.append(UiKit.line(Text.say("characters.unmet_detail")))
+		facts.append(UiKit.line(Text.say("characters.unmet_detail")))
 	else:
 		var portrait := PlaceholderArt.new()
+		portrait.name = "CharacterPortrait"
 		portrait.kind = PlaceholderArt.Kind.CHARACTER
 		portrait.art_id = str(entry["id"])
 		portrait.expression = "neutral"
 		# The name sits at the top, the picture takes all the room between, and the facts sit low (Cameron, 2026-11-24).
 		portrait.trim_margins = true
-		portrait.custom_minimum_size = Vector2(0, 700)
+		portrait.custom_minimum_size = Vector2(0, roundf(_detail.get_viewport_rect().size.y * PORTRAIT_SHARE))
 		portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		rows.append(portrait)
-		rows.append(UiKit.line(Text.say("characters.detail_name", {"name": entry["name"]})))
-		if not str(entry["name_jp"]).is_empty():
-			rows.append(UiKit.line(Text.say("characters.detail_name_jp", {"name": entry["name_jp"]}), "SmallLabel"))
 		if not str(entry["title"]).is_empty():
-			rows.append(UiKit.line(Text.say("characters.detail_title", {"title": entry["title"]})))
+			facts.append(UiKit.line(Text.say("characters.detail_title", {"title": entry["title"]})))
 		if not str(entry["party"]).is_empty():
-			rows.append(UiKit.line(Text.say("characters.detail_party", {"party": entry["party"]})))
+			facts.append(UiKit.line(Text.say("characters.detail_party", {"party": entry["party"]})))
 		var organizations := ", ".join(PackedStringArray(entry["organizations"] as Array))
 		if not organizations.is_empty():
-			rows.append(UiKit.line(Text.say("characters.detail_organization", {"organization": organizations})))
-	_detail.top_aligned = bool(entry["met"])   # pins the name to the top and lets the picture fill the middle
-	_detail.open(Text.say("characters.unmet_name") if not bool(entry["met"]) else str(entry["name"]), rows)
+			facts.append(UiKit.line(Text.say("characters.detail_organization", {"organization": organizations})))
+	if not facts.is_empty():
+		var card := OfficeFrameStyles.card(look)
+		card.name = "CharacterFacts"
+		for fact: Control in facts:
+			card.get_node("Column").add_child(fact)
+		rows.append(card)
+	var frame := OfficeScreenFrame.new()
+	frame.setup({"title": Text.say("characters.unmet_name") if not bool(entry["met"]) else str(entry["name"]),
+		"subtitle": str(entry["name_jp"]) if bool(entry["met"]) else "", "chips": [], "rows": rows})
+	_detail.open_frame(frame)
 	var parent := _detail.get_parent()
 	if parent != null:
 		parent.move_child(_detail, parent.get_child_count() - 1)

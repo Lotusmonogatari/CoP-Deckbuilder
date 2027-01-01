@@ -164,7 +164,7 @@ func _check_icon(chip: Button, image: Image) -> void:
 	var area := Rect2i(rect.position.floor(), rect.size.ceil()).intersection(Rect2i(Vector2i.ZERO, image.get_size()))
 	if area.size.x <= 0:
 		return
-	var plate_lum := _lum(IconPlate.PLATE)
+	var plate_lum := _lum(IconPlate.fill())
 	var drawn := 0
 	var legible := 0
 	for y in range(area.position.y, area.end.y, 2):

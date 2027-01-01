@@ -635,13 +635,7 @@ static func _popup_staff_frame(uid: String, holder: String, handlers: Dictionary
 	DragScroll.attach(scroll, false)
 	var frame := PanelContainer.new()
 	frame.name = "StaffFrame"
-	var frame_style := StyleBoxFlat.new()
-	frame_style.bg_color = Color(0, 0, 0, 0.45)
-	frame_style.border_color = FIT_COLORS["strong"]
-	frame_style.set_border_width_all(4)
-	frame_style.set_corner_radius_all(10)
-	frame_style.set_content_margin_all(10)
-	frame.add_theme_stylebox_override("panel", frame_style)
+	frame.add_theme_stylebox_override("panel", _strip_box())
 	frame.theme = card_theme()
 	frame.add_child(scroll)
 	return frame
@@ -841,7 +835,17 @@ static func item_description(item_id: String) -> String:
 	return ""
 
 
-## The gold-framed, sideways-scrolling row both popups put their staff pictures in.
+## The box round the sideways row of staff pictures: a tile of the pop-up card, edged in the look's accent.
+static func _strip_box() -> StyleBox:
+	var look := OfficeFrameStyles.look()
+	var box := LevelBriefingStyles.tile_box(look, 4.0)
+	if not LevelBriefingStyles.in_city(look):
+		box.border_color = look["accent"]
+		box.set_border_width_all(4)
+	return box
+
+
+## The edged, sideways-scrolling row both popups put their staff pictures in.
 static func _strip_frame(strip: HBoxContainer) -> Control:
 	var scroll := ScrollContainer.new()
 	scroll.name = "StaffScroll"
@@ -852,13 +856,7 @@ static func _strip_frame(strip: HBoxContainer) -> Control:
 	DragScroll.attach(scroll, false)
 	var frame := PanelContainer.new()
 	frame.name = "StaffFrame"
-	var frame_style := StyleBoxFlat.new()
-	frame_style.bg_color = Color(0, 0, 0, 0.45)
-	frame_style.border_color = FIT_COLORS["strong"]
-	frame_style.set_border_width_all(4)
-	frame_style.set_corner_radius_all(10)
-	frame_style.set_content_margin_all(10)
-	frame.add_theme_stylebox_override("panel", frame_style)
+	frame.add_theme_stylebox_override("panel", _strip_box())
 	frame.theme = card_theme()
 	frame.add_child(scroll)
 	return frame

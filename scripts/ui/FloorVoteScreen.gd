@@ -537,7 +537,7 @@ func _open_influence_status() -> void:
 				"needed": Phrase.with_separators(int(gap.get("threshold", 0)))}))
 			row.name = "InfluenceNeed"
 			rows.append(row)
-	_influence_panel.open(Text.say("floor_vote.influence_title"), rows)
+	_influence_panel.open_card({"title": Text.say("floor_vote.influence_title"), "body": rows})
 
 
 ## What a whipped vote costs and allows for `choice`: the price of one extra
@@ -650,7 +650,7 @@ func _open_whip_details() -> void:
 	for text: String in _whip_details:
 		if not text.is_empty():
 			rows.append(UiKit.line(text))
-	_whip_panel.open(Text.say("floor_vote.whip_details_title"), rows)
+	_whip_panel.open_card({"title": Text.say("floor_vote.whip_details_title"), "body": rows})
 
 
 func _on_whip_changed(step: int) -> void:
@@ -919,6 +919,7 @@ func _show_outcome(result: Dictionary, stance_note: String = "") -> void:
 		else (Text.say("outcome.back_to_office") if OutcomePresenter.is_last_stage_of_level()
 			else OutcomePresenter.next_stop_label()))
 
+	ResultCard.dress(_outcome_panel, _outcome_title, _outcome_close)
 	_outcome_panel.show()
 
 

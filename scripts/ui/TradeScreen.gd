@@ -418,6 +418,7 @@ func _show_deal_done(result: Dictionary) -> void:
 func _open_outcome() -> void:
 	_banner.clear()
 	_outcome_close.text = OutcomePresenter.next_stop_label()
+	ResultCard.dress(_outcome_panel, _outcome_title, _outcome_close)
 	_outcome_panel.show()
 
 

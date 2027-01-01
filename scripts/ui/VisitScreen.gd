@@ -246,6 +246,7 @@ func _show_done() -> void:
 		"name": str(_visit.get("member_name", "")),
 		"rapport": ("%+d" % rapport), "bonus": ("%+d" % bonus)})
 	_outcome_close.text = OutcomePresenter.next_stop_label()
+	ResultCard.dress(_outcome_panel, _outcome_title, _outcome_close)
 	_outcome_panel.show()
 
 

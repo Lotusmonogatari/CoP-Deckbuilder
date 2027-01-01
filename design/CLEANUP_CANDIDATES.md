@@ -415,3 +415,7 @@ Cameron approved removing superseded papers (and, later that day, the unreferenc
 **2026-12-29, nothing deleted:** the "Response - Right" and "Response - Wrong" columns of the Visitor Questions tab (744 rows of older, short replies). The game falls back to them only when a question has no reply for the chosen letter, and every question has all four, so no player sees them.
 
 **2027-01-01, nothing deleted:** Text row `venue.act_do_short`, which no code asks for since an activity's button says only "Do this".
+
+## Left by the old default UI clean-up (2027-01-01): nothing deleted
+
+- Text rows nothing shows any more: `living.object_events`, `living.object_results`, `living.object_promises`, `living.object_staff`, `living.object_marketplace` (Phone, Bookshelf, and the rest on the Yezo Office pins), `characters.detail_name`, and `characters.detail_name_jp` (the person's name is now the page's heading).

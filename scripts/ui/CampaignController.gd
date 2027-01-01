@@ -158,7 +158,9 @@ func _action_rows(look: Dictionary) -> Array[Control]:
 
 
 func _staff_rows(look: Dictionary) -> Array[Control]:
-	var rows: Array[Control] = [UiKit.line(Text.say("campaign.staff.intro"), "SmallLabel")]
+	var intro := UiKit.line(Text.say("campaign.staff.intro"), "SmallLabel")
+	intro.add_theme_color_override("font_color", look["on_ground_muted"])   # the skin's ink, not the player's look's (white on paper in Broadcast)
+	var rows: Array[Control] = [intro]
 	for entry: Dictionary in RunCampaign.campaign_staff_rows(GameState):
 		rows.append(CampaignViews.staff_card(look, entry, _on_hire, _on_upgrade))
 	return rows

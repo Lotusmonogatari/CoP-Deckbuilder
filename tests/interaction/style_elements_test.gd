@@ -123,16 +123,9 @@ func _run() -> void:
 				leaders += 1
 		if (style == UiStyles.WOODBLOCK) != (leaders > 0):
 			_failures.append("%s: %d dotted leaders in the payments breakdown" % [style, leaders])
-		# Living Office pins carry the room object's word; the other styles have none. Each style has a preview.
-		var words: Array = []
-		for node in office.find_children("ObjectWord", "Label", true, false):
-			words.append((node as Label).text)
-		if style == UiStyles.LIVING_OFFICE:
-			for want: String in ["Phone", "Bookshelf", "Front desk", "Errand list"]:
-				if not words.has(want):
-					_failures.append("living_office: no '%s' pin word (found %s)" % [want, str(words)])
-		elif not words.is_empty():
-			_failures.append("%s: has room-object words %s" % [style, str(words)])
+		# No pin carries the room object's word ("Phone", "Bookshelf") any more: the button's own name is enough (2027-01-01, Cameron).
+		if office.find_child("ObjectWord", true, false) != null:
+			_failures.append("%s: a pin still carries a room-object word" % style)
 		if UiStyle.preview(style) == null:
 			_failures.append("%s: no screenshot preview for the styles shop" % style)
 		# The Levels list: Living Office draws each level's hours in a ring (red and tilted when the level

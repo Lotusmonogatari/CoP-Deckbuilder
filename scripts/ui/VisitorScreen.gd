@@ -318,6 +318,7 @@ func _show_outcome() -> void:
 		else (Text.say("outcome.back_to_office") if OutcomePresenter.is_last_stage_of_level()
 			else OutcomePresenter.next_stop_label()))
 
+	ResultCard.dress(_outcome_panel, _outcome_title, _outcome_close)
 	_outcome_panel.show()
 
 

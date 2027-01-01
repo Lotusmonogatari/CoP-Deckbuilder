@@ -16,6 +16,7 @@ const ABSTAIN_COLOUR := Color(1.0, 1.0, 1.0)
 const NAY_COLOUR := Color(0.85, 0.25, 0.22)
 const NUMBER_SIZE := 72
 const CAPTION_SIZE := 28
+const LIGHT_PAPER := 0.5   ## above this luminance the card under the words is paper
 const MIN_GAP := 150.0   ## keeps neighbouring counts from overlapping
 
 var _aye := 0
@@ -72,13 +73,18 @@ func _draw() -> void:
 	# Counts sit over their own block, nudged apart only if they would collide.
 	centres = spread(centres, size.x)
 	var font := get_theme_default_font()
+	# The words in the card's own inks; on a paper card the white of Abstain and the two vote colours are darkened until they read.
+	var look := OfficeFrameStyles.look()
+	var on_paper := (look["card"] as Color).get_luminance() > LIGHT_PAPER
 	for i in blocks.size():
 		var left: float = clampf(centres[i] - MIN_GAP / 2.0, 0.0, size.x - MIN_GAP)
 		var colour: Color = blocks[i][1]
+		if on_paper:
+			colour = look["ink"] if colour == ABSTAIN_COLOUR else colour.darkened(0.3)
 		draw_string(font, Vector2(left, 80.0), str(blocks[i][0]),
 			HORIZONTAL_ALIGNMENT_CENTER, MIN_GAP, NUMBER_SIZE, colour)
 		draw_string(font, Vector2(left, 125.0), str(blocks[i][2]),
-			HORIZONTAL_ALIGNMENT_CENTER, MIN_GAP, CAPTION_SIZE, Color(0.85, 0.85, 0.9))
+			HORIZONTAL_ALIGNMENT_CENTER, MIN_GAP, CAPTION_SIZE, look["muted"])
 	# Where the Aye votes needed end: a dark line with a gold one on it, at the
 	# bar's own slant.
 	var needed_at := float(_needed) / float(house)

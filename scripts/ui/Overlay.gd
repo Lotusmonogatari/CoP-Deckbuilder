@@ -41,14 +41,6 @@ signal confirmed
 ## being centred up and down (the staff profile, 2026-10-28).
 @export var top_aligned := false
 
-## The screen behind has to be covered, not tinted: this sits over a portrait
-## and a heading, and a half-transparent panel makes both unreadable.
-##
-## Fully opaque. It was 0.94, which sounds like nothing — but six per cent of
-## light text on a near-black panel is still perfectly readable, and a
-## screenshot showed the Office's headings ghosting through every shop.
-const BACKDROP := Color(0.07, 0.08, 0.11, 1.0)
-
 ## Where every popup draws: above the hand's raised and selected cards (z 2 to 4, and 20 while one is held),
 ## below the cue banner (z 50). A raised card used to show through a popup (Cameron's playtest, 2026-11-19).
 const POPUP_Z := 10
@@ -102,7 +94,9 @@ func _build() -> void:
 		return
 
 	var box := StyleBoxFlat.new()
-	box.bg_color = BACKDROP
+	# The screen behind has to be covered, not tinted (at 0.94 the Office's headings still showed through every shop), and it is covered in
+	# the look's own ground, never in one dark colour for all of them (2027-01-01).
+	box.bg_color = BaseImage.ground_colour()
 	_backdrop = box
 	add_theme_stylebox_override("panel", box)
 	# The scrolling-screen picture goes behind the content (Cameron, 2026-11-13).
@@ -120,13 +114,13 @@ func _build() -> void:
 	margin.add_child(scroll)
 
 	# The foot sits over the bottom of the margin (a Container puts a SHRINK_END child at its own height against the bottom edge);
-	# its plate is the panel's backdrop so rows scrolling beneath it do not show through.
+	# its box only holds the margins.
 	_foot = PanelContainer.new()
 	_foot.name = "Foot"
 	_foot.size_flags_vertical = Control.SIZE_SHRINK_END
 	_foot.size_flags_horizontal = Control.SIZE_FILL
 	_foot_plate = StyleBoxFlat.new()
-	_foot_plate.bg_color = BACKDROP
+	_foot_plate.draw_center = false   # the list ends where the foot begins, so the ground shows here as on a framed page
 	_foot_plate.content_margin_top = 14.0
 	_foot.add_theme_stylebox_override("panel", _foot_plate)
 	add_child(_foot)   # a child of the panel, not of the margin: the margin's own bottom edge is what keeps the list clear of it
@@ -202,6 +196,8 @@ func open(heading: String, rows: Array[Control], confirm_text: String = "",
 		back_text: String = "", confirm_enabled: bool = true) -> void:
 	_build()
 	_leave_frame()
+	_backdrop.bg_color = BaseImage.ground_colour()
+	BaseImage.install_behind_panel(self)   # the look in use now: a city's comes and goes while the Office's panels live on
 	_title.text = heading
 	# A panel with no heading (the staff profile) shows no empty bar.
 	_title.visible = not heading.is_empty()
@@ -343,7 +339,7 @@ func _leave_frame() -> void:
 		_card_host = null
 		_card = null
 		(get_node("Margin") as Control).show()
-		_backdrop.bg_color = BACKDROP
+		_backdrop.bg_color = BaseImage.ground_colour()
 		theme = _plain_theme
 		var shown := get_node_or_null("BaseImage") as Control
 		if shown != null:
@@ -359,7 +355,7 @@ func _leave_frame() -> void:
 	_frame.queue_free()
 	_frame = null
 	(get_node("Margin") as Control).show()
-	_backdrop.bg_color = BACKDROP
+	_backdrop.bg_color = BaseImage.ground_colour()
 	theme = _plain_theme
 	var picture := get_node_or_null("BaseImage") as Control
 	if picture != null:
@@ -438,15 +434,6 @@ func content_rect() -> Rect2:
 	return _body.get_global_rect().merge(_foot.get_global_rect()) if _foot != null and _foot.visible else _body.get_global_rect()
 
 
-## The plate behind the buttons at a panel's foot. It matches the plates behind the labels (paper in Woodblock, dark in the others), so the
-## foot reads as part of the screen. The arena's Details page uses it too.
-static func foot_plate() -> StyleBoxFlat:
-	var box := StyleBoxFlat.new()
-	var plate := UiStyle.plate_colour()
-	box.bg_color = Color(plate.r, plate.g, plate.b, 0.94)
-	return box
-
-
 ## The foot shows only on the plain column and only while it holds a visible button. The list's own bottom margin is raised by the foot's
 ## height, so the scroll area ends where the foot begins: a row scrolled to the bottom edge is fully visible, not under the foot.
 func _update_foot() -> void:
@@ -455,7 +442,6 @@ func _update_foot() -> void:
 	var margin := get_node_or_null("Margin") as MarginContainer
 	var plain := margin != null and margin.visible and _card_host == null and _frame == null
 	var any := plain and ((_confirm != null and _confirm.visible) or (_back != null and _back.visible))
-	_foot_plate.bg_color = foot_plate().bg_color
 	# Centred on the screen, not on the panel: a list's scroll bar makes the panel wider than the screen, and Back stood 18 px too far right.
 	if is_inside_tree():
 		_foot_plate.content_margin_left = maxf(0.0, (get_viewport_rect().size.x - COLUMN_WIDTH) / 2.0)

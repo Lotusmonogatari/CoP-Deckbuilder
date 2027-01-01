@@ -308,11 +308,11 @@ func _prepare_panels() -> void:
 	_card_zoom.hide()
 	# The scrolling-screen picture behind the two full-screen panels (2026-11-13).
 	BaseImage.install_behind_panel(_details_panel)
-	BaseImage.install_behind_panel(_card_zoom)
+	_dress_panels()
 	# Details has the same Back as every page: bottom left, always in view, with the text ending above it (one way back, 2026-12-28).
 	%DetailsClose.text = Text.say("ui.back")
 	OfficeFrameStyles.dress_back(%DetailsClose, OfficeFrameStyles.look())
-	(_details_panel.get_node("Foot") as PanelContainer).add_theme_stylebox_override("panel", Overlay.foot_plate())
+	(_details_panel.get_node("Foot") as PanelContainer).add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	Layout.set_designed_margin(_details_panel.get_node("Margin") as MarginContainer, "bottom", int(OfficeFrameStyles.touch_height()) + 80)
 	for panel: Control in [_details_panel, _card_zoom, %OutcomePanel]:
 		# Above a raised or selected card in the hand (z 2 to 4), below the cue banner (Overlay.POPUP_Z).
@@ -324,6 +324,27 @@ func _prepare_panels() -> void:
 	# (2026-11-02, when it was a dark box); as a scrim that left the stage name, the turn counter and the opponent's lines at full
 	# brightness above the card (a tester's screenshot, 2026-12-07). It now dims the whole screen evenly, so it takes no soft edge.
 	%OutcomePanel.hide()
+
+
+## The card view and Details in the look in use (2027-01-01, Cameron: both still stood on the old default). The card view is a pop-up card over
+## the room, as the Office's card view is; Details is one card on the look's own ground, its buttons dressed as every card's are.
+func _dress_panels() -> void:
+	var look := OfficeFrameStyles.look()
+	_card_zoom.add_theme_stylebox_override("panel", ResultCard.scrim_box())
+	ResultCard.around(%ZoomColumn, look)
+	%ZoomClose.text = Text.say("ui.back")
+	OfficeFrameStyles.dress_card_button(%ZoomClose, look)
+	%ZoomClose.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+	%ZoomPlay.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+	var ground := StyleBoxFlat.new()
+	ground.bg_color = BaseImage.ground_colour()
+	_details_panel.add_theme_stylebox_override("panel", ground)
+	var column := _details_text.get_parent() as Control
+	ResultCard.around(column, look)
+	for button: Node in column.get_children():
+		if button is Button:
+			OfficeFrameStyles.dress_card_button(button as Button, look)
+			(button as Button).custom_minimum_size.y = OfficeFrameStyles.touch_height()
 
 
 ## The cue banner, which steps aside while a full-screen panel is open.
@@ -903,6 +924,7 @@ func _refresh_details(state: BattleState) -> void:
 		after.append(rule)
 
 	_details_text_after.text = "\n".join(after)
+	_details_text_after.visible = not after.is_empty()
 	_rules_text.text = "\n".join(_rules_lines(state))
 	_refresh_details_orgs(engine)
 
@@ -1026,6 +1048,10 @@ func _open_card(card_id: String) -> void:
 
 	%ZoomPlay.disabled = (engine.card_cost(card) > engine.state.energy
 		or not engine.play_block(card).is_empty())
+	PopupCardStyles.undress(%ZoomPlay)   # its dress says whether it can be pressed, so it is put on afresh
+	LevelBriefingStyles.dress_button(%ZoomPlay, OfficeFrameStyles.look(), true, not %ZoomPlay.disabled)
+	%ZoomPlay.custom_minimum_size.y = OfficeFrameStyles.touch_height()
+	%ZoomPlay.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_card_zoom.show()
 
 
@@ -1238,7 +1264,7 @@ func _refresh_intent_pill() -> void:
 
 ## The note under the zoomed card (P9, 2026-11-17): what it does in this room and what it costs
 ## of the energy left, so the player reads both before pressing Play (Standard 1). The same words in
-## every style; Living Office draws it as a paper note, the others on their own plate.
+## every style, on a tile of the card.
 func _show_zoom_note(effect_text: String, cost: int) -> void:
 	if _zoom_note == null:
 		_zoom_note = PanelContainer.new()
@@ -1255,15 +1281,10 @@ func _show_zoom_note(effect_text: String, cost: int) -> void:
 			box.add_child(label)
 		%ZoomColumn.add_child(_zoom_note)
 		%ZoomColumn.move_child(_zoom_note, 1)
-	var living := UiStyle.current() == UiStyles.LIVING_OFFICE
-	var fill := UiStyle.colour("paper", Color(1, 0.97, 0.92)) if living else UiStyle.plate_colour()
-	var ink := UiStyle.colour("ink_on_paper", Color(0.17, 0.11, 0.07)) if living else (CityLook.colour("brief_ink") if CityLook.active() else UiStyle.plate_ink())
-	var style := StyleBoxFlat.new()
-	style.bg_color = fill
-	style.draw_center = UiStyle.current() != UiStyles.WOODBLOCK   # paper on paper was a white block (2026-12-28, Cameron)
-	style.set_corner_radius_all(14)
-	style.set_content_margin_all(16)
-	_zoom_note.add_theme_stylebox_override("panel", CityLook.frame_box(0, 12.0) if CityLook.active() else style)
+	# A tile on the card, in the card's own ink, in every look (2027-01-01).
+	var look := OfficeFrameStyles.look()
+	var ink: Color = look["ink"]
+	_zoom_note.add_theme_stylebox_override("panel", LevelBriefingStyles.tile_box(look))
 	var heading := _zoom_note.get_node("NoteColumn/NoteHeading") as Label
 	var line := _zoom_note.get_node("NoteColumn/NoteLine") as Label
 	heading.text = Text.say("zoom.note_heading")
@@ -1905,7 +1926,7 @@ func _show_stage_settings() -> void:
 	var panel := _stage_menu_panel()
 	for connection: Dictionary in panel.confirmed.get_connections():
 		panel.confirmed.disconnect(connection["callable"])
-	panel.open(Text.say("stage_menu.settings"), SettingsRows.buttons(_show_stage_settings))
+	panel.open_card({"title": Text.say("stage_menu.settings"), "body": [], "buttons": SettingsRows.buttons(_show_stage_settings)})
 
 
 func _show_how_to_play() -> void:
@@ -1963,12 +1984,9 @@ func _input(event: InputEvent) -> void:
 			return   # only ever the front-most one
 
 
-## The two panels name their content column differently, so ask for either
-## rather than assuming one shape.
+## What a tap beside closes the panel: the card in its middle (ResultCard).
 func _overlay_content(overlay: Control) -> Control:
-	if overlay.has_node("Margin/Scroll/Centre/Column"):
-		return overlay.get_node("Margin/Scroll/Centre/Column") as Control
-	return overlay.get_node_or_null("Margin/Scroll/Centre/ZoomColumn") as Control
+	return overlay.get_node_or_null("Margin/Scroll/Centre/OutcomeCard") as Control
 
 
 ## Closes the front-most overlay. True when there was one to close.

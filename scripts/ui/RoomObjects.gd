@@ -9,11 +9,11 @@ extends RefCounted
 ## THE BUTTONS ARE THE SAME BUTTONS. They keep their names, their text and their handlers; only their
 ## parent, position and look change, so every destination, count and refusal reads the same in
 ## every style and the click tests still find them. Each pin is at least 122 px (44 pt) tall and
-## carries its label all the time: the room is never a hunt.
+## carries its label all the time: the room is never a hunt. The label is the button's own words and
+## nothing else (2027-01-01, Cameron: the object's name above them, Phone or Bookshelf, is gone).
 
 const PIN_SIZE := Vector2(380, 122)
 const LAMP := 38.0
-const CAPTION_TOP := 8.0
 const LAYER_NAME := "RoomObjects"
 
 
@@ -69,7 +69,6 @@ static func install(office: Control, pins: Dictionary) -> Control:
 			button.unique_name_in_owner = true
 		button.set_meta("pin_key", key)
 		_place(button, float((place as Array)[0]), float((place as Array)[1]))
-		_add_object_word(button, key)
 	return layer
 
 
@@ -85,51 +84,6 @@ static func refresh(office: Control) -> void:
 			var place: Variant = places.get(str(child.get_meta("pin_key")))
 			if place is Array and (place as Array).size() >= 2:
 				_place(child as Button, float((place as Array)[0]), float((place as Array)[1]))
-				_clear_caption(child as Button)
-
-
-## The room object a pin sits on ("Phone", "Bookshelf"...) as a small word above the destination, as
-## in the mockup ("Phone · Events"). It is its own label, not part of the button's text, so the button
-## still reads the destination alone and nothing else about the pin changes.
-static func _add_object_word(button: Button, key: String) -> void:
-	if button.has_node("ObjectWord"):
-		return
-	var label := Label.new()
-	label.name = "ObjectWord"
-	label.theme_type_variation = &"SmallLabel"
-	label.text = Text.say(_key_for(key))
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
-	label.add_theme_color_override("font_color", UiStyle.colour("accent", Color(1.0, 0.84, 0.54)))
-	label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	label.offset_left = LAMP + 44.0
-	label.offset_top = CAPTION_TOP
-	label.offset_right = -24.0
-	button.add_child(label)
-	_clear_caption(button)
-
-
-## The destination starts where the small caption ends, at whatever text size the player reads in.
-static func _clear_caption(button: Button) -> void:
-	var label := button.get_node_or_null("ObjectWord") as Label
-	if label == null:
-		return
-	var caption_height := label.get_minimum_size().y
-	label.offset_bottom = CAPTION_TOP + caption_height
-	for state: String in ["normal", "hover", "pressed", "focus"]:
-		var box := button.get_theme_stylebox(state) as StyleBoxFlat
-		if box != null:
-			box.content_margin_top = CAPTION_TOP + caption_height * 0.92
-
-
-## The Text key for a pin's object word, one literal key each (the exporter checks them).
-static func _key_for(key: String) -> String:
-	match key:
-		"events": return "living.object_events"
-		"results": return "living.object_results"
-		"promises": return "living.object_promises"
-		"staff": return "living.object_staff"
-	return "living.object_marketplace"
 
 
 static func _place(button: Button, x: float, y: float) -> void:
@@ -143,7 +97,7 @@ static func _place(button: Button, x: float, y: float) -> void:
 	button.offset_right = PIN_SIZE.x * 0.5
 	button.offset_top = -PIN_SIZE.y * 0.5
 	button.offset_bottom = PIN_SIZE.y * 0.5
-	# A long name keeps to one line and widens the pin toward the middle of the screen (2026-12-28): a second line used to land on the caption.
+	# A long name keeps to one line and widens the pin toward the middle of the screen (2026-12-28): a second line does not fit beside the lamp.
 	button.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	if x < 0.4:
 		button.grow_horizontal = Control.GROW_DIRECTION_END
@@ -161,7 +115,7 @@ static func _place(button: Button, x: float, y: float) -> void:
 	box.set_corner_radius_all(int(PIN_SIZE.y * 0.5))
 	box.content_margin_left = LAMP + 44.0
 	box.content_margin_right = 24.0
-	box.content_margin_top = 36.0
+	box.content_margin_top = 8.0
 	box.content_margin_bottom = 8.0
 	for state: String in ["normal", "hover", "pressed", "focus"]:
 		button.add_theme_stylebox_override(state, box)

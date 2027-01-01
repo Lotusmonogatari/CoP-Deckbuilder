@@ -5053,10 +5053,12 @@ func _sync_frame(panel: Overlay, title: String, tab: String, chips: Array, rows:
 
 
 func _on_task_tapped(uid: String) -> void:
-	_task_popup_panel.top_aligned = true
 	var rows := StaffAssignmentsView.item_popup_rows(uid.trim_prefix(TaskChip.ITEM_PREFIX), _assignment_handlers()) \
 		if uid.begins_with(TaskChip.ITEM_PREFIX) else StaffAssignmentsView.popup_rows(uid, _assignment_handlers())
-	_task_popup_panel.open("", rows, "", Text.say("assign.close"))
+	for row: Control in rows:
+		if row is Button:
+			OfficeFrameStyles.dress_card_button(row as Button, OfficeFrameStyles.look(), not (row as Button).disabled)
+	_task_popup_panel.open_card({"body": rows}, "", Text.say("assign.close"))
 
 
 func _on_item_given(item_id: String, staff_id: String) -> void:
@@ -5070,8 +5072,7 @@ func _on_item_given(item_id: String, staff_id: String) -> void:
 		for note: Variant in GameState.staff_use_notes:
 			rows.append(UiKit.line(str(note)))
 		GameState.staff_use_notes = []
-		_staff_report_panel.top_aligned = true
-		_staff_report_panel.open(Text.say("assign.gift_title"), rows)
+		_staff_report_panel.open_card({"title": Text.say("assign.gift_title"), "body": rows}, "", Text.say("assign.close"))
 
 
 func _on_item_given_from_popup(item_id: String, staff_id: String) -> void:
@@ -5521,14 +5522,17 @@ func _show_levels() -> void:
 			found.set_meta(ListSearch.FILTER_META, _level_filters(level))
 			rows.append(found)
 
+	# The same frame as every other page, in every look (2027-01-01; only the cities had it).
+	var config := {"title": Text.say("office.levels_title"), "chips": [], "rows": rows}
 	if CityLook.active():
 		CityViews.light_levels(rows)
-		var frame := OfficeScreenFrame.new()
-		frame.setup({"title": Text.say("city.levels_title", {"city": str(RunTrips.region_here(GameState).get("city", ""))}) if CityLook.abroad() else Text.say("office.levels_title"),
-			"title_px": 32.0, "chips": CityViews.status_chips(), "rows": rows})
-		_levels_panel.open_frame(frame)
-	else:
-		_levels_panel.open(Text.say("office.levels_title"), rows)
+		if CityLook.abroad():
+			config["title"] = Text.say("city.levels_title", {"city": str(RunTrips.region_here(GameState).get("city", ""))})
+		config["title_px"] = 32.0
+		config["chips"] = CityViews.status_chips()
+	var frame := OfficeScreenFrame.new()
+	frame.setup(config)
+	_levels_panel.open_frame(frame)
 	if level_search.get_parent() != null:
 		level_search.bind([level_search.get_parent()])
 

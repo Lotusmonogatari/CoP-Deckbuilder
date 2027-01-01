@@ -5716,3 +5716,15 @@ Cameron's choice from his problem report: lines were spoken to somebody who had 
 - **"Next up" is a plate now, not a spoken line.** The line under the card says who is finished and no longer names the next one before they arrive. With Battle moves set to Off, the order is as it was.
 - New rows: Text `battle.next_up.plate`, Balance "Impact: Next Up Seconds", and the color `stamp_next` in every look.
 - **Not changed:** in a press conference the next reporter still stands there while the last one's line is spoken.
+
+## 2027-01-01: Pop-ups and pages that still wore the old default now wear the look in use
+
+Cameron found pop-ups and the card view still in the old default. All of the game's screens were photographed in Yezo Office, Broadcast, Woodblock, and Tokyo's look, before and after.
+
+- **The cause.** A cream paper picture and a dark strip behind each line, drawn before there were looks, lay under every screen in every look. They belong to Woodblock now. Yezo Office and Broadcast stand on their own ground color, also in the strip under an arena, Office Hours, and a floor vote.
+- **Pop-up cards in the look:** the card view in an arena, the staff item and task pop-up, office notes, Gravitas, Vote Intention Research, and Settings inside an arena.
+- **Full pages in the look:** the Gauntlets list, Read the Bill (one card for each part), a person's page in Characters (a larger picture), and the arena's Details.
+- **Endings:** a floor vote, Office Hours, a member visit, and a lobbyist trade end on the same card an arena does.
+- **Small repairs:** Abstain and the captions under a vote's numbers could not be read on paper; the staff pictures sit in a box of the look's own color; the campaign staff's introduction was white on paper in Broadcast; Stop the Video wears the look.
+- **Yezo Office pins** say only what the button does: Phone, Bookshelf, Notice board, Front desk, and Errand list are gone.
+- No rule, number, or sentence changed. Seven Text rows are no longer shown (`design/CLEANUP_CANDIDATES.md`).

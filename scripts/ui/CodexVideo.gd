@@ -56,6 +56,7 @@ static func play(panel: Overlay, video_name: String, title: String) -> void:
 	var button := Button.new()
 	button.name = "VideoToggle"
 	button.custom_minimum_size = Vector2(0, OfficeFrameStyles.touch_height())
+	LevelBriefingStyles.dress_button(button, OfficeFrameStyles.look(), false)
 	button.text = Text.say("codex.stop")
 	# The music is held in place while the clip's own sound plays, and carries on from the same spot the moment the clip
 	# ends, is stopped, or the screen is closed (Cameron, 2026-12-09).
