@@ -104,7 +104,8 @@ func _track_row(look: Dictionary, track: Dictionary) -> Control:
 	var id_label := UiKit.line(str(track["id"]), "SmallLabel")
 	id_label.name = "TrackId"
 	id_label.custom_minimum_size.x = OfficeFrameStyles.len_px(44.0)
-	id_label.size_flags_horizontal = Control.SIZE_FILL   # only as wide as its ID: the title has the rest
+	id_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	id_label.set_meta(UiKit.ONE_LINE_META, true)   # one short word, only as wide as it is: the title has the rest of the row
 	id_label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	line.add_child(id_label)
 	var entry: Dictionary = _entries.get(str(track["file"]), {})
