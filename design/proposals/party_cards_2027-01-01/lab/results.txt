@@ -79,3 +79,29 @@ HKJTo   n640 79.2% -2.0 ±3.2 plays 3.16 gaffeloss 0.0%
 HFP4    n640 78.9% -2.3 ±3.3 plays 5.69 gaffeloss 0.0%
 HCIo    n640 78.9% -2.3 ±3.1 plays 0.86 gaffeloss 0.0%
 CFPo1   n640 75.9% -5.3 ±3.3 plays 5.34 gaffeloss 0.0%
+
+The ladder: small cards, favors, permanent cards (names starting @ are one-use, in the hand at the start)
+AFP5+CKJTw2+AFPI2 n640 97.0% +15.8 ±3.4 plays 0.00 gaffeloss 0.0%
+PCI+CKJTw2+AFPI2 n640 95.6% +14.4 ±3.4 plays 0.00 gaffeloss 0.0%
+AFP5+PBU+AYHP n640 93.3% +12.0 ±3.2 plays 0.00 gaffeloss 0.0%
+PFP4    n640 88.0% +6.7 ±3.3 plays 4.49 gaffeloss 0.0%
+PBU     n640 86.6% +5.3 ±3.3 plays 3.23 gaffeloss 0.0%
+PCI     n640 85.0% +3.8 ±3.2 plays 0.80 gaffeloss 0.0%
+@SFP    n640 84.2% +3.0 ±3.2 plays 0.92 gaffeloss 0.0%
+@SCI    n640 84.2% +3.0 ±3.3 plays 0.61 gaffeloss 0.0%
+@SKJT   n640 82.3% +1.1 ±3.2 plays 0.98 gaffeloss 0.0%
+none    n640 81.2% +0.0 ±0.0 plays 0.00 gaffeloss 0.0%
+CKJTw2+AFPI2 n640 94.4% +13.1 ±3.2 plays 0.00 gaffeloss 0.0%
+@UCI    n640 92.3% +11.1 ±3.4 plays 0.87 gaffeloss 0.0%
+@UKJT   n640 91.2% +10.0 ±3.0 plays 0.98 gaffeloss 0.0%
+@UFP    n640 90.0% +8.8 ±3.1 plays 0.95 gaffeloss 0.0%
+@UCI2   n640 90.0% +8.8 ±3.3 plays 0.87 gaffeloss 0.0%
+@TCI    n640 89.2% +8.0 ±3.1 plays 0.90 gaffeloss 0.0%
+@UBU    n640 88.9% +7.7 ±2.9 plays 0.96 gaffeloss 0.0%
+@C71    n640 88.6% +7.3 ±3.1 plays 1.00 gaffeloss 0.0%
+@UYHP   n640 88.1% +6.9 ±2.7 plays 0.94 gaffeloss 0.0%
+@TCI2   n640 87.2% +5.9 ±3.1 plays 0.88 gaffeloss 0.0%
+@UFPI   n640 86.9% +5.6 ±3.1 plays 0.98 gaffeloss 0.0%
+@TFP    n640 86.6% +5.3 ±3.2 plays 0.97 gaffeloss 0.0%
+@TKJT   n640 86.4% +5.2 ±2.8 plays 0.98 gaffeloss 0.0%
+none    n640 81.2% +0.0 ±0.0 plays 0.00 gaffeloss 0.0%

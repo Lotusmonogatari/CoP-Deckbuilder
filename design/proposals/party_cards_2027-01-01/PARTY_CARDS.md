@@ -1,5 +1,7 @@
 # Party cards: your concept and two alternatives (2027-01-01)
 
+**Cameron has answered: see `PARTY_CARDS_LADDER.md`, which joins these concepts into one ladder.**
+
 **On paper only. Nothing in the game was changed.** All names, numbers, and wording are drafts for Cameron.
 
 ## Executive summary

@@ -1,6 +1,16 @@
 extends "res://tools/playtest_optimal.gd"
+var _met := 0
+var _dirs := 0
+var _week := {}
 func _log(_m: String) -> void: pass
 func _check_invariants(_e: BattleEngine, _r: String, _m: String) -> void: pass
 func _play_level(level_id: String) -> void:
 	super(level_id)
-	print("PACE ", JSON.stringify({"p": _protagonist, "n": _level_attempts, "date": RunCalendar.calendar_date_text(GameState), "op": RunParties.opinions(GameState)}))
+	var votes := {}
+	for law: Dictionary in GameState.statute_book:
+		if bool(law.get("absent", false)): continue
+		for pos: Dictionary in DataDB.get_floor_vote(str(law.get("bill_id", ""))).get("positions", DataDB.floor_votes.get(str(law.get("bill_id", "")), {}).get("positions", [])):
+			var line := "Yes" if str(pos["disposition"]) == "Supportive" else ("No" if str(pos["disposition"]) == "Opposed" else "")
+			if line != "" and line == str(law.get("player_vote", "")):
+				votes[str(pos["party_id"])] = int(votes.get(str(pos["party_id"]), 0)) + 1
+	print("PACE ", JSON.stringify({"p": _protagonist, "n": _level_attempts, "date": RunCalendar.calendar_date_text(GameState), "op": RunParties.opinions(GameState), "laws": GameState.statute_book.size(), "votes": votes, "last": GameState.statute_book.back().get("player_vote", "?") if not GameState.statute_book.is_empty() else "", "dir": not GameState.weekly_directive.is_empty()}))

@@ -106,3 +106,14 @@ diff -ru '--exclude=*.uid' scripts/rules/CardResolver.gd b/scripts/rules/CardRes
  	# A bonus from a card played earlier this turn (C11 Groundwork) is a flat
  	# addition on top, not something the affinity multiplies again.
  	var carried := int(context.get("next_card_bonus", 0))
+diff -ru '--exclude=*.uid' scripts/run/RunDirective.gd b/scripts/run/RunDirective.gd
+--- scripts/run/RunDirective.gd	2026-12-28 15:34:18.587382011 +0000
++++ b/scripts/run/RunDirective.gd	2027-01-01 06:09:38.381902442 +0000
+@@ -98,6 +98,7 @@
+ 	var directive: Dictionary = gs.weekly_directive
+ 	gs.weekly_directive = {}
+ 	var met := PartyWeeklyTarget.is_met(directive, int(gs.booster_standing.get(str(directive["booster_id"]), 0)))
++	print("DIR ", met, " ", RunCalendar.calendar_date_text(gs))
+ 	var before: Variant = gs._cause
+ 	gs._cause = Text.say("record.cause_directive")
+ 	var applied: Array[Dictionary] = RunMeta._apply_reward_entries(gs, (directive["reward"] if met else directive["penalty"]) as Array)

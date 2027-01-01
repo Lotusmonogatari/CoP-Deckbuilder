@@ -5679,3 +5679,6 @@ Asked for by Cameron, from his uploads of 25 songs, one video, and three icons.
 Nothing in the game changed. `design/proposals/party_cards_2027-01-01/PARTY_CARDS.md` has three ways for the six parties to give the player a card for high opinion, and a card for
 the protagonists of KJT, the Country Initiative, and the Frontier Party: a party signature (his concept), a one-use favor, and a card that is stronger when the player stands with the
 party on the bill. All drafts were played in test fights in a separate copy of the project. Waiting for his choice.
+
+Cameron's answers the same day joined the concepts into a ladder (`PARTY_CARDS_LADDER.md`): a small one-use card from the player's own party for five whip missions, a strong one-use favor from any party
+for five votes on its side, and a permanent card at a very high opinion, with three party cards in a deck at most. Fifteen cards are drafted and tested. Still open: 80 or 90 for the opinion.
