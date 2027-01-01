@@ -9006,5 +9006,77 @@
     "token": "impact_guard",
     "value": "#9CCBFF",
     "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1128",
+    "style": "living_office",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1129",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1130",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1131",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1132",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1133",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1134",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1135",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1136",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "stamp_next",
+    "value": "#1E3557",
+    "notes": "The plate \"Next up\". Cameron's order of lines and stamps, 2027-01-01. Claude's draft."
   }
 ]

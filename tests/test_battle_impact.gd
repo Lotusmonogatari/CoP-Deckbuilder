@@ -47,6 +47,17 @@ func _strike_card() -> String:
 	return best
 
 
+func _banner() -> CueBanner:
+	return _screen.get("_banner")
+
+
+## Taps until the move is over: the hit, each line, and the stamp are a step each.
+func _tap_through() -> void:
+	for tap in 8:
+		if _impact.playing:
+			_impact.skip()
+
+
 func _assert_at_rest(note: String) -> void:
 	var bar: SupportBar = _screen.get("_support_bar")
 	assert_false(_impact.playing, note + ": over")
@@ -78,10 +89,100 @@ func test_an_opponent_argued_down_and_the_next() -> void:
 	_state().bar.opponent = 1
 	_screen._refresh()
 	_screen._send_card(card, [])
-	_impact.skip()
+	_tap_through()
 	assert_eq(_state().opponent_index, 1)
 	await _assert_at_rest("argued down")
 	assert_eq((_screen.get_node("%Portrait") as Control).modulate, Color.WHITE, "the next one is in sight")
+
+
+## The order Cameron chose, 2027-01-01: the hit, the line while the one it was said to still stands there, the stamp, the next one.
+func test_one_thing_at_a_time() -> void:
+	var card := _strike_card()
+	_state().bar.opponent = 1
+	_screen._refresh()
+	var was := OpponentPresenter.display_name(_screen.engine)
+	var bar: SupportBar = _screen.get("_support_bar")
+	_screen._send_card(card, [])
+	_impact.skip()
+	assert_true(_impact.playing, "the hit is over, the move is not")
+	assert_true(_banner().is_showing(), "the line is spoken")
+	assert_eq(bar.opponent_name, was, "to the one who is leaving")
+	assert_not_null(_screen.find_child("LeftBehind", true, false))
+	assert_eq(_impact._plans.modulate.a, 0.0, "the next one's plan does not show yet")
+	assert_false(_words_on_screen_say(Text.say("battle.stamp_down")), "no stamp over the line")
+	var line := _banner().current_line()
+	_impact.skip()
+	assert_false(_banner().is_showing(), "a tap sends the line away")
+	assert_true(_impact.playing, "and the stamp follows")
+	var script: Tween = _impact._live.back()
+	script.custom_step(0.01)
+	assert_true(_words_on_screen_say(Text.say("battle.stamp_down")))
+	var next_up := Text.say("battle.next_up.plate", {"next": OpponentPresenter.display_name(_screen.engine)})
+	assert_false(_words_on_screen_say(next_up), "nobody walks in under the stamp")
+	for step in 80:
+		if not _words_on_screen_say(next_up):
+			script.custom_step(0.05)
+	assert_true(_words_on_screen_say(next_up), "then the next one comes in, named")
+	_tap_through()
+	assert_false(_banner().holds(line), "said once")
+	assert_eq(bar.opponent_name, OpponentPresenter.display_name(_screen.engine))
+	assert_ne(bar.opponent_name, was)
+
+
+func _words_on_screen_say(words: String) -> bool:
+	return _impact._pieces.any(func(piece: Node) -> bool: return is_instance_valid(piece) and piece is PanelContainer and (piece.get_child(0) as Label).text == words)
+
+
+## The party's word on a lost bill is said after the stamp, and the result card after that.
+func test_a_lost_bill_says_why_last() -> void:
+	_screen.queue_free()
+	for level: Dictionary in DataDB.levels:
+		var runner := LevelRunner.new(BattleSetup.expand_level(level))
+		RunLevel.begin_level(GameState, runner)
+		while runner.index < runner.stage_count() and not (str(runner.current_stage().get("stage_type", "")) == "Caucus"
+				and LevelRunner.loss_ends_level(runner.current_stage())):
+			runner.index += 1
+		if runner.index < runner.stage_count() and not RunStance.level_bill(GameState).is_empty():
+			break
+	_screen = preload("res://scenes/battle/BattleScreen.tscn").instantiate()
+	add_child_autofree(_screen)
+	await wait_process_frames(2)
+	_impact = _screen.get("_impact")
+	_impact.always = true
+	_banner().clear()
+	_state().bar.player = 1   # the next attack argues the player out
+	_state().turn = int(_screen.get("_stage")["turn_limit"])
+	_will("attack", 9)
+	_screen._on_end_turn()
+	_tap_through()
+	assert_eq(_state().outcome, "loss")
+	assert_false(_impact.playing)
+	var panel := _screen.get_node("%OutcomePanel") as Control
+	assert_true(_banner().is_showing(), "the party speaks")
+	assert_false(panel.visible, "before the result card")
+	for line in 4:
+		_banner().skip()
+	assert_true(panel.visible)
+	assert_eq(panel.modulate.a, 1.0)
+
+
+func test_a_new_move_drops_the_lines_of_the_last() -> void:
+	_screen._on_end_turn()
+	_impact.skip()
+	_banner().say(CueBanner.OPPONENT, "Somebody", "An old line.")
+	assert_true(_banner().holds("An old line."))
+	_screen._send_card(_strike_card(), [])
+	assert_false(_banner().holds("An old line."))
+	_tap_through()
+
+
+func test_the_line_over_a_card_does_not_name_the_next_one_early() -> void:
+	var won := {"bout_won": {"finished": "A", "next": "B", "remaining": 1}}
+	assert_eq(_screen._as_told(won), won, "with the moves switched off it is told as before")
+	_impact.playing = true
+	assert_eq(int(_screen._as_told(won)["bout_won"]["remaining"]), 0)
+	_impact.playing = false
+	assert_eq(int(won["bout_won"]["remaining"]), 1, "the result itself is not touched")
 
 
 func test_a_won_arena_and_a_lost_one_show_their_card() -> void:
@@ -91,6 +192,8 @@ func test_a_won_arena_and_a_lost_one_show_their_card() -> void:
 	_screen._refresh()
 	_screen._send_card(card, [])
 	_impact.skip()
+	assert_eq((_screen.get_node("%OutcomePanel") as Control).modulate.a, 0.0, "the result card waits for the line and the stamp")
+	_tap_through()
 	assert_eq(_state().outcome, "win")
 	assert_true((_screen.get_node("%OutcomePanel") as Control).visible)
 	await _assert_at_rest("won")
@@ -173,7 +276,7 @@ func test_the_next_opponent_arrives_with_a_face_of_their_own() -> void:
 	assert_eq(_face("%Portrait"), ArtLoader.NEUTRAL, "nobody hit the one who steps up")
 	var shown: Array = _screen.find_child("LeftBehind", true, false).get_children().filter(func(part: Node) -> bool: return part is TextureRect)
 	assert_eq((shown[0] as TextureRect).texture, beaten, "the one who leaves was argued down")
-	_impact.skip()
+	_tap_through()
 
 
 func test_a_refused_card_is_simply_put_back() -> void:
@@ -203,7 +306,7 @@ func test_every_look_has_its_colors_and_a_stamp_can_be_read() -> void:
 	for look: String in ["living_office", "broadcast", "woodblock", "city_tokyo", "city_rome", "city_washington", "city_lima", "city_beijing", "city_singapore"]:
 		for token: String in ["impact_gain", "impact_loss", "impact_edge", "impact_flash", "impact_wound"]:
 			assert_ne(UiStyle.colour(token, Color.MAGENTA, look), Color.MAGENTA, look + " " + token)
-		for kind: String in [ImpactMarks.DOWN, ImpactMarks.WIN, ImpactMarks.LOSS]:
+		for kind: String in [ImpactMarks.DOWN, ImpactMarks.WIN, ImpactMarks.LOSS, ImpactMarks.NEXT]:
 			assert_gte(IntentPill.contrast(UiStyle.colour("stamp_ink", Color.MAGENTA, look), UiStyle.colour("stamp_" + kind, Color.MAGENTA, look)), 7.0, look + " " + kind)
 
 

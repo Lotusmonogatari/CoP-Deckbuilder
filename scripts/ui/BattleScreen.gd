@@ -184,7 +184,8 @@ func _ready() -> void:
 	_impact = BattleImpact.new()
 	add_child(_impact)
 	_impact.setup(self, {"bar": _support_bar, "banner": _banner, "me": %PlayerPortrait, "them": %Portrait, "plate": %OpponentName,
-		"room": $Safe/Column/OpponentRow/ArtBox, "pill": %IntentLabel, "panel": %OutcomePanel})
+		"room": $Safe/Column/OpponentRow/ArtBox, "pill": %IntentLabel,
+		"plans": (%IntentLabel as Control).get_parent(), "panel": %OutcomePanel})
 	if CityLook.active():
 		_city = CityBattle.new()
 		_city.setup(self)
@@ -642,8 +643,9 @@ func _show_bill_loss_cue(state: BattleState) -> bool:
 		line = Text.say("bill_loss.tongue_staff" if not GameState.staff_hired.is_empty()
 			else "bill_loss.tongue_party_staff")
 	_loss_cue_pending = true
-	_banner.drained.connect(_after_loss_cue, CONNECT_ONE_SHOT)
-	_banner.say(CueBanner.PHASE, "", line, "", edge)
+	_impact.afterwards(func() -> void:
+		_banner.drained.connect(_after_loss_cue, CONNECT_ONE_SHOT)
+		_banner.say(CueBanner.PHASE, "", line, "", edge))
 	return true
 
 
@@ -679,21 +681,33 @@ func _announce_question() -> void:
 	# A press conference asks its questions the same way (2026-10-16).
 	if not (_stage_asks_questions() or (engine != null and engine.is_press_conference())):
 		return
-	var question := engine.turn_question()
-	if question.is_empty():
+	if engine.turn_question().is_empty():
 		_announce_open_debate()
 		return
-	_banner.say(CueBanner.OPPONENT, OpponentPresenter.question_speaker_name(engine),
-		Text.say("battle.question_prompt", {"question": str(question.get("text", ""))}))
+	_impact.afterwards(func() -> void: _banner.say(CueBanner.OPPONENT, OpponentPresenter.question_speaker_name(engine), _question_line()))
+
+
+## The question of this turn as it is spoken, "" when there is none.
+func _question_line() -> String:
+	var question := engine.turn_question()
+	return "" if question.is_empty() else Text.say("battle.question_prompt", {"question": str(question.get("text", ""))})
+
+
+## A new move is made: lines of the moves before it that are still up or waiting are dropped, so none is ever spoken to somebody who has
+## left (Cameron, 2027-01-01). Returns whether the question of this turn was among them: it is asked again if it still stands.
+func _drop_old_lines() -> bool:
+	var unread := not _question_line().is_empty() and _banner.holds(_question_line())
+	_banner.clear()
+	return unread
 
 
 ## The popup for the next opponent stepping up (2026-11-02): the gold PHASE
 ## band, shown when a bout was just won and another opponent takes over. It
 ## used to ride along inside the card's outcome line ("X is finished — Y
 ## rises"), which buried it. `bout` is the engine's own "bout_won" record;
-## nothing is said when it is empty or when the beaten opponent was the last.
+## nothing is said when it is empty or when the beaten opponent was the last. While a move plays, BattleImpact shows a plate instead.
 func _announce_next_opponent(bout: Variant) -> void:
-	if not (bout is Dictionary) or (bout as Dictionary).is_empty():
+	if _impact.playing or not (bout is Dictionary) or (bout as Dictionary).is_empty():
 		return
 	if int((bout as Dictionary).get("remaining", 0)) <= 0 or engine == null or engine.state.is_over():
 		return
@@ -713,9 +727,9 @@ func _announce_open_debate() -> void:
 	if _open_debate_announced or engine == null or not engine.in_open_debate():
 		return
 	_open_debate_announced = true
-	_banner.say(CueBanner.PHASE, Text.say("battle.open_debate.tag"),
+	_impact.afterwards(func() -> void: _banner.say(CueBanner.PHASE, Text.say("battle.open_debate.tag"),
 		Text.say("battle.open_debate.title"),
-		Text.say("battle.open_debate.detail", {"opponent": OpponentPresenter.display_name(engine)}))
+		Text.say("battle.open_debate.detail", {"opponent": OpponentPresenter.display_name(engine)})))
 
 
 ## What just happened, in a question-asking room only: the opponent's own
@@ -1507,6 +1521,7 @@ func _send_card(card_id: String, discards: Array) -> void:
 	if not _impact.is_on() or not engine.play_block(card).is_empty():
 		_play_card_now(card_id, discards)
 		return
+	_question_dropped = _drop_old_lines()
 	var effect := engine.preview(card)
 	var face := CardView.new()
 	face.ready.connect(func() -> void:
@@ -1517,6 +1532,10 @@ func _send_card(card_id: String, discards: Array) -> void:
 	if strikes:
 		_player_portrait.ready_to(PlayerPortraitPresenter.ATTACKING)
 	_impact.play_card(_hand.view_for(card_id), face, strikes, _play_card_now.bind(card_id, discards))
+
+
+## True when a question nobody had read yet was dropped for the card in play.
+var _question_dropped := false
 
 
 ## Plays `card_id` now, throwing away `discards` (already chosen). Returns the engine's result, {} for a refused card.
@@ -1578,7 +1597,7 @@ func _play_card_now(card_id: String, discards: Array) -> Dictionary:
 		GameState.player_lines_said)
 	cue["text"] = _for_this_room(str(cue["text"]))
 	var did := BattleNarration.player_move(
-		result, _stage, engine.state, acting_opponent_name)
+		_as_told(result), _stage, engine.state, acting_opponent_name)
 	var me := str(DataDB.player.get("name_en", ""))
 	if not str(cue["text"]).is_empty():
 		_banner.say(CueBanner.PLAYER, me, str(cue["text"]), did)
@@ -1593,7 +1612,19 @@ func _play_card_now(card_id: String, discards: Array) -> Dictionary:
 		_save_checkpoint()
 	_announce_next_opponent(result.get("bout_won", {}))
 	_announce_open_debate()
+	if _question_dropped and not engine.state.is_over():
+		_announce_question()
+	_question_dropped = false
 	return result
+
+
+## The result as the line under a card tells it. While a move plays, the next opponent is not named before they walk in.
+func _as_told(result: Dictionary) -> Dictionary:
+	if not _impact.playing or (result.get("bout_won", {}) as Dictionary).is_empty():
+		return result
+	var told := result.duplicate()
+	told["bout_won"] = (result["bout_won"] as Dictionary).merged({"remaining": 0}, true)
+	return told
 
 
 ## The bill the level in progress is about ("" for any other level), and the
@@ -1659,6 +1690,7 @@ func _on_end_turn() -> void:
 	_end_pick()
 	if _impact.is_on():
 		var verb := str(engine.current_intent().get("verb", "none"))
+		_drop_old_lines()
 		_speaker.ready_to(engine, verb)
 		_impact.opponent_moves(verb, _finish_turn)
 	else:
@@ -1786,7 +1818,7 @@ func _narrate_turn(opponent_result: Dictionary, bout: Dictionary, speaker: Strin
 	# a card — the same news, from the other end of the turn.
 	if not bout.is_empty():
 		var finished_line := BattleNarration.player_move(
-			{"bout_won": bout}, _stage, engine.state, speaker)
+			_as_told({"bout_won": bout}), _stage, engine.state, speaker)
 		if not finished_line.is_empty():
 			lines.append(finished_line)
 	return lines

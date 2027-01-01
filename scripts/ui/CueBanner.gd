@@ -136,6 +136,11 @@ func say(side: int, speaker: String, line: String, detail: String = "",
 		_show_next()
 
 
+## Whether this line has been handed over and not yet read: on the band, or waiting for it.
+func holds(line: String) -> bool:
+	return _busy and (_line.text == line or _queue.any(func(entry: Dictionary) -> bool: return str(entry["line"]) == line))
+
+
 ## Drops everything waiting and takes the band away now.
 func clear() -> void:
 	_stop_motion()

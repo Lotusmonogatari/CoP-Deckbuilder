@@ -6,6 +6,8 @@ extends RefCounted
 const DOWN := "down"
 const WIN := "win"
 const LOSS := "loss"
+## The next opponent's name as they walk in.
+const NEXT := "next"
 
 
 ## "+6%" or "-15%", in the look's own title letters. settle_amount places it.

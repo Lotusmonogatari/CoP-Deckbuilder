@@ -690,5 +690,6 @@
   "party_card_close_gap_least": 6,
   "party_card_close_gap_most": 16,
   "impact_guard_size": 96,
+  "impact_next_up_seconds": 0.8,
   "xp_tiers": {}
 }

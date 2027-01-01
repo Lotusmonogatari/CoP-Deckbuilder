@@ -5704,4 +5704,15 @@ From Cameron's screenshot of a vote result and his problem report from a Party C
 - **Vote result.** The organizations that finishing the gauntlet moves stand under their own heading, "For finishing the gauntlet:". They had none, so they read as part of "Because the bill failed", and one organization showed -1 and +1 in the same list. The numbers were right.
 - **Faces.** An opponent puts on the face of their move before they step forward. The player wears the attacking face while the card flies. Whoever is attacked wears the damaged face as it lands, or the guarding face when guard stopped all of it. The one argued down leaves with the defeated face, and the next one no longer arrives looking hit.
 - **Guard is written on the figure**, like the amounts: "Guard +3" when it goes up, "Guard -4" when it stops an attack. New rows: Text `battle.guard_change` and `outcome.gauntlet_orgs`, Balance "Impact: Guard Size", and the color `impact_guard` in every look.
-- **Still to decide:** the order of lines, stamps, and entrances when an opponent is argued down.
+- The order of lines, stamps, and entrances was decided the same day: the next section.
+
+## 2027-01-01: One thing at a time when an opponent is argued down or an arena ends
+
+Cameron's choice from his problem report: lines were spoken to somebody who had already left, and piled up behind the stamps.
+
+- **The order.** The hit with its faces and numbers; the line, while the one it was said to is still there; the stamp and their exit; the next opponent under a plate, "Next up: (name)"; then their guard and next move. An arena's end: hit, line, stamp, result card. The party's word on a lost bill comes after the stamp.
+- **Lines** stay as long as before, and a tap ends the step that is playing (one tap used to end the whole move).
+- **A new move drops the lines of earlier moves.** A question nobody had read yet is asked again after the card's line.
+- **"Next up" is a plate now, not a spoken line.** The line under the card says who is finished and no longer names the next one before they arrive. With Battle moves set to Off, the order is as it was.
+- New rows: Text `battle.next_up.plate`, Balance "Impact: Next Up Seconds", and the color `stamp_next` in every look.
+- **Not changed:** in a press conference the next reporter still stands there while the last one's line is spoken.
