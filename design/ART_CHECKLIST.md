@@ -1070,7 +1070,7 @@ stands in for every expression.
 | music_ak.png | CD: The Capital beneath the Waves | ✓ |
 | music_zb.png | CD: Trip after Trip | ✓ |
 | music_cj.png | CD: Blue Sky Blessing | ✓ |
-| audio_music.png | CD: Pásame el Sol | ✓ |
+| music_pe.png | CD: Pásame el Sol | ✓ |
 | SH111.png | Clear the Path | ☐ |
 | SH112.png | On Our Own Ground | ☐ |
 | SH113.png | From the Edge of the Map | ☐ |

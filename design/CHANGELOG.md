@@ -5735,3 +5735,4 @@ Cameron found pop-ups and the card view still in the old default. All of the gam
 - End Turn and Finish the meeting may take two lines. Where four buttons do not fit beside each other, End Turn stands on a row of its own, and the count of the piles (also in Details) and a little of the picture give it their height, so it stays on a short phone.
 - `aspect_matrix_test` now checks the arena in every city's look, at both text sizes, with and without the fourth button.
 - `design/ART_CHECKLIST.md` refreshed: the 15 party cards and nine icons are listed.
+- Cameron's `music_pe.png` is in: the seven Lima CDs (SH104 to SH110) and the PE tracks in the music list wear it.
