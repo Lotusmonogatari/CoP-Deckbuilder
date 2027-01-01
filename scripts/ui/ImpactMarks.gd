@@ -10,9 +10,17 @@ const LOSS := "loss"
 
 ## "+6%" or "-15%", in the look's own title letters. settle_amount places it.
 static func amount(words: String, up: bool) -> Label:
-	var label := _brush(words, Levers.whole("impact_amount_size"), UiStyle.colour("impact_gain" if up else "impact_loss", Color.WHITE))
+	return _edged(_brush(words, Levers.whole("impact_amount_size"), UiStyle.colour("impact_gain" if up else "impact_loss", Color.WHITE)), 26)
+
+
+## "Guard +3" when it goes up, "Guard -4" when it stops an attack: smaller than an amount, and never its color.
+static func guard(words: String) -> Label:
+	return _edged(_brush(words, Levers.whole("impact_guard_size"), UiStyle.colour("impact_guard", Color.WHITE)), 20)
+
+
+static func _edged(label: Label, edge: int) -> Label:
 	label.add_theme_color_override("font_outline_color", UiStyle.colour("impact_edge", Color.BLACK))
-	label.add_theme_constant_override("outline_size", 26)
+	label.add_theme_constant_override("outline_size", edge)
 	return label
 
 

@@ -1906,6 +1906,7 @@ func _advance_to_next_opponent() -> void:
 	state.opponent_index += 1
 	_opponent = _opponents[state.opponent_index]
 	state.move_cancelled = false   # it was the last one's move that was stopped
+	state.opponent_block = 0   # and the last one's guard (2027-01-01: it stood up for the next one in a caucus, a floor debate, and a town hall)
 	_arm_intents()
 
 	if _sequence_mode == "reset":

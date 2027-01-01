@@ -5695,3 +5695,13 @@ The ladder of `PARTY_CARDS_LADDER.md` is built, with Cameron's answers: an opini
 - Also fixed: a pop-up with room to spare enlarged the words printed on a card, and cut off long names and effects (Rhetoric Training, the deck's View, and the new pop-up).
 - Also fixed: the words on the opponent's pill stand in the middle when it has no seal (a wait, or a stopped move).
 - All names and wording are drafts, the 15 spoken lines included. The Japanese names are Claude's drafts too. The 15 pictures are not drawn, so the cards show the stand-in picture.
+
+## 2027-01-01: Guard that stayed for the next opponent, faces on both sides of an attack, and a heading over the gauntlet's organizations
+
+From Cameron's screenshot of a vote result and his problem report from a Party Caucus (ST197).
+
+- **The next opponent no longer starts behind the last one's guard.** In every room where the clock runs on between opponents (caucus, floor debate, town hall, policy study, media ambush), the beaten opponent's guard stayed up for whoever stepped in. Each one now starts at 0. The player's own guard still carries over.
+- **Vote result.** The organizations that finishing the gauntlet moves stand under their own heading, "For finishing the gauntlet:". They had none, so they read as part of "Because the bill failed", and one organization showed -1 and +1 in the same list. The numbers were right.
+- **Faces.** An opponent puts on the face of their move before they step forward. The player wears the attacking face while the card flies. Whoever is attacked wears the damaged face as it lands, or the guarding face when guard stopped all of it. The one argued down leaves with the defeated face, and the next one no longer arrives looking hit.
+- **Guard is written on the figure**, like the amounts: "Guard +3" when it goes up, "Guard -4" when it stops an attack. New rows: Text `battle.guard_change` and `outcome.gauntlet_orgs`, Balance "Impact: Guard Size", and the color `impact_guard` in every look.
+- **Still to decide:** the order of lines, stamps, and entrances when an opponent is argued down.

@@ -152,6 +152,8 @@ func _card_lands(hits: bool) -> void:
 	var struck := leaving if leaving != null else _them
 	_knock(struck if hits else _me, Levers.num("impact_knock_pixels") * (1.0 if hits else 0.37))
 	_tell_change(after, struck)
+	_tell_guard(-int(applied.get("guard_stopped", 0)), struck)
+	_tell_guard(int(applied.get("guard", 0)), _me)
 	_shake(int(_was["them"]) - int(after["them"]))
 	_finish_move(after, leaving, over)
 
@@ -177,6 +179,8 @@ func _opponent_lands() -> void:
 		_shake(hurt)
 	if not move.is_empty():
 		_tell_change(after, _them)
+		_tell_guard(-int(move.get("absorbed", 0)), _me)
+		_tell_guard(int(move.get("guard", 0)), _them)
 	_finish_move(after, leaving, _state().is_over())
 
 
@@ -285,6 +289,13 @@ func _tell_change(after: Dictionary, them: Control) -> void:
 	_show_amount(mine, _me, 40.0 if other != 0 else 0.0)
 
 
+## Guard put up, or spent on stopping an attack, above the amount (Cameron, 2027-01-01).
+func _tell_guard(change: int, figure: Control) -> void:
+	if change == 0 or not is_instance_valid(figure) or not figure.is_visible_in_tree():
+		return
+	_pop(ImpactMarks.guard(Text.say("battle.guard_change", {"amount": "%+d" % change})), figure, -float(Levers.whole("impact_amount_size")) * 1.05)
+
+
 ## A change as the bar would write it: a share of the room where the bar shows percentages, else the count.
 func _amount_between(from: int, to: int) -> int:
 	if not _bar.as_percent:
@@ -296,7 +307,11 @@ func _show_amount(change: int, figure: Control, lift: float) -> void:
 	if change == 0 or not is_instance_valid(figure) or not figure.is_visible_in_tree():
 		return
 	var words := ("%+d%%" if _bar.as_percent else "%+d") % change
-	var label := ImpactMarks.amount(words, change > 0)
+	_pop(ImpactMarks.amount(words, change > 0), figure, lift)
+
+
+## The words land on a figure, stay, and rise away.
+func _pop(label: Label, figure: Control, lift: float) -> void:
 	_piece(label)
 	ImpactMarks.settle_amount(label, _local(figure.get_global_rect()), _local(_room.get_global_rect()), lift)
 	label.scale = Vector2(2.0, 2.0)
@@ -341,10 +356,15 @@ func _knock(who: Control, by: float) -> void:
 	_tween().tween_property(who, "modulate", Color.WHITE, 0.25)
 
 
-## A still picture of the opponent just argued down, in their place; the screen already holds the next one, who waits out of sight.
+## A still picture of the opponent just argued down, in their place and wearing the face of it; the screen already holds the next one, who waits out of sight.
 func _figure_left_behind() -> Control:
 	var left: Control = _was["figure"]
 	_was["figure"] = null
+	# The copy is only a picture, so the new face is put into it as one. A figure nobody has drawn keeps its stand-in.
+	var face: Texture2D = _was["beaten"]
+	for part: Node in left.get_children():
+		if face != null and part is TextureRect:
+			(part as TextureRect).texture = face
 	left.show()
 	_keep(_them)
 	_them.modulate.a = 0.0
@@ -391,7 +411,14 @@ func _begin(land: Callable) -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	move_to_front()
 	_land = land
-	_was = {"me": _bar.player, "them": _bar.opponent, "index": _state().opponent_index, "labels": _labels(), "figure": _still(_them)}
+	_was = {"me": _bar.player, "them": _bar.opponent, "index": _state().opponent_index, "labels": _labels(), "figure": _still(_them),
+		"beaten": _beaten_face()}
+
+
+## The opponent's defeated picture, null while they have no picture at all.
+func _beaten_face() -> Texture2D:
+	var art := _them as PlaceholderArt
+	return ArtLoader.character(art.art_id, ArtLoader.DEFEATED, art.stage_id) if art != null and not art._is_placeholder else null
 
 
 ## A copy of a figure as it looks now, hidden, beside the real one so the room's edges cut it off the same way.

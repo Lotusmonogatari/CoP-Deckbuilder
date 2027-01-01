@@ -74,9 +74,25 @@ func test_a_hit_that_gets_through_is_damaged() -> void:
 		{"verb": "attack", "damage": 4}), PlayerPortraitPresenter.DAMAGED)
 
 
-func test_an_attack_fully_absorbed_by_guard_is_not_a_face() -> void:
+func test_an_attack_guard_stopped_whole_is_the_guarding_face() -> void:
+	# 2027-01-01, Cameron: whoever is attacked looks damaged or guarding.
 	assert_eq(PlayerPortraitPresenter.face_for_opponent_move(
-		{"verb": "attack", "absorbed": 5, "damage": 0}), PlayerPortraitPresenter.NEUTRAL)
+		{"verb": "attack", "absorbed": 5, "damage": 0}), PlayerPortraitPresenter.GUARDING)
+	assert_eq(PlayerPortraitPresenter.face_for_opponent_move(
+		{"verb": "attack", "absorbed": 2, "damage": 3}), PlayerPortraitPresenter.DAMAGED, "some of it got through")
+	assert_eq(PlayerPortraitPresenter.faces_for_card({"guard_stopped": 3}), [PlayerPortraitPresenter.ATTACKING],
+		"an attack their guard stopped was still an attack")
+
+
+func test_the_face_of_a_card_is_worn_before_it_lands() -> void:
+	var art := PlaceholderArt.new()
+	add_child_autofree(art)
+	var presenter := PlayerPortraitPresenter.new(art)
+	presenter.show_state("ST02")
+	presenter.ready_to(PlayerPortraitPresenter.ATTACKING)
+	assert_eq(art.expression, PlayerPortraitPresenter.ATTACKING)
+	presenter.react_to_card({})
+	assert_eq(art.expression, PlayerPortraitPresenter.NEUTRAL, "a card that did nothing leaves no face behind")
 
 
 func test_the_opponent_gaining_or_blocking_is_not_a_hit_on_the_player() -> void:

@@ -8934,5 +8934,77 @@
     "token": "stamp_loss",
     "value": "#24302E",
     "notes": "Impact pass (2026-12-30, Cameron). the plate of \"Defeated\". Claude's draft."
+  },
+  {
+    "token_id": "US1119",
+    "style": "living_office",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1120",
+    "style": "broadcast",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1121",
+    "style": "woodblock",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1122",
+    "style": "city_tokyo",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1123",
+    "style": "city_rome",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1124",
+    "style": "city_washington",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1125",
+    "style": "city_lima",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1126",
+    "style": "city_beijing",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
+  },
+  {
+    "token_id": "US1127",
+    "style": "city_singapore",
+    "group": "colour",
+    "token": "impact_guard",
+    "value": "#9CCBFF",
+    "notes": "The words \"Guard +3\" over a figure. Cameron's report, 2027-01-01. Claude's draft."
   }
 ]

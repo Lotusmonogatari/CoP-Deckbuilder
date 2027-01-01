@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 83 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-524 levers in 108 groups (by the first word of the key):
+525 levers in 108 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -155,7 +155,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **hand** (1): `hand_card_overlap_percent`
 - **hosted** (12): `hosted_awareness_divisor`, `hosted_awareness_max`, `hosted_awareness_min`, `hosted_bad_evening_net`, `hosted_event_own_organization_guest_percent`, `hosted_event_promise_subjects_shown`, `hosted_event_vote_promise_reaction`, `hosted_good_evening_net`, `hosted_org_standing_cap`, `hosted_patron_weight`, `hosted_promises_shown`, `hosted_roster_size`
 - **icon** (1): `icon_size_smallest`
-- **impact** (19): `impact_amount_seconds`, `impact_amount_size`, `impact_bar_seconds`, `impact_card_hold_seconds`, `impact_card_rise_seconds`, `impact_card_scale`, `impact_card_strike_seconds`, `impact_flash_strength`, `impact_knock_pixels`, `impact_lunge_pixels`, `impact_shake_per_point`, `impact_shake_pixels`, `impact_short_speed`, `impact_speed`, `impact_stamp_down_seconds`, `impact_stamp_loss_seconds`, `impact_stamp_size`, `impact_stamp_win_seconds`, `impact_wound_strength`
+- **impact** (20): `impact_amount_seconds`, `impact_amount_size`, `impact_bar_seconds`, `impact_card_hold_seconds`, `impact_card_rise_seconds`, `impact_card_scale`, `impact_card_strike_seconds`, `impact_flash_strength`, `impact_guard_size`, `impact_knock_pixels`, `impact_lunge_pixels`, `impact_shake_per_point`, `impact_shake_pixels`, `impact_short_speed`, `impact_speed`, `impact_stamp_down_seconds`, `impact_stamp_loss_seconds`, `impact_stamp_size`, `impact_stamp_win_seconds`, `impact_wound_strength`
 - **keep** (1): `keep_in_touch_step_xp`
 - **last** (4): `last_call_bills`, `last_call_bills_shown`, `last_call_kept_percent`, `last_call_warning_days`
 - **late** (3): `late_level_moves_caucus_percent`, `late_level_moves_press_room_percent`, `late_level_moves_survival_room_percent`

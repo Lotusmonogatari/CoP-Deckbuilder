@@ -37,6 +37,8 @@ var settled := false
 ## Counts reactions: a new reaction (or a new stage) bumps it, so an older
 ## sequence still waiting on its timer sees it is no longer current and stops.
 var _reaction_id := 0
+## True from the moment a card leaves the hand until it has landed (ready_to()).
+var _readied := false
 
 
 func _init(portrait: Control) -> void:
@@ -52,13 +54,32 @@ func show_state(stage_id: String = "") -> void:
 	_wear(NEUTRAL)
 
 
+## The card is on its way: the face of what it is about to do, worn before it lands (Cameron, 2027-01-01).
+func ready_to(face: String) -> void:
+	if settled:
+		return
+	_reaction_id += 1
+	_readied = true
+	_wear(face)
+
+
+## The move came to nothing (a refused card): the face goes back to rest.
+func relax() -> void:
+	if _readied and not settled:
+		_reaction_id += 1
+		_wear(NEUTRAL)
+	_readied = false
+
+
 ## The card just resolved. A card that does one thing shows that face for
 ## FLINCH_SECONDS; a card that does several shows each in turn (see
 ## faces_for_card() for the order), COMBO_SECONDS apiece.
 func react_to_card(applied: Dictionary) -> void:
 	var faces := faces_for_card(applied)
 	if faces.is_empty():
+		relax()
 		return
+	_readied = false
 	_play(faces, FLINCH_SECONDS if faces.size() == 1 else COMBO_SECONDS)
 
 
@@ -88,11 +109,11 @@ func show_defeat() -> void:
 
 ## Pure: every face a just-played card earns, in the order they show, from
 ## BattleEngine.play_card()'s own "applied" dictionary: arguing the room away
-## from the opponent, then winning it over, then banking guard. A card that
+## from the opponent (or into their guard), then winning it over, then banking guard. A card that
 ## does none of these returns an empty list (the face stays at rest).
 static func faces_for_card(applied: Dictionary) -> Array:
 	var faces: Array = []
-	if int(applied.get("opponent_lost", 0)) > 0:
+	if int(applied.get("opponent_lost", 0)) > 0 or int(applied.get("guard_stopped", 0)) > 0:
 		faces.append(ATTACKING)
 	if int(applied.get("gained", 0)) > 0:
 		faces.append(GAINING)
@@ -107,15 +128,15 @@ static func face_for_card(applied: Dictionary) -> String:
 	return NEUTRAL if faces.is_empty() else str(faces[0])
 
 
-## Pure: which face the opponent's own resolved move earns the PLAYER. Only
-## a hit that actually got through guard counts — an attack fully absorbed
-## already has its own line in the narration (GuardLabel says so too), and
-## does not need a face on top of it.
+## Pure: which face the opponent's own resolved move earns the PLAYER: damaged
+## when any of an attack got through, guarding when guard stopped all of it
+## (2027-01-01, Cameron).
 static func face_for_opponent_move(opponent_result: Dictionary) -> String:
-	if str(opponent_result.get("verb", "none")) == "attack" \
-			and int(opponent_result.get("damage", 0)) > 0:
+	if str(opponent_result.get("verb", "none")) != "attack":
+		return NEUTRAL
+	if int(opponent_result.get("damage", 0)) > 0:
 		return DAMAGED
-	return NEUTRAL
+	return GUARDING if int(opponent_result.get("absorbed", 0)) > 0 else NEUTRAL
 
 
 ## Shows each face in turn for `seconds` apiece, then settles back to neutral.
@@ -137,7 +158,7 @@ func _play(faces: Array, seconds: float) -> void:
 	_wear(NEUTRAL)
 
 
-## The move flash behind the player's picture## The move flash behind the player's picture, in the player's party colour
+## The move flash behind the player's picture, in the player's party colour
 ## (2026-11-13). Whatever the Move Flashes tab says for this face.
 func _flash_move(expression: String) -> void:
 	if not (_portrait is PlaceholderArt) or not _portrait.is_inside_tree():

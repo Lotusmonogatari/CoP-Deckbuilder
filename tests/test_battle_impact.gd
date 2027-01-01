@@ -6,11 +6,14 @@ var _saved: Dictionary
 var _screen: Control
 var _impact: BattleImpact
 var _setting: String
+var _warns: bool
 
 
 func before_each() -> void:
 	_saved = GameState.to_save()
 	_setting = Layout.impact_setting
+	_warns = Layout.energy_warning_enabled
+	Layout.energy_warning_enabled = false   # one press ends the turn
 	RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV04"))))
 	_screen = preload("res://scenes/battle/BattleScreen.tscn").instantiate()
 	add_child_autofree(_screen)
@@ -21,6 +24,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Layout.impact_setting = _setting
+	Layout.energy_warning_enabled = _warns
 	RunLevel.end_level(GameState)
 	GameState.load_save(_saved)
 
@@ -99,6 +103,77 @@ func test_the_end_of_a_turn_leaves_the_same_state() -> void:
 	_impact.skip()
 	assert_eq(_state().turn, turn + 1)
 	await _assert_at_rest("a turn")
+
+
+func _face(node: String) -> String:
+	return (_screen.get_node(node) as PlaceholderArt).expression
+
+
+## Makes the opponent's next move this one.
+func _will(verb: String, value: int) -> void:
+	_screen.engine._intents = IntentRunner.new([[verb, value]], func(low: int, _high: int) -> int: return low)
+	_screen._refresh()
+
+
+func _words_on_screen() -> Array:
+	return _impact._pieces.filter(func(piece: Node) -> bool: return piece is Label).map(func(piece: Label) -> String: return piece.text)
+
+
+func _guard_words(amount: String) -> String:
+	return Text.say("battle.guard_change", {"amount": amount})
+
+
+## Steps the script of the move (never the things it starts), so what has landed can be read while the move still plays.
+func _until_it_lands() -> void:
+	(_impact._live[0] as Tween).custom_step(10.0)
+
+
+func test_both_wear_the_attack_as_it_happens() -> void:
+	_will("attack", 3)
+	_screen._on_end_turn()
+	assert_eq(_face("%Portrait"), ArtLoader.ATTACKING, "before the step forward")
+	_until_it_lands()
+	assert_eq(_face("%Portrait"), ArtLoader.ATTACKING)
+	assert_eq(_face("%PlayerPortrait"), ArtLoader.DAMAGED, "at the same moment")
+	_impact.skip()
+	_screen._banner.clear()
+	_state().block = _state().guard_cap
+	_will("attack", 2)
+	_screen._on_end_turn()
+	_until_it_lands()
+	assert_eq(_face("%PlayerPortrait"), ArtLoader.GUARDING, "guard stopped it all")
+	assert_has(_words_on_screen(), _guard_words("-2"))
+	_impact.skip()
+
+
+func test_guard_is_written_on_whoever_puts_it_up() -> void:
+	_will("block", 2)
+	_screen._on_end_turn()
+	assert_eq(_face("%Portrait"), ArtLoader.GUARDING)
+	_until_it_lands()
+	assert_has(_words_on_screen(), _guard_words("+2"))
+	_impact.skip()
+	var card := _strike_card()
+	_state().opponent_block = 99
+	_screen._send_card(card, [])
+	assert_eq(_face("%PlayerPortrait"), ArtLoader.ATTACKING, "while the card flies")
+	_until_it_lands()
+	assert_eq(_face("%Portrait"), ArtLoader.GUARDING, "their guard stopped it all")
+	_impact.skip()
+
+
+func test_the_next_opponent_arrives_with_a_face_of_their_own() -> void:
+	var card := _strike_card()
+	_screen.engine._opponents[0] = DataDB.get_opponent("OP03")   # somebody who is drawn
+	_state().bar.opponent = 1
+	_screen._refresh()
+	var beaten := ArtLoader.character("OP03", ArtLoader.DEFEATED, "")
+	_screen._send_card(card, [])
+	_until_it_lands()
+	assert_eq(_face("%Portrait"), ArtLoader.NEUTRAL, "nobody hit the one who steps up")
+	var shown: Array = _screen.find_child("LeftBehind", true, false).get_children().filter(func(part: Node) -> bool: return part is TextureRect)
+	assert_eq((shown[0] as TextureRect).texture, beaten, "the one who leaves was argued down")
+	_impact.skip()
 
 
 func test_a_refused_card_is_simply_put_back() -> void:

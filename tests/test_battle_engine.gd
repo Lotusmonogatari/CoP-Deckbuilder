@@ -882,6 +882,21 @@ func test_a_new_debater_means_a_fresh_vote() -> void:
 		"the house still adds up to %d" % engine.state.bar.maximum)
 
 
+func test_the_next_opponent_does_not_stand_behind_the_last_ones_guard() -> void:
+	# Cameron's report, 2027-01-01: a caucus (continuous) and a town hall (stream) left the beaten opponent's guard up for the next one.
+	for mode: String in ["continuous", "stream", "reset"]:
+		var engine := _start(_five_on_the_floor({"stage": TestFixtures.stage({"stage_id": "PT_S4", "sequence_mode": mode,
+			"bar_max": 101, "win_threshold": 51, "player_start": 40, "opp_start": 40, "turn_limit": 20, "gaffe_limit": 6})}))
+		engine.state.opponent_block = 4
+		engine.state.block = 3
+		engine.state.bar.opponent_loses(40)
+		engine._check_outcome()
+		assert_eq(engine.current_opponent()["name"], "Two", mode)
+		assert_eq(engine.state.opponent_block, 0, mode + ": the new one has put nothing up yet")
+		if mode != "reset":
+			assert_eq(engine.state.block, 3, mode + ": what the player banked is still theirs")
+
+
 func test_your_hand_and_deck_follow_you_to_the_next_debater() -> void:
 	# Unlike a committee bout, which deals you a clean deck.
 	var engine := _start(_five_on_the_floor())

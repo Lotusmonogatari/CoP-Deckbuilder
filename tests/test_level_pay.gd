@@ -44,6 +44,19 @@ func test_the_bonus_is_rolled_once_and_paid_as_told() -> void:
 	assert_eq(int(GameState.booster_standing["BO03"]), standing + 2)
 
 
+## The bonus's organizations never read as part of the list before them (Cameron's report, 2027-01-01: one medal both up and down).
+func test_the_bonus_organizations_have_a_heading() -> void:
+	var stage := _on_last_stop()
+	var column := VBoxContainer.new()
+	var body := Label.new()
+	column.add_child(body)
+	add_child_autofree(column)
+	StageWorth.add_to(body, stage)
+	var box := column.get_node("BonusChips")
+	assert_eq((box.get_child(0) as Label).text, Text.say("outcome.gauntlet_orgs"))
+	assert_not_null(box.find_child("OrgChip_BO03", true, false))
+
+
 func test_what_the_limit_turned_away_counts_the_bonus_too() -> void:
 	var stage := _on_last_stop({"win_delta_yen": 5000})
 	_room(1000)

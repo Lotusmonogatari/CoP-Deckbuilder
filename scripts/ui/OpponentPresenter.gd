@@ -53,6 +53,10 @@ var _last_asker: Dictionary = {}
 ## ("" otherwise). show_state() leaves it on rather than redrawing neutral over
 ## it (a card played inside the window would otherwise cut it short).
 var _posing := ""
+## Whose face that is: the next opponent never wears it.
+var _posing_id := ""
+## Counts poses, so an older one's timer cannot end a newer one.
+var _pose_count := 0
 
 ## The stage in play, for a stage-specific outfit (ArtLoader, entirely
 ## optional). Set each show_state() from whoever calls this.
@@ -165,7 +169,7 @@ func _show_opponent(engine: BattleEngine) -> void:
 
 	var face := resting_face(engine)
 	# The move they just made stays on for its moment, unless the bout is over.
-	if not _posing.is_empty() and face != DEFEATED:
+	if not _posing.is_empty() and face != DEFEATED and _posing_id == str(opponent.get("opp_id", "")):
 		face = _posing
 	_wear(str(opponent.get("opp_id", "")), face)
 
@@ -242,24 +246,38 @@ static func face_for_move(opponent_result: Dictionary) -> String:
 		_: return NEUTRAL
 
 
+## The opponent is about to move: they put on the face of it first, so an attack steps forward already attacking (Cameron, 2027-01-01).
+## act() takes over when the move has landed. A reporter asks; they do not emote.
+func ready_to(engine: BattleEngine, verb: String) -> void:
+	var face := face_for_move({"verb": verb})
+	if engine.is_press_conference() or engine.state.is_over() or face == NEUTRAL:
+		return
+	_pose(str(engine.current_opponent().get("opp_id", "")), face)
+
+
+func _pose(opp_id: String, face: String) -> void:
+	_pose_count += 1
+	_posing = face
+	_posing_id = opp_id
+	_wear(opp_id, face)
+
+
 ## The opponent has just made their move: show its face for MOVE_SECONDS, then
 ## settle back to neutral. Does nothing in a press conference (a reporter asks,
 ## they do not emote), once the stage is over, or when the one who acted has
 ## already been replaced by the next debater.
 func act(engine: BattleEngine, acting_id: String, opponent_result: Dictionary) -> void:
-	if engine.is_press_conference() or engine.state.is_over():
-		return
-	if str(engine.current_opponent().get("opp_id", "")) != acting_id:
-		return
 	var face := face_for_move(opponent_result)
-	if face == NEUTRAL or not (_portrait is PlaceholderArt):
+	if engine.is_press_conference() or engine.state.is_over() or face == NEUTRAL or not (_portrait is PlaceholderArt) \
+			or str(engine.current_opponent().get("opp_id", "")) != acting_id:
+		_posing = ""
 		return
-	_posing = face
-	_wear(acting_id, face)
+	_pose(acting_id, face)
 	if not _portrait.is_inside_tree():
 		return
+	var mine := _pose_count
 	await _portrait.get_tree().create_timer(MOVE_SECONDS).timeout
-	if _posing != face:
+	if mine != _pose_count:
 		return   # another move has taken over
 	_posing = ""
 	var art := _portrait as PlaceholderArt
@@ -278,20 +296,20 @@ static func is_hit(result: Dictionary, press_conference: bool) -> bool:
 	return press_conference and int((result.get("effect", {}) as Dictionary).get("opp_minus", 0)) > 0
 
 
-## A card just landed on them: the damaged face for a moment, then back to
+## A card just landed on them: the damaged face for a moment (or the guarding one, when their guard stopped all of it), then back to
 ## whatever show_state() last decided. Shown only when the card actually
 ## cost them something.
-func flinch() -> void:
+func flinch(face: String = DAMAGED) -> void:
 	if not (_portrait is PlaceholderArt) or not _portrait.is_inside_tree():
 		return
 	var art := _portrait as PlaceholderArt
 	if art.expression == DEFEATED:
 		return
-	art.expression = DAMAGED
-	_flash_move(art.art_id, DAMAGED)
+	art.expression = face
+	_flash_move(art.art_id, face)
 	await _portrait.get_tree().create_timer(FLINCH_SECONDS).timeout
 	# Back to the move they are still showing, or to neutral; unless something else changed the face meanwhile.
-	if is_instance_valid(art) and art.expression == DAMAGED:
+	if is_instance_valid(art) and art.expression == face:
 		art.expression = _posing if not _posing.is_empty() else NEUTRAL
 
 

@@ -58,10 +58,13 @@ static func add_to(body: Label, stage: Dictionary) -> void:
 		old.queue_free()
 	var chips: Array = StanceLines.chip_entries(worth["orgs"])
 	if not chips.is_empty():
-		var row := OrgChip.row(OrgChip.merged(chips))
-		row.name = "BonusChips"
-		column.add_child(row)
-		column.move_child(row, body.get_index() + 1)
+		# Under a heading of its own: without one it read as part of the list above it, one organization up and down at once (2027-01-01).
+		var box := VBoxContainer.new()
+		box.name = "BonusChips"
+		box.add_child(UiKit.heading(Text.say("outcome.gauntlet_orgs")))
+		box.add_child(OrgChip.row(OrgChip.merged(chips)))
+		column.add_child(box)
+		column.move_child(box, body.get_index() + 1)
 
 
 ## Puts `amount` into the purse as the run would, and returns what landed.

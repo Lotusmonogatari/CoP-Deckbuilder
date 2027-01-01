@@ -378,3 +378,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Songs on CD (24, from the Sapporo Stage, Tokyo, and Lima), the stage director's offer when a song ends, the BO4 video in the Library, and "Do this" under the text of every activity (2027-01-01, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Party cards: three concepts with every card drafted and tested on paper (proposal only) (2027-01-01, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Party cards built: 15 cards from the six parties for Directives met, votes on a party's side, and an opinion of 80; three in a deck at most, and a card rests when the opinion falls (2027-01-01, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Each new opponent starts with no guard, both sides of an attack show the right face, guard is written on the figure, and the gauntlet's organizations have their own heading on a vote's result (2027-01-01, Cameron; branch `claude/clever-goodall-aagrc8`)

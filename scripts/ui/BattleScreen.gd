@@ -1513,7 +1513,10 @@ func _send_card(card_id: String, discards: Array) -> void:
 		face.show_card(card)
 		face.show_effect_here(effect)
 		face.show_cost(engine.card_cost(card)), CONNECT_ONE_SHOT)
-	_impact.play_card(_hand.view_for(card_id), face, int(effect.get("opp_minus", 0)) > 0, _play_card_now.bind(card_id, discards))
+	var strikes := int(effect.get("opp_minus", 0)) > 0
+	if strikes:
+		_player_portrait.ready_to(PlayerPortraitPresenter.ATTACKING)
+	_impact.play_card(_hand.view_for(card_id), face, strikes, _play_card_now.bind(card_id, discards))
 
 
 ## Plays `card_id` now, throwing away `discards` (already chosen). Returns the engine's result, {} for a refused card.
@@ -1540,6 +1543,7 @@ func _play_card_now(card_id: String, discards: Array) -> Dictionary:
 	var result := engine.play_card(card_id, discards)
 	if not result.get("ok", false):
 		_messages.say(str(result.get("reason", Text.say("battle.card_refused"))))
+		_player_portrait.relax()
 		return {}
 	Haptics.confirm()
 	RunLevel.record_card_played(GameState, card_id)
@@ -1556,8 +1560,12 @@ func _play_card_now(card_id: String, discards: Array) -> Dictionary:
 	_refresh()
 	_listening.flash(org_changes)
 	var applied: Dictionary = result.get("applied", {})
-	if OpponentPresenter.is_hit(result, engine.is_press_conference()):
-		_speaker.flinch()
+	# The one who was hit reacts, unless they were argued down and somebody else stands there already.
+	if (result.get("bout_won", {}) as Dictionary).is_empty():
+		if OpponentPresenter.is_hit(result, engine.is_press_conference()):
+			_speaker.flinch()
+		elif int(applied.get("guard_stopped", 0)) > 0:
+			_speaker.flinch(OpponentPresenter.GUARDING)
 	_player_portrait.react_to_card(applied)
 
 	# What the player actually says, in big type across the screen, with
@@ -1650,7 +1658,9 @@ func _on_end_turn() -> void:
 		return
 	_end_pick()
 	if _impact.is_on():
-		_impact.opponent_moves(str(engine.current_intent().get("verb", "none")), _finish_turn)
+		var verb := str(engine.current_intent().get("verb", "none"))
+		_speaker.ready_to(engine, verb)
+		_impact.opponent_moves(verb, _finish_turn)
 	else:
 		_finish_turn()
 
