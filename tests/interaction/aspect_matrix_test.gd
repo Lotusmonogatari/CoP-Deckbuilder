@@ -25,6 +25,8 @@ const SIDEWAYS_OK := ["HandScroll", "Hand", "Ticker"]
 const MUST_FIT := ["EndTurnButton", "ContinueButton", "StartButton"]
 
 var _failures: PackedStringArray = []
+## The city whose look the arena is checked in ("" = at home).
+var _abroad := ""
 
 
 func _ready() -> void:
@@ -42,6 +44,18 @@ func _run() -> void:
 	for screen_name: String in SCREENS:
 		for size: Vector2i in [Vector2i(1080, 1920), Vector2i(1080, 2340)]:
 			await _check(screen_name + "(large text)", SCREENS[screen_name], size, shots)
+	# An arena in every city's look (2027-01-01: at Large text Tokyo's End Turn made it wider than the screen), also in a meeting that can be
+	# finished early, when the row holds four buttons.
+	for region: Dictionary in RunTrips.active_regions():
+		_abroad = str(region["zone"])
+		for text_size: String in [TextScale.LARGE, TextScale.NORMAL]:
+			Layout.text_size_setting = text_size
+			Layout.apply_text_scale()
+			for with_finish: bool in [false, true]:
+				await _check("Battle" + ("(large text)" if text_size == TextScale.LARGE else ""), SCREENS["Battle"], Vector2i(1080, 1920), shots, with_finish)
+	_abroad = ""
+	GameState.start_new_run("PC01")
+	_wear_look()
 	Layout.text_size_setting = TextScale.NORMAL
 	Layout.apply_text_scale()
 	print("")
@@ -55,8 +69,16 @@ func _run() -> void:
 		get_tree().quit(1)
 
 
+func _wear_look() -> void:
+	UiStyle.forget()
+	Layout.apply_ui_style()
+
+
 func _prepare(screen_name: String) -> void:
 	GameState.start_new_run("PC01")
+	if not _abroad.is_empty():
+		GameState.office_location = _abroad
+		_wear_look()
 	match screen_name.trim_suffix("(large text)"):
 		"Battle":
 			RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV08"))))
@@ -75,7 +97,7 @@ func _prepare(screen_name: String) -> void:
 			RunLevel.begin_level(GameState, LevelRunner.new(BattleSetup.expand_level(DataDB.get_level("LV31"))))
 
 
-func _check(screen_name: String, path: String, size: Vector2i, shots: String) -> void:
+func _check(screen_name: String, path: String, size: Vector2i, shots: String, with_finish: bool = false) -> void:
 	_prepare(screen_name)
 	var viewport := SubViewport.new()
 	viewport.size = size
@@ -84,8 +106,16 @@ func _check(screen_name: String, path: String, size: Vector2i, shots: String) ->
 	add_child(viewport)
 	var scene: Control = (load(path) as PackedScene).instantiate()
 	viewport.add_child(scene)
+	if not _abroad.is_empty():   # the longest words End Turn ever has
+		(scene.find_child("EndTurnButton", true, false) as Button).text = Text.say("battle.end_turn_hold", {"count": 3})
+	if with_finish:
+		await get_tree().process_frame   # a meeting is won long after the arena has its size
+		await get_tree().process_frame
+		(scene.find_child("FinishMeetingButton", true, false) as Button).show()
 	await get_tree().create_timer(0.6).timeout
 
+	if not _abroad.is_empty():
+		screen_name = "%s%s %s" % [_abroad.replace(" ", "_"), "_with_finish" if with_finish else "", screen_name]
 	var label := "%s at %dx%d" % [screen_name, size.x, size.y]
 	var limit := float(size.x) + 1.0
 	for control: Control in scene.find_children("*", "Control", true, false):

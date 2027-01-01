@@ -24,6 +24,12 @@ const FIGURE_WIDTH := 330.0
 const FULL_NAME_WIDTH := 212.0
 const HAND_LIFT := 8.0
 const LISTENERS := 44.0
+## The picture's least height, at the Large text size, and while four buttons need two rows.
+const ART_NORMAL := 130.0
+const ART_LARGE := 108.0
+const ART_TWO_ROWS := 90.0
+## The side margin of the foot's buttons; End Turn's and Finish the meeting's words may take two lines.
+const FOOT_MARGIN := 8.0
 
 var _screen: Control
 var _background: Control
@@ -154,7 +160,7 @@ func _dress_header(column: Control) -> void:
 func _dress_figures(column: Control) -> void:
 	var row := column.get_node("OpponentRow") as VBoxContainer
 	_art_box = row.get_node("ArtBox")
-	_art_box.custom_minimum_size.y = _px(108.0 if _large() else 130.0)   # it takes the spare height; a short phone needs the room for the hand and its buttons
+	_art_box.custom_minimum_size.y = _px(ART_LARGE if _large() else ART_NORMAL)   # it takes the spare height; a short phone needs the room for the hand and its buttons
 	_figures = Control.new()
 	_figures.name = "CityFigures"
 	_figures.clip_contents = true
@@ -223,7 +229,8 @@ func _dress_status(column: VBoxContainer) -> void:
 	_in_panel(status, "StatusPanel", 7.0)
 
 
-## Inventory, Details and End Turn (and Finish the Meeting while it can be pressed) in one row, with the piles counted above them.
+## Inventory, Details, and End Turn (and Finish the Meeting while it can be pressed) in one row, two when they do not fit, with the piles
+## counted above them.
 func _dress_foot(column: VBoxContainer) -> void:
 	_deck_line = _small("", "ink_on_dark")
 	_deck_line.name = "DeckLine"
@@ -232,9 +239,10 @@ func _dress_foot(column: VBoxContainer) -> void:
 		_deck_line.add_theme_color_override("font_color", CityLook.colour("brief_ink"))
 	_deck_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_deck_line)
-	var foot := HBoxContainer.new()
+	var foot := HFlowContainer.new()
 	foot.name = "CityFoot"
-	foot.add_theme_constant_override("separation", int(_px(8.0)))
+	foot.add_theme_constant_override("h_separation", int(_px(8.0)))
+	foot.add_theme_constant_override("v_separation", int(_px(8.0)))
 	column.add_child(foot)
 	var end_turn := column.get_node("EndTurnButton") as Button
 	var finish := column.get_node("FinishMeetingButton") as Button
@@ -247,8 +255,47 @@ func _dress_foot(column: VBoxContainer) -> void:
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.size_flags_stretch_ratio = 1.6 if primary else 1.0
 		button.custom_minimum_size = Vector2(0.0, _px(48.0))
+		_narrow_sides(button)
+	finish.visibility_changed.connect(_make_room_for_four.bind(finish))
+	_wrap_words(finish, Text.say("battle.finish_meeting"))
+	_wrap_words(end_turn, Text.say("battle.end_turn_hold", {"count": 3}))
 	column.move_child(foot, -1)
 	column.move_child(_deck_line, foot.get_index() - 1)
+
+
+func _narrow_sides(button: Button) -> void:
+	for state: String in ["normal", "hover", "focus", "pressed", "hover_pressed", "disabled"]:
+		var box := (button.get_theme_stylebox(state) as CityBox).copy()
+		box.content_margin_left = _px(FOOT_MARGIN)
+		box.content_margin_right = _px(FOOT_MARGIN)
+		button.add_theme_stylebox_override(state, box)
+
+
+## Where the four buttons do not fit beside each other they stand in two rows: on a short phone the count of the piles (it is in Details too) and a little of
+## the picture give their height to them, so End Turn stays on the screen.
+func _make_room_for_four(finish: Button) -> void:
+	var foot := finish.get_parent() as HFlowContainer
+	var wide := 0.0
+	for button: Control in foot.get_children():
+		if button.visible:
+			wide += button.get_combined_minimum_size().x + foot.get_theme_constant("h_separation")
+	var two_rows := finish.visible and wide > foot.size.x
+	_deck_line.visible = not two_rows
+	_art_box.custom_minimum_size.y = _px(ART_TWO_ROWS if two_rows else (ART_LARGE if _large() else ART_NORMAL))
+
+
+## "End turn · 3 energy left" on one line made the row, and with it the whole arena, wider than the screen at the Large text size, and so did
+## Finish the meeting at any size (2027-01-01). Their words may take two lines now, and the button keeps the width two lines of `longest` need;
+## when the four buttons do not fit beside each other, End Turn goes on a row of its own.
+func _wrap_words(button: Button, longest: String) -> void:
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD
+	var font := button.get_theme_font("font")
+	var size := button.get_theme_font_size("font_size")
+	var wide := WordFit.longest_word_width(longest, font, size)
+	var two_lines := font.get_height(size) * 2.5
+	while font.get_multiline_string_size(longest, HORIZONTAL_ALIGNMENT_CENTER, wide, size, -1, TextServer.BREAK_WORD_BOUND | TextServer.BREAK_MANDATORY).y > two_lines:
+		wide += 8.0
+	button.custom_minimum_size.x = wide + 2.0 * _px(FOOT_MARGIN) + 8.0
 
 
 ## Wraps a row of the column in a quiet panel, in its place.

@@ -10,20 +10,20 @@ stands in for every expression.
 | Protagonists | 28 / 28 |
 | Opponents | 475 / 825 |
 | Staff | 120 / 120 |
-| Visitors | 990 / 1135 |
-| Card art | 76 / 76 |
+| Visitors | 990 / 1145 |
+| Card art | 76 / 91 |
 | Backgrounds | 52 / 52 |
 | Area characters (open-world people: VEN = one venue, CA = Capital Area, CB = Capitol interior, DI = District) | 307 / 307 |
 | Organisation icons | 32 / 32 |
 | Audience icons (Boosters panel) | 5 / 5 |
 | Country icons | 6 / 6 |
 | Party icons | 6 / 6 |
-| Shop item icons | 61 / 61 |
+| Shop item icons | 66 / 75 |
 | Cosmetic package icons | 15 / 15 |
 | Venue backgrounds | 43 / 44 |
 | Offices abroad | 0 / 6 |
-| Venue activity icons | 59 / 59 |
-| Decision scenes with a picture to show | 222 / 222 |
+| Venue activity icons | 60 / 60 |
+| Decision scenes with a picture to show | 224 / 224 |
 
 ## Protagonists — `assets/characters/protagonists/`
 
@@ -464,6 +464,8 @@ stands in for every expression.
 | VI203 | Lin Yuxuan | ☐ | ☐ | ☐ | ☐ | ☐ |
 | VI204 | Yū Teo | ☐ | ☐ | ☐ | ☐ | ☐ |
 | VI199 | Ayane Kirihara | ☐ | ☐ | ☐ | ☐ | ☐ |
+| CA92 | Nozomi Wada, Sota Yoshida, and Naoki Menemoto | ☐ | ☐ | ☐ | ☐ | ☐ |
+| DI88 | Sumika Fujii, Ren Suzuki, and Riku Ishii | ☐ | ☐ | ☐ | ☐ | ☐ |
 
 ## Card art — `assets/cards/art/`
 
@@ -537,7 +539,7 @@ stands in for every expression.
 | C62.png | Lose the Evidence | ✓ |
 | C64.png | The Full Audit | ✓ |
 | C66.png | No Quarter | ✓ |
-| C68.png | Words from the Soul | ✓ |
+| C68.png | Let Your Voice Break | ✓ |
 | C70.png | Back-Room Bargain | ✓ |
 | C71.png | Word Kept | ✓ |
 | C72.png | Word Kept | ✓ |
@@ -545,6 +547,21 @@ stands in for every expression.
 | C74.png | Word Kept | ✓ |
 | C75.png | Word Kept | ✓ |
 | C76.png | Word Kept | ✓ |
+| C77.png | Clear the Path | ☐ |
+| C78.png | On Our Own Ground | ☐ |
+| C79.png | From the Edge of the Map | ☐ |
+| C80.png | Open to the World | ☐ |
+| C81.png | Our Industries, Our Customs | ☐ |
+| C82.png | Farms and Fisheries First | ☐ |
+| C83.png | A Cautious Hand | ☐ |
+| C84.png | At the Center of Public Life | ☐ |
+| C85.png | Power Close to Home | ☐ |
+| C86.png | Growth First | ☐ |
+| C87.png | Yezo First | ☐ |
+| C88.png | Every Valley, Every Port | ☐ |
+| C89.png | Conscience in Public Life | ☐ |
+| C90.png | Here First, Here Still | ☐ |
+| C91.png | No Party to Ask | ☐ |
 
 ## Backgrounds — `assets/backgrounds/`
 
@@ -696,7 +713,7 @@ stands in for every expression.
 | CA89.png | Rina Takase (whole zone) | ✓ |
 | CA90.png | Madoka Shindo (whole zone) | ✓ |
 | CA91.png | Genzō Kurokawa (whole zone) | ✓ |
-| CA92.png | Nozomi Wada, Sota Yoshida, and Naoki Menemoto (whole zone) | ✓ |
+| CA92.png | Nozomi Wada, Sota Yoshida, and Naoki Menemoto (Capital Area; VN03) | ✓ |
 | CB01.png | Jun Tachibana (whole zone) | ✓ |
 | CB02.png | Kota Aihara (whole zone) | ✓ |
 | CB03.png | Pierre Marchand (whole zone) | ✓ |
@@ -854,7 +871,7 @@ stands in for every expression.
 | DI85.png | Soranari Chiba (whole zone) | ✓ |
 | DI86.png | Mitsumi Oda (whole zone) | ✓ |
 | DI87.png | Sashia Takena (whole zone) | ✓ |
-| DI88.png | Sumika Fujii, Ren Suzuki, and Riku Ishii (whole zone) | ✓ |
+| DI88.png | Sumika Fujii, Ren Suzuki, and Riku Ishii (District; VN03; VN05; VN06) | ✓ |
 | DI89.png | Umiko Sagawatari (whole zone) | ✓ |
 | DI90.png | Aiko Fujiwara (whole zone) | ✓ |
 | VEN01.png | Masayuki Katō (VN04) | ✓ |
@@ -1049,6 +1066,20 @@ stands in for every expression.
 | CAMPAIGN_TISSUES.png | Campaign Tissues | ✓ |
 | CAMPAIGN_POSTERS.png | Campaign Posters | ✓ |
 | CAMPAIGN_HAND_WARMERS.png | Hand Warmers | ✓ |
+| music_ir.png | CD: No Rain at Midnight | ✓ |
+| music_ak.png | CD: The Capital beneath the Waves | ✓ |
+| music_zb.png | CD: Trip after Trip | ✓ |
+| music_cj.png | CD: Blue Sky Blessing | ✓ |
+| audio_music.png | CD: Pásame el Sol | ✓ |
+| SH111.png | Clear the Path | ☐ |
+| SH112.png | On Our Own Ground | ☐ |
+| SH113.png | From the Edge of the Map | ☐ |
+| SH114.png | Open to the World | ☐ |
+| SH115.png | Our Industries, Our Customs | ☐ |
+| SH116.png | Farms and Fisheries First | ☐ |
+| SH117.png | A Cautious Hand | ☐ |
+| SH118.png | At the Center of Public Life | ☐ |
+| SH119.png | Power Close to Home | ☐ |
 
 ## Cosmetic package icons — `assets/icons/`
 
@@ -1193,6 +1224,7 @@ stands in for every expression.
 | ACT_EAT.png | Stand at the espresso counter | ✓ |
 | ACT_READ.png | Attend the afternoon briefing | ✓ |
 | ACT_READ.png | Record a short interview | ✓ |
+| ACT_TRAIN.png | Learn to keep your composure | ✓ |
 
 ## Decision scenes
 
@@ -1420,3 +1452,5 @@ stands in for every expression.
 | DS177 (Mandatory) | EV231 | none named | DEC_PLACE_CAPITOL_1 ✓ | none |
 | DS178 (Mandatory) | EV238 | none named | DEC_PLACE_CAPITOL_1 ✓ | none |
 | DS179 (Mandatory) | EV239 | none named | DEC_PLACE_CAPITOL_1 ✓ | none |
+| DS252 (Optional) | EV925 | none named | DEC_PLACE_CAPITOL_1 ✓ | CA92 ☐ |
+| DS253 (Optional) | EV926 | none named | DEC_PLACE_DISTRICT_1 ✓ | DI88 ☐ |

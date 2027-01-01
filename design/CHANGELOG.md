@@ -5728,3 +5728,10 @@ Cameron found pop-ups and the card view still in the old default. All of the gam
 - **Small repairs:** Abstain and the captions under a vote's numbers could not be read on paper; the staff pictures sit in a box of the look's own color; the campaign staff's introduction was white on paper in Broadcast; Stop the Video wears the look.
 - **Yezo Office pins** say only what the button does: Phone, Bookshelf, Notice board, Front desk, and Errand list are gone.
 - No rule, number, or sentence changed. Seven Text rows are no longer shown (`design/CLEANUP_CANDIDATES.md`).
+
+## 2027-01-01: An arena in a city's look stays on the screen
+
+- At the Large text size, Tokyo's End Turn held its words on one line and made the whole arena 48 pixels wider than the screen. In a meeting that can be finished early, a fourth button pushed it up to 421 pixels too wide, in every city's look and at Normal size too.
+- End Turn and Finish the meeting may take two lines. Where four buttons do not fit beside each other, End Turn stands on a row of its own, and the count of the piles (also in Details) and a little of the picture give it their height, so it stays on a short phone.
+- `aspect_matrix_test` now checks the arena in every city's look, at both text sizes, with and without the fourth button.
+- `design/ART_CHECKLIST.md` refreshed: the 15 party cards and nine icons are listed.
