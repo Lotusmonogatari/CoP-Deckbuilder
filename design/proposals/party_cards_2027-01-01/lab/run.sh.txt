@@ -1,0 +1,4 @@
+S=/tmp/claude-0/s/720573873230/scratchpad; cd $S/pclab2
+export S COP_NO_RANDOM_EVENTS=1 DT_STAGES=$(cat stages.txt) PLAYTEST_PROTAGONIST=PC01 T=$1 OUT=$2; shift 2
+for x in "$@"; do for f in 0 320; do echo "$x $f"; done; done | xargs -P 4 -L1 bash -c 'n="$0-$1-$T"; mkdir -p $S/pcx/$n; LAB_CARDS=$0 LAB_FROM=$1 LAB_N=320 ROOM_TRIAL_TIER=$T XDG_DATA_HOME=$S/pcx/$n /home/user/CoP-Deckbuilder/.tools/godot --headless --path . res://tools/pclab.tscn 2>/dev/null | grep -a "^LAB" > $S/$OUT/$n.out'
+echo done > $S/$OUT/done

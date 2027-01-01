@@ -376,3 +376,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - A selected card's name in the hand is written at full size and scrolls when it is longer than its plate (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Cool Off is a lesson at the Speech Coach, who now stands in his room and speaks (34 lines); guard piercing checked on all 8 cards and told in the battle message; 269 debate lines for 29 bills (2026-12-31, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Songs on CD (24, from the Sapporo Stage, Tokyo, and Lima), the stage director's offer when a song ends, the BO4 video in the Library, and "Do this" under the text of every activity (2027-01-01, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Party cards: three concepts with every card drafted and tested on paper (proposal only) (2027-01-01, Cameron; branch `claude/clever-goodall-aagrc8`)

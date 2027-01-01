@@ -1,0 +1,54 @@
+extends "res://tools/room_trial.gd"
+var _add := ""
+func _run() -> void:
+	_protagonist = OS.get_environment("PLAYTEST_PROTAGONIST")
+	for row: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://tools/pc_cards.json")):
+		for k: String in row:
+			if row[k] is float: row[k] = int(row[k])
+		DataDB.one_use_cards.append(row)
+		DataDB._cards_by_id[str(row["card_id"])] = row
+	var stages := OS.get_environment("DT_STAGES").split(";", false)
+	var from := int(OS.get_environment("LAB_FROM"))
+	var n := int(OS.get_environment("LAB_N"))
+	for what: String in OS.get_environment("LAB_CARDS").split(" ", false):
+		BattleEngine.lab_hand = [what.substr(1)] if what.begins_with("@") else []
+		_add = "" if what.begins_with("@") or what == "none" else what
+		var won := 0
+		var gaffes := 0
+		var bits := ""
+		var ms := Time.get_ticks_msec()
+		_card_tally = {}
+		for i in range(from, from + n):
+			_last_fight = ""
+			var a := _fight(stages[i % stages.size()], "opening", i)
+			won += int(a)
+			if not a and _filled_the_gaffe_meter(): gaffes += 1
+			bits += "1" if a else "0"
+		print("LAB ", JSON.stringify({"card": what, "from": from, "won": won, "n": n, "gaffes": gaffes, "plays": int(_card_tally.get(what.trim_prefix("@"), 0)), "bits": bits, "ms": Time.get_ticks_msec() - ms}))
+	get_tree().quit(0)
+func _deal_seeded_opening(i: int) -> void:
+	super(i)
+	if _add.is_empty(): return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7000 + i
+	var at := rng.randi_range(0, 14)
+	if _add.contains("+"):
+		var spots := range(15)
+		for k in range(14, 0, -1):
+			var j := rng.randi_range(0, k)
+			var h: int = spots[k]
+			spots[k] = spots[j]
+			spots[j] = h
+		var many := _add.split("+")
+		for k in many.size():
+			GameState.deck[spots[k]] = many[k]
+			GameState.owned_cards.append(many[k])
+		return
+	GameState.deck[at] = _add
+	GameState.deck[(at + rng.randi_range(1, 14)) % 15] = _add
+	GameState.owned_cards.append(_add)
+func _check_invariants(_e: BattleEngine, _r: String, _m: String) -> void: pass
+func _score_card(engine: BattleEngine, card: Dictionary) -> Dictionary:
+	var out := super(engine, card)
+	if card.has("calm"): out["value"] = float(out["value"]) + float(engine.current_intent().get("value", 0))
+	return out

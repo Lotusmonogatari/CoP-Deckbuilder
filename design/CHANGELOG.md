@@ -5673,3 +5673,9 @@ Asked for by Cameron, from his uploads of 25 songs, one video, and three icons.
 - The English names of the songs titled in Japanese are Claude's drafts, as are the CD descriptions and the director's words.
 - New: `RunMusic`, `StageOffer`, `tests/test_songs.gd`, 24 Shop rows, 7 Text rows, one Balance row. The saved run has one new field, `songs_heard`.
 - PE has no icon yet: its CDs and its group show the plain music icon. A file named `music_pe.png` is used for the group at once; the Icon cells of SH104 to SH110 then need that name.
+
+## Party cards: Cameron's concept and two alternatives (2027-01-01, Cameron; proposal only)
+
+Nothing in the game changed. `design/proposals/party_cards_2027-01-01/PARTY_CARDS.md` has three ways for the six parties to give the player a card for high opinion, and a card for
+the protagonists of KJT, the Country Initiative, and the Frontier Party: a party signature (his concept), a one-use favor, and a card that is stronger when the player stands with the
+party on the bill. All drafts were played in test fights in a separate copy of the project. Waiting for his choice.

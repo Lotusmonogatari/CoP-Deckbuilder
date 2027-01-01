@@ -1,0 +1,108 @@
+diff -ru '--exclude=*.uid' scripts/rules/BattleEngine.gd b/scripts/rules/BattleEngine.gd
+--- scripts/rules/BattleEngine.gd	2026-12-31 23:48:51.939145077 +0000
++++ b/scripts/rules/BattleEngine.gd	2027-01-01 05:11:21.149400530 +0000
+@@ -181,6 +181,9 @@
+ 
+ 	_deal_opening_energy(int(item_bonuses.get("ENERGY", 0)))
+ 	_draw_up_to_hand_size()
++	for id: String in lab_hand: state.hand.append(id)
++	for id: Variant in _cards:
++		if _cards[id] is Dictionary and _cards[id].has("waits"): _cards[id]["wait_now"] = 0
+ 	return true
+ 
+ 
+@@ -389,6 +392,7 @@
+ 	if card.is_empty():
+ 		return _refused("there is no card with the ID '%s'" % card_id)
+ 
++	if card.has("once") and int(_once_used.get(str(card["once"]), 0)) == state.turn: return _refused("once a turn")
+ 	var refusal := _discard_refusal(card_id, card, discard_ids)
+ 	if not refusal.is_empty():
+ 		return _refused(refusal)
+@@ -408,6 +412,7 @@
+ 		state.hand.erase(chosen)
+ 		state.discard.append(str(chosen))
+ 	state.cards_played_this_turn += 1
++	if card.has("once"): _once_used[str(card["once"])] = state.turn
+ 	state.next_card_bonus = 0     # a carried bonus is spent by the card using it
+ 	state.next_card_discount = 0  # and so is a carried discount
+ 
+@@ -421,7 +426,9 @@
+ 	# card that draws could empty the deck, reshuffle, and deal the player
+ 	# back the very card they just played.
+ 	# A one-use card goes nowhere: it is gone.
+-	if str(card.get("special", "")) != SpecialEffects.ONE_USE:
++	if card.has("waits"): card["wait_now"] = 0
++	if card.has("calm"): _calm = true
++	if str(card.get("special", "")) != SpecialEffects.ONE_USE and not card.has("one_use"):
+ 		state.discard.append(card_id)
+ 
+ 	_keep_card_flags(effect.get("flags", {}))
+@@ -620,6 +627,7 @@
+ ## "no_refill" in a room whose hand is never refilled, "few_cards" when the
+ ## rest of the hand is too small. The screen words these; the rules only name them.
+ func play_block(card: Dictionary) -> String:
++	if card.has("once") and int(_once_used.get(str(card["once"]), 0)) == state.turn: return "few_cards"
+ 	var needed := discard_required(card)
+ 	if needed <= 0:
+ 		return ""
+@@ -652,7 +660,17 @@
+ ## The playtest level uses this: its stages have their own IDs so they do not
+ ## pick up the canon stages' rules, but a press conference should still
+ ## favour the same suits wherever it is played.
++static var lab_hand: Array = []
++var _once_used := {}
++var _calm := false
++func _lab_best() -> float:
++	var sid := str(_stage.get("affinity_stage_id", _stage.get("stage_id", "")))
++	var best := 1.0
++	for k: Variant in _affinity:
++		if _affinity[k] is Dictionary: best = maxf(best, float((_affinity[k] as Dictionary).get(sid, 1.0)))
++	return best
+ func affinity_for(card: Dictionary) -> float:
++	if card.has("any_suit"): return _lab_best()
+ 	var element := str(card.get("suit", ""))
+ 	var stage_id := str(_stage.get("affinity_stage_id", _stage.get("stage_id", "")))
+ 	var row: Variant = _affinity.get(element)
+@@ -692,6 +710,8 @@
+ 	var opponent_result := {"verb": "none"}
+ 	if _intents != null:
+ 		intent = _intents.advance()
++		if _calm: intent = {"verb": "none", "value": 0}
++		_calm = false
+ 		opponent_result = _resolve_intent(intent)
+ 
+ 	# Guard is NOT cleared here. It is a bank now: it stays until something
+@@ -756,9 +776,18 @@
+ ## end of a turn would end the conference with questions still coming.
+ func _discard_rest_of_hand() -> void:
+ 	if bool(_rules.get("discard_hand_end_of_turn", true)) and state.draw_mode != "none":
++		var kept: Array = []
+ 		for card_id: String in state.hand:
+-			state.discard.append(card_id)
++			var c: Dictionary = _cards.get(card_id, {})
++			if c.has("one_use"):
++				kept.append(card_id)
++			elif c.has("waits") and not kept.has(card_id):
++				kept.append(card_id)
++				c["wait_now"] = mini(int(c.get("wait_now", 0)) + int(c["waits"]), 6)
++			else:
++				state.discard.append(card_id)
+ 		state.hand.clear()
++		for card_id: String in kept: state.hand.append(card_id)
+ 
+ 
+ ## A question left unanswered when the turn ends is a question declined.
+diff -ru '--exclude=*.uid' scripts/rules/CardResolver.gd b/scripts/rules/CardResolver.gd
+--- scripts/rules/CardResolver.gd	2026-12-13 18:13:18.451710141 +0000
++++ b/scripts/rules/CardResolver.gd	2027-01-01 05:05:57.682535464 +0000
+@@ -53,6 +53,9 @@
+ 		"flags": {},
+ 	}
+ 
++	effect["self_plus"] = int(effect["self_plus"]) + int(card.get("wait_now", 0))
++	if card.has("close_gap"):
++		effect["self_plus"] = clampi((int(context.get("opponent_support", 0)) - int(context.get("player_support", 0))) / 2, int(card["close_gap"][0]), int(card["close_gap"][1]))
+ 	# A bonus from a card played earlier this turn (C11 Groundwork) is a flat
+ 	# addition on top, not something the affinity multiplies again.
+ 	var carried := int(context.get("next_card_bonus", 0))

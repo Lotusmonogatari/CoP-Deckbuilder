@@ -1,0 +1,6 @@
+extends "res://tools/playtest_optimal.gd"
+func _log(_m: String) -> void: pass
+func _check_invariants(_e: BattleEngine, _r: String, _m: String) -> void: pass
+func _play_level(level_id: String) -> void:
+	super(level_id)
+	print("PACE ", JSON.stringify({"p": _protagonist, "n": _level_attempts, "date": RunCalendar.calendar_date_text(GameState), "op": RunParties.opinions(GameState)}))
