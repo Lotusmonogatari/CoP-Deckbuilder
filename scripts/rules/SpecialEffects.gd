@@ -55,7 +55,24 @@ const KNOWN_KEYS := [
 	"attack_bonus_if_opponent_will_attack",
 	"attack_bonus_if_opponent_will_gain",
 	ONE_USE,
+	WAITS,
+	CANCEL_MOVE,
+	CLOSE_GAP,
+	BEST_SUIT,
+	EMPTY_GAFFES,
 ]
+
+# The party cards' own effects (2027-01-01, Cameron; the Cards tab's Party column).
+## Stays in the hand until it is played, and gains `special_value` more for each turn it has waited.
+const WAITS := "waits_in_hand"
+## The move the opponent has announced does not happen.
+const CANCEL_MOVE := "cancel_announced_move"
+## Gains half the distance between the two sides, within two Balance limits.
+const CLOSE_GAP := "close_half_the_distance"
+## Played at the multiplier of the suit this room favors most (BattleEngine.affinity_for).
+const BEST_SUIT := "best_suit_multiplier"
+## Takes the player's whole gaffe meter away.
+const EMPTY_GAFFES := "empty_gaffe_meter"
 
 ## A card that is gone once it is played, and that no deck, collection or shop holds: an item puts it into the hand (Word Kept, 2026-12-24,
 ## Cameron). DataDB keeps these apart from the other cards (`one_use_cards`).
@@ -81,6 +98,7 @@ const ONE_USE := "one_use"
 ##   player_support      where the player stands on the bar
 ##   opponent_support    where the opponent stands on it
 ##   opponent_will       the move the opponent has announced: attack, gain, block or none
+##   turns_waited        how many turns this card has waited in the hand (WAITS only)
 static func apply(key: Variant, value: Variant, effect: Dictionary, context: Dictionary) -> Dictionary:
 	var result := effect.duplicate()
 	result["flags"] = effect.get("flags", {}).duplicate()
@@ -223,4 +241,26 @@ static func _apply_named(special_key: String, amount: int, share: float, result:
 			# The mirror of buff_next_card_this_turn: the battle spends it
 			# on the next card played and it does not survive the turn.
 			result["flags"]["next_card_discount"] = amount
+			result["flags"]["special_triggered"] = true
+
+		WAITS:
+			var waited := mini(int(context.get("turns_waited", 0)) * amount, Levers.whole("party_card_waiting_most"))
+			if waited > 0:
+				_add_bonus(result, number, waited)
+
+		CANCEL_MOVE:
+			result["flags"]["cancel_move"] = true
+			result["flags"]["special_triggered"] = true
+
+		CLOSE_GAP:
+			var distance := int(context.get("opponent_support", 0)) - int(context.get("player_support", 0))
+			_add_bonus(result, number, clampi(floori(distance / 2.0),
+				Levers.whole("party_card_close_gap_least"), Levers.whole("party_card_close_gap_most")))
+
+		BEST_SUIT:
+			# The multiplier itself is the battle's business (affinity_for); nothing is left to add here.
+			result["flags"]["special_triggered"] = true
+
+		EMPTY_GAFFES:
+			result["gaffe"] = -int(context.get("self_gaffe", 0))
 			result["flags"]["special_triggered"] = true

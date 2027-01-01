@@ -1161,6 +1161,9 @@ func _show_directive_if_unseen() -> bool:
 		UiKit.line(Text.say("directive.if_met", {"effects": RunDirective.weekly_directive_effects_text(GameState, view["reward"])}), "SmallLabel"),
 		UiKit.line(Text.say("directive.if_missed", {"effects": RunDirective.weekly_directive_effects_text(GameState, view["penalty"])}), "SmallLabel"),
 	]
+	var toward_card := RunDirective.card_progress_text(GameState)
+	if not toward_card.is_empty():
+		body.append(UiKit.line(toward_card, "SmallLabel"))
 	_directive_panel.open_card({"tag": Text.say("directive.tag"), "tag_kind": PopupCardStyles.ACCENT, "title": Text.say("directive.title"),
 		"body": body}, Text.say("directive.understood"))
 	return true
@@ -2144,6 +2147,7 @@ const TRIGGER_ALERT_KEYS := {
 	"funding_freeze": {"entered": "office.trigger.funding_freeze.entered", "left": "office.trigger.funding_freeze.left"},
 	"gaffe_penalty": {"entered": "office.trigger.gaffe_penalty.entered"},
 	"steering_committee": {"entered": "office.trigger.steering_committee.entered", "left": "office.trigger.steering_committee.left"},
+	"party_card": {"entered": "office.trigger.party_card.entered", "left": "office.trigger.party_card.left"},   # a party's card earned, or at rest
 	"town_hall": {"entered": "office.trigger.town_hall.entered", "left": "office.trigger.town_hall.left"},
 	# A whip fight lost (P15, 2026-11-23): the vote is locked to what the whip asked, or, after two losses, to Abstain.
 	"whip_lost": {"entered": "office.trigger.whip_lost.entered", "abstain": "office.trigger.whip_lost.abstain"},
@@ -2163,6 +2167,7 @@ func _show_trigger_alerts_if_any() -> void:
 			"count": int(alert.get("count", 0)),
 			"amount": int(alert.get("amount", 0)),
 			"name": str(alert.get("name", "")),
+			"party": str(alert.get("party", "")),
 			"bill": str(alert.get("bill", "")),
 			"vote": str(alert.get("vote", "")),
 		})))
@@ -2264,7 +2269,7 @@ func _refresh_resources() -> void:
 	# Step out follows where the player stands, whether a level is running and the hours left (P16).
 	if _venues != null:
 		_venues.refresh_button()
-	var refusal := Ledger.deck_refusal(GameState.deck, GameState.owned_cards, RunInventory.deck_balance(GameState), Text.phrase())
+	var refusal := RunInventory.deck_refusal(GameState, GameState.deck)
 	if refusal.is_empty():
 		_resources.text = Text.say("office.in_order")
 	else:
@@ -3171,6 +3176,7 @@ func _show_party_detail(party_id: String) -> void:
 	head_column.add_child(UiKit.line(Text.say("party_opinion.detail", {"direct": detail["direct"],
 		"stakeholder": "—" if held == PartyOpinion.NO_SCORE else str(held)}), "SmallLabel"))
 	rows.append(head)
+	rows.append(PartyCardsView.card(party_id, look))
 	rows.append(_ground_line(Text.say("party_opinion.popup_blurb"), look))
 
 	# --- Allies, then Rivals, one card each
@@ -4435,7 +4441,7 @@ func _build_deck_screen() -> void:
 
 ## Why the deck being built cannot be taken in, or "".
 func _deck_refusal() -> String:
-	return Ledger.deck_refusal(_draft_deck, GameState.owned_cards, RunInventory.deck_balance(GameState), Text.phrase())
+	return RunInventory.deck_refusal(GameState, _draft_deck)
 
 
 ## Which cards the Your Deck tab lists: "all" (the collection: every card you own, the ones left out dimmed) or "deck"
@@ -4558,6 +4564,13 @@ func _deck_row(card: Dictionary, card_id: String) -> Control:
 	var effect := UiKit.line(str(card.get("effect_text", "")), "SmallLabel")
 	effect.custom_minimum_size.x = 0.0
 	box.add_child(effect)
+	if RunPartyCards.is_party_card(card_id):
+		var giver := {"party": RunPartyCards.party_name(str(card.get("party", ""))), "count": Levers.whole("party_card_rests_below")}
+		var from := UiKit.line(Text.say("party_card.deck_rests", giver) if RunPartyCards.rests(GameState, card_id)
+			else Text.say("party_card.deck_from", giver), "SmallLabel")
+		from.name = "PartyCardFrom_" + card_id
+		from.custom_minimum_size.x = 0.0
+		box.add_child(from)
 
 	# View shows both faces of the card.
 	var view := Button.new()

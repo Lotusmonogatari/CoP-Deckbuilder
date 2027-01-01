@@ -22,6 +22,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -47,6 +51,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -72,6 +80,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -97,6 +109,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -122,6 +138,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG03"
   },
   {
@@ -147,6 +167,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -172,6 +196,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -197,6 +225,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -222,6 +254,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -247,6 +283,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -272,6 +312,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -297,6 +341,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -322,6 +370,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -347,6 +399,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG02"
   },
   {
@@ -372,6 +428,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG05"
   },
   {
@@ -397,6 +457,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -422,6 +486,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -447,6 +515,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -472,6 +544,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG03"
   },
   {
@@ -497,6 +573,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -522,6 +602,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -547,6 +631,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG05"
   },
   {
@@ -572,6 +660,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -597,6 +689,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -622,6 +718,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG03"
   },
   {
@@ -647,6 +747,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -672,6 +776,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -697,6 +805,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -722,6 +834,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -747,6 +863,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -772,6 +892,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -797,6 +921,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -822,6 +950,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -847,6 +979,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -872,6 +1008,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG05"
   },
   {
@@ -897,6 +1037,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -922,6 +1066,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -947,6 +1095,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG03"
   },
   {
@@ -972,6 +1124,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -997,6 +1153,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1022,6 +1182,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1047,6 +1211,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1072,6 +1240,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1097,6 +1269,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1122,6 +1298,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1147,6 +1327,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1172,6 +1356,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1197,6 +1385,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1222,6 +1414,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG02"
   },
   {
@@ -1247,6 +1443,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG02"
   },
   {
@@ -1272,6 +1472,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1297,6 +1501,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG05"
   },
   {
@@ -1322,6 +1530,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1347,6 +1559,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1372,6 +1588,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1397,6 +1617,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1422,6 +1646,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1447,6 +1675,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1472,6 +1704,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG05"
   },
   {
@@ -1497,6 +1733,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1522,6 +1762,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1547,6 +1791,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": 1,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1572,6 +1820,10 @@
     "special_note": null,
     "discard_to_play": 2,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1597,6 +1849,10 @@
     "special_note": null,
     "discard_to_play": 1,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1622,6 +1878,10 @@
     "special_note": null,
     "discard_to_play": 2,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1647,6 +1907,10 @@
     "special_note": null,
     "discard_to_play": 1,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1672,6 +1936,10 @@
     "special_note": null,
     "discard_to_play": 2,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG05"
   },
   {
@@ -1697,6 +1965,10 @@
     "special_note": null,
     "discard_to_play": 1,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": "SG03"
   },
   {
@@ -1722,6 +1994,10 @@
     "special_note": null,
     "discard_to_play": 2,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1747,6 +2023,10 @@
     "special_note": null,
     "discard_to_play": 1,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1772,6 +2052,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1797,6 +2081,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1822,6 +2110,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1847,6 +2139,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1872,6 +2168,10 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   },
   {
@@ -1897,6 +2197,445 @@
     "special_note": null,
     "discard_to_play": null,
     "discard_for_draw": null,
+    "party": null,
+    "party_step": null,
+    "one_use": null,
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C77",
+    "name_en": "Clear the Path",
+    "name_jp": "道を開く",
+    "romaji": "Michi o Hiraku",
+    "suit": "Earnest",
+    "suit_jp": "誠実",
+    "type": "Attack",
+    "cost": 0,
+    "self_plus": 3,
+    "opp_minus": 6,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Gain 3. Opponent −6. Ignores all of the opponent's Guard. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "pierce_guard",
+    "special_value": 5.0,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT05",
+    "party_step": "Directive",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C78",
+    "name_en": "On Our Own Ground",
+    "name_jp": "自らの地に立つ",
+    "romaji": "Mizukara no Chi ni Tatsu",
+    "suit": "Divisive",
+    "suit_jp": "分断",
+    "type": "Gain",
+    "cost": 0,
+    "self_plus": 7,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 2,
+    "target_segment": "Any",
+    "effect_text": "Gain 7. Gaffe +2. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": null,
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT06",
+    "party_step": "Directive",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C79",
+    "name_en": "From the Edge of the Map",
+    "name_jp": "地図の端から",
+    "romaji": "Chizu no Hashi kara",
+    "suit": "Appeal",
+    "suit_jp": "求心",
+    "type": "Gain",
+    "cost": 0,
+    "self_plus": 3,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 2,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Discard 1 card. Gain 3. Draw 2. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": null,
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": 1,
+    "party": "PT03",
+    "party_step": "Directive",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C80",
+    "name_en": "Open to the World",
+    "name_jp": "世界に開く",
+    "romaji": "Sekai ni Hiraku",
+    "suit": "Earnest",
+    "suit_jp": "誠実",
+    "type": "Attack",
+    "cost": 0,
+    "self_plus": 6,
+    "opp_minus": 10,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Gain 6. Opponent −10. Ignores all of the opponent's Guard. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "pierce_guard",
+    "special_value": 5.0,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT05",
+    "party_step": "Votes",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C81",
+    "name_en": "Our Industries, Our Customs",
+    "name_jp": "我らの産業と風習",
+    "romaji": "Warera no Sangyō to Fūshū",
+    "suit": "Divisive",
+    "suit_jp": "分断",
+    "type": "Gain",
+    "cost": 0,
+    "self_plus": 16,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 3,
+    "target_segment": "Any",
+    "effect_text": "Gain 16. Gaffe +3. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": null,
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT06",
+    "party_step": "Votes",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C82",
+    "name_en": "Farms and Fisheries First",
+    "name_jp": "農業と漁業を第一に",
+    "romaji": "Nōgyō to Gyogyō o Daiichi ni",
+    "suit": "Appeal",
+    "suit_jp": "求心",
+    "type": "Gain",
+    "cost": 0,
+    "self_plus": 4,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 5,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Discard 3 cards. Gain 4. Draw 5. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": null,
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": 3,
+    "party": "PT03",
+    "party_step": "Votes",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C83",
+    "name_en": "A Cautious Hand",
+    "name_jp": "慎重な手",
+    "romaji": "Shinchō na Te",
+    "suit": "Data Driven",
+    "suit_jp": "実証",
+    "type": "Gain",
+    "cost": 0,
+    "self_plus": 4,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": -2,
+    "target_segment": "Any",
+    "effect_text": "Gain 4. The opponent's announced move does not happen. Reduce your gaffe meter by 2. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "cancel_announced_move",
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT01",
+    "party_step": "Votes",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C84",
+    "name_en": "At the Center of Public Life",
+    "name_jp": "公の営みの中心に",
+    "romaji": "Ōyake no Itonami no Chūshin ni",
+    "suit": "Emotional",
+    "suit_jp": "情熱",
+    "type": "Gain",
+    "cost": 0,
+    "self_plus": 0,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Gain half the distance to the opponent's support, at least 6 and at most 16. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "close_half_the_distance",
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT02",
+    "party_step": "Votes",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C85",
+    "name_en": "Power Close to Home",
+    "name_jp": "身近な権限",
+    "romaji": "Mijika na Kengen",
+    "suit": "Duplicitous",
+    "suit_jp": "二枚舌",
+    "type": "Buff",
+    "cost": 0,
+    "self_plus": 0,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 2,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Draw 2. Your next card this turn costs 3 less. One use.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "discount_next_card_this_turn",
+    "special_value": 3.0,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT04",
+    "party_step": "Votes",
+    "one_use": "Yes",
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C86",
+    "name_en": "Growth First",
+    "name_jp": "成長第一",
+    "romaji": "Seichō Daiichi",
+    "suit": "Earnest",
+    "suit_jp": "誠実",
+    "type": "Attack",
+    "cost": 2,
+    "self_plus": 6,
+    "opp_minus": 9,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Gain 6. Opponent −9. Ignores all of the opponent's Guard.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "pierce_guard",
+    "special_value": 5.0,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT05",
+    "party_step": "Opinion",
+    "one_use": null,
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C87",
+    "name_en": "Yezo First",
+    "name_jp": "エゾ第一",
+    "romaji": "Ezo Daiichi",
+    "suit": "Divisive",
+    "suit_jp": "分断",
+    "type": "Gain",
+    "cost": 2,
+    "self_plus": 18,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 3,
+    "target_segment": "Any",
+    "effect_text": "Gain 18. Gaffe +3.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": null,
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT06",
+    "party_step": "Opinion",
+    "one_use": null,
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C88",
+    "name_en": "Every Valley, Every Port",
+    "name_jp": "すべての谷、すべての港",
+    "romaji": "Subete no Tani, Subete no Minato",
+    "suit": "Appeal",
+    "suit_jp": "求心",
+    "type": "Gain",
+    "cost": 0,
+    "self_plus": 1,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 3,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Discard 2 cards. Gain 1. Draw 3. Once a turn.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": null,
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": 2,
+    "party": "PT03",
+    "party_step": "Opinion",
+    "one_use": null,
+    "once_a_turn": "Yes",
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C89",
+    "name_en": "Conscience in Public Life",
+    "name_jp": "公の良心",
+    "romaji": "Ōyake no Ryōshin",
+    "suit": "Data Driven",
+    "suit_jp": "実証",
+    "type": "Gain",
+    "cost": 2,
+    "self_plus": 7,
+    "opp_minus": 0,
+    "guard": 3,
+    "draw": 1,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Gain 7. Guard 3. Draw 1. Empties your gaffe meter.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "empty_gaffe_meter",
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT01",
+    "party_step": "Opinion",
+    "one_use": null,
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C90",
+    "name_en": "Here First, Here Still",
+    "name_jp": "先にここに、今もここに",
+    "romaji": "Saki ni Koko ni, Ima mo Koko ni",
+    "suit": "Emotional",
+    "suit_jp": "情熱",
+    "type": "Gain",
+    "cost": 2,
+    "self_plus": 5,
+    "opp_minus": 0,
+    "guard": 0,
+    "draw": 0,
+    "gaffe": 0,
+    "target_segment": "Any",
+    "effect_text": "Gain 5. Stays in your hand until played. +2 more to gain for each turn it waits (up to +6).",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "waits_in_hand",
+    "special_value": 2.0,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT02",
+    "party_step": "Opinion",
+    "one_use": null,
+    "once_a_turn": null,
+    "target_segment_id": null
+  },
+  {
+    "card_id": "C91",
+    "name_en": "No Party to Ask",
+    "name_jp": "聞く党はない",
+    "romaji": "Kiku Tō wa Nai",
+    "suit": "Duplicitous",
+    "suit_jp": "二枚舌",
+    "type": "Attack",
+    "cost": 2,
+    "self_plus": 6,
+    "opp_minus": 6,
+    "guard": 0,
+    "draw": 1,
+    "gaffe": 1,
+    "target_segment": "Any",
+    "effect_text": "Gain 6. Opponent −6. Draw 1. Gaffe +1. Counts at the strength of the suit this arena favors most.",
+    "tier": null,
+    "xp_to_unlock": null,
+    "special": "best_suit_multiplier",
+    "special_value": null,
+    "special_note": "(Claude draft, 2027-01-01) A party card.",
+    "discard_to_play": null,
+    "discard_for_draw": null,
+    "party": "PT04",
+    "party_step": "Opinion",
+    "one_use": null,
+    "once_a_turn": null,
     "target_segment_id": null
   }
 ]

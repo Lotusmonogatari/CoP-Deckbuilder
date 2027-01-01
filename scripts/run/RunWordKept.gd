@@ -38,6 +38,7 @@ static func items_by_suit() -> Dictionary:
 	var out := {}
 	for item: Dictionary in DataDB.shop:
 		for grant: Dictionary in Items.split_grants(item)["stage"]:
-			if RewardTargets.kind_of(str(grant.get("target", ""))) == RewardTargets.CARD:
+			if RewardTargets.kind_of(str(grant.get("target", ""))) == RewardTargets.CARD \
+					and str(DataDB.get_card(str(grant["target"])).get("special", "")) == SpecialEffects.ONE_USE:   # not a party's card
 				out[str(DataDB.get_card(str(grant["target"])).get("suit", ""))] = str(item.get("item_id", ""))
 	return out

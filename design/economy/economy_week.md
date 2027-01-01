@@ -109,7 +109,7 @@ The dues limit (`dues_limit_cap_percent` of the Funds cap: 90,000円 at the star
 
 Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inputs, Source or Difficulty (a warning, not a failure). 83 presentation levers (images, scrolling, cue timing, colours and the like) are left out of this list.
 
-516 levers in 108 groups (by the first word of the key):
+524 levers in 108 groups (by the first word of the key):
 
 - **accusation** (1): `accusation_triggers`
 - **amendment** (4): `amendment_carried_organization_move`, `amendment_law_effect`, `amendment_reaction`, `amendment_tabled_organization_move`
@@ -170,7 +170,7 @@ Balance and Rules rows whose key is named in no catalog row's Amount, Caps, Inpu
 - **opponent** (2): `opponent_can_win_by_threshold`, `opponent_engine`
 - **overheard** (4): `overheard_every`, `overheard_no_repeat`, `overheard_specific_boost`, `overheard_wobble`
 - **page** (1): `page_picture_tallest`
-- **party** (4): `party_name_blur`, `party_name_wash`, `party_dues_hq_organization`, `party_dues_selection_organization`
+- **party** (12): `party_card_close_gap_least`, `party_card_close_gap_most`, `party_card_directives_needed`, `party_card_most_in_deck`, `party_card_opinion_needed`, `party_card_rests_below`, `party_card_votes_needed`, `party_card_waiting_most`, `party_name_blur`, `party_name_wash`, `party_dues_hq_organization`, `party_dues_selection_organization`
 - **pass** (1): `pass_energy_penalty`
 - **patron** (32): `patron_ally_fail_standing`, `patron_ally_pass_standing`, `patron_amend_reward_percent`, `patron_default_margin`, `patron_default_yes_floor`, `patron_fail_standing`, `patron_favor_decline_cost`, `patron_favor_pass_standing`, `patron_favor_rival_penalty`, `patron_favor_threshold`, `patron_flagship_decline_cost`, `patron_flagship_default_yes_floor`, `patron_flagship_discount_after_failed_favor`, `patron_flagship_pass_standing`, `patron_flagship_rival_penalty`, `patron_flagship_threshold`, `patron_free_backing_units`, `patron_request_tries`, `patron_requests_waiting_at_once`, `patron_rival_fail_standing`, `patron_visit_friend_a`, `patron_visit_friend_b`, `patron_visit_friend_c`, `patron_visit_friend_d`, `patron_visit_patron_a`, `patron_visit_patron_b`, `patron_visit_patron_c`, `patron_visit_patron_d`, `patron_visit_rival_a`, `patron_visit_rival_b`, `patron_visit_rival_c`, `patron_visit_rival_d`
 - **pavement** (6): `pavement_cards`, `pavement_extra_walk_offs`, `pavement_group_kin`, `pavement_group_match`, `pavement_least_crowd_percent`, `pavement_staff_seconds`

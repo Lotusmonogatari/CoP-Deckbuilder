@@ -241,6 +241,7 @@ func _show_influence_and_preview() -> void:
 	# --- what each vote does to the bill's supporters and opponents, when you lean
 	if not RunStance.stance_lean(GameState).is_empty():
 		_add_stance_card(column, look, labels)
+	_add_party_cards_note(column, look, labels)
 	# --- the research and whip notes close the body (the one row of actions is up under the bill)
 	if notes.get_child_count() > 0:
 		column.add_child(notes_card)
@@ -451,6 +452,24 @@ func _add_stance_card(column: VBoxContainer, look: Dictionary, labels: Dictionar
 			stance.add_child(promise_line)
 		if not chips.is_empty():
 			stance.add_child(OrgChip.row(chips, true, 90.0))
+
+
+## The party cards this vote would earn, said before it is cast (RunPartyCards); no card when neither vote earns one.
+func _add_party_cards_note(column: VBoxContainer, look: Dictionary, labels: Dictionary) -> void:
+	var lines: Array[Label] = []
+	for choice: String in ["Yes", "No"]:
+		var earned := RunPartyCards.vote_preview(GameState, engine.bill(), choice, str(labels[choice]))
+		if not earned.is_empty():
+			var line := UiKit.line(earned)
+			line.name = "PartyCardPreview_" + choice
+			line.custom_minimum_size.x = 0.0
+			lines.append(line)
+	if lines.is_empty():
+		return
+	var card := _section(column, look, Text.say("party_card.heading"))
+	card.name = "PartyCardsNote"
+	for line: Label in lines:
+		card.add_child(line)
 
 
 ## Above the bill's own words, once its amendment has carried: a tag and the amendment, so the player knows which bill is being voted on.

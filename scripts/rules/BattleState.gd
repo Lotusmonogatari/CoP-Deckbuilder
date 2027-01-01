@@ -63,6 +63,15 @@ var next_card_bonus := 0
 ## exactly like next_card_bonus.
 var next_card_discount := 0
 
+## The cards played this turn that may be played only once a turn (the Cards tab's Once A Turn).
+var once_played: Array[String] = []
+
+## How many turns each card that waits in the hand has waited, by card ID.
+var turns_waited: Dictionary = {}
+
+## Set when a card has stopped the move the opponent announced. Cleared when the turn ends.
+var move_cancelled := false
+
 ## How many cards have been played this turn. Ending a turn on zero is how a
 ## player passes, and passing costs something — see BattleEngine.end_turn().
 ##

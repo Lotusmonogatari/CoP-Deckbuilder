@@ -241,7 +241,7 @@ static func describe(move: Dictionary, words: Phrase = null) -> String:
 	var say := words if words != null else Phrase.new()
 	var verb := str(move.get("verb", "none"))
 	if verb == "none":
-		return say.say("intent.waiting")
+		return say.say("intent.cancelled") if bool(move.get("cancelled", false)) else say.say("intent.waiting")
 
 	var shape := _shape_of(move)
 

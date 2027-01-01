@@ -156,7 +156,7 @@ static func opponent_move(opponent_result: Dictionary, stage: Dictionary,
 			parts.append(Text.say("narration.guard_built", {"count": guard}))
 
 		_:
-			return Text.say("narration.waited", {"who": who})
+			return Text.say("narration.move_stopped" if bool(opponent_result.get("cancelled", false)) else "narration.waited", {"who": who})
 
 	# Joined directly rather than through _sentence: that capitalises the
 	# first letter, and lowercasing it back again would also flatten any

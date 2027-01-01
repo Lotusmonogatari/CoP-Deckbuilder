@@ -681,5 +681,13 @@
   "cool_off_per_clean_turn": 1,
   "card_title_rest_seconds": 0.8,
   "stage_cd_discount": 10000,
+  "party_card_directives_needed": 5,
+  "party_card_votes_needed": 5,
+  "party_card_opinion_needed": 80,
+  "party_card_rests_below": 60,
+  "party_card_most_in_deck": 3,
+  "party_card_waiting_most": 6,
+  "party_card_close_gap_least": 6,
+  "party_card_close_gap_most": 16,
   "xp_tiers": {}
 }

@@ -14,6 +14,7 @@ static func check_crisis_triggers(gs: Node) -> void:
 	_check_funding_freeze(gs)
 	_check_town_hall(gs)
 	_check_steering_committee(gs)
+	RunPartyCards.check_opinions(gs)   # not a crisis: a party's opinion may have earned its card, or put one to rest (2027-01-01)
 
 
 ## Funding freeze inserts nothing, so both edges always fire — there is no

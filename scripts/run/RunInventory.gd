@@ -327,6 +327,12 @@ static func deck_balance(gs: Node) -> Dictionary:
 	return balance
 
 
+## Why the player cannot carry these cards, or "": the size, cards they do not own, and the limits on the parties' cards (RunPartyCards).
+static func deck_refusal(gs: Node, chosen: Array) -> String:
+	var refusal := RunPartyCards.deck_refusal(gs, chosen)
+	return refusal if not refusal.is_empty() else Ledger.deck_refusal(chosen, gs.owned_cards, deck_balance(gs), Text.phrase())
+
+
 ## How many cards the player's deck holds now.
 static func deck_size(gs: Node) -> int:
 	return Ledger.deck_size(deck_balance(gs))
@@ -351,10 +357,7 @@ static func buy_deck_expansion(gs: Node, item_id: String) -> Dictionary:
 	if deck_expansion_maxed(gs):
 		return {"ok": false, "message": Text.say("shop.deck_expansion_maxed")}
 	var increase := maxi(int(item.get("deck_size_increase", 1)), 1)
-	var spare: Array[String] = []
-	for card_id: String in gs.owned_cards:
-		if not gs.deck.has(card_id) and spare.size() < increase:
-			spare.append(card_id)
+	var spare := RunPartyCards.spare_cards(gs, gs.deck, increase)
 	if spare.size() < increase:
 		return {"ok": false, "message": Text.say("shop.deck_no_spare")}
 

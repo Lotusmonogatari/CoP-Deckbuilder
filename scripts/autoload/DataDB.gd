@@ -52,6 +52,8 @@ const REQUIRED_FILES := [
 var cards: Array = []
 ## Cards no deck, collection or shop holds: an item puts one into the hand (SpecialEffects.ONE_USE).
 var one_use_cards: Array = []
+## The cards a party gives for good (Cards tab, Party and Party Step): they can join a deck, but no opening deck, training session or shop draws one.
+var party_cards: Array = []
 var stages: Array = []
 var suits: Array = []
 var segments: Array = []
@@ -576,8 +578,9 @@ func _store_data_file(file_name: String, content: Variant) -> void:
 	match file_name:
 		"cards":
 			var rows: Array = content if content is Array else []
-			cards = rows.filter(func(card: Dictionary) -> bool: return str(card.get("special", "")) != SpecialEffects.ONE_USE)
-			one_use_cards = rows.filter(func(card: Dictionary) -> bool: return str(card.get("special", "")) == SpecialEffects.ONE_USE)
+			one_use_cards = rows.filter(BattleEngine.is_one_use)
+			party_cards = rows.filter(func(card: Dictionary) -> bool: return card.get("party") != null and not BattleEngine.is_one_use(card))
+			cards = rows.filter(func(card: Dictionary) -> bool: return card.get("party") == null and not BattleEngine.is_one_use(card))
 		"stages": stages = content
 		"suits":
 			suits = content
@@ -1103,7 +1106,7 @@ func _flatten_rules(raw: Variant) -> Dictionary:
 
 
 func _build_lookups() -> void:
-	_cards_by_id = _index(cards + one_use_cards, "card_id")
+	_cards_by_id = _index(cards + one_use_cards + party_cards, "card_id")
 	_cosmetic_packages_by_id = _index(cosmetic_packages, "package_id")
 	_stages_by_id = _index(stages, "stage_id")
 	_opponents_by_id = _index(opponents, "opp_id")
@@ -2137,7 +2140,7 @@ func _validate() -> void:
 
 ## Every card's suit and target segment, and every suit and stage in the affinity table, must exist.
 func _validate_cards_and_affinity(suit_names: Array, stage_ids: Array, segment_names: Array) -> void:
-	for card: Dictionary in cards + one_use_cards:
+	for card: Dictionary in cards + one_use_cards + party_cards:
 		var cid: String = str(card.get("card_id"))
 		if not suit_names.has(card.get("suit")):
 			errors.append("Card %s has suit '%s', which is not in suits.json" % [cid, card.get("suit")])

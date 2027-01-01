@@ -483,12 +483,15 @@ static func describe_effect(effect: Dictionary, card_row: Dictionary) -> String:
 		parts.append(Text.say("card.discard_play_one" if to_play == 1 else "card.discard_play_many",
 			{"count": to_play}))
 	elif _count(card_row.get("discard_for_draw")) > 0:
-		parts.append(Text.say("card.discard_draw_one"))
+		var for_draw := _count(card_row.get("discard_for_draw"))
+		parts.append(Text.say("card.discard_draw_one") if for_draw == 1 else Text.say("card.discard_play_many", {"count": for_draw}))
 	match str(effect.get("play_block", "")):
 		"few_cards":
 			parts.append(Text.say("card.blocked_few", {"count": int(effect.get("needs_discard", 0))}))
 		"no_refill":
 			parts.append(Text.say("card.blocked_no_refill"))
+		BattleEngine.ONCE_A_TURN:
+			parts.append(Text.say("card.blocked_once_a_turn"))
 
 	if self_plus != 0:
 		parts.append(Text.say("card.gain", {"count": self_plus}))
@@ -498,7 +501,7 @@ static func describe_effect(effect: Dictionary, card_row: Dictionary) -> String:
 		parts.append(Text.say("card.guard", {"count": guard}))
 	if draw != 0:
 		parts.append(Text.say("card.draw", {"count": draw}))
-	if gaffe != 0:
+	if gaffe != 0 and str(card_row.get("special", "")) != SpecialEffects.EMPTY_GAFFES:
 		parts.append(Text.say("card.gaffe", {"amount": "%+d" % gaffe}))
 
 	# What the card DOES to what comes next (a buff or discount for the next card,
@@ -522,6 +525,16 @@ static func describe_effect(effect: Dictionary, card_row: Dictionary) -> String:
 ## a clean gaffe meter, a doubling) are not said here, because the back of the
 ## card explains them and the "Gain N" above already includes them.
 static func _special_parts(effect: Dictionary, card_row: Dictionary) -> Array[String]:
+	var out := _key_parts(effect, card_row)
+	if BattleEngine.is_once_a_turn(card_row):
+		out.append(Text.say("card.special_once_a_turn"))
+	if BattleEngine.is_one_use(card_row):
+		out.append(Text.say("card.special_one_use"))
+	return out
+
+
+## The sentence of the card's own named effect (the Special column), when it has one to say on the front.
+static func _key_parts(effect: Dictionary, card_row: Dictionary) -> Array[String]:
 	var out: Array[String] = []
 	var key_raw: Variant = card_row.get("special")
 	if key_raw == null or str(key_raw).is_empty():
@@ -537,8 +550,14 @@ static func _special_parts(effect: Dictionary, card_row: Dictionary) -> Array[St
 		"pierce_guard":
 			if bool(effect.get("opp_minus_counts", true)):
 				out.append(Text.say("card.special_pierce", {"count": amount}))
-		SpecialEffects.ONE_USE:
-			out.append(Text.say("card.special_one_use"))
+		SpecialEffects.WAITS:
+			out.append(Text.say("card.special_waits", {"count": amount}))
+		SpecialEffects.CANCEL_MOVE:
+			out.append(Text.say("card.special_cancel_move"))
+		SpecialEffects.BEST_SUIT:
+			out.append(Text.say("card.special_best_suit"))
+		SpecialEffects.EMPTY_GAFFES:
+			out.append(Text.say("card.special_empty_gaffes"))
 	return out
 
 

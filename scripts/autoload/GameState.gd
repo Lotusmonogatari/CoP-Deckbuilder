@@ -523,6 +523,11 @@ var venue_heard_once: Dictionary = {}
 ## The performers heard on the Sapporo Stage: {character ID: {"day": the last day one of their CDs came out, "cds": [item IDs sold at the
 ## Marketplace since]}} (RunMusic, 2027-01-01).
 var songs_heard: Dictionary = {}
+## The parties' cards (RunPartyCards, 2027-01-01): bill votes cast on each party's side {party ID: votes}, the whip's Directives met, and the
+## cards given for good (card IDs; each is given once in a run).
+var party_votes: Dictionary = {}
+var directives_met: int = 0
+var party_cards_given: Array[String] = []
 ## Costed venue activities (2026-11-24): {activity_id: {"day", "count"}} uses today, {activity_id: uses ever}, and the staff hours the
 ## Library gave today ({"day", "hours"}; the staff day reads them only while "day" is today).
 var venue_activity_log: Dictionary = {}
@@ -793,7 +798,7 @@ const _SAVED_FIELDS := [
 	"booster_standing", "segment_favorability", "party_standing", "party_opinion_week", "staff_hired", "staff_extra", "staff_slot_buys", "staff_fired", "staff_loyalty", "staff_invested", "staff_weeks", "staff_quit", "staff_raise_pay", "staff_thanked", "staff_item_gifts", "staff_week_tasks", "staff_last_week", "staff_day_key", "staff_day_blocks_total", "staff_day_pool", "staff_day_plan", "staff_day_confirmed", "staff_day_delegated", "staff_full_days", "staff_week_work", "staff_week_bills", "staff_bill_leans", "staff_day_items", "staff_pool_mods", "staff_office_items", "staff_day_reasons", "staff_day_max", "staff_day_adds", "staff_day_shuffles", "staff_taste_known", "vote_read",
 	"levels_unlocked", "levels_completed_count", "level_last_completed_at", "levels_cleared", "level_cleared_units", "timed_bonuses", "modifier_expires", "last_decay_at", "booster_moved_in_period",
 	"staff_recruitment_tier", "funds_cap_bonus", "deck_size_bonus", "deck_expansions",
-	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "mentoring_uses", "pep_talk_uses", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "rivals", "street", "election_results", "event_last_at", "event_fire_log", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "songs_heard", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
+	"town_hall_active", "steering_committee_active", "funding_frozen_active", "time_units", "calendar", "week_funds_earned", "dues_balance", "awareness", "awareness_streaks", "election_strength", "xp_earned_total", "campaign_fund", "campaign_capital", "venues_opened", "campaign_staff_hired", "campaign_staff_unlocked", "campaign_van_tier", "campaign_actions_week", "campaign_staff_weeks", "campaign_howto_seen", "campaign_banners_shown", "campaign_moments_week", "campaign_moment_open", "campaign_draw_day", "scene_cooldowns", "scene_colleagues", "campaign_challenges", "campaign_favors", "van_speech_done", "trims_done", "staff_mentored", "mentoring_uses", "pep_talk_uses", "staff_pepped", "rush_day", "suit_plays", "segment_debits", "decay_holds", "hold_streaks", "cap_calls_done", "awareness_paid_months", "funds_cap_petitions", "selection_results", "campaign_polls", "campaign_last_poll", "campaign_poll_parts", "campaign_poll_late", "campaign_office_opened_on", "rivals", "street", "election_results", "event_last_at", "event_fire_log", "discovered_levels", "dated_events_done", "decision_log", "pending_activations", "scene_runtime", "whip_picks", "whip_locks", "run_seed", "venue_days", "venue_heard_once", "songs_heard", "party_votes", "directives_met", "party_cards_given", "venue_activity_log", "venue_activity_totals", "staff_activity_hours", "overheard_moves", "overheard_fired", "overheard_recent", "venue_choice_rolls", "codex_found", "room_files", "held_tips", "special_levels", "special_forced",
 	"stage_type_results", "lifetime_gaffes", "stages_lost_to_gaffes",
 	"gaffe_penalty_applied", "bills_flipped_by_influence", "statute_book", "faced_people", "visitor_questions_asked", "met_characters", "run_stats",
 	"bill_stance", "bill_amendment", "weekly_directive",
@@ -927,11 +932,7 @@ func _refill_deck() -> void:
 	var wanted := RunInventory.deck_size(self)
 	if deck.size() > wanted:
 		deck.resize(wanted)
-	for card_id: String in owned_cards:
-		if deck.size() >= wanted:
-			break
-		if not deck.has(card_id):
-			deck.append(card_id)
+	RunPartyCards.fill_deck(self)
 	if deck.size() < wanted:
 		deck = Ledger.opening_deck(DataDB.cards, DataDB.balance)
 
@@ -1123,6 +1124,9 @@ func _reset_events_and_venues() -> void:
 	venue_days = {}
 	venue_heard_once = {}
 	songs_heard = {}
+	party_votes = {}
+	directives_met = 0
+	party_cards_given = []
 	venue_activity_log = {}
 	venue_activity_totals = {}
 	staff_activity_hours = {}
@@ -1282,7 +1286,7 @@ const INSTANT_EFFECTS := ["ADD_TASKS", "CLEAR_TASKS", "RESHUFFLE"]
 
 ## Replaces the deck, if the new one is legal.
 func set_deck(chosen: Array[String]) -> String:
-	var refusal := Ledger.deck_refusal(chosen, owned_cards, RunInventory.deck_balance(self), Text.phrase())
+	var refusal := RunInventory.deck_refusal(self, chosen)
 	if not refusal.is_empty():
 		return refusal
 

@@ -1130,6 +1130,8 @@ func _refresh_intent_seal() -> void:
 	var verb := str(engine.current_intent().get("verb", "none"))
 	var glyph: String = {"attack": "攻", "block": "守", "gain": "得"}.get(verb, "")
 	_intent_seal.visible = not glyph.is_empty()
+	# No seal, no room kept for one: the words stand in the middle of the pill (a move that was stopped, or a wait).
+	_intent_box.content_margin_left = 112.0 if _intent_seal.visible else 28.0
 	_intent_seal.set_glyph(glyph)
 
 
@@ -1181,6 +1183,7 @@ func _style_intent_tag(label: Label) -> void:
 		# A seal at the left of the pill: 攻 attacking, 守 guarding, 得 gaining (drawn, not text).
 		_intent_box.content_margin_left = 112.0
 		label.custom_minimum_size.y = 96.0
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_intent_seal = StyleMarks.make(StyleMarks.Kind.SEAL, Color(1, 0.97, 0.92), Vector2(84, 84),
 			_default_intent_red(), "攻")
 		_intent_seal.set_anchors_preset(Control.PRESET_CENTER_LEFT)

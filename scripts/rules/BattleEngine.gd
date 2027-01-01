@@ -390,6 +390,8 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 		return _refused("there is no card with the ID '%s'" % card_id)
 
 	var refusal := _discard_refusal(card_id, card, discard_ids)
+	if refusal.is_empty() and play_block(card) == ONCE_A_TURN:
+		refusal = "this card can be played once a turn"
 	if not refusal.is_empty():
 		return _refused(refusal)
 
@@ -406,10 +408,14 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 	state.hand.erase(card_id)
 	for chosen: Variant in discard_ids:
 		state.hand.erase(chosen)
+		state.turns_waited.erase(str(chosen))
 		state.discard.append(str(chosen))
 	state.cards_played_this_turn += 1
 	state.next_card_bonus = 0     # a carried bonus is spent by the card using it
 	state.next_card_discount = 0  # and so is a carried discount
+	state.turns_waited.erase(card_id)
+	if is_once_a_turn(card):
+		state.once_played.append(card_id)
 
 	var named := _answers_moderator(card)
 	if named:
@@ -421,7 +427,7 @@ func play_card(card_id: String, discard_ids: Array = []) -> Dictionary:
 	# card that draws could empty the deck, reshuffle, and deal the player
 	# back the very card they just played.
 	# A one-use card goes nowhere: it is gone.
-	if str(card.get("special", "")) != SpecialEffects.ONE_USE:
+	if not is_one_use(card):
 		state.discard.append(card_id)
 
 	_keep_card_flags(effect.get("flags", {}))
@@ -494,7 +500,7 @@ func _card_context(card: Dictionary) -> Dictionary:
 		"opponent_gaffe": state.opponent_gaffe,
 		"next_card_bonus": state.next_card_bonus,
 	}
-	context.merge(_standing_context(), true)
+	context.merge(_standing_context(card), true)
 	return context
 
 
@@ -506,6 +512,8 @@ func _keep_card_flags(flags: Dictionary) -> void:
 		state.next_card_discount = int(flags["next_card_discount"])
 	if flags.get("reveal_next_intent", false):
 		state.next_intent_revealed = true
+	if flags.get("cancel_move", false) and _intents != null:
+		state.move_cancelled = true
 
 
 ## The news that a debater was finished: who, who is next and how many remain.
@@ -619,7 +627,11 @@ func discard_required(card: Dictionary) -> int:
 ## "" when the card can be played as far as discarding goes, else why not:
 ## "no_refill" in a room whose hand is never refilled, "few_cards" when the
 ## rest of the hand is too small. The screen words these; the rules only name them.
+##
+## ONCE_A_TURN for a card that may be played once a turn and has been.
 func play_block(card: Dictionary) -> String:
+	if state.once_played.has(str(card.get("card_id", ""))):
+		return ONCE_A_TURN
 	var needed := discard_required(card)
 	if needed <= 0:
 		return ""
@@ -642,6 +654,20 @@ func would_waste_energy() -> bool:
 	return false
 
 
+## What play_block() says of a card that has already been played this turn and may be played only once in it.
+const ONCE_A_TURN := "once_a_turn"
+
+
+## Whether the Cards tab limits a card to one play a turn. A card that costs nothing and draws could otherwise find itself again without end.
+static func is_once_a_turn(card: Dictionary) -> bool:
+	return str(card.get("once_a_turn", "")) == "Yes"
+
+
+## Whether a card is gone once it is played: Word Kept, and the cards a party gives for one use.
+static func is_one_use(card: Dictionary) -> bool:
+	return str(card.get("special", "")) == SpecialEffects.ONE_USE or str(card.get("one_use", "")) == "Yes"
+
+
 func _refused(reason: String) -> Dictionary:
 	return {"ok": false, "reason": reason}
 
@@ -655,6 +681,12 @@ func _refused(reason: String) -> Dictionary:
 func affinity_for(card: Dictionary) -> float:
 	var element := str(card.get("suit", ""))
 	var stage_id := str(_stage.get("affinity_stage_id", _stage.get("stage_id", "")))
+	if str(card.get("special", "")) == SpecialEffects.BEST_SUIT:
+		var best := 0.0
+		for suit: Variant in _affinity:
+			if _affinity[suit] is Dictionary:
+				best = maxf(best, float((_affinity[suit] as Dictionary).get(stage_id, 1.0)))
+		return best if best > 0.0 else 1.0
 	var row: Variant = _affinity.get(element)
 	if row is Dictionary and (row as Dictionary).has(stage_id):
 		return float((row as Dictionary)[stage_id])
@@ -692,7 +724,11 @@ func end_turn() -> Dictionary:
 	var opponent_result := {"verb": "none"}
 	if _intents != null:
 		intent = _intents.advance()
-		opponent_result = _resolve_intent(intent)
+		if state.move_cancelled:
+			intent = {"verb": "none", "value": 0}
+			opponent_result = {"verb": "none", "cancelled": true}
+		else:
+			opponent_result = _resolve_intent(intent)
 
 	# Guard is NOT cleared here. It is a bank now: it stays until something
 	# takes it, so a quiet turn spent guarding is still worth something when
@@ -754,11 +790,19 @@ func cool_off_due() -> int:
 ## A hand you cannot replace is the exception. In a press conference you
 ## are dealt six cards and draw no more, so throwing the rest away at the
 ## end of a turn would end the conference with questions still coming.
+##
+## A card that waits (SpecialEffects.WAITS) is the other: it stays where it is, and one more turn is counted for it.
 func _discard_rest_of_hand() -> void:
+	var waiting: Array[String] = []
+	for card_id: String in state.hand:
+		if str((_cards.get(card_id, {}) as Dictionary).get("special", "")) == SpecialEffects.WAITS:
+			waiting.append(card_id)
+			state.turns_waited[card_id] = int(state.turns_waited.get(card_id, 0)) + 1
 	if bool(_rules.get("discard_hand_end_of_turn", true)) and state.draw_mode != "none":
 		for card_id: String in state.hand:
-			state.discard.append(card_id)
-		state.hand.clear()
+			if not waiting.has(card_id):
+				state.discard.append(card_id)
+		state.hand.assign(waiting)
 
 
 ## A question left unanswered when the turn ends is a question declined.
@@ -784,6 +828,8 @@ func _clear_turn_counters() -> void:
 	state.gaffe_added_this_turn = false
 	state.items_used_this_turn = {}
 	state.questions_answered_this_turn = 0
+	state.once_played.clear()
+	state.move_cancelled = false
 
 
 ## Moves the clock on, hands out the new turn's energy (less the cost of a
@@ -1324,8 +1370,9 @@ func card_cost(card: Dictionary) -> int:
 ##
 ## Read fresh each time rather than cached: "if you trail the opponent" has
 ## to mean the moment the card is played, not the moment the hand was dealt.
-func _standing_context() -> Dictionary:
+func _standing_context(card: Dictionary = {}) -> Dictionary:
 	return {
+		"turns_waited": int(state.turns_waited.get(str(card.get("card_id", "")), 0)),
 		"self_gaffe": state.gaffe,
 		"opponent_will": str(current_intent().get("verb", "none")),
 		"player_support": state.bar.player if state.bar != null else 0,
@@ -1350,7 +1397,7 @@ func preview(card: Dictionary) -> Dictionary:
 		"kanban": int(_meta.get("Reputation", 50)),
 		"opponent_gaffe": state.opponent_gaffe,
 		"next_card_bonus": state.next_card_bonus,
-	}.merged(_standing_context()))
+	}.merged(_standing_context(card)))
 
 	if _answers_moderator(card):
 		effect["self_plus"] = int(effect.get("self_plus", 0)) + _moderator_bonus()
@@ -1664,7 +1711,7 @@ const CHECKPOINT_FIELDS := [
 	"deck", "hand", "discard", "turn", "energy", "energy_max", "block",
 	"opponent_block", "next_card_bonus", "next_card_discount",
 	"cards_played_this_turn", "gaffe_added_this_turn", "questions_answered_this_turn",
-	"items_used_this_turn", "turn_limit_bonus", "gaffe", "opponent_gaffe",
+	"items_used_this_turn", "turn_limit_bonus", "gaffe", "opponent_gaffe", "once_played", "turns_waited", "move_cancelled",
 	"next_intent_revealed", "question_index", "declined_questions",
 	"weak_answers", "pleased_boosters", "displeased_boosters",
 	"opposed_boosters", "booster_tally", "crushed_opponent_boosters", "win_margins",
@@ -1858,6 +1905,7 @@ func _advance_to_next_opponent() -> void:
 	_note_bout_won()
 	state.opponent_index += 1
 	_opponent = _opponents[state.opponent_index]
+	state.move_cancelled = false   # it was the last one's move that was stopped
 	_arm_intents()
 
 	if _sequence_mode == "reset":
@@ -1906,6 +1954,9 @@ func _reset_for_new_bout() -> void:
 	state.gaffe_added_this_turn = false
 	state.items_used_this_turn = {}
 	state.questions_answered_this_turn = 0
+	state.once_played.clear()
+	state.turns_waited = {}
+	state.move_cancelled = false
 
 	state.energy = state.energy_max
 	if state.energy_mode != "pool":
@@ -2006,6 +2057,8 @@ func _shuffle(cards: Array) -> void:
 
 ## What the opponent is about to do, for the line at the top of the screen.
 func current_intent() -> Dictionary:
+	if state != null and state.move_cancelled:
+		return {"verb": "none", "value": 0, "cancelled": true}
 	return _intents.peek() if _intents != null else {"verb": "none", "value": 0}
 
 

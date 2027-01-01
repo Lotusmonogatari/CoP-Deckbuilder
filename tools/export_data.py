@@ -1186,7 +1186,7 @@ SHEETS = {
         # "XP to unlock" is optional: the economy is being priced by
         # playtest rather than by the sheet, so a missing column is fine.
         "optional": ["XP to unlock", "Special", "Special value", "Special note",
-                     "Discard To Play", "Discard For Draw"],
+                     "Discard To Play", "Discard For Draw", "Party", "Party Step", "One Use", "Once A Turn"],
         "columns": [
             ("Card ID", "card_id", "id"),
             ("Name (EN)", "name_en", "str"),
@@ -1213,6 +1213,12 @@ SHEETS = {
             # the Draw column's cards are drawn. Blank = 0.
             ("Discard To Play", "discard_to_play", "int"),
             ("Discard For Draw", "discard_for_draw", "int"),
+            # 2027-01-01 (Cameron): a card a party gives. Party is the party's ID; Party Step is how it is earned (Directive, Votes or
+            # Opinion). One Use: gone once played. Once A Turn: cannot be played twice in a turn. Blank = an ordinary card.
+            ("Party", "party", "str"),
+            ("Party Step", "party_step", "str"),
+            ("One Use", "one_use", "str"),
+            ("Once A Turn", "once_a_turn", "str"),
         ],
     },
     "Modifiers": {
@@ -3358,6 +3364,34 @@ def fold_topic_positions(data, report):
         topic["positions"] = [{"party_id": party_id, "disposition": stance} for party_id, stance in sorted(filled.items())]
 
 
+PARTY_STEPS = ("Directive", "Votes", "Opinion")
+
+
+def check_party_cards(data, report):
+    """The cards the parties give (2027-01-01): a real party and step, one card for each, and an item for every one-use card."""
+    parties = {party["party_id"] for party in data["parties"]}
+    granted = {str(grant.get("target") or "") for item in data["shop"] for grant in item.get("grants") or []}
+    seen = {}
+    for card in data["cards"]:
+        cid, party, step = card["card_id"], card.get("party"), card.get("party_step")
+        for column in ("one_use", "once_a_turn"):
+            if card.get(column) not in (None, "Yes", "No"):
+                report.error("cards", f"{cid} has {column} '{card[column]}': it must be Yes, No or blank")
+        if not party and not step:
+            continue
+        if party not in parties:
+            report.error("cards", f"{cid} has Party '{party}', which is not in the Parties tab")
+        if step not in PARTY_STEPS:
+            report.error("cards", f"{cid} has Party Step '{step}': it must be one of {', '.join(PARTY_STEPS)}")
+        if (party, step) in seen:
+            report.error("cards", f"{cid} and {seen[(party, step)]} are both the {step} card of {party}")
+        seen[(party, step)] = cid
+        if step == "Opinion" and card.get("one_use") == "Yes":
+            report.error("cards", f"{cid} is given for a high opinion, so it cannot be One Use")
+        if step in ("Directive", "Votes") and (card.get("one_use") != "Yes" or cid not in granted):
+            report.error("cards", f"{cid} is a {step} card: it must be One Use, with a Shop item whose Grants names it")
+
+
 def check_topics(data, report, topic_ids):
     """Topics (2026-12-20): each needs a name and stakeholders on both sides (existing organizations only); a level's Topic must exist,
     must not share a level with a bill, and a Retired cell is Yes or blank."""
@@ -3625,7 +3659,7 @@ def validate(data, report):
         # keeps its own numbers, so a departure is a warning, never an error.
         to_play = card.get("discard_to_play") or 0
         for_draw = card.get("discard_for_draw") or 0
-        if to_play or for_draw:
+        if (to_play or for_draw) and not card.get("party"):
             if card["suit"] not in ("Duplicitous", "Divisive", "Emotional", "Data Driven"):
                 report.warn("cards", f"{cid} discards cards, which the drafting rule gives only Duplicitous, Divisive, Emotional and Data Driven cards")
             if card["tier"] not in ("1", "2"):
@@ -3639,6 +3673,8 @@ def validate(data, report):
                 limit = {"1": 1, "2": 2}.get(card["tier"], 0)
                 if for_draw != 1 or not (1 <= (card.get("draw") or 0) <= limit):
                     report.warn("cards", f"{cid} cycles {for_draw} for {card.get('draw')}; the drafting rule for a Tier {card['tier']} card is discard 1, draw 1 to {limit}")
+
+    check_party_cards(data, report)
 
     # --- affinity ----------------------------------------------------------
     for row in data["affinity"]:
@@ -4513,8 +4549,8 @@ def validate(data, report):
             target = str(grant.get("target") or "")
             if re.fullmatch(r"C\d+", target):
                 card = next((c for c in data["cards"] if c["card_id"] == target), None)
-                if card is None or card.get("special") != "one_use":
-                    report.error("shop", f"{item['item_id']} Grants card '{target}', which must be a Cards row with Special one_use")
+                if card is None or (card.get("special") != "one_use" and card.get("one_use") != "Yes"):
+                    report.error("shop", f"{item['item_id']} Grants card '{target}', which must be a Cards row with Special one_use or One Use Yes")
 
     # --- sanban ------------------------------------------------------------
     for variable in data["sanban"]:
