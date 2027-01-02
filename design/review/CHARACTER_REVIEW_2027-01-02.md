@@ -37,7 +37,7 @@ Cameron asked for a height chart of everyone, a list of characters who look too 
 
 | IDs | Names | Reason |
 |---|---|---|
-| CB44 / DI71 | Akira Nishimura, Shingo Ueda | No reason in the data. This is the same drawing with two names. |
+| CB44 / DI71 | Akira Nishimura, Shingo Ueda | No reason in the data. This is the same drawing with two names: it was uploaded as both on 2026-12-12 and 2026-12-13. Cameron, 2027-01-02: Shingo keeps it, and Akira gets a new picture. |
 | SF22 / VI196 | Suiko Yutaka, Kanzu Otsunomi | No reason in the data. |
 | VI60 / VI61 | Sannyoaino Masanori, Atanemat Masanori | Same family (Masanori). |
 | CA66 / DI84 | Sora Matsumoto, Amami Sataka | Same astronomy club. |

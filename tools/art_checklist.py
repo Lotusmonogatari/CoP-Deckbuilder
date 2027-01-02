@@ -212,7 +212,10 @@ def main():
     summary.append(f"| Decision scenes with a picture to show | {scene_done} / {len(scenes)} |")
     body += scene_section + [""]
 
-    lines += ["| Kind | Drawn |", "|---|---|"] + summary + [""] + body
+    # Pictures that are drawn but wait for a better one: a short list kept by hand.
+    revisit = REPO / "design" / "ART_REVISIT.md"
+    notes = [revisit.read_text(encoding="utf-8").strip(), ""] if revisit.exists() else []
+    lines += ["| Kind | Drawn |", "|---|---|"] + summary + [""] + notes + body
     OUTPUT.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {OUTPUT.relative_to(REPO)}")
     for row in summary:
