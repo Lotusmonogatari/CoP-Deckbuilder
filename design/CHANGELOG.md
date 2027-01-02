@@ -5736,3 +5736,8 @@ Cameron found pop-ups and the card view still in the old default. All of the gam
 - `aspect_matrix_test` now checks the arena in every city's look, at both text sizes, with and without the fourth button.
 - `design/ART_CHECKLIST.md` refreshed: the 15 party cards and nine icons are listed.
 - Cameron's `music_pe.png` is in: the seven Lima CDs (SH104 to SH110) and the PE tracks in the music list wear it.
+
+## Six more opponents drawn (2027-01-02, Cameron)
+
+Hyun-jae Hyeong (OP26), Mao Saeki (OP56), Okita Shiori (OP68), Miyu Katsuranagi (OP113), Nanase Orikuchi (OP117), and Kenji Inamura (OP142), six poses each: 101 of 165 opponents are drawn.
+The pictures are trimmed to the figure and carry the clean file information; the gaps in OP142's wire-frame cape are see-through. Six bent poses (OP142 guarding, OP56 guarding and defeated, OP117 guarding and defeated, OP113 defeated) keep empty space above them, so nobody grows from one pose to the next. The six have a written Look in the workbook (Claude's draft, from the pictures).

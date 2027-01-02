@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 28 / 28 |
-| Opponents | 475 / 825 |
+| Opponents | 505 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1145 |
 | Card art | 76 / 91 |
@@ -113,11 +113,11 @@ stands in for every expression.
 | OP95 | Xiong Xiaodan | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP38 | Katsumiko Yamamura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP72 | Sadao Nishikawa | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP56 | Mao Saeki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP56 | Mao Saeki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP18 | Gavin Ronaldson | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP59 | Masayoshi Sera | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP19 | Goko Morino | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP68 | Okita Shiori | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP68 | Okita Shiori | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP13 | Cyril Slater | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP101 | Yuriko Mayeda | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP77 | Shizutake Matsumae | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -137,17 +137,17 @@ stands in for every expression.
 | OP08 | Atsuko Takeo | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP28 | Iida Eri | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP02 | Amaya Matsumae | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP26 | Hyun-jae Hyeong | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP26 | Hyun-jae Hyeong | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP100 | Yuki Kasukasa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP16 | Eiji Fujioka | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP87 | Tomio Katayama | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP111 | Reiko Habutae | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP112 | Julian Beckett | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP113 | Miyu Katsuranagi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP113 | Miyu Katsuranagi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP114 | Soutarou Ebina | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP115 | Aoba Shindou | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP116 | Torao Kishibe | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP117 | Nanase Orikuchi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP117 | Nanase Orikuchi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP118 | Fumihiko Takashiro | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP119 | Chiyo Hatakenaka | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP120 | Genzou Amamiya | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -179,7 +179,7 @@ stands in for every expression.
 | OP139 | Mayumi Okuda | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP140 | Eriko Tsunoda | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP141 | Ryo Sakaguchi | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP142 | Kenji Inamura | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP142 | Kenji Inamura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP143 | Aiko Fujiwara | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP144 | Hisako Ogimura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP145 | Reiji Kanbara | ✓ | ✓ | ✓ | ✓ | ✓ |
