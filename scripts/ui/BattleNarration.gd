@@ -191,7 +191,8 @@ static func _gained(stage: Dictionary, state: BattleState, applied: Dictionary,
 	#
 	# Suppressed when the card finished a debater: the win is the news, and
 	# a shortfall line beside it is what confused him in the first place.
-	var short := wanted - won
+	# What their guard stopped is told in a clause of its own.
+	var short := wanted - won - int((applied.get("gain_split", {}) as Dictionary).get("guard_stopped", 0))
 	if say_shortfall and short > 0 and won < wanted:
 		line += Text.say("narration.short", {"count": short})
 

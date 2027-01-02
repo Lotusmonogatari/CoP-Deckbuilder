@@ -560,23 +560,28 @@ func _apply_effect(effect: Dictionary) -> Dictionary:
 	var self_plus := int(effect.get("self_plus", 0))
 	var opp_minus := int(effect.get("opp_minus", 0))
 
-	applied["gained"] = state.bar.player_gains(self_plus)
-	# Who those people were: undecided, or argued off the other side.
-	applied["gain_split"] = state.bar.last_gain.duplicate()
-
-	# Arguing the opposition down is an attack, so their guard is the
-	# first thing it meets and what it absorbs is spent. Until now this
-	# went straight through and their "Guarding" intent did nothing at
-	# all, which a playtest caught.
-	#
 	# Piercing IGNORES guard rather than spending it, so the pierced
-	# amount is lifted off the bank before the attack lands and put back
+	# amount is lifted off the bank before the card lands and put back
 	# afterwards. Subtracting it for real would let one pierce card
 	# strip a guard that the card never claimed to remove.
 	var pierced := mini(
 		int(effect.get("flags", {}).get("pierce_guard", 0)), state.opponent_block)
 	state.opponent_block -= pierced
 
+	# A gain that runs out of undecided people turns to the opponent's own, and
+	# their guard is the first thing it meets there (2027-01-02, Cameron's report:
+	# cards that do not pierce went past a guard).
+	applied["gained"] = state.bar.player_gains(self_plus, state.opponent_block)
+	# Who those people were: undecided, or argued off the other side.
+	applied["gain_split"] = state.bar.last_gain.duplicate()
+	var met_by_gain := int(state.bar.last_gain["guard_stopped"])
+	state.opponent_block -= met_by_gain
+
+	# Arguing the opposition down is an attack, so their guard is the
+	# first thing it meets and what it absorbs is spent. Until now this
+	# went straight through and their "Guarding" intent did nothing at
+	# all, which a playtest caught.
+	#
 	# Where arguing the opposition down does nothing at all (a press
 	# conference, a scored caucus) there is no attack for their guard to meet:
 	# it is not spent and nothing is reported as stopped (2026-10-23, Cameron's
@@ -585,7 +590,7 @@ func _apply_effect(effect: Dictionary) -> Dictionary:
 	var stopped := 0 if state.bar.reduce_does_nothing() else mini(state.opponent_block, opp_minus)
 	state.opponent_block -= stopped
 	applied["guard_pierced"] = pierced
-	applied["guard_stopped"] = stopped
+	applied["guard_stopped"] = stopped + met_by_gain
 	applied["opponent_lost"] = state.bar.opponent_loses(opp_minus - stopped)
 
 	state.opponent_block += pierced

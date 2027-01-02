@@ -5787,3 +5787,11 @@ One clean version with a quick reference at the front. Rules that later rulings 
 ## A filter that turned into a blank button after a few taps (2027-01-02, a tester's report)
 
 Tapping "Topics" on the Gauntlets page a few times left a pale, blank button with a green edge, and sometimes cut the word to "Topi". On a phone the finger still counts as resting on a button after a tap, and a button that is switched on and touched had no dress of its own, so the plain one showed: pale words on a pale fill, in a narrower box. `ConversationStyles.dress_button` now dresses that state, too. This also covers the squares on New Game and the deck's view buttons. A test in `test_list_filters.gd` checks it in the three looks.
+
+## A gain that takes the opponent's people meets their guard first (2027-01-02, Cameron)
+
+Cameron's report: cards that do not pierce went past a guard. They did. Once nobody in the room is undecided, a Gain takes people off the opponent's side, and only the Opponent number of a card was checked against guard. Now the points of a Gain that turn to the opponent's people meet the guard first, one for one, and spend it (`BarModel.player_gains`, `BattleEngine._apply_effect`). The undecided still come across past it. A card that ignores guard does so for its Gain too, and a card that gains and attacks spends the same guard once. The result line names what the guard stopped and no longer counts those points as "short". How to Play says it under Guard. `tests/test_gain_meets_guard.gd`.
+
+The opponent's Gain still goes past the player's guard: that is a separate choice for Cameron. In 784 practice fights each way, the win rate did not change with either rule (79 of 100 in Tier 1, 61 of 100 in Tier 2).
+
+The same report listed an error the game had noticed ("Lambda capture at index 0 was freed"). It was harmless: a button that waits a moment before it can be pressed was gone before the wait ended. Both places that wait (`UiKit.hold_commit`, the scene between stages) now look the button up instead of holding on to it.

@@ -115,7 +115,7 @@
     "group": "Cards",
     "heading_en": "Guard",
     "heading_jp": null,
-    "body_en": "Guard soaks up attacks, stacks up to {guard_cap}, and carries between turns. Only an attack takes it, and it is spent stopping one.",
+    "body_en": "Guard soaks up attacks, stacks up to {guard_cap}, and carries between turns. Your own is spent only by an attack. An opponent's guard also stops a Gain that reaches for people on their side, but not one that wins over the undecided.",
     "screenshot": null,
     "caption": null,
     "video": null

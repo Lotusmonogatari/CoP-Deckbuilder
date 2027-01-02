@@ -396,10 +396,13 @@ func _hold_continue() -> void:
 	button.disabled = true
 	# A button that cannot be pressed says why (Information Standard 2): the hold is named while it lasts.
 	button.text = Text.say("outcome.hold_hint")
+	# The id and not the button: the screen may be left before the wait is over (a tester's report, 2027-01-02).
+	var id := button.get_instance_id()
 	get_tree().create_timer(delay).timeout.connect(func() -> void:
-		if is_instance_valid(button):
-			button.disabled = false
-			button.text = label)
+		var held := instance_from_id(id) as Button
+		if held != null:
+			held.disabled = false
+			held.text = label)
 
 
 func _on_continue() -> void:

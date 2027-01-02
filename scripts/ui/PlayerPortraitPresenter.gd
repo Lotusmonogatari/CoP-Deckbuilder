@@ -113,9 +113,11 @@ func show_defeat() -> void:
 ## does none of these returns an empty list (the face stays at rest).
 static func faces_for_card(applied: Dictionary) -> Array:
 	var faces: Array = []
-	if int(applied.get("opponent_lost", 0)) > 0 or int(applied.get("guard_stopped", 0)) > 0:
+	# Guard can stop an attack, or a gain that turns to the opponent's people (2027-01-02): each keeps its own face.
+	var gain_stopped := int((applied.get("gain_split", {}) as Dictionary).get("guard_stopped", 0))
+	if int(applied.get("opponent_lost", 0)) > 0 or int(applied.get("guard_stopped", 0)) > gain_stopped:
 		faces.append(ATTACKING)
-	if int(applied.get("gained", 0)) > 0:
+	if int(applied.get("gained", 0)) > 0 or gain_stopped > 0:
 		faces.append(GAINING)
 	if int(applied.get("guard", 0)) > 0:
 		faces.append(GUARDING)

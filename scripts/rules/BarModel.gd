@@ -73,7 +73,10 @@ var scored_only := false
 ## `wasted` is the points that could not pay for anybody: leftovers are lost
 ## rather than banked, so the screen can say so instead of leaving the
 ## player to wonder where the number went.
-var last_gain := {"from_undecided": 0, "from_other_side": 0, "wasted": 0}
+##
+## `guard_stopped` is the points that met the opponent's guard on the way to
+## their people (2027-01-02, Cameron). The battle takes them off the guard.
+var last_gain := {"from_undecided": 0, "from_other_side": 0, "wasted": 0, "guard_stopped": 0}
 
 
 ## Rolls what the next seat held by the opponent will cost.
@@ -198,8 +201,12 @@ static func for_stage(stage: Dictionary) -> Model:
 ## seats that actually moved, which is what the screen reports.
 ##
 ## On a single bar there is nobody to buy anyone from, so a point is a point.
-func player_gains(amount: int) -> int:
-	last_gain = {"from_undecided": 0, "from_other_side": 0, "wasted": 0}
+##
+## `guard` is what the opponent holds (2027-01-02, Cameron). It protects their
+## people and nobody else: the undecided come across past it, and the points
+## that turn to the opponent's side meet it first, one for one.
+func player_gains(amount: int, guard: int = 0) -> int:
+	last_gain = {"from_undecided": 0, "from_other_side": 0, "wasted": 0, "guard_stopped": 0}
 	if amount <= 0:
 		return 0
 
@@ -213,6 +220,7 @@ func player_gains(amount: int) -> int:
 
 	var budget := amount
 	var moved := 0
+	var guard_left := maxi(guard, 0)
 
 	while budget > 0:
 		if undecided > 0:
@@ -227,6 +235,13 @@ func player_gains(amount: int) -> int:
 
 		if opponent <= 0:
 			break   # the whole room is already yours
+
+		if guard_left > 0:
+			var met := mini(guard_left, budget)
+			guard_left -= met
+			budget -= met
+			last_gain["guard_stopped"] += met
+			continue
 
 		var cost := roll_opponent_cost()
 		if budget < cost:
@@ -326,6 +341,7 @@ func opponent_gains(amount: int) -> int:
 		"from_undecided": from_undecided,
 		"from_other_side": from_player,
 		"wasted": still_wanted - from_player,
+		"guard_stopped": 0,
 	}
 	return from_undecided + from_player
 

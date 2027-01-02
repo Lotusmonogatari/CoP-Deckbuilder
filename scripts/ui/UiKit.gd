@@ -117,10 +117,13 @@ static func hold_commit(button: Button, held: String = "", after: String = "") -
 		return
 	button.disabled = true
 	button.text = held if not held.is_empty() else Text.say("outcome.hold_hint")
+	# The id and not the button: a button gone before the wait is over is an error in Godot's eyes (a tester's report, 2027-01-02).
+	var id := button.get_instance_id()
 	button.get_tree().create_timer(seconds).timeout.connect(func() -> void:
-		if is_instance_valid(button) and int(button.get_meta("hold", 0)) == mine:
-			button.disabled = false
-			button.text = words)
+		var held_button := instance_from_id(id) as Button
+		if held_button != null and int(held_button.get_meta("hold", 0)) == mine:
+			held_button.disabled = false
+			held_button.text = words)
 
 
 ## Forgets a hold in progress: whatever the caller sets the button to next stands.
