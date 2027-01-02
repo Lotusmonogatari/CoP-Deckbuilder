@@ -388,3 +388,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - The Winter Crane's three dances in the Library, and a smooth BO4 concert video (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Two more opponents drawn (111 of 165): OP59 and OP85 (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Harder arenas in Tier 1 (one change each) and Tier 2 (two each): turns, gaffe limit, energy, opponent start, or threshold (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Voice and Tone Guide 1.4: one clean version with a quick reference, later rulings added, replaced rules taken out (documents only) (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)

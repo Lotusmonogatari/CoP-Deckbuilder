@@ -162,3 +162,14 @@ Eight staff lines were drawn at random from the 283 in Cameron's workbook of 202
 | Debate lines | Lines that fit any bill were replaced by one about the bill | The stock lines of BI01 to BI50 have the same fault |
 
 Four small repairs of grammar were made to his words: VN17 (two sentences joined), VM109 ("you can see"), VL2420 (a comma), PL11269 ("are worth").
+
+## Since the voice review (2026-12-31 to 2027-01-02)
+
+| Date | About | What he said | What it teaches |
+|---|---|---|---|
+| 2026-12-31 | Protest lines | "add special lines just for the protesters opposing whichever outcome of a bill occurs", under 20 words | Short lines, on the side that lost |
+| 2026-12-31 | "Answers an attack", "answers a gain" | "How can you give a preemptive answer?" | A card "gets ahead of" a move that has been announced |
+| 2027-01-01 | Party cards | "Please remove the text that says the card will be awarded... I dont need everything telegraphed to the player, it gets cluttered" | A reward may be a surprise |
+| 2027-01-01 | Office pins | Remove the thing it stands on ("phone", "bookshelf") and say only the button's name | One name, nothing beside it |
+
+Guide 1.4 (2027-01-02) puts these and all earlier rulings into one clean version.
