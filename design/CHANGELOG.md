@@ -5832,3 +5832,5 @@ The heights are estimates from the drawn proportions, with an assumed average of
 The picture of CB44 Akira Nishimura and DI71 Shingo Ueda is one drawing that was uploaded under both names, 39 minutes apart. Cameron ruled that Shingo keeps it. Akira shows the same drawing until a new one is uploaded.
 
 The art checklist has a new part near the top, **Pictures to revisit**, for pictures that are drawn but wait for a better one. It names CB44 and the quality list of the character review. It is kept by hand in `design/ART_REVISIT.md`, and `tools/art_checklist.py` copies it in.
+
+The file of DI71 is now the larger of the two uploads (1,359 pixels tall instead of 914).
