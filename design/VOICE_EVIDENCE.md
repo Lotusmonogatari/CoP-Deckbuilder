@@ -173,3 +173,5 @@ Four small repairs of grammar were made to his words: VN17 (two sentences joined
 | 2027-01-01 | Office pins | Remove the thing it stands on ("phone", "bookshelf") and say only the button's name | One name, nothing beside it |
 
 Guide 1.4 (2027-01-02) puts these and all earlier rulings into one clean version.
+
+**His answers on guide 1.4 (2027-01-02):** the party leaders use their own suits from the workbook, and "they can be different than the party"; kept promises "keep the 55 to 80 goal"; the seven outlet manners are right.

@@ -5780,6 +5780,6 @@ Each of 326 Tier 1 arenas has one change and each of 241 Tier 2 arenas has two: 
 
 The sizes are Claude's draft: `design/review/TIER_DIFFICULTY_2027-01-02.md`, with every change in the CSV beside it.
 
-## Voice and Tone Guide 1.4 (2027-01-02, Cameron; a draft for his review)
+## Voice and Tone Guide 1.4 (2027-01-02, Cameron)
 
-One clean version with a quick reference at the front. Rules that later rulings replaced are taken out (humor in a setup or from a person in a scene, three lists of suits, lengths in five places, finished to-do lists); version 1.3 is at commit `585ce5cc`. New in it: the word list, surprises, the six parties, and how protesters, allies, the Speech Coach, and card givers speak. Section numbers are as before, so the tools' references hold. Three open questions stand in section 10. `INFORMATION_STANDARDS.md` and `CONTENT_GUIDE.md` no longer give an old reply length or ask for dry wit. Documents only.
+One clean version with a quick reference at the front. Rules that later rulings replaced are taken out (humor in a setup or from a person in a scene, three lists of suits, lengths in five places, finished to-do lists); version 1.3 is at commit `585ce5cc`. New in it: the word list, surprises, the six parties, and how protesters, allies, the Speech Coach, and card givers speak. Section numbers are as before, so the tools' references hold. Cameron's answers the same day: a party leader speaks in their own suits from the Opponents tab, kept promises run 55 to 80 words, and the seven outlet manners are approved (the "draft" note is off their rows in the Outlets tab). `INFORMATION_STANDARDS.md` and `CONTENT_GUIDE.md` no longer give an old reply length or ask for dry wit.

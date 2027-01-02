@@ -1,6 +1,6 @@
 # Coliseum of Parliament: Voice and Tone Guide
 
-Version 1.4 · January 2, 2027 · Draft for Cameron's review
+Version 1.4 · January 2, 2027 · Approved for merging by Cameron, with his three answers in section 10
 
 # Quick reference
 
@@ -233,7 +233,7 @@ This is a guide for a batch, not a test for each line. A bill whose lines all us
 
 **This:** "We wrote a good report on the blackout. The bill failed, and the report says that it will happen again."
 
-**Each outlet has its manner** (Claude's drafts, in the Outlets tab):
+**Each outlet has its manner** (approved by Cameron, 2027-01-02; in the Outlets tab):
 
 | Outlet | Manner |
 |---|---|
@@ -315,16 +315,29 @@ Hearsay ("I hear", "I am told") suits Duplicitous lines, if it points to a large
 
 ## The six parties
 
-| Party | What its members argue from | Leader, and the suit of the leader's debate lines |
-|---|---|---|
-| Butsutou | Consensus and a Buddhist conscience: environment, peace, balanced budgets, stable government | OP91, Earnest: temples and generations |
-| Yezo Heritage Party | Ainu and local autonomy, rural life, heritage, and the land | OP10, Divisive: ancestors and conscience |
-| Frontier Party | Roads, rail, and innovation for rural areas; controlled global ties | OP27, Appeal: farm towns and the inaka |
-| Five Point Independents | Localism, transparency, and distrust of elites | OP80, Earnest: regional towns, and holding ministries to account |
-| Keizaijiyuutou | Growth, deregulation, and foreign investment | OP83, Appeal: business and investors |
-| Country Initiative | Domestic industry, national identity, and strong planning | OP67, Earnest: nation and order |
+| Party | What its members argue from |
+|---|---|
+| Butsutou | Consensus and a Buddhist conscience: environment, peace, balanced budgets, stable government |
+| Yezo Heritage Party | Ainu and local autonomy, rural life, heritage, and the land |
+| Frontier Party | Roads, rail, and innovation for rural areas; controlled global ties |
+| Five Point Independents | Localism, transparency, and distrust of elites |
+| Keizaijiyuutou | Growth, deregulation, and foreign investment |
+| Country Initiative | Domestic industry, national identity, and strong planning |
 
 A member's own profile comes before the party's leaning. When an undecided party speaks, it says what is still missing.
+
+## The party leaders
+
+**A leader speaks in their own suits, from the Opponents tab of the workbook.** They may differ from the party's usual manner. New lines use one of the three. The suit in bold is the one that most of the leader's debate lines are in today.
+
+| Leader | Party | Suits | What they speak of |
+|---|---|---|---|
+| Utemaru Naizen (OP91) | Butsutou | Emotional, Appeal, **Earnest** | Temples and generations |
+| Aki Rono (OP10) | Yezo Heritage Party | Earnest, Emotional, **Divisive** | Ancestors and conscience |
+| Ichizaki Namu (OP27) | Frontier Party | Emotional, **Appeal** | Farm towns and the inaka |
+| Soma Umehori (OP80) | Five Point Independents | **Earnest**, Duplicitous, Data Driven | Regional towns, and holding ministries to account |
+| Teinei Macmillan (OP83) | Keizaijiyuutou | **Appeal**, Emotional, Data Driven | Business and investors |
+| Okabe Hideriai (OP67) | Country Initiative | Appeal, **Earnest**, Emotional | Nation and order |
 
 ## Lines before a Floor Debate
 
@@ -400,13 +413,13 @@ A new set of debate lines for these bills is paused, at Cameron's direction. Whe
 
 A row with both a Stage ID and a Bill ID plays only in that Floor Debate. Whips speak before a debate, never in it.
 
-# 10. Open questions for Cameron
+# 10. Settled questions (Cameron, 2027-01-02)
 
-| # | Question | Today |
-|---|---|---|
-| 1 | Which suits do the party leaders speak in? | Section 4 gives each leader one suit, and the debate lines follow it. For four of them the Opponents tab lists another suit first: OP91 and OP27 Emotional, OP10 Earnest, and OP67 Appeal |
-| 2 | How long is a visitor's kept promise? | You said 45 to 65 words on 2026-12-19. The ones in the game since the voice review are about 77, so this guide says 55 to 80 |
-| 3 | Are the seven outlet manners right? | They are Claude's drafts from 2026-12-17 |
+| Question | Answer |
+|---|---|
+| Which suits do the party leaders speak in? | Their own, from the Opponents tab. They can differ from the party |
+| How long is a visitor's kept promise? | 55 to 80 words |
+| Are the seven outlet manners right? | Yes |
 
 # 11. Change log
 
