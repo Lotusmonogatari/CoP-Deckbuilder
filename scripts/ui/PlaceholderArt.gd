@@ -99,6 +99,14 @@ const NO_SENSOR := 0.5
 ## True for a picture that sits inside a card or a list (the place map's banner): all four sides fade, whatever the picture's place on
 ## the screen is when it is laid out. Off for a picture that fills a screen, whose sides at the screen's edge stay sharp.
 var fade_all_sides := false
+
+## A character moved inside its frame: x pixels right, and y pixels given up at the top, so the figure is a little smaller with its
+## feet where they were (FigureRoom, which keeps a person out from under their name plate).
+var nudge := Vector2.ZERO:
+	set(value):
+		nudge = value
+		_apply_nudge()
+
 var _texture_rect: TextureRect
 var _label: Label
 var _is_placeholder := false
@@ -296,6 +304,15 @@ func _set_panning(on: bool) -> void:
 		if is_in_group(DRAG_GROUP):
 			remove_from_group(DRAG_GROUP)
 		_texture_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_apply_nudge()
+
+
+func _apply_nudge() -> void:
+	if _texture_rect == null or kind != Kind.CHARACTER:
+		return
+	_texture_rect.offset_left = nudge.x
+	_texture_rect.offset_right = nudge.x
+	_texture_rect.offset_top = nudge.y
 
 
 ## How far the shown window has moved from the centre of the picture, drag

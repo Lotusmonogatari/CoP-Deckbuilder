@@ -40,7 +40,7 @@ func show_visitor(visitor: Dictionary) -> void:
 	_portrait.kind = PlaceholderArt.Kind.CHARACTER
 	_portrait.art_id = visitor_id
 	_portrait.expression = NEUTRAL
-	_name_label.text = str(visitor.get("name_en", Text.say("visitor.fallback_name")))
+	_name_label.text = VisitLayout.plate_name(str(visitor.get("name_en", Text.say("visitor.fallback_name"))))
 	if _name_jp_label != null:
 		var name_jp := "" if visitor.get("name_jp") == null else str(visitor.get("name_jp"))
 		_name_jp_label.text = name_jp

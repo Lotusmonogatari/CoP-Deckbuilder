@@ -5741,3 +5741,11 @@ Cameron found pop-ups and the card view still in the old default. All of the gam
 
 Hyun-jae Hyeong (OP26), Mao Saeki (OP56), Okita Shiori (OP68), Miyu Katsuranagi (OP113), Nanase Orikuchi (OP117), and Kenji Inamura (OP142), six poses each: 101 of 165 opponents are drawn.
 The pictures are trimmed to the figure and carry the clean file information; the gaps in OP142's wire-frame cape are see-through. Six bent poses (OP142 guarding, OP56 guarding and defeated, OP117 guarding and defeated, OP113 defeated) keep empty space above them, so nobody grows from one pose to the next. The six have a written Look in the workbook (Claude's draft, from the pictures).
+
+## A visitor's picture makes room for the name plate (2027-01-02, Cameron)
+
+The plate with the three protesters' names covered a sign and a face. In Office Hours, the member visit, and the lobbyist trade (`VisitLayout`):
+
+- Where the drawn figure would be under the plate, the picture moves right, only as far as it must. A group too wide for that gets a little smaller too (never below 80%), with its feet where they were. A figure already clear of the plate does not move (`scripts/ui/FigureRoom.gd`). The neutral picture decides, so nobody jumps when their face changes.
+- The names of three or more people stand one under the other, in smaller letters where needed, so a first name and a surname stay together where the line has room.
+- `tests/test_figure_room.gd` checks every drawn visitor against a tall plate.

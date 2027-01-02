@@ -82,6 +82,7 @@ static func fit(screen: Control, name_label: Label, portrait: Control,
 
 	portrait.custom_minimum_size = Vector2(PICTURE_WIDTH, maxf(picture_bottom - row_top, 300.0))
 	portrait.size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_CENTER
+	_clear_the_plate(screen, portrait as PlaceholderArt, details, row_top)
 
 	# The question starts right under the window; no spacer is needed.
 	var band_gap := column.get_node_or_null("BandGap") as Control
@@ -97,6 +98,27 @@ static func fit(screen: Control, name_label: Label, portrait: Control,
 		banner.set_centre((window_bottom + choices_bottom) / 2.0 / screen_height)
 
 
+## Moves the person out from under the name plate (FigureRoom). The neutral picture decides, so nobody jumps when their face changes.
+static func _clear_the_plate(screen: Control, portrait: PlaceholderArt, details: Control, row_top: float) -> void:
+	if portrait == null or portrait.art_id.is_empty():
+		return
+	var texture := ArtLoader.character(portrait.art_id, ArtLoader.NEUTRAL, portrait.stage_id)
+	if texture == null:
+		return
+	var width := screen.get_viewport_rect().size.x
+	var frame := portrait.custom_minimum_size
+	var box := Rect2(Vector2((width - frame.x) / 2.0, row_top), frame)
+	var plate := Rect2(details.position, Vector2(details.custom_minimum_size.x, details.get_combined_minimum_size().y))
+	if CityLook.active():
+		plate = plate.grow(CityLook.PLATE_ROOM)
+	portrait.nudge = FigureRoom.nudge(box, plate, width - FigureRoom.EDGE, texture.get_size(), FigureRoom.outline_of(texture))
+
+
+## A group's names one under the other, so a first name and a surname stay together ("Nozomi Wada," then "Sota Yoshida,").
+static func plate_name(full: String) -> String:
+	return full.replace(", ", ",\n")
+
+
 ## The smallest the name may shrink to, as a share of its usual size.
 const NAME_SHRINK_FLOOR := 0.6
 
@@ -110,7 +132,8 @@ static func _fit_name_font(label: Label, box_width: float) -> void:
 	var plate := label.get_theme_stylebox("normal")
 	var room := box_width - (plate.get_margin(SIDE_LEFT) + plate.get_margin(SIDE_RIGHT) if plate != null else 0.0)
 	var widest := 0.0
-	for word: String in label.text.split(" ", false):
+	# A group's names stand on a line each (plate_name), so there the whole line has to fit, not only its longest word.
+	for word: String in label.text.split("\n" if label.text.contains("\n") else " ", false):
 		widest = maxf(widest, font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1.0, usual).x)
 	if widest <= room or widest <= 0.0 or usual <= 0:
 		return
