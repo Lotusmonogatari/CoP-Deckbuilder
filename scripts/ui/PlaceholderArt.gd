@@ -107,6 +107,12 @@ var nudge := Vector2.ZERO:
 		nudge = value
 		_apply_nudge()
 
+## True where the panels cut a figure off at the waist (a close-up): someone who crouches is moved up, so their face stays in view.
+var keep_head := false:
+	set(value):
+		keep_head = value
+		_apply_nudge()
+
 var _texture_rect: TextureRect
 var _label: Label
 var _is_placeholder := false
@@ -126,6 +132,7 @@ func _ready() -> void:
 	_build()
 	_refresh()
 	resized.connect(_place)
+	resized.connect(_apply_nudge)
 	resized.connect(_update_soft_edges)
 
 
@@ -310,9 +317,11 @@ func _set_panning(on: bool) -> void:
 func _apply_nudge() -> void:
 	if _texture_rect == null or kind != Kind.CHARACTER:
 		return
+	var rise := FigureRoom.rise(size, _texture_rect.texture) if keep_head and not _is_placeholder else 0.0
 	_texture_rect.offset_left = nudge.x
 	_texture_rect.offset_right = nudge.x
-	_texture_rect.offset_top = nudge.y
+	_texture_rect.offset_top = nudge.y - rise
+	_texture_rect.offset_bottom = -rise
 
 
 ## How far the shown window has moved from the centre of the picture, drag

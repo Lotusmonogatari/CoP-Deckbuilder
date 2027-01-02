@@ -56,3 +56,43 @@ func test_every_drawn_visitor_clears_a_tall_plate() -> void:
 func test_a_groups_names_stand_one_under_the_other() -> void:
 	assert_eq(VisitLayout.plate_name("A B, C D, and E F"), "A B,\nC D,\nand E F")
 	assert_eq(VisitLayout.plate_name("A B"), "A B")
+
+
+# --- Close-ups (2027-01-02, Cameron: everybody the same size, crouching or standing) -------------------------------------------------
+
+## A picture 100 wide and 200 tall whose figure starts `empty` of the way down.
+func _picture(empty: float) -> Texture2D:
+	var image := Image.create(100, 200, false, Image.FORMAT_RGBA8)
+	var top := int(200.0 * empty)
+	image.fill_rect(Rect2i(0, top, 100, 200 - top), Color.WHITE)
+	return ImageTexture.create_from_image(image)
+
+
+func test_a_close_up_raises_a_crouching_figure_and_nobody_else() -> void:
+	var frame := Vector2(500.0, 800.0)
+	assert_eq(FigureRoom.rise(frame, _picture(0.0)), 0.0, "someone standing stays")
+	assert_almost_eq(FigureRoom.rise(frame, _picture(0.4)), 800.0 * (0.4 - FigureRoom.CLOSE_UP_DROP), 12.0, "the head ends up just under the others'")
+	assert_eq(FigureRoom.rise(Vector2.ZERO, _picture(0.4)), 0.0)
+	assert_eq(FigureRoom.rise(frame, null), 0.0)
+
+
+func test_only_a_picture_told_to_keep_its_head_is_raised() -> void:
+	var low := ""
+	for opponent: Dictionary in DataDB.opponents:
+		var id := str(opponent["opp_id"])
+		var path := ArtLoader.character_path(id, ArtLoader.DEFEATED, "")
+		if path.ends_with("%s_%s.png" % [id, ArtLoader.DEFEATED]) and FigureRoom.rise(Vector2(900.0, 900.0), ArtLoader.character(id, ArtLoader.DEFEATED)) > 100.0:
+			low = id
+			break
+	assert_ne(low, "", "somebody kneels or crouches when argued down")
+	var art := PlaceholderArt.new()
+	art.kind = PlaceholderArt.Kind.CHARACTER
+	art.art_id = low
+	art.expression = ArtLoader.DEFEATED
+	art.size = Vector2(900.0, 900.0)
+	add_child_autofree(art)
+	assert_eq(art._texture_rect.offset_bottom, 0.0, "a full figure keeps its feet on the floor")
+	art.keep_head = true
+	assert_lt(art._texture_rect.offset_bottom, -100.0)
+	art.expression = ArtLoader.NEUTRAL
+	assert_gt(art._texture_rect.offset_bottom, -60.0, "and comes down again with the next pose")

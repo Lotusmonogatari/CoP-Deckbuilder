@@ -40,6 +40,26 @@ static func nudge(box: Rect2, plate: Rect2, right: float, figure: Vector2, outli
 	return best
 
 
+## The lowest a head may sit in a close-up, as a share of the picture's frame.
+const CLOSE_UP_DROP := 0.08
+
+
+## How far a close-up moves a picture up (2027-01-02, Cameron). Someone who crouches or kneels keeps empty space above them, so they stay
+## the size they are when they stand; where the panels cut everybody off at the waist, that would leave only the top of their head.
+static func rise(frame: Vector2, texture: Texture2D) -> float:
+	if texture == null or frame.x <= 0.0 or frame.y <= 0.0:
+		return 0.0
+	var outline := outline_of(texture)
+	var first := 0
+	while first < outline.size() and outline[first] >= 1.0:
+		first += 1
+	if outline.is_empty() or first >= outline.size():
+		return 0.0
+	var figure := texture.get_size()
+	var tall := figure.y * minf(frame.x / figure.x, frame.y / figure.y)
+	return maxf((frame.y - tall) / 2.0 + tall * float(first) / outline.size() - frame.y * CLOSE_UP_DROP, 0.0)
+
+
 ## The leftmost point of the figure in the rows that stand beside the plate (far right when none of it does).
 static func _figure_left(at: Vector2, drawn: Vector2, plate: Rect2, outline: PackedFloat32Array) -> float:
 	var left := INF

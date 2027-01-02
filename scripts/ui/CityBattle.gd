@@ -94,6 +94,7 @@ func place() -> void:
 	var middles := [PLAYER_MIDDLE, OPPONENT_MIDDLE]
 	for index in _portraits.size():
 		var portrait := _portraits[index]
+		(portrait as PlaceholderArt).keep_head = not full
 		portrait.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		portrait.position = Vector2(_px(float(middles[index]) - FIGURE_WIDTH / 2.0), top + (_px(PLAYER_DROP) if index == 0 and not full else 0.0))
 		portrait.size = Vector2(_px(FIGURE_WIDTH), height)

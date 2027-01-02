@@ -34,6 +34,7 @@ static func frame_close_up(room: Control, player: Control, opponent: Control) ->
 	for figure: Control in [player, opponent]:
 		figure.reparent(window, false)
 		figure.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		(figure as PlaceholderArt).keep_head = true
 	var place := func() -> void:
 		var size := Vector2(window.size.x * WIDE, window.size.y * TALL)
 		for figure: Control in [player, opponent]:

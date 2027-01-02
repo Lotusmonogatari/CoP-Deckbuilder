@@ -5799,3 +5799,18 @@ The same report listed an error the game had noticed ("Lambda capture at index 0
 ## Your guard stops the opponent's Gain too (2027-01-02, Cameron)
 
 One rule for both sides, at Cameron's yes: when the opponent's Gain runs out of undecided people and turns to the player's own, it meets the player's guard first, one for one, and spends it (`BarModel.opponent_gains`, `BattleEngine._resolve_intent`). The line after the move says what the guard absorbed, the number shows on the player's figure, and the player wears the guarding face when nobody was taken. A press conference, where a Gain moves nothing, spends no guard. How to Play says the rule once for both sides. Win rates in 784 practice fights did not change.
+
+## Everybody the same size, crouching or standing (2027-01-02, Cameron)
+
+The game fits each picture to one height, so an older picture of somebody kneeling was drawn as tall as that person standing, head and all. All 1,347 character pictures were measured (the face against the picture's height) and then looked at, pose beside pose.
+
+| What | How many |
+|---|---|
+| Poses given empty space above them, so the person keeps their standing size | 76: 64 battle poses of 42 looks (opponents and protagonists) and 12 people with one picture (DI70, DI74, DI75, DI76, VI198, AC20, CA89, VI136, VEN01, SF20, VI130, CB50) |
+| Other pictures trimmed of a blank border, so nobody stands smaller than the rest | 266 (VI01, VI12, and SF07 had the widest) |
+
+Nothing inside a figure changed. Differences left as they are: a pose that leans toward the viewer has a larger head, and a group or a wide prop is fitted by its width.
+
+In a close-up the panels cut everybody off at the waist, and a crouching person would have sunk out of view. There the picture moves up so the face stays just under where the others' faces are (`FigureRoom.rise`, `PlaceholderArt.keep_head`), at the same size.
+
+`tools/fit_figures.py` does the trimming and the space for new pictures, with the shares used here in its first lines. Run `tools/clean_images.py` after it.
