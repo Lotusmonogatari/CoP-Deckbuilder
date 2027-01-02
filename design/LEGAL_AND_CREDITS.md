@@ -74,6 +74,8 @@ A new font needs a line on the page: `tests/test_credits.gd` fails until it has 
 | Made with AI | Sources disagree | Sources disagree | **Open.** See below |
 | Licenses for some countries (such as mainland China) | Check | Check | **Open**: decide where the game is sold |
 
+**How much the page says.** Cameron (2027-01-02): this file keeps the line-by-line record, and the page in the game does not credit each song, picture, or video. Notes by category are fine, such as "Videos were made or assisted by Midjourney, Suno, and Claude." The fonts and the engine keep their own lines, because their licenses ask for them.
+
 **On AI.** The page says so in Cameron's words since 2026-12-30: it names Photoroom, WordPress, ProWritingAid, Suno, ComiPo!, Midjourney, RPG Maker VX Ace, Claude, Microsoft Excel and Word, and Paint 3D. If a store form asks whether pictures, music, or text were made with AI, the answer is yes. Steam asks every developer this.
 
 **If the game changes,** the privacy text must change with it: online scores, crash reporting, ads, purchases, or a link that opens a browser. `tests/test_credits.gd` fails if a script starts to use the internet.
