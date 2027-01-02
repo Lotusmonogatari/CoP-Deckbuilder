@@ -393,3 +393,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - A Gain that takes people from the opponent's side meets their guard first (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - The player's guard stops the opponent's Gain in the same way (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Older character pictures fitted like the new ones: 76 crouching, kneeling, and seated poses keep a standing person's scale, 266 blank borders trimmed, and close-ups keep a crouching face in view (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Character picture review: estimated heights, look-alikes, and quality flags for Cameron's marks (documents only) (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)

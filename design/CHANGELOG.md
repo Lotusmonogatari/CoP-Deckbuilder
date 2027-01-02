@@ -5814,3 +5814,15 @@ Nothing inside a figure changed. Differences left as they are: a pose that leans
 In a close-up the panels cut everybody off at the waist, and a crouching person would have sunk out of view. There the picture moves up so the face stays just under where the others' faces are (`FigureRoom.rise`, `PlaceholderArt.keep_head`), at the same size.
 
 `tools/fit_figures.py` does the trimming and the space for new pictures, with the shares used here in its first lines. Run `tools/clean_images.py` after it.
+
+## Character picture review: heights, look-alikes, and quality (2027-01-02, Cameron)
+
+Documents only; nothing in the game changed. Cameron asked for three things, and all of them are in `design/review/CHARACTER_REVIEW_2027-01-02.md`, with a workbook beside it that has a yellow column for his marks.
+
+| Item | Result |
+|---|---|
+| Height chart | 658 figures ranked from tallest to shortest, and 23 not measured because they are bent, seated, or seen from above |
+| Look-alikes | 32 groups of different people who look nearly the same, and 70 groups that are partly alike or alike for a reason (family, uniform, group) |
+| Quality | 9 faults in the drawing, 11 opponents or protagonists whose clothes or colors change between poses, and 8 groups in a style unlike the rest |
+
+The heights are estimates from the drawn proportions, with an assumed average of 172 cm for men and 160 cm for women. They are not canon until Cameron says so.
