@@ -384,3 +384,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - An arena in a city's look no longer runs off the screen at Large text or with Finish the meeting, and the art checklist is refreshed (2027-01-01, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Six more opponents drawn (101 of 165): OP26, OP56, OP68, OP113, OP117, and OP142 (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A visitor's picture moves right, and a wide group gets a little smaller, so the name plate covers nobody; three names stand one under the other (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
+- Eight more opponents drawn (109 of 165): OP08, OP49, OP86, OP89, OP95, OP96, OP137, and OP152 (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)

@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 28 / 28 |
-| Opponents | 505 / 825 |
+| Opponents | 545 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1145 |
 | Card art | 76 / 91 |
@@ -109,8 +109,8 @@ stands in for every expression.
 | OP44 | Kina Kewtum | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP55 | Lyosha Morozov | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP61 | Miho Shingumi | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP89 | Tsuneo Yoneda | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP95 | Xiong Xiaodan | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP89 | Tsuneo Yoneda | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP95 | Xiong Xiaodan | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP38 | Katsumiko Yamamura | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP72 | Sadao Nishikawa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP56 | Mao Saeki | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -129,12 +129,12 @@ stands in for every expression.
 | OP97 | Yoshi Toda | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP03 | Ani Aman | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP07 | Arisu Fukunaga | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP49 | Kiyomi Gima | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP49 | Kiyomi Gima | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP53 | Leonard Ridgway | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP86 | Tomihisa Shimao | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP86 | Tomihisa Shimao | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP93 | Xiang Huang | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP96 | Yakuwakka Yayarini | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP08 | Atsuko Takeo | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP96 | Yakuwakka Yayarini | ✓ | ✓ | ✓ | ✓ | ✓ |
+| OP08 | Atsuko Takeo | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP28 | Iida Eri | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP02 | Amaya Matsumae | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP26 | Hyun-jae Hyeong | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -174,7 +174,7 @@ stands in for every expression.
 | OP134 | Nobuko Ezaki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP135 | Umi Sorazami | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP136 | Tsuyoshi Nakahara | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP137 | Satomi Akaishi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP137 | Satomi Akaishi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP138 | Naoki Hamasaki | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP139 | Mayumi Okuda | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP140 | Eriko Tsunoda | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -189,7 +189,7 @@ stands in for every expression.
 | OP149 | Kana Higuchi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP150 | Shun Takemura | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP151 | Yuka Hattori | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP152 | Kunihiko Ōzeki | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP152 | Kunihiko Ōzeki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP153 | Masae Yoshinaga | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP154 | Kanto Ishigami | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP155 | Wakka Okumura | ☐ | ☐ | ☐ | ☐ | ☐ |
