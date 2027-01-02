@@ -5783,3 +5783,7 @@ The sizes are Claude's draft: `design/review/TIER_DIFFICULTY_2027-01-02.md`, wit
 ## Voice and Tone Guide 1.4 (2027-01-02, Cameron)
 
 One clean version with a quick reference at the front. Rules that later rulings replaced are taken out (humor in a setup or from a person in a scene, three lists of suits, lengths in five places, finished to-do lists); version 1.3 is at commit `585ce5cc`. New in it: the word list, surprises, the six parties, and how protesters, allies, the Speech Coach, and card givers speak. Section numbers are as before, so the tools' references hold. Cameron's answers the same day: a party leader speaks in their own suits from the Opponents tab, kept promises run 55 to 80 words, and the seven outlet manners are approved (the "draft" note is off their rows in the Outlets tab). `INFORMATION_STANDARDS.md` and `CONTENT_GUIDE.md` no longer give an old reply length or ask for dry wit.
+
+## A filter that turned into a blank button after a few taps (2027-01-02, a tester's report)
+
+Tapping "Topics" on the Gauntlets page a few times left a pale, blank button with a green edge, and sometimes cut the word to "Topi". On a phone the finger still counts as resting on a button after a tap, and a button that is switched on and touched had no dress of its own, so the plain one showed: pale words on a pale fill, in a narrower box. `ConversationStyles.dress_button` now dresses that state, too. This also covers the squares on New Game and the deck's view buttons. A test in `test_list_filters.gd` checks it in the three looks.

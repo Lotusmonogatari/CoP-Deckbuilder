@@ -39,7 +39,9 @@ static func dress_button(button: Button, look: Dictionary, primary: bool) -> voi
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		button.add_theme_color_override(state, ink)
 	button.add_theme_color_override("font_disabled_color", muted)
-	for state: String in ["normal", "hover", "pressed", "focus"]:
+	# "hover_pressed" is an on and off button that is on with the finger still counted as resting on it, which is what a phone reports after
+	# every tap. Without its own box it fell back to the plain theme's: pale words on a pale fill, and narrower (a tester's report, 2027-01-02).
+	for state: String in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 		button.add_theme_stylebox_override(state, _box(look, fill, ink))
 	# Disabled reads as disabled in every style: the card colour dimmed, a muted edge and muted words (never the accent).
 	var card: Color = look["card"]

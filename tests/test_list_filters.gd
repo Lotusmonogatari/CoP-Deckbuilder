@@ -58,3 +58,27 @@ func test_a_row_with_no_filters_of_its_own_always_stays() -> void:
 	((list[1] as Label).get_parent()).add_child(due)
 	(list[0] as ListSearch).apply()
 	assert_true(due.visible)
+
+
+## A tester's report (2027-01-02): on a phone the finger still counts as resting on a button after a tap, and a filter that was on and touched
+## had no dress for that state: pale words on a pale box with a green edge, in a narrower box that cut "Topics" short.
+func test_a_filter_that_is_on_and_touched_keeps_its_look_and_its_width() -> void:
+	for style: String in [UiStyles.LIVING_OFFICE, UiStyles.BROADCAST, UiStyles.WOODBLOCK]:
+		UiStyle.trying = style
+		Layout.apply_ui_style()
+		var search := ListSearch.make()
+		search.add_filters([["topic", Text.say("levels.filter_topic")]], [])
+		add_child_autofree(search)
+		var button := search.find_child("Filter_topic", true, false) as Button
+		for on: bool in [true, false, true]:
+			button.button_pressed = on
+			var rest := button.get_theme_stylebox("pressed")
+			var touched := button.get_theme_stylebox("hover_pressed")
+			assert_eq(touched.get_minimum_size(), rest.get_minimum_size(), "%s: a touched filter is as wide as one at rest" % style)
+			if touched is StyleBoxFlat and rest is StyleBoxFlat:
+				assert_eq((touched as StyleBoxFlat).bg_color, (rest as StyleBoxFlat).bg_color, "%s: a touched filter keeps its fill" % style)
+				assert_eq((touched as StyleBoxFlat).border_color, (rest as StyleBoxFlat).border_color, "%s: a touched filter keeps its edge" % style)
+			else:
+				assert_eq(touched.get_class(), rest.get_class(), "%s: a touched filter keeps its kind of box" % style)
+	UiStyle.trying = ""
+	Layout.apply_ui_style()

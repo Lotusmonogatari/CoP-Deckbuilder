@@ -389,3 +389,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Two more opponents drawn (111 of 165): OP59 and OP85 (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Harder arenas in Tier 1 (one change each) and Tier 2 (two each): turns, gaffe limit, energy, opponent start, or threshold (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - Voice and Tone Guide 1.4: one clean version with a quick reference, later rulings added, replaced rules taken out, and the outlet manners approved (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
+- A filter on the Gauntlets page no longer turns blank or cuts its word after a few taps (2027-01-02, a tester's report; branch `claude/clever-goodall-aagrc8`)
