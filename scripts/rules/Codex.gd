@@ -133,6 +133,41 @@ static func found_by_laws(docs: Array, statuses: Dictionary) -> Array[String]:
 	return out
 
 
+# --- a page that grows with each performance watched (2027-01-02, Cameron) ---------------------------------------------------------------
+# An Unlock of "performance" names a performer (Unlock Value, an Area Character ID). The page is found the first day the player watches
+# that person perform, with its first clip; each later day watched adds the next clip of its Video cell ("one; two; three").
+
+const PERFORMANCE := "performance"
+
+
+## Every clip a document names in its Video cell, in order.
+static func clips(doc: Dictionary) -> Array[String]:
+	var out: Array[String] = []
+	var cell: Variant = doc.get("video")   # a blank workbook cell is null
+	for part: String in ("" if cell == null else str(cell)).split(";", false):
+		if not part.strip_edges().is_empty():
+			out.append(part.strip_edges())
+	return out
+
+
+## The clips the player may watch. `days_watched` is {performer ID: {"day": the last day watched, "count": days watched}}.
+static func open_clips(doc: Dictionary, days_watched: Dictionary) -> Array[String]:
+	var all := clips(doc)
+	if str(doc.get("unlock", "")) != PERFORMANCE:
+		return all
+	return all.slice(0, int((days_watched.get(str(doc.get("unlock_value", "")), {}) as Dictionary).get("count", 0)))
+
+
+## `days_watched` with today counted for the performer; the same day is counted once.
+static func with_watched(days_watched: Dictionary, performer: String, day: int) -> Dictionary:
+	var entry: Dictionary = days_watched.get(performer, {})
+	if performer.is_empty() or int(entry.get("day", -1)) == day:
+		return days_watched
+	var next := days_watched.duplicate(true)
+	next[performer] = {"day": day, "count": int(entry.get("count", 0)) + 1}
+	return next
+
+
 ## `found` with the document added (found today, not read); unchanged when it is already found.
 static func with_found(found: Dictionary, doc_id: String, day: int) -> Dictionary:
 	if doc_id.is_empty() or found.has(doc_id):

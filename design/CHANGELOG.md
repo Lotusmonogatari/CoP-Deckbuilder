@@ -5754,3 +5754,13 @@ The plate with the three protesters' names covered a sign and a face. In Office 
 
 Atsuko Takeo (OP08), Kiyomi Gima (OP49), Tomihisa Shimao (OP86), Tsuneo Yoneda (OP89), Xiong Xiaodan (OP95), Yakuwakka Yayarini (OP96), Satomi Akaishi (OP137), and Kunihiko Ōzeki (OP152), six poses each: 109 of 165 opponents are drawn.
 The pictures are trimmed to the figure and carry the clean file information. Crouching, kneeling, kicking, and wide-legged poses keep empty space above them, so nobody grows from one pose to the next. The eight have a written Look in the workbook (Claude's draft, from the pictures).
+
+## The Winter Crane's three dances in the Library, and a smooth BO4 concert video (2027-01-02, Cameron)
+
+| Part | What |
+|---|---|
+| His page | LD369, The Winter Crane, under a new Performers heading. The text is Claude's draft from facts already in the game |
+| How it opens | Watch the Performance (VA20) while he is the one on stage: the first day finds the page with Dance 1, and the second and third days add Dance 2 and Dance 3. The card at the Stage says what was added; nothing tells of it before |
+| The videos | `winter_crane_dance_1` to `_3`, converted from Cameron's clips at their own shape (512x768). They have no sound, so the game's music plays on |
+| Data | Library Documents: the Unlock `performance` (Unlock Value: the performer's ID), the Category `performer`, and several names in one Video cell with `;` between them. The save has `performances_watched`; an older save starts with none |
+| `bo4_concert_1` | Replaced with Cameron's new file. The old one was 1080x1920 in only 3.4 MB, and about 108 of its 1,215 frames were different pictures. The new one is 720x1280 in 24 MB and keeps every frame the source has |

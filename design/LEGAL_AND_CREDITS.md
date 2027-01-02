@@ -29,6 +29,7 @@ Written 2026-12-30 for Cameron. The game's own page is **Administration → Help
 | Song lyrics in the Library | From Cameron's Yezo Song Lyrics Compendium. "Sōran, Now" quotes chants of the traditional Sōran-bushi | Nothing for a traditional song | Done |
 | Concert video `ne3_concert_1` | Midjourney pictures and Suno sound (Cameron, 2026-12-30) | As above | Done, on the same paid plans |
 | Concert video `bo4_concert_1`, added 2027-01-01 | Midjourney images, Suno sound and video (Cameron, 2027-01-01) | As above | Done, on the same paid plans |
+| Dance videos `winter_crane_dance_1` to `_3`, added 2027-01-02 | Cameron's clips, no sound. Made with Midjourney by the first clip's file name; Cameron to confirm | As above | Waiting for Cameron's confirmation |
 | GUT (tests) and the other tools in `design/`, `tools/` | MIT and others | Not part of the exported game | Nothing owed |
 
 A new font needs a line on the page: `tests/test_credits.gd` fails until it has one. New music, sounds, or pictures made by someone else need a row here and a credit.

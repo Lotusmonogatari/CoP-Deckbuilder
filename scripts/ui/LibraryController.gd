@@ -315,6 +315,7 @@ func _category_name(category: String) -> String:
 		"record": return Text.say("codex.category_record")
 		"organization": return Text.say("codex.category_organization")
 		"place": return Text.say("codex.category_place")
+		"performer": return Text.say("codex.category_performer")
 	return category
 
 
@@ -335,6 +336,7 @@ func _doc_row(doc: Dictionary) -> Dictionary:
 		"own_party": line = Text.say("codex.from_party")
 		"line": line = Text.say("codex.from_line")
 		"law": line = Text.say("codex.from_law")
+		Codex.PERFORMANCE: line = Text.say("codex.from_performance")
 	return {"id": id, "node": "Doc_" + id, "title": str(doc.get("title", "")), "line": line, "state": state}
 
 
@@ -374,10 +376,21 @@ func _show_reader(id: String) -> void:
 	header.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	rows.append(header)
 	rows.append(CodexViews.reader(doc))
-	var video := "" if is_room else _video_of(id)
-	if not video.is_empty():
+	var videos: Array[String] = []   # a Room file has none
+	if not is_room:
+		videos = _videos_of(id)
+	if videos.size() == 1:
 		rows.append(_reader_button("ReaderWatch", Text.say("codex.watch"), true, true,
-			CodexVideo.play.bind(_video_panel, video, str(doc.get("title", "")))))
+			CodexVideo.play.bind(_video_panel, videos[0], str(doc.get("title", "")))))
+	elif videos.size() > 1:
+		# One button for each clip, in a row under the page.
+		var watch_row := HBoxContainer.new()
+		watch_row.name = "ReaderWatchRow"
+		watch_row.add_theme_constant_override("separation", int(ScrollStyle.len_px(8.0)))
+		for index in videos.size():
+			watch_row.add_child(_reader_button("ReaderWatch%d" % (index + 1), Text.say("codex.watch_dance", {"number": index + 1}), true, true,
+				CodexVideo.play.bind(_video_panel, videos[index], str(doc.get("title", "")))))
+		rows.append(watch_row)
 	var buttons := HBoxContainer.new()
 	buttons.name = "ReaderButtons"
 	buttons.add_theme_constant_override("separation", int(ScrollStyle.len_px(8.0)))
@@ -413,7 +426,7 @@ func _document_doc(doc_id: String) -> Dictionary:
 			paragraphs.append(paragraph.strip_edges())
 	var result := {"kicker": str(doc.get("kicker", "")), "title": str(doc.get("title", "")), "title_jp": UiKit.jp(doc, "title_jp"),
 		"paragraphs": paragraphs, "footer": ""}
-	var poster := CodexVideo.poster(_video_of(doc_id))
+	var poster := CodexVideo.posters(_videos_of(doc_id))
 	if poster != null:
 		result["extra"] = poster
 	# A law's page carries the record of its vote (2026-12-24); a page the Library makes itself sums the bill up above it.
@@ -429,11 +442,9 @@ func _document_doc(doc_id: String) -> Dictionary:
 	return result
 
 
-## The clip a document names in its Video column, or "" (no column value, or no file yet: the reader then shows no Watch button).
-func _video_of(doc_id: String) -> String:
-	var cell: Variant = RunCodex.codex_find_row(GameState, doc_id).get("video")   # a blank workbook cell is null
-	var video := "" if cell == null else str(cell)
-	return video if CodexVideo.has_video(video) else ""
+## The clips of a document's Video column the player may watch; one with no file yet is left out, and with none the reader shows no Watch button.
+func _videos_of(doc_id: String) -> Array[String]:
+	return Codex.open_clips(RunCodex.codex_find_row(GameState, doc_id), GameState.performances_watched).filter(CodexVideo.has_video)
 
 
 func _room_file_doc(stage_id: String, look: Dictionary) -> Dictionary:

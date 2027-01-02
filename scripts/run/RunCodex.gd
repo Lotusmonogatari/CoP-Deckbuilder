@@ -45,6 +45,23 @@ static func codex_sync_laws(gs: Node) -> void:
 		codex_find(gs, doc_id)
 
 
+## The player has watched `performer` on the Stage today: their page is found, or its next clip is added. Returns what was added, one line for
+## each, or "" when nothing was.
+static func performance_watched(gs: Node, performer: String) -> String:
+	var before: Dictionary = gs.performances_watched
+	gs.performances_watched = Codex.with_watched(before, performer, RunVenues.venue_today(gs))
+	var added: Array[String] = []
+	for doc: Dictionary in documents(gs):
+		if str(doc.get("unlock", "")) != Codex.PERFORMANCE or str(doc.get("unlock_value", "")) != performer:
+			continue
+		var clips := Codex.open_clips(doc, gs.performances_watched)
+		if codex_find(gs, str(doc["doc_id"])):
+			added.append(str(doc["title"]))
+		elif clips.size() > Codex.open_clips(doc, before).size():
+			added.append(Text.say("codex.added_dance", {"title": str(doc["title"]), "number": clips.size()}))
+	return "\n".join(added)
+
+
 static func codex_state(gs: Node, doc_id: String) -> String:
 	return Codex.state_of(gs.codex_found, doc_id)
 

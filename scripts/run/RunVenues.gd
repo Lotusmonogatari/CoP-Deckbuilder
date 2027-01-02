@@ -572,7 +572,9 @@ static func _stage_perform(gs: Node, venue_id: String, activity_id: String, befo
 		return AreaCharacters.speakers_of(str(line.get("speaker", "")) if line.get("speaker") != null else "").has(id)
 	var line := OverheardLines.pick(DataDB.venue_lines, venue_row(gs, venue_id), "", venue_context(gs), [], int(DataDB.get_balance("overheard_specific_boost", 5)),
 		hash("%d|%d|perform-line|%s|%d" % [gs.run_seed, venue_today(gs), activity_id, before]), own)
-	return {"speaker": id, "text": str(line.get("text", "")) if not line.is_empty() else "", "unlocked": _line_heard(gs, line), "performer": id}
+	# The Library adds what the line opens and what watching this person opens (2027-01-02).
+	var added: Array = [_line_heard(gs, line), RunCodex.performance_watched(gs, id)].filter(func(title: String) -> bool: return not title.is_empty())
+	return {"speaker": id, "text": str(line.get("text", "")) if not line.is_empty() else "", "unlocked": "\n".join(added), "performer": id}
 
 
 ## An activity with both Rewards and Or XP gives one of them, drawn from a seed: its rewards, or its XP.

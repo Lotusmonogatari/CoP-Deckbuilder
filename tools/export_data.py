@@ -5457,8 +5457,8 @@ PROTAGONIST_OPPONENTS = ("OP06", "OP22", "OP35", "OP40")
 
 
 # Law, record and organization joined on 2026-12-07 (and place on 2026-12-25) under Cameron's canon rulings (a Text row codex.category_<name> gives each its heading).
-LIBRARY_CATEGORIES = ("party_platform", "ne3", "songs", "history", "minister_profile", "law", "record", "organization", "place")
-LIBRARY_UNLOCKS = ("start", "own_party", "line", "law")
+LIBRARY_CATEGORIES = ("party_platform", "ne3", "songs", "history", "minister_profile", "law", "record", "organization", "place", "performer")
+LIBRARY_UNLOCKS = ("start", "own_party", "line", "law", "performance")
 
 
 def check_library_documents(data, report):
@@ -5468,6 +5468,7 @@ def check_library_documents(data, report):
     docs = {str(d.get("doc_id")): d for d in data.get("library_documents", [])}
     parties = {str(p.get("party_id")) for p in data.get("parties", [])}
     bills = {str(k) for k in data.get("floor_votes", {})}
+    people = {str(p.get("character_id")) for p in data.get("area_characters", [])}
     named = {}
     for line in data.get("venue_lines", []):
         target = line.get("unlocks_doc")
@@ -5496,15 +5497,17 @@ def check_library_documents(data, report):
                 report.error(where, f"Unlock Value {doc.get('unlock_value')!r} must be 'BIxx passed', 'BIxx amended' or 'BIxx failed'")
             elif match.group(1) not in bills:
                 report.error(where, f"Unlock Value names bill {match.group(1)}, which is not a Floor Vote bill")
+        if doc.get("unlock") == "performance" and str(doc.get("unlock_value") or "") not in people:
+            report.error(where, f"Unlock Value {doc.get('unlock_value')!r} must be the Area Character ID of the performer")
         if doc.get("unlock") == "own_party" and str(doc.get("party") or "") not in parties:
             report.error(where, f"own_party needs a real Party ID, not {doc.get('party')!r}")
         if doc.get("party") and str(doc.get("party")) not in parties:
             report.error(where, f"Party {doc.get('party')!r} is not a party ID")
         if str(doc.get("note") or "").upper().startswith("DRAFT"):
             report.warn(where, "A draft row: hidden from players until its Note stops beginning with DRAFT")
-        video = str(doc.get("video") or "")
-        if video:
+        for video in [v.strip() for v in str(doc.get("video") or "").split(";") if v.strip()]:
             # Video (2026-12-09): a file name in assets/video/ without its extension; lowercase ASCII, an .ogv, and a .png poster beside it.
+            # Several names with ";" between them are several clips on one page (2027-01-02).
             if not re.fullmatch(r"[a-z0-9_]+", video):
                 report.error(where, f"Video {video!r} must be lowercase ASCII letters, digits and underscores (the file name without .ogv)")
             elif not (REPO_ROOT / "assets" / "video" / (video + ".ogv")).exists():

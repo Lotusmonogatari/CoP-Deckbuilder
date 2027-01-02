@@ -5,9 +5,7 @@ extends GutTest
 func _named_videos() -> Array[String]:
 	var names: Array[String] = []
 	for doc: Dictionary in DataDB.library_documents:
-		var video: Variant = doc.get("video")   # a blank workbook cell is null
-		if video != null and not str(video).is_empty():
-			names.append(str(video))
+		names.append_array(Codex.clips(doc))
 	return names
 
 
@@ -40,8 +38,9 @@ func test_a_video_with_no_file_shows_no_watch_button_and_no_poster() -> void:
 func test_the_player_stops_and_the_music_resumes_when_the_panel_closes() -> void:
 	var video := ""
 	for name_in_data in _named_videos():
-		video = name_in_data
-		break
+		if CodexVideo.has_sound(name_in_data):
+			video = name_in_data
+			break
 	if video.is_empty():
 		pending("no document names a video")
 		return
@@ -58,8 +57,9 @@ func test_the_player_stops_and_the_music_resumes_when_the_panel_closes() -> void
 func test_the_music_pauses_while_the_clip_plays_and_resumes_when_it_finishes() -> void:
 	var video := ""
 	for name_in_data in _named_videos():
-		video = name_in_data
-		break
+		if CodexVideo.has_sound(name_in_data):
+			video = name_in_data
+			break
 	if video.is_empty():
 		pending("no document names a video")
 		return
@@ -78,3 +78,29 @@ func test_the_music_pauses_while_the_clip_plays_and_resumes_when_it_finishes() -
 	assert_true(music.stream_paused, "playing the clip again holds the music again")
 	toggle.pressed.emit()   # Stop
 	assert_false(music.stream_paused, "stopping the clip lets the music carry on")
+
+
+func test_a_clip_with_no_sound_leaves_the_music_playing_and_keeps_its_shape() -> void:
+	var silent := _named_videos().filter(func(video: String) -> bool: return not CodexVideo.has_sound(video))
+	if silent.is_empty():
+		pending("every clip has sound")
+		return
+	Audio.play_music("music_office")
+	var panel := Overlay.new()
+	add_child_autofree(panel)
+	CodexVideo.play(panel, silent[0], "Test")
+	assert_false((Audio.get("_music") as AudioStreamPlayer).stream_paused, "the music plays on")
+	var size := (panel.find_child("VideoPlayer", true, false) as Control).custom_minimum_size
+	var picture := (load(CodexVideo.FOLDER + silent[0] + CodexVideo.POSTER_EXTENSION) as Texture2D).get_size()
+	assert_almost_eq(size.x / size.y, picture.x / picture.y, 0.01, "nobody is stretched")
+	assert_lte(size.x, CodexVideo.BOX_SIZE.x)
+	assert_lte(size.y, CodexVideo.BOX_SIZE.y)
+	panel.close()
+
+
+func test_several_clips_show_their_pictures_side_by_side() -> void:
+	assert_null(CodexVideo.posters([] as Array[String]))
+	var names := _named_videos().slice(0, 2)
+	var row := CodexVideo.posters(names)
+	assert_eq(row.get_child_count(), names.size())
+	row.free()
