@@ -5764,3 +5764,8 @@ The pictures are trimmed to the figure and carry the clean file information. Cro
 | The videos | `winter_crane_dance_1` to `_3`, converted from Cameron's clips at their own shape (512x768). They have no sound, so the game's music plays on |
 | Data | Library Documents: the Unlock `performance` (Unlock Value: the performer's ID), the Category `performer`, and several names in one Video cell with `;` between them. The save has `performances_watched`; an older save starts with none |
 | `bo4_concert_1` | Replaced with Cameron's new file. The old one was 1080x1920 in only 3.4 MB, and about 108 of its 1,215 frames were different pictures. The new one is 720x1280 in 24 MB and keeps every frame the source has |
+
+## Two more opponents drawn (2027-01-02, Cameron)
+
+Masayoshi Sera (OP59) and Tobira Hideyoshi (OP85), six poses each: 111 of 165 opponents are drawn.
+The pictures are trimmed to the figure and carry the clean file information. Masayoshi Sera's crouching pose keeps empty space above it, so he does not grow when he is hit. Both have a written Look in the workbook (Claude's draft, from the pictures).

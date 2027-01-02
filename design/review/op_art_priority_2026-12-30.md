@@ -4,12 +4,12 @@ Five pictures each: neutral, attacking, guarding, gaining, damaged. PNG, transpa
 
 | | Opponents |
 |---|---|
-| All five pictures drawn | 109 of 165 |
-| Nothing drawn: they show a plain dark figure | 47 |
+| All five pictures drawn | 111 of 165 |
+| Nothing drawn: they show a plain dark figure | 45 |
 | One borrowed picture for every expression | 9 |
-| Pictures still to draw | 280 |
+| Pictures still to draw | 270 |
 
-Rows 1 to 28 keep the order they had before the seating of 2026-12-31, when it went by how many rooms can seat the opponent. The Rooms column is up to date: nearly everybody now has 60 to 63, so the number no longer says whom to draw first. Rows 29 to 47 are your own group, in your order. OP03, OP05, OP29, OP39, and OP44 came in later the same day, and OP07, OP24, OP36, OP42, OP47, OP53, and OP75 on 2026-12-31, and OP26, OP56, OP68, OP113, OP117, and OP142 on 2027-01-02, and OP08, OP49, OP86, OP89, OP95, OP96, OP137, and OP152 after them the same day.
+Rows 1 to 28 keep the order they had before the seating of 2026-12-31, when it went by how many rooms can seat the opponent. The Rooms column is up to date: nearly everybody now has 60 to 63, so the number no longer says whom to draw first. Rows 29 to 45 are your own group, in your order. OP03, OP05, OP29, OP39, and OP44 came in later the same day, and OP07, OP24, OP36, OP42, OP47, OP53, and OP75 on 2026-12-31, and OP26, OP56, OP68, OP113, OP117, and OP142 on 2027-01-02, and OP08, OP49, OP86, OP89, OP95, OP96, OP137, and OP152 after them the same day, and then OP59 and OP85.
 
 ## 1. Nothing drawn yet
 
@@ -53,15 +53,13 @@ Rows 1 to 28 keep the order they had before the seating of 2026-12-31, when it w
 | 36 | OP23 | Harumi Asato | KJT | F | 60 | 5 of 5 |
 | 37 | OP50 | Kokuni Yatsumachi | BU | M | 61 | 5 of 5 |
 | 38 | OP57 | Masanori Shizugata | BU | M | 62 | 5 of 5 |
-| 39 | OP59 | Masayoshi Sera | KJT | M | 113 | 5 of 5 |
-| 40 | OP71 | Ran Sachiko | BU | F | 78 | 5 of 5 |
-| 41 | OP81 | Taiyou Nigate | BU | M | 69 | 5 of 5 |
-| 42 | OP82 | Tama Tsujikonō | FP | M | 62 | 5 of 5 |
-| 43 | OP85 | Tobira Hideyoshi | FPI | M | 115 | 5 of 5 |
-| 44 | OP97 | Yoshi Toda | CI | M | 62 | 5 of 5 |
-| 45 | OP98 | Yoshida Cho | KJT | F | 62 | 5 of 5 |
-| 46 | OP34 | Tae-jun Jung | FP | M | 62 | 5 of 5 |
-| 47 | OP74 | Yun-hee Seong | BU | F | 61 | 5 of 5 |
+| 39 | OP71 | Ran Sachiko | BU | F | 78 | 5 of 5 |
+| 40 | OP81 | Taiyou Nigate | BU | M | 69 | 5 of 5 |
+| 41 | OP82 | Tama Tsujikonō | FP | M | 62 | 5 of 5 |
+| 42 | OP97 | Yoshi Toda | CI | M | 62 | 5 of 5 |
+| 43 | OP98 | Yoshida Cho | KJT | F | 62 | 5 of 5 |
+| 44 | OP34 | Tae-jun Jung | FP | M | 62 | 5 of 5 |
+| 45 | OP74 | Yun-hee Seong | BU | F | 61 | 5 of 5 |
 
 ## 2. One borrowed picture
 

@@ -8,7 +8,7 @@ stands in for every expression.
 | Kind | Drawn |
 |---|---|
 | Protagonists | 28 / 28 |
-| Opponents | 545 / 825 |
+| Opponents | 555 / 825 |
 | Staff | 120 / 120 |
 | Visitors | 990 / 1145 |
 | Card art | 76 / 91 |
@@ -66,7 +66,7 @@ stands in for every expression.
 | OP45 | Kinkokoro Matsumae | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP50 | Kokuni Yatsumachi | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP09 | Atsushi Fujioka | ✓ | ✓ | ✓ | ✓ | ✓ |
-| OP85 | Tobira Hideyoshi | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP85 | Tobira Hideyoshi | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP81 | Taiyou Nigate | ☐ | ☐ | ☐ | ☐ | ☐ |
 | OP17 | Furukawa Hideki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP23 | Harumi Asato | ☐ | ☐ | ☐ | ☐ | ☐ |
@@ -115,7 +115,7 @@ stands in for every expression.
 | OP72 | Sadao Nishikawa | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP56 | Mao Saeki | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP18 | Gavin Ronaldson | ☐ | ☐ | ☐ | ☐ | ☐ |
-| OP59 | Masayoshi Sera | ☐ | ☐ | ☐ | ☐ | ☐ |
+| OP59 | Masayoshi Sera | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP19 | Goko Morino | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP68 | Okita Shiori | ✓ | ✓ | ✓ | ✓ | ✓ |
 | OP13 | Cyril Slater | ✓ | ✓ | ✓ | ✓ | ✓ |
