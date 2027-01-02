@@ -140,8 +140,14 @@ static func opponent_move(opponent_result: Dictionary, stage: Dictionary,
 
 		"gain":
 			var gained := int(opponent_result.get("gained", 0))
+			var met := int(opponent_result.get("absorbed", 0))
+			if met > 0:
+				parts.append(Text.say("narration.absorbed", {"count": met}))
 			if gained <= 0:
-				return Text.say("narration.gain_none", {"who": who})
+				if met <= 0:
+					return Text.say("narration.gain_none", {"who": who})
+				parts.append(Text.say("narration.nothing_through"))
+				return Text.say("narration.sentence", {"who": who, "clauses": ", ".join(parts)})
 			var split: Dictionary = opponent_result.get("gain_split", {})
 			parts.append(Text.say("narration.won_over_them",
 				{"amount": quantity(stage, gained)}))

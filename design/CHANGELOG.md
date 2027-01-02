@@ -5795,3 +5795,7 @@ Cameron's report: cards that do not pierce went past a guard. They did. Once nob
 The opponent's Gain still goes past the player's guard: that is a separate choice for Cameron. In 784 practice fights each way, the win rate did not change with either rule (79 of 100 in Tier 1, 61 of 100 in Tier 2).
 
 The same report listed an error the game had noticed ("Lambda capture at index 0 was freed"). It was harmless: a button that waits a moment before it can be pressed was gone before the wait ended. Both places that wait (`UiKit.hold_commit`, the scene between stages) now look the button up instead of holding on to it.
+
+## Your guard stops the opponent's Gain too (2027-01-02, Cameron)
+
+One rule for both sides, at Cameron's yes: when the opponent's Gain runs out of undecided people and turns to the player's own, it meets the player's guard first, one for one, and spends it (`BarModel.opponent_gains`, `BattleEngine._resolve_intent`). The line after the move says what the guard absorbed, the number shows on the player's figure, and the player wears the guarding face when nobody was taken. A press conference, where a Gain moves nothing, spends no guard. How to Play says the rule once for both sides. Win rates in 784 practice fights did not change.

@@ -1,6 +1,6 @@
 extends GutTest
 ## A gain that turns to the opponent's own people meets their guard first (2027-01-02, Cameron's report: cards that do not pierce went
-## past a guard). The undecided come across past it.
+## past a guard). The undecided come across past it. The same holds for the opponent's gain and the player's guard.
 
 
 func _bar(mine: int, theirs: int) -> BarModel:
@@ -116,3 +116,51 @@ func test_a_gain_stopped_by_guard_shows_the_gaining_face() -> void:
 	assert_eq(PlayerPortraitPresenter.faces_for_card(gain), [PlayerPortraitPresenter.GAINING])
 	var attack := {"gained": 0, "guard_stopped": 3, "gain_split": {"guard_stopped": 0}}
 	assert_eq(PlayerPortraitPresenter.faces_for_card(attack), [PlayerPortraitPresenter.ATTACKING])
+
+
+func test_the_opponents_gain_meets_the_players_guard() -> void:
+	var bar := _bar(60, 38)   # two undecided
+	assert_eq(bar.opponent_gains(8, 4), 4, "two undecided, four stopped, two taken")
+	assert_eq(bar.last_gain, {"from_undecided": 2, "from_other_side": 2, "wasted": 0, "guard_stopped": 4})
+	assert_true(bar.totals_balance())
+
+
+func test_the_opponents_gain_spends_the_players_guard_and_no_more_than_it_met() -> void:
+	var engine := _engine(50, 50, 0, _card(1, 0))
+	engine.state.bar.player += engine.state.bar.undecided   # nobody is undecided
+	engine.state.bar.undecided = 0
+	engine.state.block = 5
+	var move := engine._resolve_intent({"verb": "gain", "value": 3})
+	assert_eq([int(move["gained"]), int(move["absorbed"]), engine.state.block], [0, 3, 2])
+	move = engine._resolve_intent({"verb": "gain", "value": 6})
+	assert_eq([int(move["gained"]), int(move["absorbed"]), engine.state.block], [4, 2, 0])
+
+
+func test_undecided_people_cost_the_player_no_guard() -> void:
+	var engine := _engine(40, 40, 0, _card(1, 0))
+	engine.state.block = 5
+	var move := engine._resolve_intent({"verb": "gain", "value": 6})
+	assert_eq([int(move["gained"]), int(move["absorbed"]), engine.state.block], [6, 0, 5])
+
+
+func test_a_bar_without_people_spends_no_guard_on_a_gain() -> void:
+	var engine := _engine(40, 40, 0, _card(1, 0))
+	engine.state.bar = BarModel.create(BarModel.Model.SINGLE, 100, 60, 40, 0)
+	engine.state.block = 5
+	var move := engine._resolve_intent({"verb": "gain", "value": 6})
+	assert_eq([int(move["gained"]), int(move["absorbed"]), engine.state.block], [0, 0, 5])
+
+
+func test_the_player_is_told_what_their_guard_kept() -> void:
+	var stage := DataDB.get_stage("ST02")
+	var state := _engine(50, 50, 0, _card(1, 0)).state
+	var kept := Text.say("narration.absorbed", {"count": 3})
+	var all_of_it := {"verb": "gain", "gained": 0, "absorbed": 3, "gain_split": {"from_undecided": 0, "from_other_side": 0}}
+	var said := BattleNarration.opponent_move(all_of_it, stage, state, "Ito")
+	assert_string_contains(said, kept)
+	assert_string_contains(said, Text.say("narration.nothing_through"))
+	assert_eq(PlayerPortraitPresenter.face_for_opponent_move(all_of_it), PlayerPortraitPresenter.GUARDING)
+	var some := {"verb": "gain", "gained": 2, "absorbed": 3, "gain_split": {"from_undecided": 0, "from_other_side": 2}}
+	said = BattleNarration.opponent_move(some, stage, state, "Ito")
+	assert_string_contains(said, kept)
+	assert_false(said.contains(Text.say("narration.nothing_through")), said)

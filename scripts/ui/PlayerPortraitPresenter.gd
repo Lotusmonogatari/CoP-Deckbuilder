@@ -132,9 +132,13 @@ static func face_for_card(applied: Dictionary) -> String:
 
 ## Pure: which face the opponent's own resolved move earns the PLAYER: damaged
 ## when any of an attack got through, guarding when guard stopped all of it
-## (2027-01-01, Cameron).
+## (2027-01-01, Cameron). A gain of theirs that guard kept off the player's
+## people is the guarding face too (2027-01-02).
 static func face_for_opponent_move(opponent_result: Dictionary) -> String:
-	if str(opponent_result.get("verb", "none")) != "attack":
+	var verb := str(opponent_result.get("verb", "none"))
+	if verb == "gain" and int(opponent_result.get("absorbed", 0)) > 0:
+		return GUARDING if int((opponent_result.get("gain_split", {}) as Dictionary).get("from_other_side", 0)) <= 0 else NEUTRAL
+	if verb != "attack":
 		return NEUTRAL
 	if int(opponent_result.get("damage", 0)) > 0:
 		return DAMAGED

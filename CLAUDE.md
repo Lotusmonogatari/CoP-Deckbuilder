@@ -391,3 +391,4 @@ How the code is organised (autoloads, the rules-versus-screens split, the battle
 - Voice and Tone Guide 1.4: one clean version with a quick reference, later rulings added, replaced rules taken out, and the outlet manners approved (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
 - A filter on the Gauntlets page no longer turns blank or cuts its word after a few taps (2027-01-02, a tester's report; branch `claude/clever-goodall-aagrc8`)
 - A Gain that takes people from the opponent's side meets their guard first (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)
+- The player's guard stops the opponent's Gain in the same way (2027-01-02, Cameron; branch `claude/clever-goodall-aagrc8`)

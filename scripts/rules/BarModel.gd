@@ -318,8 +318,10 @@ func reduce_does_nothing() -> bool:
 	return not counts_people() or scored_only
 
 
-## The opponent wins people over, by the same rules as the player.
-func opponent_gains(amount: int) -> int:
+## The opponent wins people over, by the same rules as the player: the
+## undecided first, then the player's own people, with the player's `guard`
+## in front of those (2027-01-02, Cameron).
+func opponent_gains(amount: int, guard: int = 0) -> int:
 	if amount <= 0:
 		return 0
 
@@ -331,6 +333,8 @@ func opponent_gains(amount: int) -> int:
 	opponent += from_undecided
 
 	var still_wanted := amount - from_undecided
+	var met := mini(maxi(guard, 0), still_wanted) if player > 0 else 0
+	still_wanted -= met
 	var from_player := mini(still_wanted, player)
 	player -= from_player
 	opponent += from_player
@@ -341,7 +345,7 @@ func opponent_gains(amount: int) -> int:
 		"from_undecided": from_undecided,
 		"from_other_side": from_player,
 		"wasted": still_wanted - from_player,
-		"guard_stopped": 0,
+		"guard_stopped": met,
 	}
 	return from_undecided + from_player
 

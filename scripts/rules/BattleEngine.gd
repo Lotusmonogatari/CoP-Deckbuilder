@@ -1043,11 +1043,17 @@ func _resolve_intent(intent: Dictionary) -> Dictionary:
 			return {"verb": "attack", "absorbed": absorbed, "damage": lost}
 
 		"gain":
-			var gained := state.bar.opponent_gains(value)
+			# The player's guard stands in front of their people here too. A
+			# bar with no people on it moves nothing and spends nothing.
+			var gained := state.bar.opponent_gains(value, state.block)
+			var split := state.bar.last_gain.duplicate() if state.bar.counts_people() else {}
+			var met := int(split.get("guard_stopped", 0))
+			state.block -= met
 			return {
 				"verb": "gain",
 				"gained": gained,
-				"gain_split": state.bar.last_gain.duplicate(),
+				"gain_split": split,
+				"absorbed": met,
 			}
 
 		"block":
