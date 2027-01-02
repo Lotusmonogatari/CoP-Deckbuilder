@@ -1,0 +1,809 @@
+Stage ID,Arena,Gauntlet,Tier,Kind,Change,Before,After
+ST142,Press Conference on Chishima Coastal Defense Modernization,LV35,1,Press Conference,Gaffe limit,4,3
+ST143,Committee on War: Chishima Coastal Defense Modernization,LV35,1,Committee,Opponent start,35,50
+ST144,Party Caucus on Chishima Coastal Defense Modernization,LV35,1,Caucus,Turns,10,9
+ST296,Floor Debate on Chishima Coastal Defense Modernization,LV35,1,Floor Debate,Gaffe limit,4,3
+ST689,Amendment Debate on Chishima Coastal Defense Modernization,LV35,1,Amendment Debate,Opponent start,40,45
+ST146,Committee on Government Administration: Specified Skilled Worker Visa,LV36,1,Committee,Energy,5,4
+ST147,Committee on Foreign Affairs: Specified Skilled Worker Visa,LV36,1,Committee,Threshold,78,86
+ST148,Party Caucus on Specified Skilled Worker Visa,LV36,1,Caucus,Gaffe limit,5,4
+ST297,Floor Debate on Specified Skilled Worker Visa,LV36,1,Floor Debate,Turns,10,9
+ST690,Amendment Debate on Specified Skilled Worker Visa,LV36,1,Amendment Debate,Opponent start,40,45
+ST149,Town Hall on Grid Resilience and Renewable Energy,LV37,1,Town Hall,Threshold,53,63
+ST150,Committee on the Environment: Grid Resilience and Renewable Energy,LV37,1,Committee,Turns,10,7
+ST151,Committee on Construction and Development: Grid Resilience and Renewable Energy,LV37,1,Committee,Gaffe limit,5,3
+ST152,Party Caucus on Grid Resilience and Renewable Energy,LV37,1,Caucus,Opponent start,40,45
+ST298,Floor Debate on Grid Resilience and Renewable Energy,LV37,1,Floor Debate,Opponent start,40,45
+ST691,Amendment Debate on Grid Resilience and Renewable Energy,LV37,1,Amendment Debate,Turns,14,12
+ST154,Lobbyist Meeting on Consumption Tax Rate,LV38,1,Lobbyist Meeting,Energy,12,9
+ST155,Committee on Finance: Consumption Tax Rate,LV38,1,Committee,Threshold,84,92
+ST156,Party Caucus on Consumption Tax Rate,LV38,1,Caucus,Gaffe limit,5,4
+ST299,Floor Debate on Consumption Tax Rate,LV38,1,Floor Debate,Turns,10,9
+ST692,Amendment Debate on Consumption Tax Rate,LV38,1,Amendment Debate,Opponent start,40,45
+ST157,Press Conference on Prefectural Fiscal Devolution,LV39,1,Press Conference,Threshold,55,57
+ST158,Committee on Government Administration: Prefectural Fiscal Devolution,LV39,1,Committee,Energy,5,4
+ST159,Committee on Finance: Prefectural Fiscal Devolution,LV39,1,Committee,Gaffe limit,3,2
+ST160,Party Caucus on Prefectural Fiscal Devolution,LV39,1,Caucus,Turns,10,9
+ST300,Floor Debate on Prefectural Fiscal Devolution,LV39,1,Floor Debate,Opponent start,40,45
+ST693,Amendment Debate on Prefectural Fiscal Devolution,LV39,1,Amendment Debate,Gaffe limit,4,3
+ST161,Press Conference on Candidate Gender Parity,LV40,1,Press Conference,Threshold,55,57
+ST162,Committee on Government Administration: Candidate Gender Parity,LV40,1,Committee,Turns,10,7
+ST163,Committee on the National Assembly: Candidate Gender Parity,LV40,1,Committee,Opponent start,40,55
+ST164,Party Caucus on Candidate Gender Parity,LV40,1,Caucus,Gaffe limit,5,4
+ST301,Floor Debate on Candidate Gender Parity,LV40,1,Floor Debate,Gaffe limit,4,3
+ST694,Amendment Debate on Candidate Gender Parity,LV40,1,Amendment Debate,Turns,14,12
+ST165,Lobbyist Meeting on Tsugaru Strait Joint Commission,LV41,1,Lobbyist Meeting,Threshold,25,35
+ST166,Committee on Foreign Affairs: Tsugaru Strait Joint Commission,LV41,1,Committee,Energy,4,3
+ST167,Press Conference on Tsugaru Strait Joint Commission,LV41,1,Press Conference,Gaffe limit,4,3
+ST168,Committee on Finance: Tsugaru Strait Joint Commission,LV41,1,Committee,Opponent start,50,65
+ST169,Party Caucus on Tsugaru Strait Joint Commission,LV41,1,Caucus,Turns,10,9
+ST302,Floor Debate on Tsugaru Strait Joint Commission,LV41,1,Floor Debate,Opponent start,40,45
+ST695,Amendment Debate on Tsugaru Strait Joint Commission,LV41,1,Amendment Debate,Gaffe limit,4,3
+ST171,Press Conference on Judicial Appointments Commission,LV42,1,Press Conference,Threshold,55,57
+ST172,Committee on Ethics and Prosecution: Judicial Appointments Commission,LV42,1,Committee,Turns,10,7
+ST173,Party Caucus on Judicial Appointments Commission,LV42,1,Caucus,Opponent start,40,45
+ST303,Floor Debate on Judicial Appointments Commission,LV42,1,Floor Debate,Gaffe limit,4,3
+ST696,Amendment Debate on Judicial Appointments Commission,LV42,1,Amendment Debate,Turns,14,12
+ST174,Town Hall on Temple and Shrine Heritage,LV43,1,Town Hall,Opponent start,20,35
+ST175,Lobbyist Meeting on Temple and Shrine Heritage,LV43,1,Lobbyist Meeting,Turns,7,5
+ST177,Committee on the Environment: Temple and Shrine Heritage,LV43,1,Committee,Threshold,80,88
+ST178,Committee on Finance: Temple and Shrine Heritage,LV43,1,Committee,Gaffe limit,3,2
+ST179,Party Caucus on Temple and Shrine Heritage,LV43,1,Caucus,Threshold,49,52
+ST304,Floor Debate on Temple and Shrine Heritage,LV43,1,Floor Debate,Turns,10,9
+ST697,Amendment Debate on Temple and Shrine Heritage,LV43,1,Amendment Debate,Gaffe limit,4,3
+ST180,Town Hall on Constituency Development Grants,LV44,1,Town Hall,Turns,17,13
+ST182,Press Conference on Constituency Development Grants,LV44,1,Press Conference,Gaffe limit,4,3
+ST183,Committee on Construction and Development: Constituency Development Grants,LV44,1,Committee,Threshold,72,80
+ST184,Committee on Finance: Constituency Development Grants,LV44,1,Committee,Energy,4,3
+ST185,Party Caucus on Constituency Development Grants,LV44,1,Caucus,Opponent start,40,45
+ST305,Floor Debate on Constituency Development Grants,LV44,1,Floor Debate,Opponent start,40,45
+ST698,Amendment Debate on Constituency Development Grants,LV44,1,Amendment Debate,Turns,14,12
+ST186,Lobbyist Meeting on Digital Economy Promotion,LV45,1,Lobbyist Meeting,Opponent start,25,45
+ST187,Policy Study on Digital Economy Promotion,LV45,1,Policy Study,Energy,5,3
+ST188,Media Ambush on Digital Economy Promotion,LV45,1,Media Ambush,Threshold,30,40
+ST189,Committee on Finance: Digital Economy Promotion,LV45,1,Committee,Gaffe limit,3,2
+ST190,Press Conference on Digital Economy Promotion,LV45,1,Press Conference,Threshold,55,57
+ST191,Committee on Construction and Development: Digital Economy Promotion,LV45,1,Committee,Turns,10,7
+ST192,Party Caucus on Digital Economy Promotion,LV45,1,Caucus,Opponent start,40,45
+ST306,Floor Debate on Digital Economy Promotion,LV45,1,Floor Debate,Gaffe limit,4,3
+ST699,Amendment Debate on Digital Economy Promotion,LV45,1,Amendment Debate,Turns,14,12
+ST194,Media Ambush on Organized Crime Conspiracy,LV46,1,Media Ambush,Energy,15,12
+ST195,Committee on Ethics and Prosecution: Organized Crime Conspiracy,LV46,1,Committee,Opponent start,40,55
+ST196,Press Conference on Organized Crime Conspiracy,LV46,1,Press Conference,Gaffe limit,4,3
+ST197,Party Caucus on Organized Crime Conspiracy,LV46,1,Caucus,Threshold,49,52
+ST307,Floor Debate on Organized Crime Conspiracy,LV46,1,Floor Debate,Turns,10,9
+ST700,Amendment Debate on Organized Crime Conspiracy,LV46,1,Amendment Debate,Opponent start,40,45
+ST198,Town Hall on Partnership Registration,LV47,1,Town Hall,Gaffe limit,6,4
+ST199,Committee on Government Administration: Partnership Registration,LV47,1,Committee,Energy,5,4
+ST200,Party Caucus on Partnership Registration,LV47,1,Caucus,Threshold,49,52
+ST308,Floor Debate on Partnership Registration,LV47,1,Floor Debate,Opponent start,40,45
+ST701,Amendment Debate on Partnership Registration,LV47,1,Amendment Debate,Turns,14,12
+ST201,Policy Study on National Emergency Powers,LV48,1,Policy Study,Threshold,35,50
+ST202,Committee on the National Assembly: National Emergency Powers,LV48,1,Committee,Gaffe limit,7,5
+ST203,Media Ambush on National Emergency Powers,LV48,1,Media Ambush,Opponent start,15,30
+ST204,Committee on Government Administration: National Emergency Powers,LV48,1,Committee,Turns,10,7
+ST205,TV Debate on National Emergency Powers,LV48,1,TV Debate,Threshold,65,66
+ST206,Committee on War: National Emergency Powers,LV48,1,Committee,Opponent start,35,50
+ST207,Party Caucus on National Emergency Powers,LV48,1,Caucus,Gaffe limit,5,4
+ST309,Floor Debate on National Emergency Powers,LV48,1,Floor Debate,Turns,10,9
+ST702,Amendment Debate on National Emergency Powers,LV48,1,Amendment Debate,Gaffe limit,4,3
+ST208,Policy Study on Yezo–US Security Consultation Agreement,LV49,2,Policy Study,Energy,5,3
+ST208,Policy Study on Yezo–US Security Consultation Agreement,LV49,2,Policy Study,Threshold,35,50
+ST209,Committee on Foreign Affairs: Yezo–US Security Consultation Agreement,LV49,2,Committee,Turns,10,7
+ST209,Committee on Foreign Affairs: Yezo–US Security Consultation Agreement,LV49,2,Committee,Opponent start,40,55
+ST210,Press Conference on Yezo–US Security Consultation Agreement,LV49,2,Press Conference,Threshold,55,56
+ST210,Press Conference on Yezo–US Security Consultation Agreement,LV49,2,Press Conference,Gaffe limit,4,3
+ST211,Committee on War: Yezo–US Security Consultation Agreement,LV49,2,Committee,Opponent start,35,50
+ST211,Committee on War: Yezo–US Security Consultation Agreement,LV49,2,Committee,Gaffe limit,5,3
+ST212,Party Caucus on Yezo–US Security Consultation Agreement,LV49,2,Caucus,Turns,10,9
+ST212,Party Caucus on Yezo–US Security Consultation Agreement,LV49,2,Caucus,Threshold,49,52
+ST310,Floor Debate on Yezo–US Security Consultation Agreement,LV49,2,Floor Debate,Opponent start,40,43
+ST310,Floor Debate on Yezo–US Security Consultation Agreement,LV49,2,Floor Debate,Gaffe limit,4,3
+ST703,Amendment Debate on Yezo–US Security Consultation Agreement,LV49,2,Amendment Debate,Turns,14,13
+ST703,Amendment Debate on Yezo–US Security Consultation Agreement,LV49,2,Amendment Debate,Gaffe limit,4,3
+ST214,Policy Study on Yezo–EU Economic Partnership Agreement,LV50,2,Policy Study,Turns,10,6
+ST214,Policy Study on Yezo–EU Economic Partnership Agreement,LV50,2,Policy Study,Opponent start,30,50
+ST215,Committee on Foreign Affairs: Yezo–EU Economic Partnership Agreement,LV50,2,Committee,Energy,4,3
+ST215,Committee on Foreign Affairs: Yezo–EU Economic Partnership Agreement,LV50,2,Committee,Threshold,78,86
+ST216,Committee on Finance: Yezo–EU Economic Partnership Agreement,LV50,2,Committee,Energy,4,3
+ST216,Committee on Finance: Yezo–EU Economic Partnership Agreement,LV50,2,Committee,Gaffe limit,3,2
+ST217,Party Caucus on Yezo–EU Economic Partnership Agreement,LV50,2,Caucus,Opponent start,40,45
+ST217,Party Caucus on Yezo–EU Economic Partnership Agreement,LV50,2,Caucus,Gaffe limit,5,4
+ST311,Floor Debate on Yezo–EU Economic Partnership Agreement,LV50,2,Floor Debate,Turns,10,9
+ST311,Floor Debate on Yezo–EU Economic Partnership Agreement,LV50,2,Floor Debate,Gaffe limit,4,3
+ST704,Amendment Debate on Yezo–EU Economic Partnership Agreement,LV50,2,Amendment Debate,Opponent start,40,43
+ST704,Amendment Debate on Yezo–EU Economic Partnership Agreement,LV50,2,Amendment Debate,Gaffe limit,4,3
+ST218,Press Conference on Strategic Land and Port Screening,LV51,2,Press Conference,Threshold,55,56
+ST218,Press Conference on Strategic Land and Port Screening,LV51,2,Press Conference,Gaffe limit,4,3
+ST219,Special Committee: Strategic Land and Port Screening,LV51,2,Small committee,Turns,7,6
+ST219,Special Committee: Strategic Land and Port Screening,LV51,2,Small committee,Opponent start,20,24
+ST220,Committee on War: Strategic Land and Port Screening,LV51,2,Committee,Turns,10,7
+ST220,Committee on War: Strategic Land and Port Screening,LV51,2,Committee,Threshold,72,80
+ST221,Committee on Construction and Development: Strategic Land and Port Screening,LV51,2,Committee,Opponent start,45,60
+ST221,Committee on Construction and Development: Strategic Land and Port Screening,LV51,2,Committee,Gaffe limit,5,3
+ST222,Party Caucus on Strategic Land and Port Screening,LV51,2,Caucus,Turns,10,9
+ST222,Party Caucus on Strategic Land and Port Screening,LV51,2,Caucus,Threshold,49,52
+ST312,Floor Debate on Strategic Land and Port Screening,LV51,2,Floor Debate,Opponent start,40,43
+ST312,Floor Debate on Strategic Land and Port Screening,LV51,2,Floor Debate,Gaffe limit,4,3
+ST705,Amendment Debate on Strategic Land and Port Screening,LV51,2,Amendment Debate,Turns,14,13
+ST705,Amendment Debate on Strategic Land and Port Screening,LV51,2,Amendment Debate,Gaffe limit,4,3
+ST223,Committee on Foreign Affairs: Inbound Tourism Visa Waiver,LV52,2,Committee,Energy,4,3
+ST223,Committee on Foreign Affairs: Inbound Tourism Visa Waiver,LV52,2,Committee,Threshold,78,86
+ST224,TV Debate on Inbound Tourism Visa Waiver,LV52,2,TV Debate,Threshold,65,66
+ST224,TV Debate on Inbound Tourism Visa Waiver,LV52,2,TV Debate,Gaffe limit,5,4
+ST225,Committee on Government Administration: Inbound Tourism Visa Waiver,LV52,2,Committee,Turns,10,7
+ST225,Committee on Government Administration: Inbound Tourism Visa Waiver,LV52,2,Committee,Opponent start,50,65
+ST226,Party Caucus on Inbound Tourism Visa Waiver,LV52,2,Caucus,Opponent start,40,45
+ST226,Party Caucus on Inbound Tourism Visa Waiver,LV52,2,Caucus,Gaffe limit,5,4
+ST313,Floor Debate on Inbound Tourism Visa Waiver,LV52,2,Floor Debate,Turns,10,9
+ST313,Floor Debate on Inbound Tourism Visa Waiver,LV52,2,Floor Debate,Gaffe limit,4,3
+ST706,Amendment Debate on Inbound Tourism Visa Waiver,LV52,2,Amendment Debate,Opponent start,40,43
+ST706,Amendment Debate on Inbound Tourism Visa Waiver,LV52,2,Amendment Debate,Gaffe limit,4,3
+ST228,Committee on Foreign Affairs: Chishima Joint Economic Activity,LV53,1,Committee,Threshold,78,86
+ST229,Party Caucus on Chishima Joint Economic Activity,LV53,1,Caucus,Turns,10,9
+ST314,Floor Debate on Chishima Joint Economic Activity,LV53,1,Floor Debate,Gaffe limit,4,3
+ST707,Amendment Debate on Chishima Joint Economic Activity,LV53,1,Amendment Debate,Opponent start,40,45
+ST230,Committee on the Environment: Tomari Nuclear Restart,LV54,2,Committee,Energy,4,3
+ST230,Committee on the Environment: Tomari Nuclear Restart,LV54,2,Committee,Threshold,80,88
+ST231,Committee on Construction and Development: Tomari Nuclear Restart,LV54,2,Committee,Turns,10,7
+ST231,Committee on Construction and Development: Tomari Nuclear Restart,LV54,2,Committee,Gaffe limit,5,3
+ST232,Party Caucus on Tomari Nuclear Restart,LV54,2,Caucus,Turns,10,9
+ST232,Party Caucus on Tomari Nuclear Restart,LV54,2,Caucus,Opponent start,40,45
+ST315,Floor Debate on Tomari Nuclear Restart,LV54,2,Floor Debate,Opponent start,40,43
+ST315,Floor Debate on Tomari Nuclear Restart,LV54,2,Floor Debate,Gaffe limit,4,3
+ST708,Amendment Debate on Tomari Nuclear Restart,LV54,2,Amendment Debate,Turns,14,13
+ST708,Amendment Debate on Tomari Nuclear Restart,LV54,2,Amendment Debate,Gaffe limit,4,3
+ST233,Lobbyist Meeting on Integrated Resort,LV55,2,Lobbyist Meeting,Energy,12,9
+ST233,Lobbyist Meeting on Integrated Resort,LV55,2,Lobbyist Meeting,Threshold,25,35
+ST234,Media Ambush on Integrated Resort,LV55,2,Media Ambush,Turns,11,8
+ST234,Media Ambush on Integrated Resort,LV55,2,Media Ambush,Opponent start,15,30
+ST235,Policy Study on Integrated Resort,LV55,2,Policy Study,Energy,5,3
+ST235,Policy Study on Integrated Resort,LV55,2,Policy Study,Gaffe limit,10,5
+ST236,Committee on Construction and Development: Integrated Resort,LV55,2,Committee,Opponent start,45,60
+ST236,Committee on Construction and Development: Integrated Resort,LV55,2,Committee,Threshold,72,80
+ST237,Committee on Finance: Integrated Resort,LV55,2,Committee,Turns,10,7
+ST237,Committee on Finance: Integrated Resort,LV55,2,Committee,Gaffe limit,3,2
+ST238,Party Caucus on Integrated Resort,LV55,2,Caucus,Threshold,49,52
+ST238,Party Caucus on Integrated Resort,LV55,2,Caucus,Gaffe limit,5,4
+ST316,Floor Debate on Integrated Resort,LV55,2,Floor Debate,Turns,10,9
+ST316,Floor Debate on Integrated Resort,LV55,2,Floor Debate,Gaffe limit,4,3
+ST709,Amendment Debate on Integrated Resort,LV55,2,Amendment Debate,Opponent start,40,43
+ST709,Amendment Debate on Integrated Resort,LV55,2,Amendment Debate,Gaffe limit,4,3
+ST239,Press Conference on Civil Service Merit,LV56,2,Press Conference,Threshold,55,56
+ST239,Press Conference on Civil Service Merit,LV56,2,Press Conference,Gaffe limit,4,3
+ST240,Committee on Government Administration: Civil Service Merit,LV56,2,Committee,Energy,5,4
+ST240,Committee on Government Administration: Civil Service Merit,LV56,2,Committee,Opponent start,50,65
+ST241,Committee on the National Assembly: Civil Service Merit,LV56,2,Committee,Turns,10,7
+ST241,Committee on the National Assembly: Civil Service Merit,LV56,2,Committee,Energy,4,3
+ST242,Party Caucus on Civil Service Merit,LV56,2,Caucus,Turns,10,9
+ST242,Party Caucus on Civil Service Merit,LV56,2,Caucus,Threshold,49,52
+ST317,Floor Debate on Civil Service Merit,LV56,2,Floor Debate,Opponent start,40,43
+ST317,Floor Debate on Civil Service Merit,LV56,2,Floor Debate,Gaffe limit,4,3
+ST710,Amendment Debate on Civil Service Merit,LV56,2,Amendment Debate,Opponent start,40,43
+ST710,Amendment Debate on Civil Service Merit,LV56,2,Amendment Debate,Gaffe limit,4,3
+ST244,Special Committee: Regional Minimum Wage,LV57,2,Small committee,Threshold,20,23
+ST244,Special Committee: Regional Minimum Wage,LV57,2,Small committee,Gaffe limit,5,3
+ST245,TV Debate on Regional Minimum Wage,LV57,2,TV Debate,Threshold,65,66
+ST245,TV Debate on Regional Minimum Wage,LV57,2,TV Debate,Gaffe limit,5,4
+ST246,Committee on Government Administration: Regional Minimum Wage,LV57,2,Committee,Turns,10,7
+ST246,Committee on Government Administration: Regional Minimum Wage,LV57,2,Committee,Energy,5,4
+ST247,Committee on Finance: Regional Minimum Wage,LV57,2,Committee,Energy,4,3
+ST247,Committee on Finance: Regional Minimum Wage,LV57,2,Committee,Opponent start,50,65
+ST248,Party Caucus on Regional Minimum Wage,LV57,2,Caucus,Turns,10,9
+ST248,Party Caucus on Regional Minimum Wage,LV57,2,Caucus,Opponent start,40,45
+ST318,Floor Debate on Regional Minimum Wage,LV57,2,Floor Debate,Turns,10,9
+ST318,Floor Debate on Regional Minimum Wage,LV57,2,Floor Debate,Gaffe limit,4,3
+ST711,Amendment Debate on Regional Minimum Wage,LV57,2,Amendment Debate,Opponent start,40,43
+ST711,Amendment Debate on Regional Minimum Wage,LV57,2,Amendment Debate,Gaffe limit,4,3
+ST249,Press Conference on Independent Election Commission,LV58,2,Press Conference,Threshold,55,56
+ST249,Press Conference on Independent Election Commission,LV58,2,Press Conference,Gaffe limit,4,3
+ST250,Committee on the National Assembly: Independent Election Commission,LV58,2,Committee,Turns,10,7
+ST250,Committee on the National Assembly: Independent Election Commission,LV58,2,Committee,Opponent start,40,55
+ST251,Committee on Ethics and Prosecution: Independent Election Commission,LV58,2,Committee,Threshold,78,86
+ST251,Committee on Ethics and Prosecution: Independent Election Commission,LV58,2,Committee,Gaffe limit,5,3
+ST252,Party Caucus on Independent Election Commission,LV58,2,Caucus,Turns,10,9
+ST252,Party Caucus on Independent Election Commission,LV58,2,Caucus,Opponent start,40,45
+ST319,Floor Debate on Independent Election Commission,LV58,2,Floor Debate,Turns,10,9
+ST319,Floor Debate on Independent Election Commission,LV58,2,Floor Debate,Gaffe limit,4,3
+ST712,Amendment Debate on Independent Election Commission,LV58,2,Amendment Debate,Opponent start,40,43
+ST712,Amendment Debate on Independent Election Commission,LV58,2,Amendment Debate,Gaffe limit,4,3
+ST254,Special Committee: Moral Education Curriculum,LV59,2,Small committee,Turns,7,6
+ST254,Special Committee: Moral Education Curriculum,LV59,2,Small committee,Threshold,20,23
+ST255,Committee on Government Administration: Moral Education Curriculum,LV59,2,Committee,Energy,5,4
+ST255,Committee on Government Administration: Moral Education Curriculum,LV59,2,Committee,Gaffe limit,5,3
+ST256,Party Caucus on Moral Education Curriculum,LV59,2,Caucus,Opponent start,40,45
+ST256,Party Caucus on Moral Education Curriculum,LV59,2,Caucus,Gaffe limit,5,4
+ST320,Floor Debate on Moral Education Curriculum,LV59,2,Floor Debate,Opponent start,40,43
+ST320,Floor Debate on Moral Education Curriculum,LV59,2,Floor Debate,Gaffe limit,4,3
+ST713,Amendment Debate on Moral Education Curriculum,LV59,2,Amendment Debate,Turns,14,13
+ST713,Amendment Debate on Moral Education Curriculum,LV59,2,Amendment Debate,Gaffe limit,4,3
+ST257,Press Conference on Foreign Resident Local Suffrage,LV60,2,Press Conference,Threshold,55,56
+ST257,Press Conference on Foreign Resident Local Suffrage,LV60,2,Press Conference,Gaffe limit,4,3
+ST258,Committee on Government Administration: Foreign Resident Local Suffrage,LV60,2,Committee,Turns,10,7
+ST258,Committee on Government Administration: Foreign Resident Local Suffrage,LV60,2,Committee,Opponent start,50,65
+ST259,Party Caucus on Foreign Resident Local Suffrage,LV60,2,Caucus,Threshold,49,52
+ST259,Party Caucus on Foreign Resident Local Suffrage,LV60,2,Caucus,Gaffe limit,5,4
+ST321,Floor Debate on Foreign Resident Local Suffrage,LV60,2,Floor Debate,Turns,10,9
+ST321,Floor Debate on Foreign Resident Local Suffrage,LV60,2,Floor Debate,Gaffe limit,4,3
+ST714,Amendment Debate on Foreign Resident Local Suffrage,LV60,2,Amendment Debate,Opponent start,40,43
+ST714,Amendment Debate on Foreign Resident Local Suffrage,LV60,2,Amendment Debate,Gaffe limit,4,3
+ST32,Press Conference on Wilderness Protection,LV63,1,Press Conference,Threshold,55,57
+ST33,Hearing on Wilderness Protection,LV63,1,Committee,Energy,4,3
+ST34,Town Hall on Wilderness Protection,LV63,1,Town Hall,Turns,17,13
+ST35,Party Caucus on Wilderness Protection,LV63,1,Caucus,Opponent start,40,45
+ST322,Floor Debate on Wilderness Protection,LV63,1,Floor Debate,Gaffe limit,4,3
+ST715,Amendment Debate on Wilderness Protection,LV63,1,Amendment Debate,Gaffe limit,4,3
+ST36,Town Hall on Rural Hospitals,LV64,2,Town Hall,Turns,17,13
+ST36,Town Hall on Rural Hospitals,LV64,2,Town Hall,Threshold,53,63
+ST37,Hearing on Rural Hospitals,LV64,2,Committee,Threshold,81,89
+ST37,Hearing on Rural Hospitals,LV64,2,Committee,Gaffe limit,5,3
+ST38,Policy Study on Rural Hospitals,LV64,2,Policy Study,Energy,5,3
+ST38,Policy Study on Rural Hospitals,LV64,2,Policy Study,Opponent start,20,40
+ST39,Party Caucus on Rural Hospitals,LV64,2,Caucus,Turns,10,9
+ST39,Party Caucus on Rural Hospitals,LV64,2,Caucus,Gaffe limit,5,4
+ST323,Floor Debate on Rural Hospitals,LV64,2,Floor Debate,Opponent start,40,43
+ST323,Floor Debate on Rural Hospitals,LV64,2,Floor Debate,Gaffe limit,4,3
+ST716,Amendment Debate on Rural Hospitals,LV64,2,Amendment Debate,Turns,14,13
+ST716,Amendment Debate on Rural Hospitals,LV64,2,Amendment Debate,Gaffe limit,4,3
+ST40,Policy Study on Digital Identity Cards,LV65,1,Policy Study,Opponent start,20,40
+ST41,TV Debate on Digital Identity Cards,LV65,1,TV Debate,Gaffe limit,5,4
+ST42,Party Caucus on Digital Identity Cards,LV65,1,Caucus,Threshold,49,52
+ST324,Floor Debate on Digital Identity Cards,LV65,1,Floor Debate,Turns,10,9
+ST717,Amendment Debate on Digital Identity Cards,LV65,1,Amendment Debate,Opponent start,40,45
+ST43,Press Conference on Broadcaster Independence,LV66,1,Press Conference,Gaffe limit,4,3
+ST44,TV Debate on Broadcaster Independence,LV66,1,TV Debate,Threshold,65,66
+ST45,Party Caucus on Broadcaster Independence,LV66,1,Caucus,Turns,10,9
+ST325,Floor Debate on Broadcaster Independence,LV66,1,Floor Debate,Opponent start,40,45
+ST718,Amendment Debate on Broadcaster Independence,LV66,1,Amendment Debate,Gaffe limit,4,3
+ST46,Press Conference on Donation Transparency,LV67,2,Press Conference,Threshold,57,58
+ST46,Press Conference on Donation Transparency,LV67,2,Press Conference,Gaffe limit,4,3
+ST47,Hearing on Donation Transparency,LV67,2,Committee,Turns,10,7
+ST47,Hearing on Donation Transparency,LV67,2,Committee,Energy,5,4
+ST48,Lobbyist Meeting on Donation Transparency,LV67,2,Lobbyist Meeting,Turns,7,5
+ST48,Lobbyist Meeting on Donation Transparency,LV67,2,Lobbyist Meeting,Opponent start,25,45
+ST49,Party Caucus on Donation Transparency,LV67,2,Caucus,Threshold,49,52
+ST49,Party Caucus on Donation Transparency,LV67,2,Caucus,Gaffe limit,5,4
+ST326,Floor Debate on Donation Transparency,LV67,2,Floor Debate,Opponent start,40,43
+ST326,Floor Debate on Donation Transparency,LV67,2,Floor Debate,Gaffe limit,4,3
+ST719,Amendment Debate on Donation Transparency,LV67,2,Amendment Debate,Turns,14,13
+ST719,Amendment Debate on Donation Transparency,LV67,2,Amendment Debate,Gaffe limit,4,3
+ST50,Policy Study on Corporate Tax Cuts,LV68,2,Policy Study,Turns,10,6
+ST50,Policy Study on Corporate Tax Cuts,LV68,2,Policy Study,Threshold,44,59
+ST51,Hearing on Corporate Tax Cuts,LV68,2,Committee,Opponent start,50,65
+ST51,Hearing on Corporate Tax Cuts,LV68,2,Committee,Gaffe limit,3,2
+ST52,Party Caucus on Corporate Tax Cuts,LV68,2,Caucus,Turns,10,9
+ST52,Party Caucus on Corporate Tax Cuts,LV68,2,Caucus,Threshold,49,52
+ST327,Floor Debate on Corporate Tax Cuts,LV68,2,Floor Debate,Opponent start,40,43
+ST327,Floor Debate on Corporate Tax Cuts,LV68,2,Floor Debate,Gaffe limit,4,3
+ST720,Amendment Debate on Corporate Tax Cuts,LV68,2,Amendment Debate,Turns,14,13
+ST720,Amendment Debate on Corporate Tax Cuts,LV68,2,Amendment Debate,Gaffe limit,4,3
+ST53,Town Hall on the Carbon Levy,LV69,2,Town Hall,Opponent start,20,35
+ST53,Town Hall on the Carbon Levy,LV69,2,Town Hall,Gaffe limit,6,4
+ST54,Hearing on the Carbon Levy,LV69,2,Committee,Energy,4,3
+ST54,Hearing on the Carbon Levy,LV69,2,Committee,Threshold,83,91
+ST55,Press Conference on the Carbon Levy,LV69,2,Press Conference,Threshold,57,58
+ST55,Press Conference on the Carbon Levy,LV69,2,Press Conference,Gaffe limit,4,3
+ST56,Party Caucus on the Carbon Levy,LV69,2,Caucus,Turns,10,9
+ST56,Party Caucus on the Carbon Levy,LV69,2,Caucus,Opponent start,40,45
+ST328,Floor Debate on the Carbon Levy,LV69,2,Floor Debate,Turns,10,9
+ST328,Floor Debate on the Carbon Levy,LV69,2,Floor Debate,Gaffe limit,4,3
+ST721,Amendment Debate on the Carbon Levy,LV69,2,Amendment Debate,Opponent start,40,43
+ST721,Amendment Debate on the Carbon Levy,LV69,2,Amendment Debate,Gaffe limit,4,3
+ST57,Hearing on Fishing Quota Reform,LV70,1,Committee,Threshold,80,88
+ST58,Town Hall on Fishing Quota Reform,LV70,1,Town Hall,Opponent start,20,35
+ST59,Party Caucus on Fishing Quota Reform,LV70,1,Caucus,Gaffe limit,5,4
+ST329,Floor Debate on Fishing Quota Reform,LV70,1,Floor Debate,Turns,10,9
+ST722,Amendment Debate on Fishing Quota Reform,LV70,1,Amendment Debate,Opponent start,40,45
+ST60,Hearing on Shipbuilding Support,LV71,2,Committee,Threshold,74,82
+ST60,Hearing on Shipbuilding Support,LV71,2,Committee,Gaffe limit,5,3
+ST61,Town Hall on Shipbuilding Support,LV71,2,Town Hall,Turns,17,13
+ST61,Town Hall on Shipbuilding Support,LV71,2,Town Hall,Opponent start,20,35
+ST62,Party Caucus on Shipbuilding Support,LV71,2,Caucus,Threshold,49,52
+ST62,Party Caucus on Shipbuilding Support,LV71,2,Caucus,Gaffe limit,5,4
+ST330,Floor Debate on Shipbuilding Support,LV71,2,Floor Debate,Turns,10,9
+ST330,Floor Debate on Shipbuilding Support,LV71,2,Floor Debate,Gaffe limit,4,3
+ST723,Amendment Debate on Shipbuilding Support,LV71,2,Amendment Debate,Opponent start,40,43
+ST723,Amendment Debate on Shipbuilding Support,LV71,2,Amendment Debate,Gaffe limit,4,3
+ST63,Hearing on the Constitutional Review,LV72,1,Committee,Turns,10,7
+ST64,Press Conference on the Constitutional Review,LV72,1,Press Conference,Threshold,55,57
+ST65,Party Caucus on the Constitutional Review,LV72,1,Caucus,Opponent start,40,45
+ST331,Floor Debate on the Constitutional Review,LV72,1,Floor Debate,Gaffe limit,4,3
+ST724,Amendment Debate on the Constitutional Review,LV72,1,Amendment Debate,Turns,14,12
+ST66,Hearing on Border Cooperation,LV73,1,Committee,Opponent start,40,55
+ST67,Lobbyist Meeting on Border Cooperation,LV73,1,Lobbyist Meeting,Gaffe limit,6,4
+ST68,Party Caucus on Border Cooperation,LV73,1,Caucus,Threshold,49,52
+ST332,Floor Debate on Border Cooperation,LV73,1,Floor Debate,Turns,10,9
+ST725,Amendment Debate on Border Cooperation,LV73,1,Amendment Debate,Gaffe limit,4,3
+ST69,Hearing on Chishima Development,LV74,1,Committee,Gaffe limit,5,3
+ST70,Press Conference on Chishima Development,LV74,1,Press Conference,Threshold,55,57
+ST71,Lobbyist Meeting on Chishima Development,LV74,1,Lobbyist Meeting,Energy,12,9
+ST72,Party Caucus on Chishima Development,LV74,1,Caucus,Turns,10,9
+ST333,Floor Debate on Chishima Development,LV74,1,Floor Debate,Opponent start,40,45
+ST726,Amendment Debate on Chishima Development,LV74,1,Amendment Debate,Opponent start,40,45
+ST73,TV Debate on China Trade,LV75,2,TV Debate,Threshold,65,66
+ST73,TV Debate on China Trade,LV75,2,TV Debate,Gaffe limit,5,4
+ST74,Hearing on China Trade,LV75,2,Committee,Turns,10,7
+ST74,Hearing on China Trade,LV75,2,Committee,Opponent start,40,55
+ST75,Party Caucus on China Trade,LV75,2,Caucus,Opponent start,40,45
+ST75,Party Caucus on China Trade,LV75,2,Caucus,Gaffe limit,5,4
+ST334,Floor Debate on China Trade,LV75,2,Floor Debate,Turns,10,9
+ST334,Floor Debate on China Trade,LV75,2,Floor Debate,Gaffe limit,4,3
+ST727,Amendment Debate on China Trade,LV75,2,Amendment Debate,Turns,14,13
+ST727,Amendment Debate on China Trade,LV75,2,Amendment Debate,Gaffe limit,4,3
+ST76,Town Hall on Farm Succession,LV76,1,Town Hall,Threshold,53,63
+ST77,Hearing on Farm Succession,LV76,1,Committee,Energy,4,3
+ST78,Party Caucus on Farm Succession,LV76,1,Caucus,Gaffe limit,5,4
+ST335,Floor Debate on Farm Succession,LV76,1,Floor Debate,Opponent start,40,45
+ST728,Amendment Debate on Farm Succession,LV76,1,Amendment Debate,Turns,14,12
+ST79,Policy Study on University Research Funding,LV77,1,Policy Study,Turns,10,6
+ST80,Hearing on University Research Funding,LV77,1,Committee,Threshold,78,86
+ST81,Party Caucus on University Research Funding,LV77,1,Caucus,Opponent start,40,45
+ST336,Floor Debate on University Research Funding,LV77,1,Floor Debate,Gaffe limit,4,3
+ST729,Amendment Debate on University Research Funding,LV77,1,Amendment Debate,Gaffe limit,4,3
+ST82,Town Hall on Workplace Equality,LV78,2,Town Hall,Threshold,53,63
+ST82,Town Hall on Workplace Equality,LV78,2,Town Hall,Gaffe limit,6,4
+ST83,Press Conference on Workplace Equality,LV78,2,Press Conference,Threshold,57,58
+ST83,Press Conference on Workplace Equality,LV78,2,Press Conference,Gaffe limit,4,3
+ST84,TV Debate on Workplace Equality,LV78,2,TV Debate,Threshold,65,66
+ST84,TV Debate on Workplace Equality,LV78,2,TV Debate,Gaffe limit,5,4
+ST85,Party Caucus on Workplace Equality,LV78,2,Caucus,Turns,10,9
+ST85,Party Caucus on Workplace Equality,LV78,2,Caucus,Opponent start,40,45
+ST337,Floor Debate on Workplace Equality,LV78,2,Floor Debate,Opponent start,40,43
+ST337,Floor Debate on Workplace Equality,LV78,2,Floor Debate,Gaffe limit,4,3
+ST730,Amendment Debate on Workplace Equality,LV78,2,Amendment Debate,Turns,14,13
+ST730,Amendment Debate on Workplace Equality,LV78,2,Amendment Debate,Gaffe limit,4,3
+ST86,Town Hall on Parental Leave,LV79,1,Town Hall,Gaffe limit,6,4
+ST87,Policy Study on Parental Leave,LV79,1,Policy Study,Energy,5,3
+ST88,Lobbyist Meeting on Parental Leave,LV79,1,Lobbyist Meeting,Threshold,25,35
+ST89,Party Caucus on Parental Leave,LV79,1,Caucus,Turns,10,9
+ST338,Floor Debate on Parental Leave,LV79,1,Floor Debate,Opponent start,40,45
+ST731,Amendment Debate on Parental Leave,LV79,1,Amendment Debate,Opponent start,40,45
+ST90,Hearing on Surveillance Cameras,LV80,2,Committee,Threshold,81,89
+ST90,Hearing on Surveillance Cameras,LV80,2,Committee,Gaffe limit,5,3
+ST91,TV Debate on Surveillance Cameras,LV80,2,TV Debate,Threshold,65,66
+ST91,TV Debate on Surveillance Cameras,LV80,2,TV Debate,Gaffe limit,5,4
+ST92,Press Conference on Surveillance Cameras,LV80,2,Press Conference,Threshold,57,58
+ST92,Press Conference on Surveillance Cameras,LV80,2,Press Conference,Gaffe limit,4,3
+ST93,Party Caucus on Surveillance Cameras,LV80,2,Caucus,Turns,10,9
+ST93,Party Caucus on Surveillance Cameras,LV80,2,Caucus,Opponent start,40,45
+ST339,Floor Debate on Surveillance Cameras,LV80,2,Floor Debate,Turns,10,9
+ST339,Floor Debate on Surveillance Cameras,LV80,2,Floor Debate,Gaffe limit,4,3
+ST732,Amendment Debate on Surveillance Cameras,LV80,2,Amendment Debate,Opponent start,40,43
+ST732,Amendment Debate on Surveillance Cameras,LV80,2,Amendment Debate,Gaffe limit,4,3
+ST94,Town Hall on Town Mergers,LV81,1,Town Hall,Threshold,53,63
+ST95,Hearing on Town Mergers,LV81,1,Committee,Turns,10,7
+ST96,Policy Study on Town Mergers,LV81,1,Policy Study,Gaffe limit,10,5
+ST97,Party Caucus on Town Mergers,LV81,1,Caucus,Opponent start,40,45
+ST340,Floor Debate on Town Mergers,LV81,1,Floor Debate,Turns,10,9
+ST733,Amendment Debate on Town Mergers,LV81,1,Amendment Debate,Gaffe limit,4,3
+ST289,Candidate Selection Committee,LV114,1,Caucus,Threshold,49,52
+ST343,Committee on Finance: Hokkaidō Uni Promotion,LV125,1,Committee,Opponent start,50,65
+ST344,Committee on Agriculture: Hokkaidō Uni Promotion,LV125,1,Committee,Gaffe limit,5,3
+ST345,Town Hall on Hokkaidō Uni Promotion,LV125,1,Town Hall,Turns,17,13
+ST346,Policy Study on Hokkaidō Uni Promotion,LV125,1,Policy Study,Threshold,47,62
+ST347,Media Ambush on Hokkaidō Uni Promotion,LV125,1,Media Ambush,Energy,15,12
+ST348,Lobbyist Meeting on Hokkaidō Uni Promotion,LV125,1,Lobbyist Meeting,Opponent start,25,45
+ST349,Party Caucus on Hokkaidō Uni Promotion,LV125,1,Caucus,Threshold,49,52
+ST350,Floor Debate on Hokkaidō Uni Promotion,LV125,1,Floor Debate,Gaffe limit,4,3
+ST735,Amendment Debate on Hokkaidō Uni Promotion,LV125,1,Amendment Debate,Turns,14,12
+ST352,Committee on Finance: Government Records Digitization,LV126,1,Committee,Energy,4,3
+ST353,Committee on Government Administration: Government Records Digitization,LV126,1,Committee,Threshold,78,86
+ST354,Press Conference on Government Records Digitization,LV126,1,Press Conference,Gaffe limit,4,3
+ST355,Policy Study on Government Records Digitization,LV126,1,Policy Study,Opponent start,30,50
+ST356,Media Ambush on Government Records Digitization,LV126,1,Media Ambush,Turns,11,8
+ST357,Lobbyist Meeting on Government Records Digitization,LV126,1,Lobbyist Meeting,Turns,7,5
+ST358,Party Caucus on Government Records Digitization,LV126,1,Caucus,Gaffe limit,5,4
+ST359,Floor Debate on Government Records Digitization,LV126,1,Floor Debate,Opponent start,40,45
+ST736,Amendment Debate on Government Records Digitization,LV126,1,Amendment Debate,Opponent start,40,45
+ST372,Special Committee: Unified Housing Minimums Act,LV129,1,Small committee,Threshold,20,23
+ST373,Media Ambush on the Unified Housing Minimums Act,LV129,1,Media Ambush,Turns,11,8
+ST374,Lobbyist Meeting on the Unified Housing Minimums Act,LV129,1,Lobbyist Meeting,Gaffe limit,6,4
+ST375,Party Caucus on the Unified Housing Minimums Act,LV129,1,Caucus,Opponent start,40,45
+ST376,Floor Debate on the Unified Housing Minimums Act,LV129,1,Floor Debate,Turns,10,9
+ST739,Amendment Debate on the Unified Housing Minimums Act,LV129,1,Amendment Debate,Gaffe limit,4,3
+ST395,TV Debate on Island Lifeline,LV133,2,TV Debate,Threshold,65,66
+ST395,TV Debate on Island Lifeline,LV133,2,TV Debate,Gaffe limit,5,4
+ST396,Press Conference on Island Lifeline,LV133,2,Press Conference,Threshold,55,56
+ST396,Press Conference on Island Lifeline,LV133,2,Press Conference,Gaffe limit,4,3
+ST397,Policy Study on Island Lifeline,LV133,2,Policy Study,Turns,10,6
+ST397,Policy Study on Island Lifeline,LV133,2,Policy Study,Opponent start,20,40
+ST398,Floor Debate on Island Lifeline,LV133,2,Floor Debate,Opponent start,40,43
+ST398,Floor Debate on Island Lifeline,LV133,2,Floor Debate,Gaffe limit,4,3
+ST743,Amendment Debate on Island Lifeline,LV133,2,Amendment Debate,Turns,14,13
+ST743,Amendment Debate on Island Lifeline,LV133,2,Amendment Debate,Gaffe limit,4,3
+ST400,TV Debate on Wetland Reclamation,LV134,2,TV Debate,Threshold,65,66
+ST400,TV Debate on Wetland Reclamation,LV134,2,TV Debate,Gaffe limit,5,4
+ST401,Press Conference on Wetland Reclamation,LV134,2,Press Conference,Threshold,55,56
+ST401,Press Conference on Wetland Reclamation,LV134,2,Press Conference,Gaffe limit,4,3
+ST402,Policy Study on Wetland Reclamation,LV134,2,Policy Study,Energy,5,3
+ST402,Policy Study on Wetland Reclamation,LV134,2,Policy Study,Opponent start,20,40
+ST403,Floor Debate on Wetland Reclamation,LV134,2,Floor Debate,Turns,10,9
+ST403,Floor Debate on Wetland Reclamation,LV134,2,Floor Debate,Gaffe limit,4,3
+ST744,Amendment Debate on Wetland Reclamation,LV134,2,Amendment Debate,Opponent start,40,43
+ST744,Amendment Debate on Wetland Reclamation,LV134,2,Amendment Debate,Gaffe limit,4,3
+ST405,TV Debate on Vessel Inspection,LV135,2,TV Debate,Threshold,65,66
+ST405,TV Debate on Vessel Inspection,LV135,2,TV Debate,Gaffe limit,5,4
+ST406,Press Conference on Vessel Inspection,LV135,2,Press Conference,Threshold,55,56
+ST406,Press Conference on Vessel Inspection,LV135,2,Press Conference,Gaffe limit,4,3
+ST407,Policy Study on Vessel Inspection,LV135,2,Policy Study,Turns,10,6
+ST407,Policy Study on Vessel Inspection,LV135,2,Policy Study,Opponent start,20,40
+ST408,Floor Debate on Vessel Inspection,LV135,2,Floor Debate,Opponent start,40,43
+ST408,Floor Debate on Vessel Inspection,LV135,2,Floor Debate,Gaffe limit,4,3
+ST745,Amendment Debate on Vessel Inspection,LV135,2,Amendment Debate,Turns,14,13
+ST745,Amendment Debate on Vessel Inspection,LV135,2,Amendment Debate,Gaffe limit,4,3
+ST410,TV Debate on Port Operator Lease,LV136,2,TV Debate,Threshold,65,66
+ST410,TV Debate on Port Operator Lease,LV136,2,TV Debate,Gaffe limit,5,4
+ST411,Press Conference on Port Operator Lease,LV136,2,Press Conference,Threshold,55,56
+ST411,Press Conference on Port Operator Lease,LV136,2,Press Conference,Gaffe limit,4,3
+ST412,Policy Study on Port Operator Lease,LV136,2,Policy Study,Energy,5,3
+ST412,Policy Study on Port Operator Lease,LV136,2,Policy Study,Opponent start,20,40
+ST413,Floor Debate on Port Operator Lease,LV136,2,Floor Debate,Turns,10,9
+ST413,Floor Debate on Port Operator Lease,LV136,2,Floor Debate,Gaffe limit,4,3
+ST746,Amendment Debate on Port Operator Lease,LV136,2,Amendment Debate,Turns,14,13
+ST746,Amendment Debate on Port Operator Lease,LV136,2,Amendment Debate,Gaffe limit,4,3
+ST415,TV Debate on Farmland Ownership,LV137,2,TV Debate,Threshold,65,66
+ST415,TV Debate on Farmland Ownership,LV137,2,TV Debate,Gaffe limit,5,4
+ST416,Press Conference on Farmland Ownership,LV137,2,Press Conference,Threshold,55,56
+ST416,Press Conference on Farmland Ownership,LV137,2,Press Conference,Gaffe limit,4,3
+ST417,Policy Study on Farmland Ownership,LV137,2,Policy Study,Turns,10,6
+ST417,Policy Study on Farmland Ownership,LV137,2,Policy Study,Opponent start,20,40
+ST418,Floor Debate on Farmland Ownership,LV137,2,Floor Debate,Opponent start,40,43
+ST418,Floor Debate on Farmland Ownership,LV137,2,Floor Debate,Gaffe limit,4,3
+ST747,Amendment Debate on Farmland Ownership,LV137,2,Amendment Debate,Turns,14,13
+ST747,Amendment Debate on Farmland Ownership,LV137,2,Amendment Debate,Gaffe limit,4,3
+ST420,TV Debate on Public Port Corporation,LV138,2,TV Debate,Threshold,65,66
+ST420,TV Debate on Public Port Corporation,LV138,2,TV Debate,Gaffe limit,5,4
+ST421,Press Conference on Public Port Corporation,LV138,2,Press Conference,Threshold,55,56
+ST421,Press Conference on Public Port Corporation,LV138,2,Press Conference,Gaffe limit,4,3
+ST422,Policy Study on Public Port Corporation,LV138,2,Policy Study,Energy,5,3
+ST422,Policy Study on Public Port Corporation,LV138,2,Policy Study,Gaffe limit,10,5
+ST423,Floor Debate on Public Port Corporation,LV138,2,Floor Debate,Opponent start,40,43
+ST423,Floor Debate on Public Port Corporation,LV138,2,Floor Debate,Gaffe limit,4,3
+ST748,Amendment Debate on Public Port Corporation,LV138,2,Amendment Debate,Turns,14,13
+ST748,Amendment Debate on Public Port Corporation,LV138,2,Amendment Debate,Gaffe limit,4,3
+ST425,TV Debate on Harbor Safety Grants,LV139,2,TV Debate,Threshold,65,66
+ST425,TV Debate on Harbor Safety Grants,LV139,2,TV Debate,Gaffe limit,5,4
+ST426,Press Conference on Harbor Safety Grants,LV139,2,Press Conference,Threshold,55,56
+ST426,Press Conference on Harbor Safety Grants,LV139,2,Press Conference,Gaffe limit,4,3
+ST427,Policy Study on Harbor Safety Grants,LV139,2,Policy Study,Turns,10,6
+ST427,Policy Study on Harbor Safety Grants,LV139,2,Policy Study,Threshold,35,50
+ST428,Floor Debate on Harbor Safety Grants,LV139,2,Floor Debate,Opponent start,40,43
+ST428,Floor Debate on Harbor Safety Grants,LV139,2,Floor Debate,Gaffe limit,4,3
+ST749,Amendment Debate on Harbor Safety Grants,LV139,2,Amendment Debate,Opponent start,40,43
+ST749,Amendment Debate on Harbor Safety Grants,LV139,2,Amendment Debate,Gaffe limit,4,3
+ST430,TV Debate on Towada Harvest Visas,LV140,2,TV Debate,Threshold,65,66
+ST430,TV Debate on Towada Harvest Visas,LV140,2,TV Debate,Gaffe limit,5,4
+ST431,Press Conference on Towada Harvest Visas,LV140,2,Press Conference,Threshold,55,56
+ST431,Press Conference on Towada Harvest Visas,LV140,2,Press Conference,Gaffe limit,4,3
+ST432,Policy Study on Towada Harvest Visas,LV140,2,Policy Study,Energy,5,3
+ST432,Policy Study on Towada Harvest Visas,LV140,2,Policy Study,Opponent start,20,40
+ST433,Floor Debate on Towada Harvest Visas,LV140,2,Floor Debate,Turns,10,9
+ST433,Floor Debate on Towada Harvest Visas,LV140,2,Floor Debate,Gaffe limit,4,3
+ST750,Amendment Debate on Towada Harvest Visas,LV140,2,Amendment Debate,Opponent start,40,43
+ST750,Amendment Debate on Towada Harvest Visas,LV140,2,Amendment Debate,Gaffe limit,4,3
+ST436,Committee on the Environment: Coastal Shoreline Restoration,LV141,1,Committee,Turns,10,7
+ST438,Town Hall on Coastal Shoreline Restoration,LV141,1,Town Hall,Opponent start,20,35
+ST439,Policy Study on Coastal Shoreline Restoration,LV141,1,Policy Study,Gaffe limit,10,5
+ST434,Lobbyist Meeting: Aomori Coastal Town Coalition,LV141,1,Lobbyist Meeting,Energy,12,9
+ST442,Floor Debate on Coastal Shoreline Restoration,LV141,1,Floor Debate,Gaffe limit,4,3
+ST751,Amendment Debate on Coastal Shoreline Restoration,LV141,1,Amendment Debate,Turns,14,12
+ST447,Media Ambush on the Construction Minister's Remark,LV143,1,Media Ambush,Threshold,30,40
+ST448,Press Conference on the Project Acceleration Fund,LV143,1,Press Conference,Gaffe limit,4,3
+ST449,Hearing on Fast-Track Permits,LV143,1,Committee,Opponent start,45,60
+ST450,TV Debate on Fast-Track Permits,LV143,1,TV Debate,Gaffe limit,5,4
+ST475,Lobbyist Meeting on Big-Store Limits,LV152,1,Lobbyist Meeting,Threshold,25,35
+ST476,"Town Hall on Shopping-Street Shops, {place:market}",LV152,1,Town Hall,Gaffe limit,6,4
+ST477,Policy Study on Town Centers,LV152,1,Policy Study,Turns,10,6
+ST478,Press Conference on Protecting Shopping Streets,LV152,1,Press Conference,Threshold,55,57
+ST479,Policy Study on Campus Rents,LV153,1,Policy Study,Energy,5,3
+ST480,"Town Hall on Student Rents, {place:university}",LV153,1,Town Hall,Threshold,53,63
+ST481,Lobbyist Meeting on Student Rent Help,LV153,1,Lobbyist Meeting,Turns,7,5
+ST482,Press Conference on Student Housing,LV153,1,Press Conference,Gaffe limit,4,3
+ST483,"Town Hall on School Lunches, {place:school}",LV154,1,Town Hall,Opponent start,20,35
+ST484,Policy Study on School Lunch Programs,LV154,1,Policy Study,Threshold,35,50
+ST485,Hearing on Funding School Lunches,LV154,1,Committee,Gaffe limit,3,2
+ST486,Lobbyist Meeting on Sake Tax Relief,LV155,1,Lobbyist Meeting,Opponent start,25,45
+ST487,Policy Study on Craft Sake Brewing,LV155,1,Policy Study,Turns,10,6
+ST488,"Town Hall on Sake Breweries, {place:community_hall}",LV155,1,Town Hall,Gaffe limit,6,4
+ST489,Hearing on the Car Industry,LV156,1,Committee,Threshold,72,80
+ST490,Lobbyist Meeting with the Car Makers,LV156,1,Lobbyist Meeting,Gaffe limit,6,4
+ST491,TV Debate on the Car Industry,LV156,1,TV Debate,Threshold,65,66
+ST492,"Town Hall on Shrine Festivals, {place:shrine_temple}",LV157,1,Town Hall,Turns,17,13
+ST493,Policy Study on Shrine Festival Costs,LV157,1,Policy Study,Opponent start,20,40
+ST494,Press Conference on Shrine Festivals,LV157,1,Press Conference,Threshold,55,57
+ST495,Hearing on Open Assembly Data,LV158,1,Committee,Energy,4,3
+ST496,Media Ambush on Open Assembly Data,LV158,1,Media Ambush,Opponent start,15,30
+ST497,Policy Study on Government Data,LV158,1,Policy Study,Gaffe limit,10,5
+ST498,Policy Study on Remote Work and Rural Towns,LV159,1,Policy Study,Energy,5,3
+ST499,"Town Hall on Remote Work, {place:town_hall}",LV159,1,Town Hall,Threshold,53,63
+ST500,Lobbyist Meeting on Shared Offices in Rural Towns,LV159,1,Lobbyist Meeting,Turns,7,5
+ST501,Lobbyist Meeting on Car-Free Shopping Streets,LV160,1,Lobbyist Meeting,Energy,12,9
+ST502,"Town Hall on Car-Free Shopping Streets, {place:market}",LV160,1,Town Hall,Turns,17,13
+ST503,Policy Study on Traffic and Shops,LV160,1,Policy Study,Threshold,35,50
+ST504,Hearing on Digital Filing in Town Offices,LV161,1,Committee,Opponent start,50,65
+ST505,"Town Hall on Digital Town Offices, {place:town_hall}",LV161,1,Town Hall,Gaffe limit,6,4
+ST506,Policy Study on Digital Town Offices,LV161,1,Policy Study,Turns,10,6
+ST507,Floor Debate on Paid Internships,LV162,2,Floor Debate,Turns,10,9
+ST507,Floor Debate on Paid Internships,LV162,2,Floor Debate,Gaffe limit,4,3
+ST508,Lobbyist Meeting on Internship Pay,LV162,2,Lobbyist Meeting,Energy,12,9
+ST508,Lobbyist Meeting on Internship Pay,LV162,2,Lobbyist Meeting,Threshold,25,35
+ST509,TV Debate on Unpaid Internships,LV162,2,TV Debate,Threshold,65,66
+ST509,TV Debate on Unpaid Internships,LV162,2,TV Debate,Gaffe limit,5,4
+ST510,"Town Hall on Parks Shared by All Ages, {place:park}",LV163,2,Town Hall,Opponent start,20,35
+ST510,"Town Hall on Parks Shared by All Ages, {place:park}",LV163,2,Town Hall,Threshold,53,63
+ST511,Policy Study on Parks Shared by All Ages,LV163,2,Policy Study,Threshold,35,50
+ST511,Policy Study on Parks Shared by All Ages,LV163,2,Policy Study,Gaffe limit,10,5
+ST512,Press Conference on Parks Shared by All Ages,LV163,2,Press Conference,Threshold,55,56
+ST512,Press Conference on Parks Shared by All Ages,LV163,2,Press Conference,Gaffe limit,4,3
+ST513,Lobbyist Meeting on Late-Night Shop Hours,LV164,2,Lobbyist Meeting,Opponent start,25,45
+ST513,Lobbyist Meeting on Late-Night Shop Hours,LV164,2,Lobbyist Meeting,Gaffe limit,6,4
+ST514,"Town Hall on Late-Night Shop Hours, {place:market}",LV164,2,Town Hall,Turns,17,13
+ST514,"Town Hall on Late-Night Shop Hours, {place:market}",LV164,2,Town Hall,Threshold,53,63
+ST515,TV Debate on Late-Night Shop Hours,LV164,2,TV Debate,Threshold,65,66
+ST515,TV Debate on Late-Night Shop Hours,LV164,2,TV Debate,Gaffe limit,5,4
+ST516,Hearing on Congestion Tolls in Sapporo and Aomori,LV165,2,Committee,Opponent start,45,60
+ST516,Hearing on Congestion Tolls in Sapporo and Aomori,LV165,2,Committee,Threshold,72,80
+ST517,Lobbyist Meeting on Congestion Tolls in Sapporo and Aomori,LV165,2,Lobbyist Meeting,Turns,7,5
+ST517,Lobbyist Meeting on Congestion Tolls in Sapporo and Aomori,LV165,2,Lobbyist Meeting,Gaffe limit,6,4
+ST518,"Town Hall on Congestion Tolls, Aomori Station",LV165,2,Town Hall,Opponent start,20,35
+ST518,"Town Hall on Congestion Tolls, Aomori Station",LV165,2,Town Hall,Gaffe limit,6,4
+ST519,"Town Hall on Old Wooden Townhouses, {place:community_hall}",LV166,2,Town Hall,Turns,17,13
+ST519,"Town Hall on Old Wooden Townhouses, {place:community_hall}",LV166,2,Town Hall,Gaffe limit,6,4
+ST520,Policy Study on Old Wooden Townhouses,LV166,2,Policy Study,Threshold,35,50
+ST520,Policy Study on Old Wooden Townhouses,LV166,2,Policy Study,Gaffe limit,10,5
+ST521,Hearing on Protecting Old Wooden Townhouses,LV166,2,Committee,Energy,5,4
+ST521,Hearing on Protecting Old Wooden Townhouses,LV166,2,Committee,Opponent start,50,65
+ST522,Hearing on Building Permit Deadlines,LV167,2,Committee,Turns,10,7
+ST522,Hearing on Building Permit Deadlines,LV167,2,Committee,Threshold,72,80
+ST523,Lobbyist Meeting on Building Permit Deadlines,LV167,2,Lobbyist Meeting,Energy,12,9
+ST523,Lobbyist Meeting on Building Permit Deadlines,LV167,2,Lobbyist Meeting,Gaffe limit,6,4
+ST524,"Town Hall on Building Permits, {place:town_hall}",LV167,2,Town Hall,Opponent start,20,35
+ST524,"Town Hall on Building Permits, {place:town_hall}",LV167,2,Town Hall,Threshold,53,63
+ST525,Policy Study on Snow-Removal Costs,LV168,1,Policy Study,Opponent start,20,40
+ST526,"Town Hall on Snow Removal, {place:town_hall}",LV168,1,Town Hall,Threshold,53,63
+ST527,Hearing on Shared Snow-Removal Budgets,LV168,1,Committee,Turns,10,7
+ST528,"Town Hall on Timber Jobs, {place:community_hall}",LV169,2,Town Hall,Turns,17,13
+ST528,"Town Hall on Timber Jobs, {place:community_hall}",LV169,2,Town Hall,Gaffe limit,6,4
+ST529,Policy Study on Forestry Training,LV169,2,Policy Study,Threshold,35,50
+ST529,Policy Study on Forestry Training,LV169,2,Policy Study,Gaffe limit,10,5
+ST530,Lobbyist Meeting on Timber Wages,LV169,2,Lobbyist Meeting,Opponent start,25,45
+ST530,Lobbyist Meeting on Timber Wages,LV169,2,Lobbyist Meeting,Threshold,25,35
+ST531,"Town Hall on Family Noodle Shops, {place:market}",LV170,2,Town Hall,Turns,17,13
+ST531,"Town Hall on Family Noodle Shops, {place:market}",LV170,2,Town Hall,Threshold,53,63
+ST532,Lobbyist Meeting on Noodle Shop Rents,LV170,2,Lobbyist Meeting,Energy,12,9
+ST532,Lobbyist Meeting on Noodle Shop Rents,LV170,2,Lobbyist Meeting,Gaffe limit,6,4
+ST533,Policy Study on Family Noodle Shops,LV170,2,Policy Study,Opponent start,20,40
+ST533,Policy Study on Family Noodle Shops,LV170,2,Policy Study,Gaffe limit,10,5
+ST534,Hearing on Aging Bridges,LV171,2,Committee,Threshold,72,80
+ST534,Hearing on Aging Bridges,LV171,2,Committee,Gaffe limit,5,3
+ST535,"Town Hall on Aging Bridges, {place:town_hall}",LV171,2,Town Hall,Turns,17,13
+ST535,"Town Hall on Aging Bridges, {place:town_hall}",LV171,2,Town Hall,Opponent start,20,35
+ST536,Policy Study on Bridge Costs,LV171,2,Policy Study,Energy,5,3
+ST536,Policy Study on Bridge Costs,LV171,2,Policy Study,Threshold,35,50
+ST537,Floor Debate on the Seafood Processing Package,LV172,2,Floor Debate,Turns,10,9
+ST537,Floor Debate on the Seafood Processing Package,LV172,2,Floor Debate,Gaffe limit,4,3
+ST538,"Town Hall on Seafood Processing, {place:harbor}",LV172,2,Town Hall,Opponent start,20,35
+ST538,"Town Hall on Seafood Processing, {place:harbor}",LV172,2,Town Hall,Threshold,53,63
+ST539,Lobbyist Meeting on Seafood Processing Loans,LV172,2,Lobbyist Meeting,Turns,7,5
+ST539,Lobbyist Meeting on Seafood Processing Loans,LV172,2,Lobbyist Meeting,Energy,12,9
+ST540,Hearing on Commuter Rail Fares,LV173,1,Committee,Gaffe limit,5,3
+ST541,"Town Hall on Commuter Rail Fares, {place:station}",LV173,1,Town Hall,Opponent start,20,35
+ST542,Policy Study on Commuter Rail Timetables,LV173,1,Policy Study,Energy,5,3
+ST543,Policy Study on Fishing Limits,LV174,1,Policy Study,Gaffe limit,10,5
+ST544,"Town Hall on Fishing Limits, {place:harbor}",LV174,1,Town Hall,Turns,17,13
+ST545,Hearing on Fishing Limits,LV174,1,Committee,Energy,4,3
+ST573,Hearing on the Sōya Line,LV184,1,Committee,Threshold,72,80
+ST574,"Town Hall on the Sōya Line, Wakkanai Station",LV184,1,Town Hall,Opponent start,20,35
+ST575,Policy Study on Replacing the Sōya Line with Buses,LV184,1,Policy Study,Turns,10,6
+ST576,Hearing on the Kunashiri Ferry,LV185,2,Committee,Turns,10,7
+ST576,Hearing on the Kunashiri Ferry,LV185,2,Committee,Gaffe limit,5,3
+ST577,"Town Hall on the Kunashiri Ferry, {place:community_hall}",LV185,2,Town Hall,Opponent start,20,35
+ST577,"Town Hall on the Kunashiri Ferry, {place:community_hall}",LV185,2,Town Hall,Threshold,53,63
+ST578,Policy Study on the Kunashiri Sea Route,LV185,2,Policy Study,Energy,5,3
+ST578,Policy Study on the Kunashiri Sea Route,LV185,2,Policy Study,Gaffe limit,10,5
+ST579,Policy Study on Carbon Storage Under Harbors,LV186,1,Policy Study,Threshold,35,50
+ST580,"Town Hall on Carbon Storage, {place:harbor}",LV186,1,Town Hall,Gaffe limit,6,4
+ST581,Hearing on Carbon Storage Under Harbors,LV186,1,Committee,Opponent start,55,70
+ST582,"Town Hall on the Casino Resort, Lake Utonai",LV187,2,Town Hall,Turns,17,13
+ST582,"Town Hall on the Casino Resort, Lake Utonai",LV187,2,Town Hall,Gaffe limit,6,4
+ST583,Lobbyist Meeting on the Lake Utonai Casino Resort,LV187,2,Lobbyist Meeting,Opponent start,25,45
+ST583,Lobbyist Meeting on the Lake Utonai Casino Resort,LV187,2,Lobbyist Meeting,Threshold,25,35
+ST584,Policy Study on Casino Resort Towns,LV187,2,Policy Study,Turns,10,6
+ST584,Policy Study on Casino Resort Towns,LV187,2,Policy Study,Threshold,35,50
+ST585,Policy Study on Offshore Wind,LV188,1,Policy Study,Opponent start,20,40
+ST586,"Town Hall on Offshore Wind, Ishikari Bay New Port",LV188,1,Town Hall,Threshold,53,63
+ST587,Lobbyist Meeting on Ishikari Bay Offshore Wind,LV188,1,Lobbyist Meeting,Gaffe limit,6,4
+ST588,Hearing on the Teine Tunnel,LV189,2,Committee,Turns,10,7
+ST588,Hearing on the Teine Tunnel,LV189,2,Committee,Threshold,72,80
+ST589,"Town Hall on the Teine Tunnel, Teine Station",LV189,2,Town Hall,Opponent start,20,35
+ST589,"Town Hall on the Teine Tunnel, Teine Station",LV189,2,Town Hall,Gaffe limit,6,4
+ST590,Policy Study on the Teine Tunnel,LV189,2,Policy Study,Energy,5,3
+ST590,Policy Study on the Teine Tunnel,LV189,2,Policy Study,Gaffe limit,10,5
+ST591,Hearing on Rokkasho Nuclear Fuel,LV190,2,Committee,Opponent start,45,60
+ST591,Hearing on Rokkasho Nuclear Fuel,LV190,2,Committee,Gaffe limit,5,3
+ST592,"Town Hall on Nuclear Fuel, Rokkasho Village Office",LV190,2,Town Hall,Turns,17,13
+ST592,"Town Hall on Nuclear Fuel, Rokkasho Village Office",LV190,2,Town Hall,Threshold,53,63
+ST593,Press Conference on Rokkasho Nuclear Fuel,LV190,2,Press Conference,Threshold,55,56
+ST593,Press Conference on Rokkasho Nuclear Fuel,LV190,2,Press Conference,Gaffe limit,4,3
+ST594,Lobbyist Meeting on the Tuna Quota,LV191,1,Lobbyist Meeting,Threshold,25,35
+ST595,"Town Hall on the Bluefin Tuna Quota, Ōma Port",LV191,1,Town Hall,Turns,17,13
+ST596,Hearing on Bluefin Tuna Stocks,LV191,1,Committee,Gaffe limit,5,3
+ST597,"Town Hall on Seasonal Worker Housing, {place:farmland}",LV192,1,Town Hall,Opponent start,20,35
+ST598,Lobbyist Meeting on Seasonal Worker Housing,LV192,1,Lobbyist Meeting,Energy,12,9
+ST599,Policy Study on Seasonal Worker Housing,LV192,1,Policy Study,Gaffe limit,10,5
+ST600,Hearing on Disaster Preparedness,LV193,2,Committee,Turns,10,7
+ST600,Hearing on Disaster Preparedness,LV193,2,Committee,Threshold,72,80
+ST601,"Town Hall on Disaster Preparedness, {place:town_hall}",LV193,2,Town Hall,Opponent start,20,35
+ST601,"Town Hall on Disaster Preparedness, {place:town_hall}",LV193,2,Town Hall,Gaffe limit,6,4
+ST602,Policy Study on Disaster Readiness,LV193,2,Policy Study,Turns,10,6
+ST602,Policy Study on Disaster Readiness,LV193,2,Policy Study,Threshold,35,50
+ST603,Media Ambush on the Foreign Minister's Statement,LV194,1,Media Ambush,Energy,15,12
+ST604,Emergency Party Caucus on Nikkei Worker Permits,LV194,1,Caucus,Threshold,49,52
+ST605,"Town Hall on Nikkei Worker Permits, {place:community_hall}",LV195,1,Town Hall,Gaffe limit,6,4
+ST606,Policy Study on Nikkei Worker Permits,LV195,1,Policy Study,Energy,5,3
+ST607,Media Ambush on Nikkei Worker Permits,LV195,1,Media Ambush,Threshold,30,40
+ST609,Press Conference on An Act to Enhance Nikkei Ties,LV196,2,Press Conference,Threshold,55,56
+ST609,Press Conference on An Act to Enhance Nikkei Ties,LV196,2,Press Conference,Gaffe limit,4,3
+ST610,Committee on Foreign Affairs: An Act to Enhance Nikkei Ties,LV196,2,Committee,Energy,4,3
+ST610,Committee on Foreign Affairs: An Act to Enhance Nikkei Ties,LV196,2,Committee,Opponent start,55,70
+ST611,Committee on Construction and Development: An Act to Enhance Nikkei Ties,LV196,2,Committee,Turns,10,7
+ST611,Committee on Construction and Development: An Act to Enhance Nikkei Ties,LV196,2,Committee,Energy,4,3
+ST612,Floor Debate on An Act to Enhance Nikkei Ties,LV196,2,Floor Debate,Opponent start,40,43
+ST612,Floor Debate on An Act to Enhance Nikkei Ties,LV196,2,Floor Debate,Gaffe limit,4,3
+ST752,Amendment Debate on An Act to Enhance Nikkei Ties,LV196,2,Amendment Debate,Turns,14,13
+ST752,Amendment Debate on An Act to Enhance Nikkei Ties,LV196,2,Amendment Debate,Gaffe limit,4,3
+ST614,"Town Hall on Winter Heating Aid, Asahikawa",LV197,1,Town Hall,Threshold,53,63
+ST615,Hearing on the Winter Heating Allowance,LV197,1,Committee,Turns,10,7
+ST616,Policy Study on Winter Heating Costs,LV197,1,Policy Study,Opponent start,20,40
+ST617,Lobbyist Meeting on Mountain Rescue Costs,LV198,1,Lobbyist Meeting,Opponent start,25,45
+ST618,"Town Hall on Trail and Hut Fees, Daisetsuzan",LV198,1,Town Hall,Turns,17,13
+ST619,Policy Study on Daisetsuzan Park Funding,LV198,1,Policy Study,Threshold,35,50
+ST620,Lobbyist Meeting on Resort Water Grants,LV199,2,Lobbyist Meeting,Turns,7,5
+ST620,Lobbyist Meeting on Resort Water Grants,LV199,2,Lobbyist Meeting,Threshold,25,35
+ST621,"Town Hall on Greener Winter Resorts, {place:ski_area}",LV199,2,Town Hall,Opponent start,20,35
+ST621,"Town Hall on Greener Winter Resorts, {place:ski_area}",LV199,2,Town Hall,Gaffe limit,6,4
+ST622,Policy Study on Snowmaking Water,LV199,2,Policy Study,Energy,5,3
+ST622,Policy Study on Snowmaking Water,LV199,2,Policy Study,Gaffe limit,10,5
+ST626,"Town Hall on Market Day Traffic, Hakodate Station",LV201,1,Town Hall,Opponent start,20,35
+ST627,Hearing on the Station Shuttle and Resident Permits,LV201,1,Committee,Threshold,72,80
+ST628,Policy Study on Market Day Parking,LV201,1,Policy Study,Turns,10,6
+ST629,Lobbyist Meeting on Early Childhood Pay,LV202,1,Lobbyist Meeting,Threshold,25,35
+ST630,"Town Hall on Early Childhood Pay, Kushiro Kindergarten Hall",LV202,1,Town Hall,Gaffe limit,6,4
+ST631,Policy Study on Early Childhood Staffing,LV202,1,Policy Study,Energy,5,3
+ST632,Hearing on Teacher Overtime and Retired Tutors,LV203,2,Committee,Threshold,72,80
+ST632,Hearing on Teacher Overtime and Retired Tutors,LV203,2,Committee,Gaffe limit,5,3
+ST633,"Town Hall on Teacher Overtime, Teshikaga School Hall",LV203,2,Town Hall,Turns,17,13
+ST633,"Town Hall on Teacher Overtime, Teshikaga School Hall",LV203,2,Town Hall,Opponent start,20,35
+ST634,Policy Study on Teacher Workloads,LV203,2,Policy Study,Turns,10,6
+ST634,Policy Study on Teacher Workloads,LV203,2,Policy Study,Threshold,35,50
+ST638,Lobbyist Meeting on Harvest Hands,LV205,1,Lobbyist Meeting,Opponent start,25,45
+ST639,"Town Hall on Shared Harvest Crews, Iwamizawa Grain Hall",LV205,1,Town Hall,Threshold,53,63
+ST640,Policy Study on Shared Harvest Crews,LV205,1,Policy Study,Gaffe limit,10,5
+ST641,Hearing on Farm Succession and Farmland Tax,LV206,2,Committee,Energy,4,3
+ST641,Hearing on Farm Succession and Farmland Tax,LV206,2,Committee,Opponent start,50,65
+ST642,"Town Hall on Farm Succession, Tokachi Farm Hall",LV206,2,Town Hall,Threshold,53,63
+ST642,"Town Hall on Farm Succession, Tokachi Farm Hall",LV206,2,Town Hall,Gaffe limit,6,4
+ST643,Policy Study on Farm Handover Costs,LV206,2,Policy Study,Turns,10,6
+ST643,Policy Study on Farm Handover Costs,LV206,2,Policy Study,Opponent start,20,40
+ST644,"Town Hall on Local Food in School Kitchens, Nakashibetsu",LV207,1,Town Hall,Turns,17,13
+ST645,Lobbyist Meeting on Local Food Purchasing,LV207,1,Lobbyist Meeting,Gaffe limit,6,4
+ST646,Policy Study on School Lunch Buying,LV207,1,Policy Study,Threshold,35,50
+ST650,"Town Hall on Snow-Day Rules, Otaru",LV209,1,Town Hall,Opponent start,20,35
+ST651,Hearing on Snow-Day Rules and Courier Tires,LV209,1,Committee,Turns,10,7
+ST652,Policy Study on Winter Roads and Deliveries,LV209,1,Policy Study,Gaffe limit,10,5
+ST653,Hearing on Ainu Co-Management of Akan and Daisetsuzan,LV210,2,Committee,Energy,4,3
+ST653,Hearing on Ainu Co-Management of Akan and Daisetsuzan,LV210,2,Committee,Gaffe limit,5,3
+ST654,"Town Hall on Ainu Co-Management, Akan Community Hall",LV210,2,Town Hall,Turns,17,13
+ST654,"Town Hall on Ainu Co-Management, Akan Community Hall",LV210,2,Town Hall,Threshold,53,63
+ST655,Policy Study on Managing the Akan and Daisetsuzan Range,LV210,2,Policy Study,Opponent start,20,40
+ST655,Policy Study on Managing the Akan and Daisetsuzan Range,LV210,2,Policy Study,Gaffe limit,10,5
+ST656,Lobbyist Meeting on Ainu Park Ranger Posts,LV211,1,Lobbyist Meeting,Turns,7,5
+ST657,"Town Hall on Ainu Park Rangers, Lake Mashu Lookout",LV211,1,Town Hall,Gaffe limit,6,4
+ST658,Policy Study on Hiring Ainu Park Rangers,LV211,1,Policy Study,Opponent start,20,40
+ST659,Lobbyist Meeting on Ainu Craft Labels,LV212,1,Lobbyist Meeting,Energy,12,9
+ST660,"Town Hall on Ainu Craft Labels, {place:ainu_site}",LV212,1,Town Hall,Threshold,53,63
+ST661,Policy Study on Craft Certification,LV212,1,Policy Study,Turns,10,6
+ST792,Hearing on Host Terms for American Bases,LV237,1,Committee,Energy,4,3
+ST793,Press Conference on American Bases in Yezo,LV237,1,Press Conference,Gaffe limit,4,3
+ST794,Policy Study on a Chip Pact with the USA,LV238,1,Policy Study,Energy,5,3
+ST795,TV Debate on a Chip Pact with the USA,LV238,1,TV Debate,Gaffe limit,5,4
+ST797,Hearing on American Medical Approvals,LV239,1,Committee,Opponent start,50,65
+ST811,Hearing on Peruvian Copper Contracts,LV244,1,Committee,Gaffe limit,5,3
+ST812,Policy Study on a Direct Route to Peru,LV245,1,Policy Study,Threshold,35,50
+ST813,TV Debate on a Direct Route to Peru,LV245,1,TV Debate,Gaffe limit,5,4
+ST814,Press Conference on Mining Payments Abroad,LV246,1,Press Conference,Threshold,55,57
+ST815,Hearing on Open Mining Contracts,LV246,1,Committee,Energy,5,4
+ST828,Hearing on Protected Food Names,LV251,1,Committee,Opponent start,55,70
+ST829,"Town Hall on Protected Food Names, {place:market}",LV251,1,Town Hall,Turns,17,13
+ST830,Policy Study on Property Seized from Organized Crime,LV252,1,Policy Study,Opponent start,20,40
+ST831,Hearing on Property Seized from Organized Crime,LV252,1,Committee,Threshold,78,86
+ST833,Hearing on the Power-Chip Line with Catania,LV253,1,Committee,Turns,10,7
+ST846,Policy Study on Rare Earths from China,LV258,1,Policy Study,Turns,10,6
+ST847,Hearing on the Rare Earths Contract with China,LV258,1,Committee,Gaffe limit,5,3
+ST848,Press Conference on Chip Sales to China,LV259,1,Press Conference,Gaffe limit,4,3
+ST849,Hearing on Chip Sales to China,LV259,1,Committee,Energy,4,3
+ST851,Hearing on a Fishing Register with China,LV260,1,Committee,Threshold,78,86
+ST864,Policy Study on an Anti-Corruption Bureau,LV265,1,Policy Study,Gaffe limit,10,5
+ST865,Hearing on Investigating Ministers,LV265,1,Committee,Opponent start,40,55
+ST866,TV Debate on Digital Banks,LV266,1,TV Debate,Threshold,65,66
+ST867,Hearing on Digital Banks from Singapore,LV266,1,Committee,Turns,10,7
+ST869,Hearing on Medical Devices with Singapore,LV267,1,Committee,Gaffe limit,5,3
+ST753,Bilateral Delegation Debate on Unification,LV218,1,Small committee,Opponent start,20,24
+ST754,TV Debate on Unification from the Correspondents Headquarters,LV218,1,TV Debate,Threshold,65,66
+ST755,Policy Study on a Unified Court of Appeals,LV219,1,Policy Study,Energy,5,3
+ST757,Press Conference on Japanese Language Requirements,LV220,1,Press Conference,Threshold,55,57
+ST758,Delegation Debate on Detention Before Charge,LV221,1,Committee,Energy,5,4
+ST759,Press Conference on a Donation Register with Japan,LV222,1,Press Conference,Gaffe limit,4,3
+ST760,Policy Study on a Shared Donation Register,LV222,1,Policy Study,Opponent start,20,40
+ST762,Delegation Debate on Shared Parole with Japan,LV223,1,Committee,Turns,10,7
+ST763,Delegation Debate on a Shared Cargo Tag with Japan,LV224,1,Committee,Opponent start,40,55
+ST764,Policy Study on Shared Patrols and Fish Counts,LV225,1,Policy Study,Turns,10,6
+ST766,"TV Debate on the Yen, the Dollar, and Yezo",LV226,1,TV Debate,Gaffe limit,5,4
+ST767,Delegation Debate on Shared Bank Rules with Japan,LV226,1,Committee,Threshold,78,86
+ST768,Delegation Debate on a Common Food Market,LV227,1,Committee,Gaffe limit,5,3
+ST769,Press Conference on a Common Food Market with Japan,LV227,1,Press Conference,Threshold,55,57
+ST771,Delegation Debate on a Shared Farm and Fisheries Reserve,LV228,1,Committee,Energy,4,3
+ST772,Policy Study on Rural Water Storage,LV229,1,Policy Study,Threshold,35,50
+ST773,Delegation Debate on Floor Time,LV230,1,Committee,Opponent start,40,55
+ST774,Policy Study on Floor Time in Two Chambers,LV230,1,Policy Study,Gaffe limit,10,5
+ST775,Press Conference on Expenses and Rail Passes,LV231,1,Press Conference,Gaffe limit,4,3
+ST776,Delegation Debate on a Shared Expense Page,LV231,1,Committee,Turns,10,7
+ST777,"Delegation Debate on Joining Rallies, Parades, and Rites",LV232,1,Committee,Threshold,90,95
+ST778,Hearing on Strategic Disentanglement from Japan,LV233,2,Committee,Energy,4,3
+ST778,Hearing on Strategic Disentanglement from Japan,LV233,2,Committee,Opponent start,40,55
+ST779,Press Conference on Strategic Disentanglement from Japan,LV233,2,Press Conference,Threshold,55,56
+ST779,Press Conference on Strategic Disentanglement from Japan,LV233,2,Press Conference,Gaffe limit,4,3
+ST780,"Town Hall on Disentanglement from Japan, {place:harbor}",LV233,2,Town Hall,Turns,17,13
+ST780,"Town Hall on Disentanglement from Japan, {place:harbor}",LV233,2,Town Hall,Gaffe limit,6,4
+ST781,Hearing on Strategic Conformity with Japan,LV235,2,Committee,Turns,10,7
+ST781,Hearing on Strategic Conformity with Japan,LV235,2,Committee,Threshold,78,86
+ST782,Press Conference on Strategic Conformity with Japan,LV235,2,Press Conference,Threshold,55,56
+ST782,Press Conference on Strategic Conformity with Japan,LV235,2,Press Conference,Gaffe limit,4,3
+ST783,"Town Hall on Matching Japan's Rules, {place:community_hall}",LV235,2,Town Hall,Opponent start,20,35
+ST783,"Town Hall on Matching Japan's Rules, {place:community_hall}",LV235,2,Town Hall,Gaffe limit,6,4
+ST798,Hearing on Strategic Disentanglement from the USA,LV240,2,Committee,Energy,4,3
+ST798,Hearing on Strategic Disentanglement from the USA,LV240,2,Committee,Gaffe limit,5,3
+ST799,"Town Hall on American Bases, Misawa",LV240,2,Town Hall,Turns,17,13
+ST799,"Town Hall on American Bases, Misawa",LV240,2,Town Hall,Threshold,53,63
+ST800,Hearing on Strategic Conformity with the USA,LV241,2,Committee,Turns,10,7
+ST800,Hearing on Strategic Conformity with the USA,LV241,2,Committee,Opponent start,40,55
+ST801,Press Conference on American Standards,LV241,2,Press Conference,Threshold,55,56
+ST801,Press Conference on American Standards,LV241,2,Press Conference,Gaffe limit,4,3
+ST816,Hearing on Strategic Disentanglement from Peru,LV247,2,Committee,Threshold,78,86
+ST816,Hearing on Strategic Disentanglement from Peru,LV247,2,Committee,Gaffe limit,5,3
+ST817,"Town Hall on Peruvian Copper, Muroran Refinery",LV247,2,Town Hall,Turns,17,13
+ST817,"Town Hall on Peruvian Copper, Muroran Refinery",LV247,2,Town Hall,Opponent start,20,35
+ST818,Hearing on Strategic Conformity with Peru,LV248,2,Committee,Energy,4,3
+ST818,Hearing on Strategic Conformity with Peru,LV248,2,Committee,Opponent start,40,55
+ST819,Press Conference on a Pacific Partnership with Peru,LV248,2,Press Conference,Threshold,55,56
+ST819,Press Conference on a Pacific Partnership with Peru,LV248,2,Press Conference,Gaffe limit,4,3
+ST834,Hearing on Strategic Disentanglement from Italy,LV254,2,Committee,Turns,10,7
+ST834,Hearing on Strategic Disentanglement from Italy,LV254,2,Committee,Threshold,78,86
+ST835,"Town Hall on European Rules, {place:market}",LV254,2,Town Hall,Opponent start,20,35
+ST835,"Town Hall on European Rules, {place:market}",LV254,2,Town Hall,Gaffe limit,6,4
+ST836,Hearing on Strategic Conformity with Italy,LV255,2,Committee,Energy,4,3
+ST836,Hearing on Strategic Conformity with Italy,LV255,2,Committee,Gaffe limit,5,3
+ST837,Press Conference on European Rules,LV255,2,Press Conference,Threshold,55,56
+ST837,Press Conference on European Rules,LV255,2,Press Conference,Gaffe limit,4,3
+ST852,Hearing on Strategic Disentanglement from China,LV261,2,Committee,Turns,10,7
+ST852,Hearing on Strategic Disentanglement from China,LV261,2,Committee,Opponent start,40,55
+ST853,"Town Hall on Trade with China, Port of Tomakomai",LV261,2,Town Hall,Threshold,53,63
+ST853,"Town Hall on Trade with China, Port of Tomakomai",LV261,2,Town Hall,Gaffe limit,6,4
+ST854,Hearing on Strategic Conformity with China,LV262,2,Committee,Threshold,78,86
+ST854,Hearing on Strategic Conformity with China,LV262,2,Committee,Gaffe limit,5,3
+ST855,Press Conference on Joining China's Port Systems,LV262,2,Press Conference,Threshold,55,56
+ST855,Press Conference on Joining China's Port Systems,LV262,2,Press Conference,Gaffe limit,4,3
+ST870,Hearing on Strategic Disentanglement from Singapore,LV268,2,Committee,Energy,4,3
+ST870,Hearing on Strategic Disentanglement from Singapore,LV268,2,Committee,Opponent start,50,65
+ST871,"Town Hall on Bringing Yezo's Data Home, {place:community_hall}",LV268,2,Town Hall,Turns,17,13
+ST871,"Town Hall on Bringing Yezo's Data Home, {place:community_hall}",LV268,2,Town Hall,Threshold,53,63
+ST872,Hearing on Strategic Conformity with Singapore,LV269,2,Committee,Turns,10,7
+ST872,Hearing on Strategic Conformity with Singapore,LV269,2,Committee,Threshold,84,92
+ST873,Press Conference on Adopting Singapore's Rules,LV269,2,Press Conference,Threshold,55,56
+ST873,Press Conference on Adopting Singapore's Rules,LV269,2,Press Conference,Gaffe limit,4,3
+ST894,"Town Hall on Boats Without Names, Nemuro",LV272,1,Town Hall,Opponent start,20,35
+ST895,Press Conference on Coast Guard Night Patrols,LV272,1,Press Conference,Threshold,55,57
+ST896,Hearing on Coast Guard Night Patrols,LV272,1,Committee,Gaffe limit,5,3
+ST897,Policy Study on the Currency Reserves,LV273,1,Policy Study,Energy,5,3
+ST898,Lobbyist Meeting on Half the Reserves in Yen,LV273,1,Lobbyist Meeting,Opponent start,25,45
+ST899,Hearing on the Currency Reserves,LV273,1,Committee,Turns,10,7

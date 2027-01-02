@@ -5769,3 +5769,13 @@ The pictures are trimmed to the figure and carry the clean file information. Cro
 
 Masayoshi Sera (OP59) and Tobira Hideyoshi (OP85), six poses each: 111 of 165 opponents are drawn.
 The pictures are trimmed to the figure and carry the clean file information. Masayoshi Sera's crouching pose keeps empty space above it, so he does not grow when he is hit. Both have a written Look in the workbook (Claude's draft, from the pictures).
+
+## Harder arenas in Tier 1 and Tier 2 (2027-01-02, Cameron)
+
+Each of 326 Tier 1 arenas has one change and each of 241 Tier 2 arenas has two: fewer turns, a lower gaffe limit, less energy, a higher opponent start, or a higher threshold. Only numbers in the Stages tab moved (808 cells). Tier 0 is as it was, and a floor majority stays 51.
+
+| | Tier 1 | Tier 2 |
+|---|---|---|
+| Fights the test player wins, before and after | about 85 and 80 of 100 | about 70 and 63 of 100 |
+
+The sizes are Claude's draft: `design/review/TIER_DIFFICULTY_2027-01-02.md`, with every change in the CSV beside it.

@@ -97,7 +97,7 @@ A stage is one room. **Mode**: `Combat` (card battle), `Non-combat` (Office Hour
 
 | Column | Meaning |
 |---|---|
-| Bar unit / value / max, **Win threshold**, **Turn limit**, energy, hand size, gaffe limit, player/opponent start | The shape of the fight. Copy the family row, vary inside its range. |
+| Bar unit / value / max, **Win threshold**, **Turn limit**, energy, hand size, gaffe limit, player/opponent start | The shape of the fight. Copy the family row, vary inside its range. In a Tier 1 gauntlet, make one thing harder than the family row, and in Tier 2 two: turns, gaffe limit, energy, opponent start, or threshold, by the table in `design/review/TIER_DIFFICULTY_2027-01-02.md`. |
 | **% Press ... % Other** (six audience columns) | Who is watching; fractions summing to 1. They trigger audience modifiers and aimed cards. |
 | **Bar Model** | `Shared_pool` (most rooms), `Single` (press conference tone), `Survival` (TV debate; rising threshold columns Threshold Rise Min/Max/Cap). |
 | **Energy Mode / Pool** | `per_turn` or a stage-long `pool`. |
